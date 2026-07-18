@@ -1,0 +1,111 @@
+{
+  "$schema": "../schemas/benchmark.schema.json",
+  "schema_version": "benchmark/v0",
+  "id": "pn-junction-1d-v0",
+  "title": "Idealised symmetric silicon p-n junction tracer",
+  "purpose": "An integration smoke benchmark, not a universal real-silicon model.",
+  "geometry": {
+    "axis": "x",
+    "length_m": 4e-6,
+    "junction_position_m": 2e-6,
+    "symmetry_extrusion": {
+      "width_m": 1e-6,
+      "height_m": 1e-6
+    }
+  },
+  "mesh": {
+    "generator": "devsim-1d",
+    "contact_spacing_m": 5e-8,
+    "junction_spacing_m": 2e-9,
+    "junction_aligned": true
+  },
+  "material": {
+    "name": "silicon-numerical-benchmark",
+    "temperature_k": 300.0,
+    "relative_permittivity": 11.1,
+    "vacuum_permittivity_f_per_m": 8.85e-12,
+    "elementary_charge_c": 1.6e-19,
+    "boltzmann_constant_j_per_k": 1.3806503e-23,
+    "intrinsic_carrier_density_per_m3": 1e16,
+    "electron_mobility_m2_per_v_s": 0.04,
+    "hole_mobility_m2_per_v_s": 0.02,
+    "electron_lifetime_s": 1e-5,
+    "hole_lifetime_s": 1e-5
+  },
+  "doping": {
+    "profile": "abrupt",
+    "acceptor_density_per_m3": 1e22,
+    "donor_density_per_m3": 1e22,
+    "ionisation": "complete"
+  },
+  "physics": {
+    "statistics": "maxwell-boltzmann",
+    "transport": "bipolar-drift-diffusion",
+    "flux_discretisation": "devsim-scharfetter-gummel",
+    "mobility": "constant",
+    "recombination": "srh",
+    "illumination": false,
+    "self_heating": false
+  },
+  "contacts": {
+    "anode": {
+      "position": "x-min",
+      "semiconductor": "p-type",
+      "boundary_condition": "ideal-ohmic"
+    },
+    "cathode": {
+      "position": "x-max",
+      "semiconductor": "n-type",
+      "boundary_condition": "ideal-ohmic"
+    },
+    "voltage_definition": "V_anode_minus_V_cathode"
+  },
+  "states": [
+    {
+      "id": "equilibrium",
+      "anode_bias_v": 0.0,
+      "cathode_bias_v": 0.0
+    },
+    {
+      "id": "forward-0p1V",
+      "anode_bias_v": 0.1,
+      "cathode_bias_v": 0.0
+    }
+  ],
+  "solver": {
+    "name": "DEVSIM",
+    "required_version": "2.10.0",
+    "extended_precision_required": true,
+    "potential_solve": {
+      "absolute_error": 1e-20,
+      "relative_error": 1e-20,
+      "maximum_iterations": 100
+    },
+    "drift_diffusion_solve": {
+      "absolute_error": 1e-6,
+      "relative_error": 1e-20,
+      "maximum_iterations": 100
+    }
+  },
+  "acceptance": {
+    "mass_action_max_abs_log_error": 1e-10,
+    "built_in_potential_abs_error_v": 1e-6,
+    "doping_profile_relative_error": 1e-12,
+    "bulk_neutrality_relative_error": 1e-10,
+    "equilibrium_current_density_abs_a_per_m2": 1e-10,
+    "forward_terminal_balance_relative_error": 1e-6,
+    "forward_current_uniformity_relative_error": 1e-6,
+    "solver_final_relative_error": 1e-12
+  },
+  "validity_envelope": {
+    "allowed_state_ids": ["equilibrium", "forward-0p1V"],
+    "dimension": "one-dimensional",
+    "temperature_k": [300.0, 300.0],
+    "claim": "Numerical integration tracer only; no fabrication-specific accuracy claim."
+  },
+  "provenance": {
+    "parameter_set": "DEVSIM 2.10 simple_physics numerical constants",
+    "parameter_source": "docs/DEPENDENCIES.md#devsim",
+    "governing_scope": "docs/PN_JUNCTION_SCOPE.md"
+  }
+}

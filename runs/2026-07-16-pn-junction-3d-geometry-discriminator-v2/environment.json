@@ -1,0 +1,6 @@
+{
+  "devsim": "2.10.0",
+  "gmsh": "4.15.2",
+  "pde_solve_performed": false,
+  "python": "3.12.3"
+}

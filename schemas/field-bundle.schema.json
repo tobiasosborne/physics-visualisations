@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/field-bundle.schema.json",
+  "title": "Immutable semiconductor field bundle v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark",
+    "provenance",
+    "model",
+    "mesh",
+    "states",
+    "validation",
+    "display",
+    "hashes"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "field-bundle/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "schema_version": {"const": "benchmark/v0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "solver"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string"},
+        "solver": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["name", "version", "license", "numeric_precision", "export_value_type"],
+          "properties": {
+            "name": {"const": "DEVSIM"},
+            "version": {"type": "string"},
+            "license": {"type": "string"},
+            "numeric_precision": {"const": "extended"},
+            "export_value_type": {"const": "float64"}
+          }
+        }
+      }
+    },
+    "model": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "coordinate_unit", "nodes", "elements", "region", "contacts"],
+      "properties": {
+        "dimension": {"const": 1},
+        "coordinate_unit": {"const": "m"},
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+            "items": false
+          }
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}],
+            "items": false
+          }
+        },
+        "region": {"type": "object"},
+        "contacts": {"type": "object"}
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/state"}
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "report_sha256", "gates", "warnings"],
+      "properties": {
+        "status": {"enum": ["pending", "accepted", "rejected"]},
+        "report_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "gates": {"type": "array", "items": {"$ref": "#/$defs/gate"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geometry", "label", "default_state", "default_field", "extrusion_size_m"],
+      "properties": {
+        "geometry": {"const": "symmetry-extrusion"},
+        "label": {"const": "symmetry extrusion"},
+        "default_state": {"type": "string"},
+        "default_field": {"const": "electron_density"},
+        "extrusion_size_m": {
+          "type": "array",
+          "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "exclusiveMinimum": 0}],
+          "items": false
+        }
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_sha256", "state_data_sha256"],
+      "properties": {
+        "mesh_sha256": {"$ref": "#/$defs/sha256"},
+        "state_data_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "symbol", "association", "unit", "basis_order", "value_type", "values", "min", "max", "display_transform"],
+      "properties": {
+        "name": {"type": "string"},
+        "symbol": {"type": "string"},
+        "association": {"enum": ["node", "edge"]},
+        "unit": {"type": "string"},
+        "basis_order": {"type": "integer", "minimum": 0},
+        "value_type": {"const": "float64"},
+        "values": {"type": "array", "minItems": 2, "items": {"type": "number"}},
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "display_transform": {"enum": ["linear", "log10", "signed-log10"]}
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["electron_current_density_a_per_m2", "hole_current_density_a_per_m2", "total_current_density_a_per_m2", "outward_normal_sign"],
+      "properties": {
+        "electron_current_density_a_per_m2": {"type": "number"},
+        "hole_current_density_a_per_m2": {"type": "number"},
+        "total_current_density_a_per_m2": {"type": "number"},
+        "outward_normal_sign": {"enum": [-1, 1]}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias", "solver", "fields", "terminals"],
+      "properties": {
+        "id": {"type": "string"},
+        "bias": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+          "properties": {
+            "anode_v": {"type": "number"},
+            "cathode_v": {"type": "number"},
+            "anode_minus_cathode_v": {"type": "number"}
+          }
+        },
+        "solver": {"type": "object"},
+        "fields": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/field"},
+          "required": ["electron_density", "hole_density", "net_doping", "charge_density", "potential", "electric_field", "electron_current_density", "hole_current_density", "total_current_density", "srh_recombination_rate"]
+        },
+        "terminals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode"],
+          "properties": {
+            "anode": {"$ref": "#/$defs/terminal"},
+            "cathode": {"$ref": "#/$defs/terminal"}
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}
+

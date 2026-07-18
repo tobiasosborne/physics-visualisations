@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/manufactured-verification-report.schema.json",
+  "title": "Manufactured semiconductor verification report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark_id", "benchmark_sha256", "input_evidence_sha256", "status", "gates", "warnings"],
+  "properties": {
+    "$schema": {"type": "string", "const": "../../schemas/manufactured-verification-report.schema.json"},
+    "schema_version": {"type": "string", "const": "manufactured-verification-report/v0"},
+    "benchmark_id": {"type": "string", "enum": ["semiconductor-manufactured-operators-v0", "semiconductor-manufactured-operators-v1", "semiconductor-manufactured-operators-v2"]},
+    "benchmark_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "input_evidence_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "status": {"type": "string", "enum": ["accepted", "rejected"]},
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+        "properties": {
+          "id": {"type": "string"},
+          "passed": {"type": "boolean"},
+          "observed": {"type": "number"},
+          "threshold": {"type": "number"},
+          "comparison": {"type": "string", "enum": ["<=", ">="]},
+          "unit": {"type": "string"}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "oneOf": [
+    {"properties": {"benchmark_id": {"const": "semiconductor-manufactured-operators-v0"}, "benchmark_sha256": {"const": "53361508258886423bccc754c76cda1127135b61e817c3befabc74269faa778c"}}},
+    {"properties": {"benchmark_id": {"const": "semiconductor-manufactured-operators-v1"}, "benchmark_sha256": {"const": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"}}},
+    {"properties": {"benchmark_id": {"const": "semiconductor-manufactured-operators-v2"}, "benchmark_sha256": {"const": "1b16b8a9086880098f9c11ed7cc07850beee2b793a9f7ad04f703e9d2b725066"}}}
+  ]
+}

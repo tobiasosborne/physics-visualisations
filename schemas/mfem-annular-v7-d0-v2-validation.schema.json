@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v2-validation.schema.json",
+  "title": "Independent reopen of an MFEM annular-loop v7 D0 v2 bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "benchmark_semantic_sha256", "report_sha256", "checks", "gate", "transfer_gate", "d1_permitted", "limitations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-annular-v7-d0-v2-validation.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v2-validation/v0"},
+    "status": {"enum": ["independent-reopen-pass", "independent-reopen-rejected"]},
+    "benchmark_semantic_sha256": {"$ref": "#/$defs/sha256"},
+    "report_sha256": {"$ref": "#/$defs/sha256"},
+    "checks": {
+      "const": {
+        "canonical_benchmark_snapshot": true,
+        "immutable_v1_evidence": true,
+        "input_artifact_hashes": true,
+        "native_schemas_and_hashes": true,
+        "exact_assembly_metadata": true,
+        "byte_identical_replay": true,
+        "producer_and_logs": true,
+        "gate_recomputed": true,
+        "transfer_gate_recomputed": true
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "observed_max_relative_residual", "comparison", "threshold", "passed"],
+      "properties": {
+        "id": {"const": "exact-stored-H-relative-residual"},
+        "observed_max_relative_residual": {"type": "number", "minimum": 0},
+        "comparison": {"const": "<="},
+        "threshold": {"const": 1e-10},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "transfer_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "observed_max_relative_delta", "comparison", "threshold", "passed"],
+      "properties": {
+        "id": {"const": "save-as-one-parallel-roundtrip"},
+        "observed_max_relative_delta": {"type": "number", "minimum": 0},
+        "comparison": {"const": "<="},
+        "threshold": {"const": 0.0},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "d1_permitted": {"type": "boolean"},
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "independent-reopen-pass"}}},
+      "then": {"properties": {"d1_permitted": {"const": true}, "gate": {"properties": {"passed": {"const": true}}}, "transfer_gate": {"properties": {"passed": {"const": true}}}}},
+      "else": {"properties": {"d1_permitted": {"const": false}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

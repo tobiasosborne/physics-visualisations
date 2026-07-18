@@ -1,0 +1,9 @@
+dimension=1 state=equilibrium start
+dimension=1 state=equilibrium complete
+signal 15: Terminated
+Julia.Compiler.typeinf / abstractinterpretation
+carrier_density at references/charge_transport/direct3d_tracer/run_tracer_v1.jl:198
+extract_state at references/charge_transport/direct3d_tracer/run_tracer_v1.jl:232
+solve_dimension at references/charge_transport/direct3d_tracer/run_tracer_v1.jl:297
+main at references/charge_transport/direct3d_tracer/run_tracer_v1.jl:323
+allocations at termination: 120423096; GC cycles: 23

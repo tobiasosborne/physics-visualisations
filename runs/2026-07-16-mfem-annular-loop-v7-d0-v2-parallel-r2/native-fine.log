@@ -1,0 +1,20 @@
+command: ["docker", "run", "--rm", "--network", "none", "--read-only", "--user", "1000:1000", "--env", "OMP_NUM_THREADS=1", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations,dst=/repo,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2,dst=/output", "--workdir", "/repo", "--entrypoint", "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2", "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600", "--mode", "d0-exact", "--artifact-id", "fine", "--mesh", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/mesh.mesh", "--h-grid-function", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/H.gf", "--b-grid-function", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/B.gf", "--output", "/output/native-fine.json"]
+returncode: 1
+stdout:
+
+stderr:
+
+
+Verification failed: (roundtrip_h.Size() == serial_h.Size() && roundtrip_b.Size() == serial_b.Size()) is false:
+ --> MFEM serial/parallel round-trip vector sizes differ
+ ... in function: void (anonymous namespace)::Run(const std::filesystem::path &, const std::filesystem::path &, const std::filesystem::path &, const std::filesystem::path &, const std::string &)
+ ... in file: /tmp/adapter.cpp:171
+
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 1.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------

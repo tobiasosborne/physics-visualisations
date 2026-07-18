@@ -1,0 +1,123 @@
+{
+  "$schema": "../schemas/benchmark-charge-transport-3d-equilibrium-v3.schema.json",
+  "schema_version": "charge-transport-direct3d-equilibrium/v3",
+  "id": "pn-junction-charge-transport-3d-equilibrium-v3",
+  "purpose": "Final bounded 3D-first backend discriminator after the dynamic multi-dimensional v2 timed out: one typed, concrete, library-owned 3D equilibrium solve and no post-processing beyond finite active unknowns and potential extrema.",
+  "claim_level": "backend-finite-equilibrium-only-not-physics-acceptance",
+  "base_benchmark": {
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d"
+  },
+  "predecessor_v2": {
+    "report_path": "runs/2026-07-16-charge-transport-3d-tracer-v2-rejected-timeout/report.json",
+    "report_sha256": "5d33625195073047cf9c29e00cb4dd595fb45de48a70d3497e935f94ac6aeba5",
+    "checksums_path": "runs/2026-07-16-charge-transport-3d-tracer-v2-rejected-timeout/SHA256SUMS",
+    "checksums_sha256": "022611ae0061a6a4486bc1f564a677076f4184191781e6b210edd0e3db435912",
+    "required_status": "rejected-timeout"
+  },
+  "environment": {
+    "project_path": "references/charge_transport/v2/Project.toml",
+    "project_sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b",
+    "manifest_path": "references/charge_transport/v2/Manifest.toml",
+    "manifest_sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1",
+    "julia_version": "1.12.5",
+    "packages": {
+      "ChargeTransport": "1.8.0",
+      "ExtendableGrids": "1.14.2",
+      "JSON3": "1.14.3",
+      "VoronoiFVM": "3.5.0"
+    }
+  },
+  "upstream_sources": {
+    "charge_transport_release_commit": "e2148fe06dd40cee3625607ee24379c53b00d464",
+    "charge_transport_official_3d_example_sha256": "6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c",
+    "charge_transport_system_sha256": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333",
+    "voronoi_fvm_release_commit": "3a6a837552919b06b3ab113de82dd4cef36bf1a4",
+    "extendable_grids_simplexgrid_sha256": "bfaf39dd1ecef279f48ed7ed5c1b66fe5be8cf36e77d20515eaef29dddc1bf0d"
+  },
+  "integration_mechanics": {
+    "runner": {
+      "path": "references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl",
+      "sha256": "b9c044b3f7e508fa96e3725e2e0fa07cf52877c6153ae41975b7c0e9b1d78220",
+      "byte_length": 12077
+    },
+    "stage_order": ["build-system-3d", "equilibrium-3d"],
+    "flushed_markers": [
+      "package-config-load",
+      "grid-construction-3d",
+      "boundary-audit-3d",
+      "parameter-construction-3d",
+      "system-construction-3d",
+      "equilibrium-3d"
+    ],
+    "typed_config": "TracerConfig",
+    "function_barrier": "build_system_3d(::TracerConfig)",
+    "compilation_policy": "normal",
+    "mesh_owner": "ExtendableGrids.simplexgrid",
+    "custom_connectivity": false,
+    "vacancy_energy_calculation": false,
+    "atomic_checkpoints": ["checkpoint-system-built.json", "checkpoint-equilibrium.json", "result.json"],
+    "output_policy": "fresh-directory-no-overwrite"
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "junction_x_m": 2e-6,
+    "width_m": 5e-7,
+    "depth_m": 5e-7,
+    "contacts": "full x-normal faces",
+    "sidewalls": "zero-flux"
+  },
+  "mesh": {
+    "dimension": 3,
+    "owner": "ExtendableGrids.simplexgrid",
+    "recipe": "library tensor-simplex",
+    "x_node_count": 17,
+    "transverse_node_count": 2,
+    "expected_node_count": 68,
+    "expected_cell_count": 96,
+    "expected_contact_face_count_each": 2,
+    "expected_contact_node_count_each": 4,
+    "expected_sidewall_face_count": 128,
+    "junction_aligned": true,
+    "custom_connectivity": false
+  },
+  "state": {"id": "equilibrium", "anode_v": 0.0, "cathode_v": 0.0},
+  "solver_control": {
+    "value_type": "Float64",
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-12,
+    "maximum_iterations": 100,
+    "roundoff_tolerance": 1e-8,
+    "maximum_roundoff_steps": 5,
+    "initial_damping": 0.5,
+    "equilibrium_homotopy_steps": 20
+  },
+  "gates": {
+    "system_checkpoint_written": true,
+    "boundary_audit_passed": true,
+    "finite_active_unknown_count": 204,
+    "total_active_unknown_count": 204,
+    "finite_potential_extrema": true,
+    "vacancy_energy_calculation": false,
+    "biased_state_solved": false,
+    "current_evaluated": false,
+    "residual_recomputed": false,
+    "process_elapsed_s_max": 180
+  },
+  "execution": {
+    "julia_threads": 1,
+    "process_timeout_s": 180,
+    "julia_compile_policy": "normal",
+    "network_permitted": false,
+    "canonical_command": "make charge-transport-3d-v3-screen",
+    "validation_command": "make charge-transport-3d-v3-validate",
+    "timeout_decision": "no-go-for-bounded-direct3d-in-this-environment"
+  },
+  "limitations": [
+    "Success proves only that the pinned backend can return finite unknowns for one tiny 3D equilibrium case inside the cap.",
+    "This discriminator evaluates no carrier positivity, mass action, residual, conservation, current, bias, dimensional agreement, mesh refinement, tolerance refinement, or independent-solver gate.",
+    "No 1D or 2D solve is present, so a timeout directly discriminates the supported 3D backend path.",
+    "The physical model, Float64 value type, solver tolerances, homotopy steps, mesh, package versions, thread count, and process cap are unchanged from v2.",
+    "A timeout is a terminal no-go for bounded ChargeTransport direct 3D in this environment; it cannot be bypassed by increasing the cap."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-equilibrium-v3.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "claim_level",
+    "base_benchmark", "predecessor_v2", "environment", "upstream_sources",
+    "integration_mechanics", "geometry", "mesh", "state", "solver_control",
+    "gates", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-equilibrium-v3.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-equilibrium/v3"},
+    "id": {"const": "pn-junction-charge-transport-3d-equilibrium-v3"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "backend-finite-equilibrium-only-not-physics-acceptance"},
+    "base_benchmark": {"type": "object"},
+    "predecessor_v2": {"type": "object"},
+    "environment": {"type": "object"},
+    "upstream_sources": {"type": "object"},
+    "integration_mechanics": {
+      "type": "object",
+      "properties": {
+        "runner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256", "byte_length"],
+          "properties": {
+            "path": {"const": "references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "byte_length": {"type": "integer", "minimum": 1}
+          }
+        },
+        "stage_order": {"const": ["build-system-3d", "equilibrium-3d"]},
+        "flushed_markers": {"type": "array", "minItems": 6},
+        "typed_config": {"const": "TracerConfig"},
+        "function_barrier": {"const": "build_system_3d(::TracerConfig)"},
+        "compilation_policy": {"const": "normal"},
+        "custom_connectivity": {"const": false},
+        "vacancy_energy_calculation": {"const": false},
+        "output_policy": {"const": "fresh-directory-no-overwrite"}
+      },
+      "required": ["runner", "stage_order", "flushed_markers", "typed_config", "function_barrier", "compilation_policy", "custom_connectivity", "vacancy_energy_calculation", "output_policy"]
+    },
+    "geometry": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "properties": {
+        "dimension": {"const": 3},
+        "owner": {"const": "ExtendableGrids.simplexgrid"},
+        "x_node_count": {"const": 17},
+        "transverse_node_count": {"const": 2},
+        "expected_node_count": {"const": 68},
+        "expected_cell_count": {"const": 96},
+        "custom_connectivity": {"const": false}
+      },
+      "required": ["dimension", "owner", "x_node_count", "transverse_node_count", "expected_node_count", "expected_cell_count", "custom_connectivity"]
+    },
+    "state": {
+      "type": "object",
+      "properties": {"id": {"const": "equilibrium"}},
+      "required": ["id"]
+    },
+    "solver_control": {
+      "type": "object",
+      "properties": {
+        "value_type": {"const": "Float64"},
+        "absolute_tolerance": {"const": 1e-12},
+        "relative_tolerance": {"const": 1e-12},
+        "equilibrium_homotopy_steps": {"const": 20}
+      },
+      "required": ["value_type", "absolute_tolerance", "relative_tolerance", "equilibrium_homotopy_steps"]
+    },
+    "gates": {"type": "object", "minProperties": 1},
+    "execution": {
+      "type": "object",
+      "properties": {
+        "julia_threads": {"const": 1},
+        "process_timeout_s": {"const": 180},
+        "julia_compile_policy": {"const": "normal"},
+        "network_permitted": {"const": false},
+        "timeout_decision": {"const": "no-go-for-bounded-direct3d-in-this-environment"}
+      },
+      "required": ["julia_threads", "process_timeout_s", "julia_compile_policy", "network_permitted", "timeout_decision"]
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  }
+}

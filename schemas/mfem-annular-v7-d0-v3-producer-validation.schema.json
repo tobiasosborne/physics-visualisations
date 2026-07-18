@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v3-producer-validation.schema.json",
+  "title": "Independent reopen report for producer-side D0 audit",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "report_sha256", "manifest_verified", "checks", "d1_permitted", "d1_run"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-annular-v7-d0-v3-producer-validation.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v3-producer-validation/v0"},
+    "status": {"enum": ["independent-reopen-accepted", "independent-reopen-rejected"]},
+    "report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "manifest_verified": {"const": true},
+    "checks": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "passed"],
+        "properties": {"id": {"type": "string"}, "passed": {"type": "boolean"}, "observed": {"type": ["number", "boolean", "string"]}, "threshold": {"type": ["number", "boolean", "string"]}}
+      }
+    },
+    "d1_permitted": {"type": "boolean"},
+    "d1_run": {"const": false}
+  }
+}

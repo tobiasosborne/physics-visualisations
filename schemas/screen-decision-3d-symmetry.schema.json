@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/screen-decision-3d-symmetry.schema.json",
+  "title": "Direct-3D preparation and scientific screen decision v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "phase", "status", "study_id", "study_sha256", "mesh_manifest", "gates", "summaries", "processes", "double_control", "full_sweep_permitted"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/screen-decision-3d-symmetry.schema.json"},
+    "schema_version": {"const": "screen-decision-3d-symmetry/v0"},
+    "phase": {"enum": ["mesh-preparation", "screen"]},
+    "status": {"enum": ["passed", "failed"]},
+    "study_id": {"const": "pn-junction-3d-symmetry-study-v0"},
+    "study_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_manifest": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"const": "mesh-manifest.json"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      ]
+    },
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}},
+    "summaries": {"type": "object"},
+    "processes": {"type": "array", "items": {"$ref": "#/$defs/process"}},
+    "double_control": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"type": "string"}}
+    },
+    "full_sweep_permitted": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"phase": {"const": "mesh-preparation"}}},
+      "then": {
+        "properties": {
+          "status": {"const": "failed"},
+          "mesh_manifest": {"type": "null"},
+          "processes": {"maxItems": 0},
+          "full_sweep_permitted": {"const": false}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"phase": {"const": "screen"}}},
+      "then": {
+        "properties": {
+          "mesh_manifest": {"type": "object"},
+          "processes": {"minItems": 5, "maxItems": 5}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "passed"}}},
+      "then": {"properties": {"full_sweep_permitted": {"const": true}}},
+      "else": {"properties": {"full_sweep_permitted": {"const": false}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "command", "outcome", "completed", "failure_reason", "return_code", "signal_number", "possible_oom_or_forced_termination", "config_sha256", "log_sha256", "output_sha256", "thread_count", "timeout_s"],
+      "properties": {
+        "id": {"enum": ["primary-coarse", "primary-medium", "primary-fine", "fine-extended-tight", "fine-double-control"]},
+        "command": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "outcome": {"enum": ["completed", "skipped", "resource-terminated", "nonzero-exit", "output-missing", "timeout", "launch-error", "invalid-output"]},
+        "completed": {"type": "boolean"},
+        "failure_reason": {"type": ["string", "null"]},
+        "return_code": {"type": ["integer", "null"]},
+        "signal_number": {"type": ["integer", "null"], "minimum": 1},
+        "possible_oom_or_forced_termination": {"type": "boolean"},
+        "config_sha256": {"$ref": "#/$defs/sha256"},
+        "log_sha256": {"$ref": "#/$defs/sha256"},
+        "output_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "thread_count": {"const": 1},
+        "timeout_s": {"type": "integer", "minimum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"completed": {"const": true}}},
+          "then": {
+            "properties": {
+              "outcome": {"const": "completed"},
+              "failure_reason": {"type": "null"},
+              "return_code": {"const": 0},
+              "output_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          },
+          "else": {"not": {"properties": {"outcome": {"const": "completed"}}}}
+        }
+      ]
+    }
+  }
+}

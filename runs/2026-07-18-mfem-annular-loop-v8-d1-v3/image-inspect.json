@@ -1,0 +1,103 @@
+{
+  "Architecture": "amd64",
+  "Comment": "buildkit.dockerfile.v0",
+  "Config": {
+    "Cmd": [
+      "/bin/bash"
+    ],
+    "Env": [
+      "PATH=/opt/mfem-v4.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "OMPI_CC=clang",
+      "OMPI_CXX=clang++",
+      "LD_LIBRARY_PATH=/opt/mfem-v4.9/lib:/usr/local/lib",
+      "MFEM_DIR=/opt/mfem-v4.9"
+    ],
+    "Labels": {
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.source": "https://github.com/mfem/mfem",
+      "org.opencontainers.image.version": "4.9",
+      "org.physics-visualisations.hypre.version": "2.27.0",
+      "org.physics-visualisations.mfem-annular-v8-d1-v2.correction": "retained-D0-tetrahedral-source-volume",
+      "org.physics-visualisations.mfem-annular-v8-d1-v2.predecessor-image-id": "sha256:ceb2c68fc6e690f1a913bcf7795e87c8d60f82555cee39b977fd9dfaf6106212",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.mfem-common-rebuilt": "true",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.predecessor-image-id": "sha256:1d217c96420b42340c9d419f267549851844bc864c5dcfcc2871d7218ffe4e70",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.producer-patch-sha256": "267d779270d1f4307ff01f71c033a8e6214dca5eee5bb3d820920d4a00b7c9e8",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.projector-patch-sha256": "1bdb9932524a56ca10350019357e9b2f064431fa72c0b20636419bedefeee5af",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.scientific-axis": "outer-only-source-projector-boundary-marker",
+      "org.physics-visualisations.mfem-annular-v8-d1-v3.tesla-projector-patch-sha256": "22a9919ef531b27de824309a051da072e9d535d8722f1778bf32e26f8398fa11",
+      "org.physics-visualisations.mfem-annular-v8-d1.capability": "one-rank-bounded-D1-discriminator",
+      "org.physics-visualisations.mfem-annular-v8-d1.preflight-source-sha256": "a4d0f00fe68a6501e8501a0240a06f6fc12e3864555f06e3ff895c147ea59213",
+      "org.physics-visualisations.mfem-annular-v8-d1.producer-source-sha256": "eed7b3eec919afccbc771bc09a4605f4e3c42890aa9e8ed504e1cbddf5f644b7",
+      "org.physics-visualisations.mfem.base-image-id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+      "org.physics-visualisations.mfem.commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "org.physics-visualisations.openmpi.version": "4.1.2",
+      "org.physics-visualisations.tesla.direct-source-rhs": "available-opt-in",
+      "org.physics-visualisations.tesla.lifecycle": "public-update-before-assemble",
+      "org.physics-visualisations.tesla.riesz-projected-source-rhs": "available-opt-in"
+    },
+    "User": "root",
+    "WorkingDir": "/work"
+  },
+  "Created": "2026-07-18T11:39:16.251136889+02:00",
+  "Descriptor": {
+    "digest": "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "size": 856
+  },
+  "Id": "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e",
+  "Identity": {
+    "Build": [
+      {
+        "CreatedAt": "2026-07-18T11:39:16.659092767+02:00",
+        "Ref": "ymn46yb5vpd87dydsjojbj1q7"
+      }
+    ]
+  },
+  "Metadata": {
+    "LastTagTime": "2026-07-18T09:39:16.54034166Z"
+  },
+  "Os": "linux",
+  "RepoDigests": [
+    "physics-visualisations-mfem-annular-v8-d1@sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e"
+  ],
+  "RepoTags": [
+    "physics-visualisations-mfem-annular-v8-d1:v3"
+  ],
+  "RootFS": {
+    "Layers": [
+      "sha256:a1360aae5271bbbf575b4057cb4158dbdfbcae76698189b55fb1039bc0207400",
+      "sha256:bfa9c70fa83cb1375993e973b1a532ed5f7cd906865c911a99a4e43614e31072",
+      "sha256:27f88c41da1a2c073a034f9faedbad34a3a7cd9c7475457beeddeaf9cc67b0f1",
+      "sha256:588b32561464fff2c21c55f5183557c73f2fd75a6ab159c86633b07ffa97ceec",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256:0a8bbff3947374f4d1dae2c8bf863790f069b83669118cfc2b1c4e4efeca2960",
+      "sha256:141a590593c69fe109b1160db1b9364cd6b6a9a2987bffce3f32aa915994f35c",
+      "sha256:7b50a6622a6a590327c3f2d23b14d57fa95e4719f3c767373104a03ac366f0d5",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256:a690c5c36a47c4ed61410c8a5209f6b4f7371543c32e5ee2ea349e17d72f74c1",
+      "sha256:fb4ab77c51a6bb6641ed830350be8bbaf650413a1e2819743ca526e7b1c6e592",
+      "sha256:96989139c44b09cf8d37724e04be53a056739478e7d234bf742c2abcccf8e76c",
+      "sha256:806e8463abdc2c54241e3bd2ca1a688f3e1d7b11d7922c82643754b54d833907",
+      "sha256:34d65b4ef653c92274c743cfb54f10e5453df38e9ddf27445ce6260f40caf612",
+      "sha256:0de87e6e078b65347e194334665ef1c3c1ae411e11138562576f023a1addb5e0",
+      "sha256:7c37d355e2e8883a99a371e1ee3b986a6e4e8dc8ab721f4d1fbd8b067346fa47",
+      "sha256:b582bea30d22d019c83e5c03df4ec79b63b035f2b45b6bed40c664cf440dabf5",
+      "sha256:fa23839a7cb72a52c475d733dc96c2c4a7d59e34ec307828b739a6873acf3dea",
+      "sha256:20b905b0187fe9e3d53fa3f78a79fb006ccb1c25ac63719cdb18ef7feed9f302",
+      "sha256:2e33af31440d9f1925919c34249231184766bd7abac559d173fd9620e6c576ef",
+      "sha256:37377a88fa58399ee9370495be207b86c3d740f72973e8404422d5794734faf3",
+      "sha256:663f1c5da7008ced74fd23df44af219d90d398a516f946c10b0e84a8dffd6a5d",
+      "sha256:aa4f305e3605b32030eaab7b50d0383c025eb45a17546b2e86ff55343a85ab0d",
+      "sha256:32f180548186b4842bca9bbb8f9334c18b05f9c63d04952ce6eab06bfb94e990",
+      "sha256:aceec71b75de0b06dc7329c4fe246180ebfd15fcf935cdf5e8cfb269e830c494",
+      "sha256:6e72acf749805fc6ad83615b3790e772c10b14ea3fdb262ba2f7225c4b659a56",
+      "sha256:67ea87bfa3d070a7fee6fa717593b2be08e3d2e5cfab2fa11246d0b6c3751cf3",
+      "sha256:366f23980fb9c91052952e64d9d56affb75db7fb206ae554e16b84c29d0022ec",
+      "sha256:98e689cd2412588a37bbfcf5983a04e5d1aeeb28b38b4e5848b01c1dc1185009",
+      "sha256:4a27d1964460497060a59d3dc9df43b533de3da64f50974060e00597419705e0",
+      "sha256:91e72e82dce4cef968de473c8e518e5504604e2ef106b9550ec171676d7b7b6c"
+    ],
+    "Type": "layers"
+  },
+  "Size": 629105101
+}

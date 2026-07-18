@@ -1,0 +1,181 @@
+{
+  "$schema": "../schemas/benchmark-3d-geometry-discriminator-v2.schema.json",
+  "schema_version": "pn-junction-3d-geometry-discriminator/v2",
+  "id": "pn-junction-3d-geometry-discriminator-v2",
+  "purpose": "Reject tetrahedral geometries whose DEVSIM circumcentric dual measure or coefficient rows cannot preserve the bounded x-only full-face symmetry state before any PDE solve is attempted.",
+  "dependencies": {
+    "gmsh": {
+      "name": "Gmsh",
+      "required_version": "4.15.2",
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "role": "geometry, tetrahedral meshing, and SI-to-centimetre mesh conversion"
+    },
+    "devsim": {
+      "name": "DEVSIM",
+      "required_version": "2.10.0",
+      "license": "Apache-2.0",
+      "role": "solver-owned EdgeCouple, EdgeNodeVolume, NodeVolume, and topology import; no equation or solve"
+    }
+  },
+  "geometry": {
+    "length_m": 0.000004,
+    "junction_x_m": 0.000002,
+    "width_m": 0.000001,
+    "depth_m": 0.000001
+  },
+  "mesh": {
+    "surface_arrangements": [
+      "Left",
+      "Right",
+      "AlternateLeft",
+      "AlternateRight"
+    ],
+    "x_nodes_per_half": 5,
+    "y_nodes": 5,
+    "z_nodes": 5,
+    "horizontal_progression_toward_junction": 1.0,
+    "recombine": false,
+    "coordinate_identity_tolerance_m": 1e-15
+  },
+  "physical_groups": {
+    "Bulk": {"dimension": 3, "tag": 1},
+    "Anode": {"dimension": 2, "tag": 2},
+    "Cathode": {"dimension": 2, "tag": 3},
+    "Junction": {"dimension": 2, "tag": 4},
+    "Sidewalls": {"dimension": 2, "tag": 5}
+  },
+  "unit_boundary": {
+    "coordinate_m_to_cm_factor": 100.0,
+    "edge_couple_cm2_to_m2_factor": 0.0001,
+    "node_volume_cm3_to_m3_factor": 0.000001
+  },
+  "admission": {
+    "builtin_replay_max_scaled_error": 1e-10,
+    "edge_couple_comparison_floor_m2": 1e-30,
+    "node_volume_comparison_floor_m3": 1e-36,
+    "dual_to_physical_volume_relative_error": 1e-12,
+    "minimum_edge_couple_m2": 0.0,
+    "ownership_mismatch_count": 0,
+    "coverage_mismatch_count": 0,
+    "maximum_x_flux_weight_imbalance": 1e-12,
+    "maximum_normalized_coefficient_deviation": 1e-12,
+    "maximum_quadratic_row_relative_spread": 1e-12,
+    "maximum_tet_edge_to_min_altitude": 5.0,
+    "minimum_mean_ratio_quality": 0.5
+  },
+  "diagnostics": {
+    "barycentric_tolerance": 1e-8,
+    "delaunay_clearance_tolerance": 1e-8
+  },
+  "retained_v1_evidence": {
+    "benchmark_path": "benchmarks/pn-junction-3d-symmetry-study-v1.json",
+    "benchmark_sha256": "19f67298a1febdd9b6c583fe7fa58daca1910e4f2ef084289672f90b14df5764",
+    "decision_path": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1/screen-decision.json",
+    "decision_sha256": "7578824c301c7baeafe7d428df2c3a896776d14b8d2e276509a7d58c0be36f12",
+    "required_decision": "stop",
+    "levels": [
+      {
+        "id": "coarse",
+        "mesh_path": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1/meshes/coarse.si.msh",
+        "mesh_sha256": "854c5ef8f8e5a96632147e65253469839977f5b89673bbe573e4b40b712ab380",
+        "node_count": 6725,
+        "tetrahedron_count": 25728,
+        "outside_circumcenter_count": 8576,
+        "boundary_circumcenter_count": 17152,
+        "strictly_inside_circumcenter_count": 0,
+        "dual_to_physical_volume_ratio": 1.3333333333333333,
+        "maximum_x_flux_weight_imbalance": 0.03561962106699306,
+        "junction_quadratic_row_relative_spread": 0.2525142984533248,
+        "automorphism_preserved_fractions": {
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0,
+          "exchange_yz": 0.3333333333333333
+        }
+      },
+      {
+        "id": "medium",
+        "mesh_path": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1/meshes/medium.si.msh",
+        "mesh_sha256": "a2b1c2bfb58f1906ffebb98e4512dc18883bf35f19fa1e1fd7efc43b50c32653",
+        "node_count": 26313,
+        "tetrahedron_count": 115776,
+        "outside_circumcenter_count": 38592,
+        "boundary_circumcenter_count": 77184,
+        "strictly_inside_circumcenter_count": 0,
+        "dual_to_physical_volume_ratio": 1.3333333333333333,
+        "maximum_x_flux_weight_imbalance": 0.02125841699086149,
+        "junction_quadratic_row_relative_spread": 0.28237474302027277,
+        "automorphism_preserved_fractions": {
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0,
+          "exchange_yz": 0.3333333333333333
+        }
+      },
+      {
+        "id": "fine",
+        "mesh_path": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1/meshes/fine.si.msh",
+        "mesh_sha256": "ac9529e7fcfa3a5f487dace00b68b0598b4c001965c27039e0833bfee5a5ce01",
+        "node_count": 86913,
+        "tetrahedron_count": 411648,
+        "outside_circumcenter_count": 137216,
+        "boundary_circumcenter_count": 274432,
+        "strictly_inside_circumcenter_count": 0,
+        "dual_to_physical_volume_ratio": 1.3333333333333333,
+        "maximum_x_flux_weight_imbalance": 0.009853054539316489,
+        "junction_quadratic_row_relative_spread": 0.25025088139502294,
+        "automorphism_preserved_fractions": {
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0,
+          "exchange_yz": 0.3333333333333333
+        }
+      }
+    ]
+  },
+  "precision_successor_policy": {
+    "executed": false,
+    "double": {
+      "potential": {
+        "absolute_error": 1e-10,
+        "relative_error": 1e-10,
+        "maximum_iterations": 100
+      },
+      "drift_diffusion": {
+        "absolute_error": 100000000.0,
+        "relative_error": 1e-10,
+        "maximum_iterations": 100
+      },
+      "rationale": "DEVSIM requires both update limits. The rejected v1 double control reached a machine-scale potential update of 1.13077e-16 absolute and 1.37461e-12 relative, so inheriting 1e-20 from extended precision is inadmissible. The drift-diffusion absolute norm mixes native variable scales and is only a stopping guard, never a physical acceptance metric."
+    },
+    "extended": {
+      "potential": {
+        "absolute_error": 1e-20,
+        "relative_error": 1e-20,
+        "maximum_iterations": 100
+      },
+      "drift_diffusion": {
+        "absolute_error": 0.000001,
+        "relative_error": 1e-20,
+        "maximum_iterations": 100
+      },
+      "rationale": "These are retained only as the demonstrated extended-precision baseline; a future PDE successor must still record achieved updates and independent physical observables."
+    },
+    "physical_acceptance": [
+      "Require converged=true and both precision-specific DEVSIM update limits.",
+      "Compare dense potential and carrier fields, conservative terminal current, weighted local conservation, transverse ranges, and electric-field overlap/drop between precisions.",
+      "Never treat a relaxed mixed-unit nonlinear update norm as evidence that the physical solution is accepted."
+    ]
+  },
+  "execution": {
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_geometry_discriminator generate --benchmark benchmarks/pn-junction-3d-geometry-discriminator-v2.json --output-dir runs/2026-07-16-pn-junction-3d-geometry-discriminator-v2",
+    "validation_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_geometry_discriminator validate --benchmark benchmarks/pn-junction-3d-geometry-discriminator-v2.json --report runs/2026-07-16-pn-junction-3d-geometry-discriminator-v2/report.json",
+    "pde_solve": false
+  },
+  "limitations": [
+    "This discriminator admits only a Gmsh/DEVSIM geometry and coefficient seam; it cannot validate semiconductor physics.",
+    "Strictly inside circumcentres and exact geometric automorphisms are diagnostic sufficient conditions, not universal necessary conditions for a correct DEVSIM dual measure.",
+    "Local Delaunay faces do not by themselves prove correct three-dimensional dual volumes or x-only row invariance.",
+    "No equilibrium or drift-diffusion equation may be created until a candidate passes every necessary admission gate."
+  ]
+}

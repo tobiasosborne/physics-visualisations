@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-charge-transport-3d-tracer-v5.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "status", "decision", "claim_level",
+    "benchmark", "support", "runner", "environment", "oracles", "execution",
+    "progress", "result", "gates", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/report-charge-transport-3d-tracer-v5.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer-report/v5"},
+    "status": {"enum": ["accepted-bounded-biased-tracer", "rejected-scientific-gates", "rejected-timeout", "rejected-process-error"]},
+    "decision": {"enum": ["eligible-for-refinement-successor-not-production-direct3d", "not-eligible-scientific-gates", "not-eligible-timeout", "not-eligible-process-error"]},
+    "claim_level": {"const": "bounded-single-mesh-biased-direct3d-tracer"},
+    "benchmark": {"$ref": "#/$defs/pathHash"},
+    "support": {"$ref": "#/$defs/pathHashLength"},
+    "runner": {"$ref": "#/$defs/pathHashLength"},
+    "environment": {"type": "object"},
+    "oracles": {"type": "object"},
+    "execution": {"type": "object"},
+    "progress": {"type": "object"},
+    "result": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/pathHash"}]},
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "measured", "threshold", "comparison"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["passed", "failed", "not-evaluated-timeout", "not-evaluated-process-error"]},
+          "measured": {"type": ["number", "null"]},
+          "threshold": {"type": ["number", "null"]},
+          "comparison": {"enum": ["<=", ">", "exact", "not-evaluated"]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

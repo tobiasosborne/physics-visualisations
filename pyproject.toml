@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "physics-visualisations"
+version = "0.1.0"
+description = "Open-source semiconductor simulation to scientific-visualisation pipeline"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+  "devsim==2.10.0",
+  "jsonschema==4.26.0",
+  "mpmath==1.4.0",
+]
+
+[project.scripts]
+physics-vis = "physics_visualisations.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest==9.1.1",
+  "ruff==0.15.21",
+]
+geometry = [
+  "gmsh==4.15.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/physics_visualisations"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+    "integration: invokes a real external solver, mesh generator, or mesh importer",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

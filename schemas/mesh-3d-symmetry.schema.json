@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mesh-3d-symmetry.schema.json",
+  "title": "Frozen 3D symmetry mesh specification v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "purpose", "coordinate_system", "geometry", "topology", "transfinite", "generator", "physical_groups", "devsim_import_probe", "acceptance", "limitations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mesh-3d-spec/v0"},
+    "id": {"const": "pn-junction-3d-symmetry-mesh-v0"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "x_direction", "y_direction", "z_direction"],
+      "properties": {
+        "unit": {"const": "m"},
+        "x_direction": {"const": "anode-to-cathode"},
+        "y_direction": {"const": "sidewall-to-sidewall"},
+        "z_direction": {"const": "sidewall-to-sidewall"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "width_m", "depth_m", "junction_x_m", "volumes", "junction_is_conformal_surface"],
+      "properties": {
+        "length_m": {"const": 4e-6},
+        "width_m": {"const": 1e-6},
+        "depth_m": {"const": 1e-6},
+        "junction_x_m": {"const": 2e-6},
+        "volumes": {"const": 2},
+        "junction_is_conformal_surface": {"const": true}
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "element_type", "element_order", "tetrahedron_orientation"],
+      "properties": {
+        "dimension": {"const": 3},
+        "element_type": {"const": "tetrahedron"},
+        "element_order": {"const": 1},
+        "tetrahedron_orientation": {"const": "positive-signed-six-volume"}
+      }
+    },
+    "transfinite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_nodes_per_half", "y_nodes", "z_nodes", "horizontal_progression_toward_junction", "surface_arrangement", "recombine"],
+      "properties": {
+        "x_nodes_per_half": {"const": 65},
+        "y_nodes": {"const": 5},
+        "z_nodes": {"const": 5},
+        "horizontal_progression_toward_junction": {"const": 0.95},
+        "surface_arrangement": {"const": "AlternateRight"},
+        "recombine": {"const": false}
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "api", "kernel", "msh_file_version", "encoding", "save_all", "num_threads"],
+      "properties": {
+        "name": {"const": "Gmsh"},
+        "required_version": {"const": "4.15.2"},
+        "api": {"const": "python"},
+        "kernel": {"const": "OpenCASCADE"},
+        "msh_file_version": {"const": "2.2"},
+        "encoding": {"const": "ascii"},
+        "save_all": {"const": false},
+        "num_threads": {"const": 1}
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bulk", "Anode", "Cathode", "Junction", "Sidewalls"],
+      "properties": {
+        "Bulk": {"$ref": "#/$defs/group3d"},
+        "Anode": {"$ref": "#/$defs/group2d"},
+        "Cathode": {"$ref": "#/$defs/group2d"},
+        "Junction": {"$ref": "#/$defs/group2d"},
+        "Sidewalls": {"$ref": "#/$defs/group2d"}
+      }
+    },
+    "devsim_import_probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_version", "region_physical_group", "region_name", "contact_physical_groups", "msh_4_1_supported"],
+      "properties": {
+        "required_version": {"const": "2.10.0"},
+        "region_physical_group": {"const": "Bulk"},
+        "region_name": {"const": "bulk"},
+        "contact_physical_groups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Anode", "Cathode"],
+          "properties": {"Anode": {"const": "anode"}, "Cathode": {"const": "cathode"}}
+        },
+        "msh_4_1_supported": {"const": false}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_count", "tetrahedron_count", "unique_x_count", "unique_y_count", "unique_z_count", "anode_triangle_count", "cathode_triangle_count", "junction_triangle_count", "sidewall_triangle_count", "coordinate_deduplication_tolerance_m", "junction_adjacent_spacing_m", "junction_spacing_relative_tolerance", "minimum_signed_six_volume_m3"],
+      "properties": {
+        "node_count": {"const": 3225},
+        "tetrahedron_count": {"const": 12288},
+        "unique_x_count": {"const": 129},
+        "unique_y_count": {"const": 5},
+        "unique_z_count": {"const": 5},
+        "anode_triangle_count": {"const": 32},
+        "cathode_triangle_count": {"const": 32},
+        "junction_triangle_count": {"const": 32},
+        "sidewall_triangle_count": {"const": 4096},
+        "coordinate_deduplication_tolerance_m": {"const": 1e-17},
+        "junction_adjacent_spacing_m": {"const": 4.103905044869798e-9},
+        "junction_spacing_relative_tolerance": {"const": 1e-7},
+        "minimum_signed_six_volume_m3": {"const": 0.0}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 5, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "group2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {"dimension": {"const": 2}, "tag": {"type": "integer", "minimum": 1}, "meaning": {"type": "string"}}
+    },
+    "group3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {"dimension": {"const": 3}, "tag": {"type": "integer", "minimum": 1}, "meaning": {"type": "string"}}
+    }
+  }
+}

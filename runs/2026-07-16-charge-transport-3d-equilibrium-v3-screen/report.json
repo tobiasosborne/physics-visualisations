@@ -1,0 +1,122 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v3.schema.json",
+  "schema_version": "charge-transport-direct3d-equilibrium-report/v3",
+  "status": "adapter-contract-invalid-before-equilibrium",
+  "decision": "hash-distinct-positive-sidewall-mapping-review-required",
+  "claim_level": "adapter-boundary-region-mapping-failure-no-physics-result",
+  "benchmark": {
+    "path": "benchmark.json",
+    "sha256": "02a13fdde96d54de6aba12d410e90d927da4120995473d16860ba05adc1ff1ba"
+  },
+  "runner": {
+    "path": "source/run_equilibrium_v3.jl",
+    "sha256": "b9c044b3f7e508fa96e3725e2e0fa07cf52877c6153ae41975b7c0e9b1d78220",
+    "byte_length": 12077
+  },
+  "environment": {
+    "project": {
+      "path": "environment/Project.toml",
+      "sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b"
+    },
+    "manifest": {
+      "path": "environment/Manifest.toml",
+      "sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1"
+    },
+    "julia": "1.12.5",
+    "packages": {
+      "ChargeTransport": "1.8.0",
+      "ExtendableGrids": "1.14.2",
+      "JSON3": "1.14.3",
+      "VoronoiFVM": "3.5.0"
+    }
+  },
+  "execution": {
+    "start_utc": "2026-07-16T14:54:35Z",
+    "end_utc": "2026-07-16T14:55:45Z",
+    "exit_code": 1,
+    "signal": null,
+    "elapsed_wall_s": 69.05,
+    "process_cap_s": 180,
+    "maximum_rss_kib": 1454144,
+    "cpu_percent": 100,
+    "julia_threads": 1,
+    "compilation_policy": "normal",
+    "network_used": false,
+    "stdout_path": "logs/solver.stdout.log",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_path": "logs/solver.stderr.log",
+    "stderr_sha256": "417375472fc59062fce8661c85c1d76a98b149451d4a93d2ed014a7761f1b9da"
+  },
+  "progress": {
+    "completed_markers": [
+      "package-config-load",
+      "grid-construction-3d",
+      "boundary-audit-3d",
+      "parameter-construction-3d",
+      "system-construction-3d",
+      "build-system-3d"
+    ],
+    "active_stage_at_failure": "equilibrium-3d",
+    "system_checkpoint_path": "checkpoint-system-built.json",
+    "system_checkpoint_sha256": "6281aa068fbc0ea578fbce721ab598724c3c2befef43dd6b441da2d49d86d27a",
+    "equilibrium_checkpoint_present": false,
+    "result_present": false
+  },
+  "failure": {
+    "type": "BoundsError",
+    "category": "project-adapter-boundary-region-mapping",
+    "summary": "The project adapter assigned no-flux sidewalls boundary region 0; ChargeTransport equilibrium_solve! passed that value to set_contact!, which indexed boundaryType[0].",
+    "upstream_source_path": "src/ct_system.jl",
+    "upstream_source_sha256": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333",
+    "upstream_lines": [1698, 1828],
+    "local_source_line": 281,
+    "source_excerpt": {
+      "path": "upstream-failure-source-excerpt.txt",
+      "sha256": "62ff511eba7b77b3e127299c0e08f2a754b757b54e591845534d500ad5c01a5f"
+    },
+    "physics_interpretation": "No equilibrium solution was returned; this is project adapter contract evidence, not a physical result or a ChargeTransport/VoronoiFVM no-go."
+  },
+  "adapter_review": {
+    "outcome": "supported-positive-region-interface-none-mapping-identified-proposal-only",
+    "current_mapping": {
+      "contacts": [1, 2],
+      "sidewall_region": 0,
+      "boundary_type_length": 2
+    },
+    "proposed_hash_distinct_mapping": {
+      "contacts": [1, 2],
+      "sidewall_region": 3,
+      "sidewall_type": "InterfaceNone",
+      "implemented": false,
+      "run": false
+    },
+    "source_evidence": {
+      "path": "upstream-supported-sidewall-source-excerpt.txt",
+      "sha256": "87d56bb064810632c41e5c2f02a0049dde4b6b1c97d572b14fd4e71499b62cb2",
+      "charge_transport_system_sha256": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333",
+      "charge_transport_physics_sha256": "67d9ed96507ca53c7b3b2875d16a12143f1699376da74cc112f315454b1db2df",
+      "official_unstructured_3d_example_sha256": "a4790f3806d549d971708765e6ce238cecd9d0f847480147dfc6b80a391e959b",
+      "official_unstructured_2d_example_sha256": "7b8028c20befc748013a435923f4e78936c8d7085988d1508fe267011182da14",
+      "official_tensor_3d_example_sha256": "6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c"
+    }
+  },
+  "gates": [
+    {"name": "system_checkpoint_written", "status": "passed-pre-solve"},
+    {"name": "boundary_audit_passed", "status": "passed-pre-solve"},
+    {"name": "process_elapsed_s_max", "status": "passed-execution"},
+    {"name": "finite_active_unknown_count", "status": "not-evaluated-adapter-contract"},
+    {"name": "total_active_unknown_count", "status": "not-evaluated-adapter-contract"},
+    {"name": "finite_potential_extrema", "status": "not-evaluated-adapter-contract"},
+    {"name": "vacancy_energy_calculation", "status": "passed-static-policy"},
+    {"name": "biased_state_solved", "status": "passed-scope-exclusion"},
+    {"name": "current_evaluated", "status": "passed-scope-exclusion"},
+    {"name": "residual_recomputed", "status": "passed-scope-exclusion"}
+  ],
+  "limitations": [
+    "The system checkpoint and geometric boundary audit passed, but the adapter's zero-valued sidewall region violated the pinned equilibrium API contract before a solution was returned.",
+    "Finite-active-unknown, total-active-unknown, and potential-extrema physics gates are not evaluated.",
+    "This result does not classify ChargeTransport or VoronoiFVM as a direct-3D no-go.",
+    "The positive InterfaceNone sidewall mapping is a source-supported proposal only; no correction was implemented and no successor was run.",
+    "No field is eligible for rendering, current transfer, magnetics, or release composition."
+  ]
+}

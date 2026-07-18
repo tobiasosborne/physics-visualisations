@@ -1,0 +1,17 @@
+{
+  "numeric_policy": {
+    "bundle_value_type": "float64",
+    "devsim_extended_equation": true,
+    "devsim_extended_model": true,
+    "devsim_extended_solver": true,
+    "thread_count": 1
+  },
+  "packages": {
+    "devsim": "2.10.0",
+    "gmsh": "4.15.2",
+    "jsonschema": "4.26.0",
+    "physics-visualisations": "0.1.0"
+  },
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+}

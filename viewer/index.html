@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Validated DEVSIM p-n junction scientific visualisation"
+    />
+    <title>P-N Junction Field Viewer</title>
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Open-source semiconductor tracer</p>
+          <h1>P-N junction field viewer</h1>
+        </div>
+        <div class="status-wrap">
+          <span class="status-label">Bundle validation</span>
+          <span id="status-badge" data-testid="status-badge" class="status pending">
+            Loading
+          </span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel controls" aria-label="Scientific controls">
+          <div class="notice" data-testid="symmetry-label">
+            <span class="notice-dot"></span>
+            <div>
+              <strong>Symmetry extrusion</strong>
+              <span>Derived 3D presentation of a solved 1D field</span>
+            </div>
+          </div>
+
+          <label for="state-select">Solved state</label>
+          <select id="state-select" data-testid="state-select"></select>
+
+          <label for="field-select">Scientific field</label>
+          <select id="field-select" data-testid="field-select"></select>
+
+          <div id="geometry-control" hidden>
+            <label for="geometry-select">Mesh-faithful view</label>
+            <select id="geometry-select" data-testid="geometry-select"></select>
+          </div>
+
+          <div class="field-card">
+            <span class="field-kicker">Displayed scalar</span>
+            <strong id="field-name" data-testid="field-name">—</strong>
+            <span id="field-metadata">—</span>
+          </div>
+
+          <div class="legend" aria-label="Scientific field colour legend">
+            <div class="legend-title">
+              <span id="legend-transform" data-testid="legend-transform">—</span>
+              <span data-testid="legend-units" id="legend-units">—</span>
+            </div>
+            <div id="legend-gradient" class="legend-gradient"></div>
+            <div class="legend-scale">
+              <span id="legend-min">—</span>
+              <span id="legend-zero" class="legend-zero" hidden>0</span>
+              <span id="legend-max">—</span>
+            </div>
+            <small
+              id="legend-disclosure"
+              data-testid="legend-disclosure"
+              class="legend-disclosure"
+            >—</small>
+          </div>
+
+          <div class="probe">
+            <div class="probe-heading">
+              <strong>Raw-value probe</strong>
+              <span id="probe-position">—</span>
+            </div>
+            <input
+              id="probe-slider"
+              data-testid="probe-slider"
+              type="range"
+              min="0"
+              max="1000"
+              value="500"
+              step="1"
+            />
+            <output id="probe-value" data-testid="probe-value">—</output>
+            <small id="probe-association" data-testid="probe-association">—</small>
+          </div>
+
+          <dl class="metadata">
+            <div><dt>Solver</dt><dd id="solver-version">—</dd></div>
+            <div><dt>Mesh</dt><dd id="mesh-size">—</dd></div>
+            <div><dt>Numeric gates</dt><dd id="gate-count">—</dd></div>
+          </dl>
+        </aside>
+
+        <section class="science-workspace">
+          <section class="viewport" aria-label="Three-dimensional field view">
+            <canvas id="field-canvas" data-testid="field-canvas"></canvas>
+            <div class="axis-label axis-x">+x · anode → cathode</div>
+            <div id="render-error" class="render-error" role="alert" hidden></div>
+          </section>
+
+          <section class="plots" aria-label="Scientific plots">
+            <article class="plot-card profile-card">
+              <div class="plot-heading">
+                <div>
+                  <span class="field-kicker">Selected solved field</span>
+                  <h2>1D profile</h2>
+                </div>
+                <span id="profile-association">—</span>
+              </div>
+              <svg
+                id="profile-plot"
+                data-testid="profile-plot"
+                role="img"
+                aria-label="Selected field one-dimensional profile"
+              ></svg>
+            </article>
+
+            <article class="plot-card terminal-card">
+              <div class="plot-heading">
+                <div>
+                  <span class="field-kicker">Bundle terminal data</span>
+                  <h2>Accepted DC sweep</h2>
+                </div>
+                <span>J vs V</span>
+              </div>
+              <svg
+                id="terminal-plot"
+                data-testid="terminal-plot"
+                role="img"
+                aria-label="Accepted solved-state terminal current sweep"
+              ></svg>
+              <div class="terminal-legend">
+                <span><i class="anode-key"></i>Anode raw J</span>
+                <span><i class="cathode-key"></i>Cathode raw J</span>
+              </div>
+              <p id="terminal-note" data-testid="terminal-note">
+                Eleven solved states at 0.1 V spacing; lines connect adjacent solved
+                samples and do not invent intermediate physics. Raw contact values
+                retain DEVSIM's opposite terminal signs.
+              </p>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

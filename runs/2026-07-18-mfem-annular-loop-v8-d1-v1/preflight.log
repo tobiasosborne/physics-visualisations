@@ -1,0 +1,21 @@
+command: ["docker", "run", "--rm", "--name", "physics-visualisations-mfem-v8-d1-preflight", "--network", "none", "--read-only", "--memory", "12884901888", "--memory-swap", "12884901888", "--cpus", "1", "--pids-limit", "64", "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "OMP_NUM_THREADS=1", "--env", "OPENBLAS_NUM_THREADS=1", "--env", "MKL_NUM_THREADS=1", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v1.in-progress/input.msh,dst=/input/annular-v8-d1-topology.msh,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v1.in-progress,dst=/work", "--workdir", "/work", "--entrypoint", "mpirun", "sha256:ceb2c68fc6e690f1a913bcf7795e87c8d60f82555cee39b977fd9dfaf6106212", "-np", "1", "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight", "--mesh", "/input/annular-v8-d1-topology.msh", "--output", "/work/preflight.json"]
+returncode: 1
+stdout:
+
+stderr:
+
+
+Verification failed: (std::abs(volume_m3[2] - polygonal_source_volume) <= 1.0e-12 * polygonal_source_volume) is false:
+ --> production source volume changed
+ ... in function: int main(int, char **)
+ ... in file: /tmp/preflight.cpp:97
+
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 1.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+

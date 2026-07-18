@@ -1,0 +1,15 @@
+{
+  "benchmark_id": "pn-junction-2d-symmetry-v1",
+  "benchmark_sha256": "f6f0658d652723f54d983030145d4d0be73235f9a7a33ef2f171ea7c48a24c0e",
+  "one_dimensional_reference": {
+    "bundle_path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+    "bundle_sha256": "13aca65e54b4e412ef58ab54b854014fc1439ee7af12b398f7031f40350d0757",
+    "id": "pn-junction-1d-dc-sweep-v0",
+    "mesh_sha256": "e8374d4291d5a6babe4f38a6e1c077d52d978a22129f1e583653bf836f76a785",
+    "spec_path": "benchmarks/pn-junction-1d-dc-sweep-v0.json",
+    "spec_sha256": "f2f037409e7f6f77bb9201e0d26b7c773c64ee74e5bcb9c073f265a0a79279cb",
+    "validation_status": "accepted"
+  },
+  "solver_mesh_native_sha256": "c7e843a363ecc06cc52353d3312934c0a512e7a2a2d76f8a39d73b328d2723d1",
+  "source_mesh_si_sha256": "5f25f800bf645619951fd2479ded5e3f0cb329a7cf6d0a3974aee68bb2fbf98e"
+}

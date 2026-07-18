@@ -1,0 +1,10 @@
+{
+  "id": "fine-extended-tight",
+  "mesh_level": "fine",
+  "precision": "extended",
+  "solver_tolerance": "tight",
+  "state_ids": [
+    "equilibrium",
+    "forward-0p1V"
+  ]
+}

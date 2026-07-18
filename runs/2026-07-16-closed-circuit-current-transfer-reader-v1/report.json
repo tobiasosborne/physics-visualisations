@@ -1,0 +1,1236 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-report.schema.json",
+  "benchmark": {
+    "file_sha256": "26b5c60c25fb67f5e68a1bfc3a3610053825e8f019bf19cda5ae7e99ea53fa60",
+    "id": "mfem-current-transfer-reader-api-v1",
+    "semantic_sha256": "93983feaa44e9671af196eb49fb913f855f3aa4bcdbd35284ddc29ed9123055c"
+  },
+  "bindings": {
+    "current_transfer_contract_sha256": "bfe1e6f072e31174edfba6161aea8923a31f3e470aaf92767bc38a66c1272c3e",
+    "fixture_sha256": "e0272f58bfce092305a28395c93066bd22fae356be03742d6626bd4e36d78404",
+    "mesh_manifest_sha256": "45bf8d65fbc1735cb6c6f04d8c1d52e0a5dae159f9072227c4b09c06f62ca1d8",
+    "mesh_sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2",
+    "topology_sha256": "1aeed7f1b1591818a0cd395b7b21131a30d00f58364717e107c66de35d029a82"
+  },
+  "claim_level": "reader-api-preflight-only-no-field-no-form-no-solve",
+  "dependencies": {
+    "contract_schema_sha256": "b19d0130312d50be22702ff1ee153dcfe1cff0e28ca823238280d16a267e1aa4",
+    "generator_source_sha256": "70a10c07ad85be2d68e7881d930edbad116bb2d50dc0f783ef68c2c8c9d312b9",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "mfem_version": "4.9.0",
+    "native_schema_sha256": "735256ed6b5db5f4229989f8d8d6118a9e648e1e86806d493e29bae263949265",
+    "reader_dockerfile_sha256": "800fd734b8eced4e874c9fc074801530d38e54ea8d5c7c84b82bb332b6651d33",
+    "reader_source_sha256": "11853e8b9fa3bae5fefdf6f1c467f43e3af6e6767260fdffd17148b227329d19",
+    "report_schema_sha256": "686eae78811be0edd7a66aea06970083caf5007c62d61777b9b6c261d78bf9b2",
+    "validation_schema_sha256": "70135cd8fbcd13854e1ef9904cc79c638ea3aba9cbfe415a4e6d1fb9fd633c84"
+  },
+  "gates": [
+    {
+      "id": "node-count",
+      "observed": 4462,
+      "operator": "==",
+      "passed": true,
+      "threshold": 4462
+    },
+    {
+      "id": "element-count",
+      "observed": 25086,
+      "operator": "==",
+      "passed": true,
+      "threshold": 25086
+    },
+    {
+      "id": "boundary-element-count",
+      "observed": 3144,
+      "operator": "==",
+      "passed": true,
+      "threshold": 3144
+    },
+    {
+      "id": "volume-attribute-counts",
+      "observed": {
+        "1": 218,
+        "10": 100,
+        "100": 22882,
+        "11": 200,
+        "12": 65,
+        "2": 70,
+        "3": 200,
+        "4": 100,
+        "5": 272,
+        "6": 101,
+        "7": 505,
+        "8": 101,
+        "9": 272
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "1": 218,
+        "10": 100,
+        "100": 22882,
+        "11": 200,
+        "12": 65,
+        "2": 70,
+        "3": 200,
+        "4": 100,
+        "5": 272,
+        "6": 101,
+        "7": 505,
+        "8": 101,
+        "9": 272
+      }
+    },
+    {
+      "id": "boundary-attribute-counts",
+      "observed": {
+        "201": 14,
+        "202": 14,
+        "203": 14,
+        "204": 14,
+        "205": 14,
+        "206": 14,
+        "207": 14,
+        "208": 14,
+        "209": 14,
+        "210": 14,
+        "211": 14,
+        "212": 14,
+        "301": 1520,
+        "302": 1456
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "201": 14,
+        "202": 14,
+        "203": 14,
+        "204": 14,
+        "205": 14,
+        "206": 14,
+        "207": 14,
+        "208": 14,
+        "209": 14,
+        "210": 14,
+        "211": 14,
+        "212": 14,
+        "301": 1520,
+        "302": 1456
+      }
+    },
+    {
+      "id": "mfem-mesh-node-count",
+      "observed": 4462,
+      "operator": "==",
+      "passed": true,
+      "threshold": 4462
+    },
+    {
+      "id": "mfem-mesh-element-count",
+      "observed": 25086,
+      "operator": "==",
+      "passed": true,
+      "threshold": 25086
+    },
+    {
+      "id": "mfem-volume-attribute-counts",
+      "observed": {
+        "1": 218,
+        "10": 100,
+        "100": 22882,
+        "11": 200,
+        "12": 65,
+        "2": 70,
+        "3": 200,
+        "4": 100,
+        "5": 272,
+        "6": 101,
+        "7": 505,
+        "8": 101,
+        "9": 272
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "1": 218,
+        "10": 100,
+        "100": 22882,
+        "11": 200,
+        "12": 65,
+        "2": 70,
+        "3": 200,
+        "4": 100,
+        "5": 272,
+        "6": 101,
+        "7": 505,
+        "8": 101,
+        "9": 272
+      }
+    },
+    {
+      "id": "mfem-boundary-attribute-counts",
+      "observed": {
+        "201": 14,
+        "202": 14,
+        "203": 14,
+        "204": 14,
+        "205": 14,
+        "206": 14,
+        "207": 14,
+        "208": 14,
+        "209": 14,
+        "210": 14,
+        "211": 14,
+        "212": 14,
+        "301": 1520,
+        "302": 1456
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "201": 14,
+        "202": 14,
+        "203": 14,
+        "204": 14,
+        "205": 14,
+        "206": 14,
+        "207": 14,
+        "208": 14,
+        "209": 14,
+        "210": 14,
+        "211": 14,
+        "212": 14,
+        "301": 1520,
+        "302": 1456
+      }
+    },
+    {
+      "id": "named-face-201-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-201-mfem-match",
+      "observed": {
+        "attribute": 201,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 201,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-202-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-202-mfem-match",
+      "observed": {
+        "attribute": 202,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          2,
+          3
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 202,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          2,
+          3
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-203-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-203-mfem-match",
+      "observed": {
+        "attribute": 203,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          3,
+          4
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 203,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          3,
+          4
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-204-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-204-mfem-match",
+      "observed": {
+        "attribute": 204,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          4,
+          5
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 204,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          4,
+          5
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-205-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-205-mfem-match",
+      "observed": {
+        "attribute": 205,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          5,
+          6
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 205,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          5,
+          6
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-206-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-206-mfem-match",
+      "observed": {
+        "attribute": 206,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          6,
+          7
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 206,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          6,
+          7
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-207-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-207-mfem-match",
+      "observed": {
+        "attribute": 207,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          7,
+          8
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 207,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          7,
+          8
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-208-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-208-mfem-match",
+      "observed": {
+        "attribute": 208,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          8,
+          9
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 208,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          8,
+          9
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-209-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-209-mfem-match",
+      "observed": {
+        "attribute": 209,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          9,
+          10
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 209,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          9,
+          10
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-210-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-210-mfem-match",
+      "observed": {
+        "attribute": 210,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          10,
+          11
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 210,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          10,
+          11
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-211-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-211-mfem-match",
+      "observed": {
+        "attribute": 211,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          11,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 211,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          11,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-212-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-212-mfem-match",
+      "observed": {
+        "attribute": 212,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 212,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-301-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-301-mfem-match",
+      "observed": {
+        "attribute": 301,
+        "element_count": 1520,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          100
+        ],
+        "two_owner_count": 1520,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 301,
+        "element_count": 1520,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          100
+        ],
+        "two_owner_count": 1520,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "named-face-302-python-owner-audit",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "named-face-302-mfem-match",
+      "observed": {
+        "attribute": 302,
+        "element_count": 1456,
+        "one_owner_count": 1456,
+        "owner_attributes": [
+          100
+        ],
+        "two_owner_count": 0,
+        "unexpected_owner_count": 0
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "attribute": 302,
+        "element_count": 1456,
+        "one_owner_count": 1456,
+        "owner_attributes": [
+          100
+        ],
+        "two_owner_count": 0,
+        "unexpected_owner_count": 0
+      }
+    },
+    {
+      "id": "rt-current-true-dofs",
+      "observed": 227958,
+      "operator": "==",
+      "passed": true,
+      "threshold": 227958
+    },
+    {
+      "id": "l2-multiplier-true-dofs",
+      "observed": 100344,
+      "operator": "==",
+      "passed": true,
+      "threshold": 100344
+    },
+    {
+      "id": "reader-operations-no-form-matrix-solve",
+      "observed": {
+        "assembly": false,
+        "finite_element_spaces": true,
+        "form": false,
+        "grid_function": false,
+        "matrix": false,
+        "mesh_load": true,
+        "operator": false,
+        "parallel_mesh_wrap": true,
+        "solve": false,
+        "submesh": false
+      },
+      "operator": "==",
+      "passed": true,
+      "threshold": {
+        "assembly": false,
+        "finite_element_spaces": true,
+        "form": false,
+        "grid_function": false,
+        "matrix": false,
+        "mesh_load": true,
+        "operator": false,
+        "parallel_mesh_wrap": true,
+        "solve": false,
+        "submesh": false
+      }
+    }
+  ],
+  "limitations": [
+    "This contract tests only the exact mesh reader, named-face ownership, and declared RT/L2 finite-element API seam.",
+    "No ParSubMesh, GridFunction, variational form, matrix, operator, assembly, linear solver, or field artifact is created.",
+    "The synthetic 1 A fixture is a control document and is not an accepted direct-3D semiconductor source.",
+    "A passing reader preflight cannot activate current transfer, magnetostatics, or a diode magnetic-field claim.",
+    "The immutable mesh is a topology-only artifact and contains no admitted semiconductor current field."
+  ],
+  "mesh_audit": {
+    "boundary_attribute_counts": {
+      "201": 14,
+      "202": 14,
+      "203": 14,
+      "204": 14,
+      "205": 14,
+      "206": 14,
+      "207": 14,
+      "208": 14,
+      "209": 14,
+      "210": 14,
+      "211": 14,
+      "212": 14,
+      "301": 1520,
+      "302": 1456
+    },
+    "boundary_element_count": 3144,
+    "element_count": 25086,
+    "face_count": 50900,
+    "format": "Gmsh MSH 2.2 ASCII",
+    "named_faces": [
+      {
+        "attribute": 201,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 202,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          2,
+          3
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 203,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          3,
+          4
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 204,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          4,
+          5
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 205,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          5,
+          6
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 206,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          6,
+          7
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 207,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          7,
+          8
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 208,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          8,
+          9
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 209,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          9,
+          10
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 210,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          10,
+          11
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 211,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          11,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 212,
+        "element_count": 14,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          12
+        ],
+        "two_owner_count": 14,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 301,
+        "element_count": 1520,
+        "one_owner_count": 0,
+        "owner_attributes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          100
+        ],
+        "two_owner_count": 1520,
+        "unexpected_owner_count": 0
+      },
+      {
+        "attribute": 302,
+        "element_count": 1456,
+        "one_owner_count": 1456,
+        "owner_attributes": [
+          100
+        ],
+        "two_owner_count": 0,
+        "unexpected_owner_count": 0
+      }
+    ],
+    "node_count": 4462,
+    "volume_attribute_counts": {
+      "1": 218,
+      "10": 100,
+      "100": 22882,
+      "11": 200,
+      "12": 65,
+      "2": 70,
+      "3": 200,
+      "4": 100,
+      "5": 272,
+      "6": 101,
+      "7": 505,
+      "8": 101,
+      "9": 272
+    }
+  },
+  "operations": {
+    "assembly": false,
+    "finite_element_spaces": true,
+    "form": false,
+    "grid_function": false,
+    "matrix": false,
+    "mesh_load": true,
+    "operator": false,
+    "parallel_mesh_wrap": true,
+    "solve": false,
+    "submesh": false
+  },
+  "producer": {
+    "executable": "/opt/mfem-v4.9/bin/mfem-current-transfer-reader-v1",
+    "executable_sha256": "3742d07e41cbd6c6db610c84c35bba1c5e5555182fa3f79d30c3b7bd620ec89a",
+    "image_id": "sha256:08e1d1736c5b3f878aaa1121626b3ed7efbe67d4386d845fbee7c90abf41e276",
+    "image_tag": "physics-visualisations-mfem-current-transfer-reader:v1",
+    "labels_verified": true
+  },
+  "reader": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,noexec,nosuid,size=16m",
+      "--volume",
+      "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-closed-circuit-mesh-seam-v1/closed-circuit-nominal.msh:/input/mesh.msh:ro",
+      "physics-visualisations-mfem-current-transfer-reader:v1",
+      "/opt/mfem-v4.9/bin/mfem-current-transfer-reader-v1",
+      "--mode",
+      "reader-api",
+      "--mesh",
+      "/input/mesh.msh"
+    ],
+    "result": {
+      "finite_element_api": {
+        "current_family": "Raviart-Thomas",
+        "current_order": 1,
+        "current_true_dofs": 227958,
+        "multiplier_family": "discontinuous-L2",
+        "multiplier_order": 1,
+        "multiplier_true_dofs": 100344
+      },
+      "mesh": {
+        "boundary_attribute_counts": {
+          "201": 14,
+          "202": 14,
+          "203": 14,
+          "204": 14,
+          "205": 14,
+          "206": 14,
+          "207": 14,
+          "208": 14,
+          "209": 14,
+          "210": 14,
+          "211": 14,
+          "212": 14,
+          "301": 1520,
+          "302": 1456
+        },
+        "boundary_elements": 3144,
+        "dimension": 3,
+        "elements": 25086,
+        "faces": 50900,
+        "space_dimension": 3,
+        "vertices": 4462,
+        "volume_attribute_counts": {
+          "1": 218,
+          "10": 100,
+          "100": 22882,
+          "11": 200,
+          "12": 65,
+          "2": 70,
+          "3": 200,
+          "4": 100,
+          "5": 272,
+          "6": 101,
+          "7": 505,
+          "8": 101,
+          "9": 272
+        }
+      },
+      "mfem_version": "4.9.0",
+      "mode": "reader-api-preflight-only",
+      "mpi_ranks": 1,
+      "named_faces": [
+        {
+          "attribute": 201,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            1,
+            2
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 202,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            2,
+            3
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 203,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            3,
+            4
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 204,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            4,
+            5
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 205,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            5,
+            6
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 206,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            6,
+            7
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 207,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            7,
+            8
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 208,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            8,
+            9
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 209,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            9,
+            10
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 210,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            10,
+            11
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 211,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            11,
+            12
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 212,
+          "element_count": 14,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            1,
+            12
+          ],
+          "two_owner_count": 14,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 301,
+          "element_count": 1520,
+          "one_owner_count": 0,
+          "owner_attributes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            100
+          ],
+          "two_owner_count": 1520,
+          "unexpected_owner_count": 0
+        },
+        {
+          "attribute": 302,
+          "element_count": 1456,
+          "one_owner_count": 1456,
+          "owner_attributes": [
+            100
+          ],
+          "two_owner_count": 0,
+          "unexpected_owner_count": 0
+        }
+      ],
+      "operations": {
+        "assembly": false,
+        "finite_element_spaces": true,
+        "form": false,
+        "grid_function": false,
+        "matrix": false,
+        "mesh_load": true,
+        "operator": false,
+        "parallel_mesh_wrap": true,
+        "solve": false,
+        "submesh": false
+      },
+      "schema_version": "mfem-current-transfer-reader-api/v1"
+    },
+    "stderr_byte_length": 0
+  },
+  "schema_version": "mfem-current-transfer-reader-api-report/v1",
+  "status": "accepted-reader-api-preflight",
+  "successor_policy": {
+    "accepted_direct_3d_source_present": false,
+    "reader_api_compatible": true,
+    "transfer_solve_permitted": false
+  }
+}

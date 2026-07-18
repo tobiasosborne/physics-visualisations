@@ -1,0 +1,867 @@
+{
+  "$schema": "../../schemas/manufactured-devsim-input.schema.json",
+  "adapter": {
+    "module": "physics_visualisations.manufactured_devsim_adapter",
+    "source_sha256": "87c0f4b0cd0c10b2ec58c93d6b6007c1e596e9db417ed834a4c40c0cc182649a"
+  },
+  "assembly_audit": {
+    "contact_row_weight": "contact_node_model*NodeVolume-replaces-bulk-row",
+    "edge_flux_weight": "edge_model*EdgeCouple",
+    "equation_rows": {
+      "ElectronContinuityEquation": {
+        "assembled_rhs_native": [
+          0.0,
+          -0.031084892581293978,
+          0.05650267454185926,
+          0.13521410159762795,
+          0.18765589223646698,
+          0.20579217058735083,
+          0.18765589223646698,
+          0.13521410159762795,
+          0.05650267454186159,
+          -0.03108489258135986,
+          -0.10254531834753336,
+          -0.13483691789277327,
+          -0.11987916666789734,
+          -0.07183760947153618,
+          -0.021734081762614262,
+          -0.000701533891834135,
+          -0.02173408176261659,
+          -0.07183760947153851,
+          -0.11987916666795993,
+          -0.13483691789253055,
+          -1.2499999999999999e-06
+        ],
+        "computed_residual_native": [
+          0.0,
+          0.031084892581290546,
+          -0.05650267454186064,
+          -0.13521410159762937,
+          -0.1876558922364664,
+          -0.2057921705873511,
+          -0.18765589223646728,
+          -0.1352141015976258,
+          -0.05650267454186064,
+          0.0310848925813616,
+          0.10254531834753067,
+          0.1348369178927733,
+          0.11987916666789644,
+          0.07183760947153672,
+          0.021734081762613933,
+          0.0007015338918332503,
+          0.021734081762616597,
+          0.07183760947154028,
+          0.11987916666796039,
+          0.13483691789252816,
+          1.2499999999999999e-06
+        ],
+        "equation_numbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "maximum_relative_difference": 4.724803272000138e-17,
+        "row_kinds": [
+          "dirichlet-contact",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "dirichlet-contact"
+        ]
+      },
+      "HoleContinuityEquation": {
+        "assembled_rhs_native": [
+          1.5624999999999999e-07,
+          0.009205141957209418,
+          0.016589811659784053,
+          0.019973054708813626,
+          0.018396559770704615,
+          0.012945225619216226,
+          0.0062267225894192795,
+          0.0009727603351039669,
+          -0.0013717862466374499,
+          -0.0012045525325230695,
+          -0.00020796243017527063,
+          -0.00016394808476175943,
+          -0.0019608526752594676,
+          -0.005344095724269748,
+          -0.00935536589824771,
+          -0.012945225619213699,
+          -0.01526791646188944,
+          -0.015601719319623529,
+          -0.013257172737900677,
+          -0.007836641339939625,
+          1.5624999999999999e-07
+        ],
+        "computed_residual_native": [
+          -1.5624999999999999e-07,
+          -0.009205141957209229,
+          -0.016589811659784015,
+          -0.019973054708813498,
+          -0.01839655977070473,
+          -0.012945225619216183,
+          -0.006226722589419698,
+          -0.0009727603351037395,
+          0.0013717862466373631,
+          0.001204552532522385,
+          0.00020796243017517924,
+          0.00016394808476238865,
+          0.0019608526752592503,
+          0.0053440957242698595,
+          0.009355365898247574,
+          0.01294522561921374,
+          0.015267916461889186,
+          0.01560171931962362,
+          0.013257172737900724,
+          0.007836641339940442,
+          -1.5624999999999999e-07
+        ],
+        "equation_numbers": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "maximum_relative_difference": 7.881770598795992e-17,
+        "row_kinds": [
+          "dirichlet-contact",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "dirichlet-contact"
+        ]
+      },
+      "PotentialEquation": {
+        "assembled_rhs_native": [
+          0.0,
+          6.140139860427493e-13,
+          1.1679240050478513e-12,
+          1.607509485029871e-12,
+          1.889740736443357e-12,
+          1.9869909979741757e-12,
+          1.889740736443357e-12,
+          1.607509485029871e-12,
+          1.1679240050478683e-12,
+          6.140139860414115e-13,
+          4.01189644690736e-24,
+          -6.140139860468053e-13,
+          -1.1679240050465389e-12,
+          -1.6075094850298371e-12,
+          -1.889740736443357e-12,
+          -1.9869909979741757e-12,
+          -1.889740736443391e-12,
+          -1.607509485029905e-12,
+          -1.1679240050479022e-12,
+          -6.140139860414368e-13,
+          -6.938893903907228e-23
+        ],
+        "computed_residual_native": [
+          0.0,
+          -6.140139860427897e-13,
+          -1.1679240050477901e-12,
+          -1.6075094850298484e-12,
+          -1.8897407364433305e-12,
+          -1.9869909979741692e-12,
+          -1.8897407364433046e-12,
+          -1.6075094850298484e-12,
+          -1.1679240050477901e-12,
+          -6.140139860414455e-13,
+          -3.9291079096268815e-24,
+          6.140139860468222e-13,
+          1.1679240050465494e-12,
+          1.6075094850298484e-12,
+          1.8897407364433305e-12,
+          1.9869909979741692e-12,
+          1.8897407364433563e-12,
+          1.6075094850299518e-12,
+          1.1679240050478935e-12,
+          6.140139860414455e-13,
+          6.938893903907228e-23
+        ],
+        "equation_numbers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "maximum_relative_difference": 7.50574005093262e-17,
+        "row_kinds": [
+          "dirichlet-contact",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "bulk-pde",
+          "dirichlet-contact"
+        ]
+      }
+    },
+    "get_matrix_and_rhs_called": true,
+    "maximum_relative_difference": 7.881770598795992e-17,
+    "node_source_weight": "node_model*NodeVolume-on-bulk-pde-rows",
+    "nonlinear_solve_called": false,
+    "rhs_sign": "assembled-rhs-equals-negative-equation-residual"
+  },
+  "benchmark": {
+    "id": "semiconductor-manufactured-operators-v1",
+    "sha256": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"
+  },
+  "canonical_command": [
+    "/home/tobias/Projects/physics-visualisations/.venv/bin/python3",
+    "-m",
+    "physics_visualisations.manufactured_devsim_adapter",
+    "run-level",
+    "--spec",
+    "benchmarks/semiconductor-manufactured-operators-v1.json",
+    "--level-id",
+    "coarse",
+    "--benchmark-sha256",
+    "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901",
+    "--output-dir",
+    "runs/2026-07-16-semiconductor-manufactured-operators-v1/levels/coarse"
+  ],
+  "contacts": [
+    {
+      "boundary_values_native": {
+        "Electrons": 1000000000000000.0,
+        "Holes": 230000000000000.0,
+        "Potential": 0.1
+      },
+      "equations": [
+        {
+          "edge_flux_model": "PotentialEdgeFlux",
+          "edge_flux_role": "charge",
+          "name": "PotentialEquation",
+          "node_model": "x_min_Potential_dirichlet"
+        },
+        {
+          "edge_flux_model": "ElectronCurrent",
+          "edge_flux_role": "current",
+          "name": "ElectronContinuityEquation",
+          "node_model": "x_min_Electrons_dirichlet"
+        },
+        {
+          "edge_flux_model": "HoleCurrent",
+          "edge_flux_role": "current",
+          "name": "HoleContinuityEquation",
+          "node_model": "x_min_Holes_dirichlet"
+        }
+      ],
+      "name": "x_min",
+      "node_id": 0,
+      "row_semantics": "dirichlet-node-model-replaces-bulk-pde-row-and-is-weighted-by-NodeVolume"
+    },
+    {
+      "boundary_values_native": {
+        "Electrons": 1000000000000000.0,
+        "Holes": 230000000000000.0,
+        "Potential": 0.1
+      },
+      "equations": [
+        {
+          "edge_flux_model": "PotentialEdgeFlux",
+          "edge_flux_role": "charge",
+          "name": "PotentialEquation",
+          "node_model": "x_max_Potential_dirichlet"
+        },
+        {
+          "edge_flux_model": "ElectronCurrent",
+          "edge_flux_role": "current",
+          "name": "ElectronContinuityEquation",
+          "node_model": "x_max_Electrons_dirichlet"
+        },
+        {
+          "edge_flux_model": "HoleCurrent",
+          "edge_flux_role": "current",
+          "name": "HoleContinuityEquation",
+          "node_model": "x_max_Holes_dirichlet"
+        }
+      ],
+      "name": "x_max",
+      "node_id": 20,
+      "row_semantics": "dirichlet-node-model-replaces-bulk-pde-row-and-is-weighted-by-NodeVolume"
+    }
+  ],
+  "equations": [
+    {
+      "edge_model": "PotentialEdgeFlux",
+      "name": "PotentialEquation",
+      "node_model": "PoissonNodeSource",
+      "variable_name": "Potential",
+      "variable_update": "default"
+    },
+    {
+      "edge_model": "ElectronCurrent",
+      "name": "ElectronContinuityEquation",
+      "node_model": "ElectronNodeSource",
+      "variable_name": "Electrons",
+      "variable_update": "positive"
+    },
+    {
+      "edge_model": "HoleCurrent",
+      "name": "HoleContinuityEquation",
+      "node_model": "HoleNodeSource",
+      "variable_name": "Holes",
+      "variable_update": "positive"
+    }
+  ],
+  "level": {
+    "id": "coarse",
+    "maximum_spacing_m": 1e-07
+  },
+  "mesh": {
+    "contact_node_ids": {
+      "x_max": 20,
+      "x_min": 0
+    },
+    "coordinate_unit": "cm",
+    "coordinates_cm": [
+      0.0,
+      9.999999999999999e-06,
+      1.9999999999999998e-05,
+      2.9999999999999997e-05,
+      3.9999999999999996e-05,
+      4.9999999999999996e-05,
+      5.9999999999999995e-05,
+      7e-05,
+      7.999999999999999e-05,
+      8.999999999999999e-05,
+      9.999999999999999e-05,
+      0.00010999999999999999,
+      0.00011999999999999999,
+      0.00013,
+      0.00014,
+      0.00015,
+      0.00015999999999999999,
+      0.00016999999999999999,
+      0.00017999999999999998,
+      0.00018999999999999998,
+      0.00019999999999999998
+    ],
+    "edge_couple": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "generator": "DEVSIM native 1D mesh",
+    "node_count": 21,
+    "node_volume_cm": [
+      4.9999999999999996e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      4.9999999999999996e-06
+    ],
+    "requested_maximum_spacing_cm": 9.999999999999999e-06,
+    "x_max_cm": 0.00019999999999999998,
+    "x_min_cm": 0.0
+  },
+  "models": [
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "Potential",
+      "native_unit": "V",
+      "values": [
+        0.1,
+        0.1077254248593737,
+        0.11469463130731183,
+        0.1202254248593737,
+        0.12377641290737884,
+        0.125,
+        0.12377641290737884,
+        0.1202254248593737,
+        0.11469463130731183,
+        0.1077254248593737,
+        0.09999999999999999,
+        0.09227457514062633,
+        0.08530536869268818,
+        0.07977457514062632,
+        0.07622358709262117,
+        0.07500000000000001,
+        0.07622358709262117,
+        0.07977457514062632,
+        0.08530536869268818,
+        0.09227457514062631,
+        0.10000000000000002
+      ]
+    },
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "Electrons",
+      "native_unit": "cm^-3",
+      "values": [
+        1000000000000000.0,
+        1061803398874989.5,
+        1117557050458494.5,
+        1161803398874989.5,
+        1190211303259030.8,
+        1200000000000000.0,
+        1190211303259030.8,
+        1161803398874989.5,
+        1117557050458494.5,
+        1061803398874989.5,
+        999999999999999.9,
+        938196601125010.5,
+        882442949541505.4,
+        838196601125010.5,
+        809788696740969.2,
+        800000000000000.0,
+        809788696740969.2,
+        838196601125010.5,
+        882442949541505.4,
+        938196601125010.4,
+        1000000000000000.2
+      ]
+    },
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "Holes",
+      "native_unit": "cm^-3",
+      "values": [
+        229999999999999.97,
+        228531695488854.6,
+        224270509831248.44,
+        217633557568774.16,
+        209270509831248.44,
+        200000000000000.0,
+        190729490168751.6,
+        182366442431225.8,
+        175729490168751.6,
+        171468304511145.4,
+        170000000000000.0,
+        171468304511145.38,
+        175729490168751.6,
+        182366442431225.78,
+        190729490168751.6,
+        200000000000000.0,
+        209270509831248.4,
+        217633557568774.16,
+        224270509831248.44,
+        228531695488854.6,
+        229999999999999.97
+      ]
+    },
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "PoissonNodeSource",
+      "native_unit": "C/cm^3",
+      "values": [
+        -0.0,
+        -7.490112963341453e-06,
+        -1.4247041483145384e-05,
+        -1.960937031760412e-05,
+        -2.305219735885894e-05,
+        -2.423851470852533e-05,
+        -2.305219735885894e-05,
+        -1.960937031760412e-05,
+        -1.4247041483145386e-05,
+        -7.490112963341455e-06,
+        7.795700899459978e-21,
+        7.490112963341449e-06,
+        1.4247041483145389e-05,
+        1.9609370317604118e-05,
+        2.305219735885894e-05,
+        2.423851470852533e-05,
+        2.3052197358858943e-05,
+        1.9609370317604125e-05,
+        1.4247041483145389e-05,
+        7.490112963341458e-06,
+        -1.5591401798919955e-20
+      ]
+    },
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "ElectronNodeSource",
+      "native_unit": "A/cm^3",
+      "values": [
+        315827.34083485947,
+        -131410.91583830226,
+        -638370.7037730846,
+        -1110567.3022283772,
+        -1446328.8525681212,
+        -1567928.7103552688,
+        -1446328.8525681212,
+        -1110567.3022283772,
+        -638370.7037730848,
+        -131410.9158383024,
+        315827.34083485993,
+        642430.2878856023,
+        833562.7349855254,
+        915375.2710159364,
+        935309.4805208211,
+        936274.0286855496,
+        935309.4805208213,
+        915375.2710159366,
+        833562.7349855254,
+        642430.2878856023,
+        315827.3408348587
+      ]
+    },
+    {
+      "association": "node",
+      "derivatives": [],
+      "equation": "node_solution-with-explicit-tabulated-values",
+      "name": "HoleNodeSource",
+      "native_unit": "A/cm^3",
+      "values": [
+        -24527.65009904162,
+        -86048.0882502221,
+        -135190.3361583337,
+        -164699.55780281904,
+        -171687.18496627893,
+        -157913.67041742973,
+        -128682.46555888467,
+        -90810.12822083113,
+        -50448.317055145126,
+        -11547.927355998296,
+        24527.650099041657,
+        58202.29026820027,
+        90134.88857955918,
+        119644.11022404445,
+        143841.38698425714,
+        157913.67041742973,
+        156528.26354090645,
+        135865.57579960563,
+        95503.76463391968,
+        39393.72533802013,
+        -24527.650099041755
+      ]
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Potential@n0",
+        "Potential@n1"
+      ],
+      "equation": "(Potential@n0-Potential@n1)*EdgeInverseLength",
+      "name": "ElectricField",
+      "native_unit": "V/cm",
+      "values": null
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Potential@n0",
+        "Potential@n1"
+      ],
+      "equation": "Permittivity*ElectricField",
+      "name": "PotentialEdgeFlux",
+      "native_unit": "C/cm^2",
+      "values": null
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Potential@n0",
+        "Potential@n1"
+      ],
+      "equation": "(Potential@n0-Potential@n1)/V_t",
+      "name": "vdiff",
+      "native_unit": "dimensionless",
+      "values": null
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Potential@n0",
+        "Potential@n1"
+      ],
+      "equation": "B(vdiff)",
+      "name": "Bern01",
+      "native_unit": "dimensionless",
+      "values": null
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Electrons@n0",
+        "Electrons@n1",
+        "Potential@n0",
+        "Potential@n1",
+        "Holes@n0",
+        "Holes@n1"
+      ],
+      "equation": "ElectronCharge*mu_n*EdgeInverseLength*V_t*kahan3(Electrons@n1*Bern01,Electrons@n1*vdiff,-Electrons@n0*Bern01)",
+      "name": "ElectronCurrent",
+      "native_unit": "A/cm^2",
+      "values": null
+    },
+    {
+      "association": "edge",
+      "derivatives": [
+        "Holes@n0",
+        "Holes@n1",
+        "Potential@n0",
+        "Potential@n1",
+        "Electrons@n0",
+        "Electrons@n1"
+      ],
+      "equation": "-ElectronCharge*mu_p*EdgeInverseLength*V_t*kahan3(Holes@n1*Bern01,-Holes@n0*Bern01,-Holes@n0*vdiff)",
+      "name": "HoleCurrent",
+      "native_unit": "A/cm^2",
+      "values": null
+    }
+  ],
+  "native_unit_boundary": {
+    "charge_density_c_per_cm3_per_c_per_m3": 1e-06,
+    "charge_source_a_per_cm3_per_a_per_m3": 1e-06,
+    "coordinate_cm_per_m": 100.0,
+    "current_density_a_per_cm2_per_a_per_m2": 0.0001,
+    "density_per_cm3_per_per_m3": 1e-06,
+    "electric_field_v_per_cm_per_v_per_m": 0.01,
+    "mobility_cm2_per_v_s_per_m2_per_v_s": 10000.0,
+    "permittivity_f_per_cm_per_f_per_m": 0.01
+  },
+  "parameters": {
+    "CrossSectionAreaCm2": 1e-08,
+    "ElectronCharge": 1.6e-19,
+    "Permittivity": 9.8235e-13,
+    "Temperature": 300.0,
+    "V_t": 0.025887193125000003,
+    "mu_n": 400.0,
+    "mu_p": 200.0
+  },
+  "schema_version": "manufactured-devsim-input/v0",
+  "solve_performed": false,
+  "solver": {
+    "extended_flags": {
+      "extended_equation": true,
+      "extended_model": true,
+      "extended_solver": true
+    },
+    "extended_precision_available": true,
+    "name": "DEVSIM",
+    "version": "2.10.0"
+  },
+  "solver_options": {
+    "absolute_error": 1e-18,
+    "info": true,
+    "maximum_iterations": 50,
+    "relative_error": 1e-12,
+    "solver_type": "direct",
+    "type": "dc"
+  }
+}

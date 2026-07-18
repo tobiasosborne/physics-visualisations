@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/field-bundle-v1.schema.json",
+  "title": "Dimension-aware scientific field bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "provenance", "model", "mesh", "states", "validation", "hashes", "limitations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "field-bundle/v1"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "schema_version": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "solver", "mesh_generator", "sources", "unit_conversions"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string"},
+        "solver": {"type": "object"},
+        "mesh_generator": {"type": "object"},
+        "sources": {"type": "object"},
+        "unit_conversions": {"type": "array", "minItems": 4, "items": {"type": "object"}}
+      }
+    },
+    "model": {"type": "object"},
+    "mesh": {"$ref": "#/$defs/mesh"},
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/state"}
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "claim_level", "report_sha256", "gates", "warnings"],
+      "properties": {
+        "status": {"enum": ["pending", "valid", "rejected"]},
+        "claim_level": {"enum": ["tracer-only", "mesh-refined-2d-symmetry"]},
+        "report_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "gates": {"type": "array", "items": {"$ref": "#/$defs/gate"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_mesh_si_sha256", "solver_mesh_native_sha256", "topology_sha256", "state_data_sha256"],
+      "properties": {
+        "source_mesh_si_sha256": {"$ref": "#/$defs/sha256"},
+        "solver_mesh_native_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "state_data_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "index2": {
+      "type": "array",
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}],
+      "items": false
+    },
+    "index3": {
+      "type": "array",
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}],
+      "items": false
+    },
+    "index4": {
+      "type": "array",
+      "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}],
+      "items": false
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "coordinate_unit", "axes", "nodes", "topology", "regions", "boundaries", "contacts", "orientation", "source"],
+      "properties": {
+        "dimension": {"enum": [1, 2, 3]},
+        "coordinate_unit": {"const": "m"},
+        "axes": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"enum": ["x", "y", "z"]}},
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+            "items": false
+          }
+        },
+        "topology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["edges", "triangles", "tetrahedra", "element_edges"],
+          "properties": {
+            "edges": {"type": "array", "items": {"$ref": "#/$defs/index2"}},
+            "triangles": {"type": "array", "items": {"$ref": "#/$defs/index3"}},
+            "tetrahedra": {"type": "array", "items": {"$ref": "#/$defs/index4"}},
+            "element_edges": {
+              "type": "array",
+              "items": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "integer", "minimum": 0}}
+            }
+          }
+        },
+        "regions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entity_set"}},
+        "boundaries": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/entity_set"}},
+        "contacts": {"type": "array", "minItems": 2, "items": {"type": "object"}},
+        "orientation": {"type": "object"},
+        "source": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"dimension": {"const": 2}}},
+          "then": {
+            "properties": {
+              "axes": {"prefixItems": [{"const": "x"}, {"const": "y"}], "minItems": 2, "maxItems": 2},
+              "topology": {"properties": {"triangles": {"minItems": 1}, "tetrahedra": {"maxItems": 0}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"dimension": {"const": 3}}},
+          "then": {"properties": {"topology": {"properties": {"tetrahedra": {"minItems": 1}}}}}
+        }
+      ]
+    },
+    "entity_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "dimension", "physical_tag", "topology", "indices", "meaning"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "dimension": {"type": "integer", "minimum": 0, "maximum": 3},
+        "physical_tag": {"type": "integer", "minimum": 1},
+        "topology": {"enum": ["nodes", "edges", "triangles", "tetrahedra"]},
+        "indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "meaning": {"type": "string"}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "symbol", "association", "topology_reference", "component_names", "unit", "basis_order", "value_type", "value_count", "values", "component_min", "component_max", "source_operation", "orientation", "display_transform"],
+      "properties": {
+        "name": {"type": "string"},
+        "symbol": {"type": "string"},
+        "association": {"enum": ["node", "edge", "element-edge", "face", "cell"]},
+        "topology_reference": {"type": "string"},
+        "component_names": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}},
+        "unit": {"type": "string"},
+        "basis_order": {"type": "integer", "minimum": 0},
+        "value_type": {"const": "float64"},
+        "value_count": {"type": "integer", "minimum": 1},
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {"type": "number"},
+              {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "number"}}
+            ]
+          }
+        },
+        "component_min": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "number"}},
+        "component_max": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "number"}},
+        "source_operation": {"type": "string"},
+        "orientation": {"type": "string"},
+        "display_transform": {"enum": ["linear", "log10", "signed-log10"]}
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["electron_current_density_a_per_m2", "hole_current_density_a_per_m2", "total_current_density_a_per_m2", "outward_normal_sign", "integration"],
+      "properties": {
+        "electron_current_density_a_per_m2": {"type": "number"},
+        "hole_current_density_a_per_m2": {"type": "number"},
+        "total_current_density_a_per_m2": {"type": "number"},
+        "outward_normal_sign": {"enum": [-1, 1]},
+        "integration": {"type": "string"}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias", "solver", "fields", "terminals", "diagnostics"],
+      "properties": {
+        "id": {"type": "string"},
+        "bias": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+          "properties": {
+            "anode_v": {"type": "number"},
+            "cathode_v": {"type": "number"},
+            "anode_minus_cathode_v": {"type": "number"}
+          }
+        },
+        "solver": {"type": "object"},
+        "fields": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/field"},
+          "required": ["electron_density", "hole_density", "net_doping", "charge_density", "potential", "srh_recombination_rate", "electric_field_edge_projection", "electron_current_density_edge_projection", "hole_current_density_edge_projection", "total_current_density_edge_projection", "electric_field", "electron_current_density", "hole_current_density", "total_current_density"]
+        },
+        "terminals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode"],
+          "properties": {
+            "anode": {"$ref": "#/$defs/terminal"},
+            "cathode": {"$ref": "#/$defs/terminal"}
+          }
+        },
+        "diagnostics": {"type": "object"}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/combined-field-bundle-index.schema.json",
+  "title": "Composed semiconductor and closed-circuit magnetics field-bundle index v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "composition",
+    "artifacts",
+    "coordinate_frames",
+    "states",
+    "field_catalog",
+    "loading_policy",
+    "validation",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "combined-field-bundle-index/v0"},
+    "id": {"type": "string", "minLength": 1},
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "hash_algorithm", "operation"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "hash_algorithm": {"const": "sha256"},
+        "operation": {"const": "content-addressed-reference-composition-only"}
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semiconductor", "current_transfer", "magnetics"],
+      "properties": {
+        "semiconductor": {
+          "allOf": [
+            {"$ref": "#/$defs/reference"},
+            {
+              "properties": {
+                "schema_version": {"const": "field-bundle-index/v0"},
+                "validation_status": {"const": "accepted"},
+                "claim_level": {"const": "mesh-refined-3d-symmetry"}
+              }
+            }
+          ]
+        },
+        "current_transfer": {
+          "allOf": [
+            {"$ref": "#/$defs/reference"},
+            {
+              "properties": {
+                "schema_version": {"const": "current-transfer-report/v0"},
+                "validation_status": {"const": "accepted"},
+                "claim_level": {"const": "closed-circuit-current-transfer"}
+              }
+            }
+          ]
+        },
+        "magnetics": {
+          "allOf": [
+            {"$ref": "#/$defs/reference"},
+            {
+              "properties": {
+                "schema_version": {"const": "magnetics-field-bundle-index/v0"},
+                "validation_status": {"const": "accepted"},
+                "claim_level": {"const": "closed-circuit-diode-self-field"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "coordinate_frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semiconductor", "closed_circuit", "magnetics", "semiconductor_to_closed_circuit"],
+      "properties": {
+        "semiconductor": {"$ref": "#/$defs/semiconductor_frame"},
+        "closed_circuit": {"$ref": "#/$defs/closed_frame"},
+        "magnetics": {"$ref": "#/$defs/closed_frame"},
+        "semiconductor_to_closed_circuit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "matrix_row_major", "source_contract_sha256"],
+          "properties": {
+            "kind": {"const": "identity-embedding"},
+            "matrix_row_major": {
+              "const": [
+                1.0, 0.0, 0.0, 0.0,
+                0.0, 1.0, 0.0, 0.0,
+                0.0, 0.0, 1.0, 0.0,
+                0.0, 0.0, 0.0, 1.0
+              ]
+            },
+            "source_contract_sha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/state_mapping"}
+    },
+    "field_catalog": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/field"}
+    },
+    "loading_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "load_indexes_before_binary_data",
+        "verify_sha256_before_use",
+        "state_data_lazy",
+        "analysis_values_authoritative",
+        "renderer_may_repair_data"
+      ],
+      "properties": {
+        "load_indexes_before_binary_data": {"const": true},
+        "verify_sha256_before_use": {"const": true},
+        "state_data_lazy": {"const": true},
+        "analysis_values_authoritative": {"const": true},
+        "renderer_may_repair_data": {"const": false}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "claim_level", "gates", "warnings"],
+      "properties": {
+        "status": {"const": "accepted"},
+        "claim_level": {"const": "content-integrity-and-state-linkage"},
+        "gates": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "passed"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "passed": {"const": true}
+            }
+          }
+        },
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "byte_length",
+        "media_type",
+        "schema_version",
+        "artifact_id",
+        "validation_status",
+        "claim_level"
+      ],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1},
+        "media_type": {"const": "application/json"},
+        "schema_version": {"type": "string", "minLength": 1},
+        "artifact_id": {"type": "string", "minLength": 1},
+        "validation_status": {"type": "string", "minLength": 1},
+        "claim_level": {"type": "string", "minLength": 1}
+      }
+    },
+    "semiconductor_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handedness", "axes", "origin_m", "coordinate_unit"],
+      "properties": {
+        "id": {"const": "semiconductor-device-cartesian"},
+        "handedness": {"const": "right-handed"},
+        "axes": {"const": ["x", "y", "z"]},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "coordinate_unit": {"const": "m"}
+      }
+    },
+    "closed_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handedness", "axes", "origin_m", "coordinate_unit"],
+      "properties": {
+        "id": {"const": "closed-circuit-cartesian"},
+        "handedness": {"const": "right-handed"},
+        "axes": {"const": ["x", "y", "z"]},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "coordinate_unit": {"const": "m"}
+      }
+    },
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+      "properties": {
+        "anode_v": {"type": "number"},
+        "cathode_v": {"type": "number"},
+        "anode_minus_cathode_v": {"type": "number"}
+      }
+    },
+    "state_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "bias",
+        "semiconductor_state_id",
+        "transfer_selected_state_id",
+        "magnetics_state_id"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "bias": {"$ref": "#/$defs/bias"},
+        "semiconductor_state_id": {"type": "string", "minLength": 1},
+        "transfer_selected_state_id": {"type": "string", "minLength": 1},
+        "magnetics_state_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "domain",
+        "source_artifact",
+        "source_state_id",
+        "source_metadata_pointer",
+        "meaning",
+        "association",
+        "topology_reference",
+        "topology_sha256",
+        "component_names",
+        "unit",
+        "basis_family",
+        "basis_order",
+        "value_type",
+        "data_sha256"
+      ],
+      "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "domain": {"enum": ["semiconductor", "current-transfer", "magnetics"]},
+        "source_artifact": {"enum": ["semiconductor", "current_transfer", "magnetics"]},
+        "source_state_id": {"type": "string", "minLength": 1},
+        "source_metadata_pointer": {"type": "string", "pattern": "^/"},
+        "meaning": {"type": "string", "minLength": 1},
+        "association": {"type": "string", "minLength": 1},
+        "topology_reference": {"type": "string", "minLength": 1},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "component_names": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "unit": {"type": "string", "minLength": 1},
+        "basis_family": {"type": ["string", "null"]},
+        "basis_order": {"type": "integer", "minimum": 0},
+        "value_type": {"type": "string", "minLength": 1},
+        "data_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

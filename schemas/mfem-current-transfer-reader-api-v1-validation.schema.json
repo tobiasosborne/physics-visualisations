@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-validation.schema.json",
+  "title": "Independent reopen of closed-circuit current-transfer reader/API v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "report_sha256", "mesh_sha256", "checks", "gate_count", "status"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-validation.schema.json"},
+    "schema_version": {"const": "mfem-current-transfer-reader-api-validation/v1"},
+    "benchmark": {"type": "object"},
+    "report_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_sha256": {"$ref": "#/$defs/sha256"},
+    "checks": {"const": {"current_transfer_contract_reopened": true, "mesh_seam_v1_reopened": true, "predecessor_preflight_reopened": true, "mesh_topology_recomputed": true, "mfem_reader_rerun": true, "submesh_created": false, "grid_function_created": false, "form_created": false, "matrix_created": false, "assembly_performed": false, "solve_performed": false}},
+    "gate_count": {"type": "integer", "minimum": 1},
+    "status": {"const": "accepted-independent-reader-reopen"}
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

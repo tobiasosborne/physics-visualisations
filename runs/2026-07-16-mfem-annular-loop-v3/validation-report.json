@@ -1,0 +1,728 @@
+{
+  "$schema": "../../schemas/validation-report.schema.json",
+  "benchmark_id": "mfem-annular-loop-v3",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "source-analytic-integral",
+      "observed": 2.1084395886461046e-81,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:linear-residual",
+      "observed": 2.24613e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:weak-divergence-J",
+      "observed": 3.973596995960156e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:div-B",
+      "observed": 1.458369698593148e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:clean-current",
+      "observed": 0.28066284408982833,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:ampere-current",
+      "observed": 0.5222254346754421,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:linear-residual",
+      "observed": 4.42994e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:weak-divergence-J",
+      "observed": 1.0195465039228092e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:div-B",
+      "observed": 1.8047395978431276e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:clean-current",
+      "observed": 0.3434119348611928,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:ampere-current",
+      "observed": 0.6346746352365877,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:linear-residual",
+      "observed": 8.67381e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:weak-divergence-J",
+      "observed": 1.0036811401297377e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:div-B",
+      "observed": 2.2237866263255285e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:clean-current",
+      "observed": 0.35087112326400927,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:ampere-current",
+      "observed": 0.6297824504228108,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:linear-residual",
+      "observed": 6.45227e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:weak-divergence-J",
+      "observed": 9.35259198970216e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:div-B",
+      "observed": 2.09809949939085e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:clean-current",
+      "observed": 0.3402563050999605,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:ampere-current",
+      "observed": 0.5776321588354835,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:linear-residual",
+      "observed": 6.82391e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:weak-divergence-J",
+      "observed": 9.464915856210998e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:div-B",
+      "observed": 2.319539773008019e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:clean-current",
+      "observed": 0.35011986915339066,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:ampere-current",
+      "observed": 0.6106015601671215,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:linear-residual",
+      "observed": 8.67381e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:weak-divergence-J",
+      "observed": 1.0036811401297377e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:div-B",
+      "observed": 2.2237866263255285e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:clean-current",
+      "observed": 0.35087112326400927,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:ampere-current",
+      "observed": 0.6297824504228108,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-center:analytic-Bz",
+      "observed": 0.5873974945173714,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p1:analytic-Bz",
+      "observed": 0.4888136616373922,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p2:analytic-Bz",
+      "observed": 0.5285960576170136,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-center:analytic-Bz",
+      "observed": 0.5873974945173714,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p1:analytic-Bz",
+      "observed": 0.4888136616373922,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p2:analytic-Bz",
+      "observed": 0.5285960576170136,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-to-fine-Bz",
+      "observed": 0.18970376900721447,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:decreasing-change",
+      "observed": 0.18970376900721447,
+      "passed": false,
+      "threshold": 0.1668147068444263,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:nominal-to-large-Bz",
+      "observed": 0.17567989166126083,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:decreasing-change",
+      "observed": 0.17567989166126083,
+      "passed": true,
+      "threshold": 0.34432314767781236,
+      "unit": "1"
+    }
+  ],
+  "input_bundle_sha256": "b69640ec5945cc518df3812f418d4d69d1995e05c76abec4847c94fd6fdf3c49",
+  "schema_version": "validation-report/v0",
+  "status": "rejected",
+  "warnings": [
+    "A uses TeslaSolver's AMS-selected gauge representative; only B is gauge invariant.",
+    "The annular source is analytic and is not transferred from the semiconductor.",
+    "Smooth compact J_phi vanishes on every source interface; its Cartesian components are still projected into the declared Nedelec H(curl) space.",
+    "Cross-section current is a declared midpoint sampling diagnostic of solver-owned J.",
+    "The Ampere gate integrates solver-owned B on a frozen rectangular contour; it does not trace or invent magnetic field lines."
+  ]
+}

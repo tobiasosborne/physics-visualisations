@@ -1,0 +1,104 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mesh-3d-symmetry-level.schema.json",
+  "acceptance": {
+    "anode_triangle_count": 128,
+    "cathode_triangle_count": 128,
+    "coordinate_deduplication_tolerance_m": 1e-17,
+    "junction_adjacent_spacing_m": 4.887919408234199e-10,
+    "junction_spacing_relative_tolerance": 1e-07,
+    "junction_triangle_count": 128,
+    "minimum_signed_six_volume_m3": 0.0,
+    "node_count": 86913,
+    "sidewall_triangle_count": 68608,
+    "tetrahedron_count": 411648,
+    "unique_x_count": 1073,
+    "unique_y_count": 9,
+    "unique_z_count": 9
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "x_direction": "anode-to-cathode",
+    "y_direction": "sidewall-to-sidewall",
+    "z_direction": "sidewall-to-sidewall"
+  },
+  "devsim_import_probe": {
+    "contact_physical_groups": {
+      "Anode": "anode",
+      "Cathode": "cathode"
+    },
+    "msh_4_1_supported": false,
+    "region_name": "silicon",
+    "region_physical_group": "Bulk",
+    "required_version": "2.10.0"
+  },
+  "generator": {
+    "api": "python",
+    "encoding": "ascii",
+    "kernel": "OpenCASCADE",
+    "msh_file_version": "2.2",
+    "name": "Gmsh",
+    "num_threads": 1,
+    "required_version": "4.15.2",
+    "save_all": false
+  },
+  "geometry": {
+    "depth_m": 1e-06,
+    "junction_is_conformal_surface": true,
+    "junction_x_m": 2e-06,
+    "length_m": 4e-06,
+    "volumes": 2,
+    "width_m": 1e-06
+  },
+  "id": "pn-junction-3d-symmetry-fine",
+  "limitations": [
+    "This is a Gmsh-owned refinement-level mesh recipe; semiconductor acceptance remains separate and conditional on every study gate.",
+    "Full-face contacts make this a dimensional-symmetry control, not a finite-contact device.",
+    "MSH 2.2 ASCII is the explicit DEVSIM 2.10 compatibility boundary.",
+    "The 9 by 9 transverse grid is the predeclared fine level of the three-level screen.",
+    "The single Bulk physical group retains the junction surface as provenance; doping remains a solver-model concern."
+  ],
+  "physical_groups": {
+    "Anode": {
+      "dimension": 2,
+      "meaning": "full x-min contact face",
+      "tag": 2
+    },
+    "Bulk": {
+      "dimension": 3,
+      "meaning": "the two conformal semiconductor volumes",
+      "tag": 1
+    },
+    "Cathode": {
+      "dimension": 2,
+      "meaning": "full x-max contact face",
+      "tag": 3
+    },
+    "Junction": {
+      "dimension": 2,
+      "meaning": "internal conformal face at x=2 micrometres; geometry identity only",
+      "tag": 4
+    },
+    "Sidewalls": {
+      "dimension": 2,
+      "meaning": "combined y-min, y-max, z-min, and z-max boundary faces",
+      "tag": 5
+    }
+  },
+  "purpose": "Gmsh-owned tetrahedral mesh for the predeclared direct 3D symmetry fine level; PDE evidence remains separate.",
+  "schema_version": "mesh-3d-level-spec/v0",
+  "title": "Direct 3D symmetry fine refinement mesh",
+  "topology": {
+    "dimension": 3,
+    "element_order": 1,
+    "element_type": "tetrahedron",
+    "tetrahedron_orientation": "positive-signed-six-volume"
+  },
+  "transfinite": {
+    "horizontal_progression_toward_junction": 0.9939452312971161,
+    "recombine": false,
+    "surface_arrangement": "AlternateRight",
+    "x_nodes_per_half": 537,
+    "y_nodes": 9,
+    "z_nodes": 9
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/combined-bundle-composition-report.schema.json",
+  "title": "Combined field-bundle production composition attempt report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "claim_level",
+    "operation",
+    "request_sha256",
+    "candidate_index",
+    "failure",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "combined-bundle-composition-report/v0"},
+    "status": {"enum": ["admitted", "rejected"]},
+    "claim_level": {
+      "enum": ["publication-admitted", "composition-rejected"]
+    },
+    "operation": {"const": "content-addressed-reference-composition-only"},
+    "request_sha256": {"$ref": "#/$defs/sha256"},
+    "candidate_index": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256", "byte_length"],
+          "properties": {
+            "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "byte_length": {"type": "integer", "minimum": 1}
+          }
+        }
+      ]
+    },
+    "failure": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stage", "error_type", "message"],
+          "properties": {
+            "stage": {
+              "enum": ["preflight", "admission", "staging", "validation", "publication"]
+            },
+            "error_type": {"type": "string", "minLength": 1},
+            "message": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "admitted"}}},
+      "then": {
+        "properties": {
+          "claim_level": {"const": "publication-admitted"},
+          "candidate_index": {"type": "object"},
+          "failure": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "claim_level": {"const": "composition-rejected"},
+          "candidate_index": {"type": "null"},
+          "failure": {"type": "object"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

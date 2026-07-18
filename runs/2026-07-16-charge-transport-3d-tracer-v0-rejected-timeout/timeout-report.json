@@ -1,0 +1,28 @@
+{
+  "schema_version": "charge-transport-direct3d-timeout-evidence/v0",
+  "status": "rejected-timeout",
+  "benchmark": {
+    "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v0.json",
+    "sha256": "b7725cfea28d8e2b2a52bf73a892bff79ca55db1e3321cbeb9a2c0afa9753c99"
+  },
+  "source": {
+    "path": "source/run_tracer.jl",
+    "sha256": "62ba9483eef569980a7cf09e605b7251bc91246ee67ab4f9c8c390f055512e3f"
+  },
+  "command": "JULIA_NUM_THREADS=1 julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/run_tracer.jl benchmarks/pn-junction-charge-transport-3d-tracer-v0.json benchmarks/pn-junction-1d-v0.json /tmp/ct3d-raw.AQ4ovW.json",
+  "process_cap_s": 180,
+  "termination": {
+    "signal": "SIGTERM",
+    "observed_elapsed_s_at_cap_audit": 183,
+    "monitoring_range_s": [183, 188],
+    "maximum_observed_rss_kib": 1334752,
+    "stage": "ChargeTransport equilibrium_solve! / VoronoiFVM node assembly and LLVM compilation",
+    "stack_excerpt_path": "stack-excerpt.txt"
+  },
+  "partial_output": {
+    "byte_count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pde_states_completed": 0,
+  "decision": "reject-v0-and-require-hash-distinct-successor"
+}

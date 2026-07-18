@@ -1,0 +1,65 @@
+{
+  "automorphisms": {
+    "exchange_yz": 0.5,
+    "reflect_y": 0.0,
+    "reflect_z": 0.0,
+    "rotate_yz_180": 0.0
+  },
+  "circumcentres": {
+    "boundary_count": 78,
+    "cospherical_face_count": 96,
+    "delaunay_violation_count": 0,
+    "interior_face_count": 152,
+    "minimum_barycentric_coordinate": -0.5000000000000001,
+    "outside_count": 18,
+    "strict_delaunay_face_count": 56,
+    "strictly_inside_count": 0
+  },
+  "dual": {
+    "builtin_edge_couple_sum_m2": 2.253224755112299e-11,
+    "builtin_edge_node_volume_sum_m3": 2.3750000000000005e-18,
+    "builtin_node_volume_sum_m3": 4.75e-18,
+    "dual_to_physical_volume_ratio": 1.1874999999999976,
+    "edge_couple_builtin_replay_max_global_scaled_error": 5.048709793414475e-16,
+    "edge_couple_builtin_replay_max_pointwise_scaled_error": 1.0,
+    "edge_node_volume_builtin_replay_max_global_scaled_error": 8.666684749742557e-16,
+    "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 1.0,
+    "minimum_edge_couple_m2": 0.0,
+    "negative_edge_couple_count": 0,
+    "node_volume_builtin_replay_max_global_scaled_error": 3.2500067811534605e-16,
+    "node_volume_builtin_replay_max_pointwise_scaled_error": 9.629649721936175e-16,
+    "nonfinite_edge_couple_count": 0,
+    "replay_edge_couple_sum_m2": 2.2532247551122993e-11,
+    "replay_edge_node_volume_sum_m3": 2.375e-18,
+    "replay_node_volume_sum_m3": 4.75e-18
+  },
+  "mesh": {
+    "edge_count": 180,
+    "node_count": 45,
+    "physical_volume_m3": 4.000000000000008e-18,
+    "tetrahedron_count": 96,
+    "triangle_count": 88
+  },
+  "quality": {
+    "maximum_tet_edge_to_min_altitude": 3.6742346141747677,
+    "minimum_mean_ratio_quality": 0.5217391304347834
+  },
+  "row_invariance": {
+    "maximum_linear_row_abs_per_m": 750000.0000000002,
+    "maximum_normalized_coefficient_deviation": 0.5224574750046647,
+    "maximum_quadratic_row_relative_spread": 3.466840559094079,
+    "maximum_x_flux_weight_imbalance": 0.3076923076923077,
+    "worst_node_coordinate_m": [
+      1e-06,
+      -5e-07,
+      -5e-07
+    ],
+    "worst_plane_x_m": 1e-06
+  },
+  "topology": {
+    "coverage_mismatch_count": 0,
+    "nonpositive_orientation_count": 0,
+    "ownership_mismatch_count": 0,
+    "positive_orientation_count": 96
+  }
+}

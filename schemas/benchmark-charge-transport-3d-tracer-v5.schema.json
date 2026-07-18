@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v5.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "claim_level",
+    "base_benchmark", "predecessor_v4", "environment", "source_evidence",
+    "schemas", "integration_mechanics", "geometry", "mesh", "states",
+    "solver_control", "oracles", "gates", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v5.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer/v5"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v5"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "bounded-single-mesh-biased-direct3d-tracer"},
+    "base_benchmark": {"$ref": "#/$defs/pathHash"},
+    "predecessor_v4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "report", "checksums", "required_status"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/pathHash"},
+        "report": {"$ref": "#/$defs/pathHash"},
+        "checksums": {"$ref": "#/$defs/pathHash"},
+        "required_status": {"const": "backend-finite-equilibrium"}
+      }
+    },
+    "environment": {"type": "object"},
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_units", "v4_upstream"],
+      "properties": {
+        "current_units": {"$ref": "#/$defs/pathHashLength"},
+        "v4_upstream": {"$ref": "#/$defs/pathHashLength"}
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "result", "report"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/pathHashLength"},
+        "result": {"$ref": "#/$defs/pathHashLength"},
+        "report": {"$ref": "#/$defs/pathHashLength"}
+      }
+    },
+    "integration_mechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inherited_support", "support", "runner", "validator", "stage_order", "mesh_owner", "custom_connectivity", "current_unit_policy", "output_policy"],
+      "properties": {
+        "inherited_support": {"$ref": "#/$defs/pathHashLength"},
+        "support": {"$ref": "#/$defs/pathHashLength"},
+        "runner": {"$ref": "#/$defs/pathHashLength"},
+        "validator": {"$ref": "#/$defs/pathHashLength"},
+        "stage_order": {"const": ["build-system-3d", "equilibrium-3d", "forward-0p1V-3d"]},
+        "mesh_owner": {"const": "ExtendableGrids.simplexgrid"},
+        "custom_connectivity": {"const": false},
+        "current_unit_policy": {
+          "const": "integrated A retained; A/m^2 derived by exactly one division by width_m*depth_m"
+        },
+        "output_policy": {"const": "fresh-directory-no-overwrite-atomic-checkpoints"}
+      }
+    },
+    "geometry": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "required": ["dimension", "owner", "x_node_count", "transverse_node_count", "expected_node_count", "expected_cell_count", "sidewall_region", "expected_boundary_region_inventory", "custom_connectivity"],
+      "properties": {
+        "dimension": {"const": 3},
+        "owner": {"const": "ExtendableGrids.simplexgrid"},
+        "x_node_count": {"const": 17},
+        "transverse_node_count": {"const": 2},
+        "expected_node_count": {"const": 68},
+        "expected_cell_count": {"const": 96},
+        "sidewall_region": {"const": 3},
+        "expected_boundary_region_inventory": {"const": [1, 2, 3]},
+        "custom_connectivity": {"const": false}
+      }
+    },
+    "states": {
+      "const": [
+        {"id": "equilibrium", "anode_v": 0.0, "cathode_v": 0.0},
+        {"id": "forward-0p1V", "anode_v": 0.1, "cathode_v": 0.0}
+      ]
+    },
+    "solver_control": {
+      "const": {
+        "value_type": "Float64",
+        "absolute_tolerance": 1e-12,
+        "relative_tolerance": 1e-12,
+        "maximum_iterations": 100,
+        "roundoff_tolerance": 1e-8,
+        "maximum_roundoff_steps": 5,
+        "initial_damping": 0.5,
+        "equilibrium_homotopy_steps": 20,
+        "forward_continuation_step_v": 0.1
+      }
+    },
+    "oracles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampling", "devsim_1d", "devsim_2d"],
+      "properties": {
+        "sampling": {"type": "object"},
+        "devsim_1d": {"type": "object"},
+        "devsim_2d": {"type": "object"}
+      }
+    },
+    "gates": {"type": "object", "minProperties": 1},
+    "execution": {
+      "const": {
+        "julia_threads": 1,
+        "process_timeout_s": 300,
+        "julia_compile_policy": "normal",
+        "network_permitted": false,
+        "canonical_command": "make charge-transport-3d-v5-screen",
+        "seal_command": "make charge-transport-3d-v5-seal",
+        "validation_command": "make charge-transport-3d-v5-validate",
+        "run_once_no_retry": true
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

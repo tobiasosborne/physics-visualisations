@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-observation-report.schema.json",
+  "title": "MFEM straight-conductor v1 per-configuration observation report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "configuration", "status", "claim_level", "h_recovery", "current_disks", "b_flux_patches", "b_volume", "gates", "operations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-straight-conductor-v1-observation-report.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-v1-observation-report/v0"},
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {"id": {"const": "mfem-straight-conductor-v1"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "configuration": {"$ref": "#/$defs/configuration"},
+    "status": {"enum": ["compatible-observables-pass-proceed-to-convergence", "rejected"]},
+    "claim_level": {"const": "configuration-characterization-only"},
+    "h_recovery": {"$ref": "#/$defs/recovery"},
+    "current_disks": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"$ref": "#/$defs/current"}
+    },
+    "b_flux_patches": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"$ref": "#/$defs/bFlux"}
+    },
+    "b_volume": {
+      "type": "object", "additionalProperties": false,
+      "required": ["full", "shell"],
+      "properties": {"full": {"$ref": "#/$defs/volume"}, "shell": {"$ref": "#/$defs/volume"}}
+    },
+    "gates": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/gate"}
+    },
+    "operations": {
+      "const": {"point_sampling": false, "line_sampling": false, "rescaling": false, "release_acceptance": false}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "configuration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "outer_half_width_m", "source_mesh_size_m", "air_mesh_size_m", "observation_mesh_size_m"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "outer_half_width_m": {"type": "number", "exclusiveMinimum": 0.38},
+        "source_mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+        "air_mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+        "observation_mesh_size_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "recovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system", "iterations", "iteration_limit", "exhausted", "reported_converged", "relative_residual"],
+      "properties": {
+        "system": {"const": "M_H H = F_H(mu^-1 B)"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "iteration_limit": {"const": 500},
+        "exhausted": {"type": "boolean"},
+        "reported_converged": {"type": "boolean"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "current": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "field", "association", "basis", "unit", "expected_a", "observed_a", "repeat_a", "normalized_error", "quadrature_relative_change", "area_m2", "cad_area_m2", "area_relative_error", "rescaled"],
+      "properties": {
+        "id": {"enum": ["current-inner-profile", "current-source-free-gap", "current-return-profile", "current-outside-return"]},
+        "field": {"const": "discrete-curl-H"},
+        "association": {"const": "internal-face-flux"},
+        "basis": {"const": "Raviart-Thomas H(div)"},
+        "unit": {"const": "A"},
+        "expected_a": {"type": "number"},
+        "observed_a": {"type": "number"},
+        "repeat_a": {"type": "number"},
+        "normalized_error": {"type": "number", "minimum": 0},
+        "quadrature_relative_change": {"type": "number", "minimum": 0},
+        "area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "cad_area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "area_relative_error": {"type": "number", "minimum": 0},
+        "rescaled": {"const": false}
+      }
+    },
+    "bFlux": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "field", "association", "basis", "unit", "oracle_wb", "observed_wb", "repeat_wb", "error_denominator_wb", "normalized_error", "quadrature_relative_change", "area_m2", "cad_area_m2", "area_relative_error", "rescaled"],
+      "properties": {
+        "id": {"enum": ["b-flux-inner-profile", "b-flux-source-free-gap", "b-flux-return-profile", "b-flux-outside-return"]},
+        "field": {"const": "magnetic-flux-density"},
+        "association": {"const": "internal-face-flux"},
+        "basis": {"const": "Raviart-Thomas H(div)"},
+        "unit": {"const": "Wb"},
+        "oracle_wb": {"type": "number"},
+        "observed_wb": {"type": "number"},
+        "repeat_wb": {"type": "number"},
+        "error_denominator_wb": {"type": "number", "exclusiveMinimum": 0},
+        "normalized_error": {"type": "number", "minimum": 0},
+        "quadrature_relative_change": {"type": "number", "minimum": 0},
+        "area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "cad_area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "area_relative_error": {"type": "number", "minimum": 0},
+        "rescaled": {"const": false}
+      }
+    },
+    "volume": {
+      "type": "object", "additionalProperties": false,
+      "required": ["error_l2_t_sqrt_m3", "reference_l2_t_sqrt_m3", "numeric_l2_t_sqrt_m3", "oracle_reference_l2_t_sqrt_m3", "reference_quadrature_relative_error", "relative_l2_error"],
+      "properties": {
+        "error_l2_t_sqrt_m3": {"type": "number", "minimum": 0},
+        "reference_l2_t_sqrt_m3": {"type": "number", "exclusiveMinimum": 0},
+        "numeric_l2_t_sqrt_m3": {"type": "number", "minimum": 0},
+        "oracle_reference_l2_t_sqrt_m3": {"type": "number", "exclusiveMinimum": 0},
+        "reference_quadrature_relative_error": {"type": "number", "minimum": 0},
+        "relative_l2_error": {"type": "number", "minimum": 0}
+      }
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "observed", "threshold", "comparison", "unit", "passed"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "observed": {"type": "number", "minimum": 0},
+        "threshold": {"type": "number", "minimum": 0},
+        "comparison": {"const": "<="},
+        "unit": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v1.schema.json",
+  "title": "MFEM annular v8 D1 successor pre-registration and topology D0 v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "claim", "purpose", "predecessor_identities", "dependency", "physics", "source", "geometry", "mesh_policy", "physical_attributes", "production_d1", "api_compile_probe", "oracle", "acceptance", "future_refinement", "operations", "execution"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-annular-v8-d1-topology-d0-v1.schema.json"},
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0/v1"},
+    "id": {"const": "mfem-annular-loop-v8-d1-topology-d0-v1"},
+    "claim": {"const": "topology-resource-and-api-only-no-pde"},
+    "purpose": {"type": "string", "minLength": 1},
+    "predecessor_identities": {"type": "array", "minItems": 10, "items": {"$ref": "#/$defs/reference"}},
+    "dependency": {"$ref": "#/$defs/object"},
+    "physics": {"$ref": "#/$defs/object"},
+    "source": {"$ref": "#/$defs/object"},
+    "geometry": {"$ref": "#/$defs/object"},
+    "mesh_policy": {"$ref": "#/$defs/object"},
+    "physical_attributes": {
+      "type": "object", "additionalProperties": false, "required": ["volumes", "surfaces"],
+      "properties": {
+        "volumes": {"const": {"Air": 1, "Source": 2}},
+        "surfaces": {"const": {"Outer": 1, "SourceCrossSection": 101, "ObservationDiskZ0": 102, "ObservationDiskZ0p1": 103, "ObservationDiskZ0p2": 104}}
+      }
+    },
+    "production_d1": {"$ref": "#/$defs/object"},
+    "api_compile_probe": {"$ref": "#/$defs/object"},
+    "oracle": {"$ref": "#/$defs/object"},
+    "acceptance": {"$ref": "#/$defs/object"},
+    "future_refinement": {"$ref": "#/$defs/object"},
+    "operations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["production_mesh_loaded_in_mfem", "field_created", "form_created", "operator_created", "assembly_performed", "solve_performed"],
+      "properties": {
+        "production_mesh_loaded_in_mfem": {"const": false}, "field_created": {"const": false},
+        "form_created": {"const": false}, "operator_created": {"const": false},
+        "assembly_performed": {"const": false}, "solve_performed": {"const": false}
+      }
+    },
+    "execution": {"$ref": "#/$defs/object"}
+  },
+  "$defs": {
+    "object": {"type": "object", "minProperties": 1},
+    "reference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "path", "sha256", "byte_length", "role"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1}, "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "byte_length": {"type": "integer", "minimum": 1},
+        "role": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

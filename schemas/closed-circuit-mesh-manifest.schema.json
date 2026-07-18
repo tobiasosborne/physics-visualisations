@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/closed-circuit-mesh-manifest.schema.json",
+  "title": "Closed-circuit topology-only mesh manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "claim_level",
+    "mesh_spec",
+    "geometry_contract",
+    "domain",
+    "generator",
+    "export_boundary",
+    "physical_groups",
+    "interface_audit",
+    "volume_audit",
+    "air_volume_audit",
+    "metrics",
+    "topology",
+    "hashes",
+    "canonical_command",
+    "claims",
+    "warnings",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "closed-circuit-mesh-manifest/v0"},
+    "status": {"const": "topology-compatible"},
+    "claim_level": {"const": "no-physics-topology-only"},
+    "mesh_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-mesh-v0"},
+        "schema_version": {"const": "closed-circuit-mesh-spec/v0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "geometry_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "schema_version"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+        "path": {"const": "benchmarks/pn-junction-closed-circuit-transfer-v0.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "closed-circuit-current-transfer/v0"}
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bounds_m"],
+      "properties": {
+        "id": {"enum": ["nominal", "large"]},
+        "bounds_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min_m", "max_m"],
+          "properties": {
+            "min_m": {"$ref": "#/$defs/vector3"},
+            "max_m": {"$ref": "#/$defs/vector3"}
+          }
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "api", "kernel", "license", "threads", "random_factor", "random_seed", "algorithm_3d"],
+      "properties": {
+        "name": {"const": "Gmsh"},
+        "version": {"const": "4.15.2"},
+        "api": {"const": "python"},
+        "kernel": {"const": "OpenCASCADE"},
+        "license": {"const": "GPL-2.0-or-later with Gmsh linking exception"},
+        "threads": {"const": 1},
+        "random_factor": {"const": 1e-12},
+        "random_seed": {"const": 1},
+        "algorithm_3d": {"const": 1}
+      }
+    },
+    "export_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumer",
+        "consumer_version",
+        "format",
+        "version",
+        "encoding",
+        "save_all",
+        "coordinate_unit",
+        "native_coordinate_interpretation",
+        "project_m_to_native_factor",
+        "internal_interface_triangles",
+        "solver_import_probe_performed"
+      ],
+      "properties": {
+        "consumer": {"const": "MFEM Gmsh mesh reader"},
+        "consumer_version": {"const": "4.9"},
+        "format": {"const": "MSH"},
+        "version": {"const": "2.2"},
+        "encoding": {"const": "ascii"},
+        "save_all": {"const": false},
+        "coordinate_unit": {"const": "m"},
+        "native_coordinate_interpretation": {"const": "numeric coordinates are metres"},
+        "project_m_to_native_factor": {"const": 1.0},
+        "internal_interface_triangles": {"const": "retained as named physical surfaces for topology audit"},
+        "solver_import_probe_performed": {"const": false}
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "minProperties": 27,
+      "maxProperties": 27,
+      "additionalProperties": {"$ref": "#/$defs/group_audit"}
+    },
+    "interface_audit": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/interface_audit"}
+    },
+    "volume_audit": {
+      "type": "object",
+      "minProperties": 12,
+      "maxProperties": 12,
+      "additionalProperties": {"$ref": "#/$defs/volume_audit"}
+    },
+    "air_volume_audit": {"$ref": "#/$defs/volume_audit"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_count",
+        "triangle_count",
+        "tetrahedron_count",
+        "minimum_signed_six_volume_m3",
+        "maximum_signed_six_volume_m3",
+        "bounding_box_m",
+        "classified_interface_triangle_count",
+        "classified_conductor_exterior_triangle_count",
+        "classified_air_outer_triangle_count"
+      ],
+      "properties": {
+        "node_count": {"type": "integer", "minimum": 1},
+        "triangle_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "minimum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "maximum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "bounding_box_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": {"$ref": "#/$defs/range"},
+            "y": {"$ref": "#/$defs/range"},
+            "z": {"$ref": "#/$defs/range"}
+          }
+        },
+        "classified_interface_triangle_count": {"type": "integer", "minimum": 12},
+        "classified_conductor_exterior_triangle_count": {"type": "integer", "minimum": 1},
+        "classified_air_outer_triangle_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conductor_volume_count",
+        "air_volume_count",
+        "interface_count",
+        "all_material_and_boundary_faces_classified",
+        "internal_interface_triangles_are_shared_tetrahedron_faces",
+        "current_field_generated",
+        "magnetic_field_generated"
+      ],
+      "properties": {
+        "conductor_volume_count": {"const": 12},
+        "air_volume_count": {"const": 1},
+        "interface_count": {"const": 12},
+        "all_material_and_boundary_faces_classified": {"const": true},
+        "internal_interface_triangles_are_shared_tetrahedron_faces": {"const": true},
+        "current_field_generated": {"const": false},
+        "magnetic_field_generated": {"const": false}
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_spec_sha256", "geometry_contract_sha256", "adapter_sha256", "project_source_sha256", "msh_sha256", "topology_sha256", "uv_lock_sha256"],
+      "properties": {
+        "mesh_spec_sha256": {"$ref": "#/$defs/sha256"},
+        "geometry_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_sha256": {"$ref": "#/$defs/sha256"},
+        "project_source_sha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["current_transfer.py", "current_transfer_mesh.py", "gmsh_mesh_3d.py", "io.py"],
+          "properties": {
+            "current_transfer.py": {"$ref": "#/$defs/sha256"},
+            "current_transfer_mesh.py": {"$ref": "#/$defs/sha256"},
+            "gmsh_mesh_3d.py": {"$ref": "#/$defs/sha256"},
+            "io.py": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "msh_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "uv_lock_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "canonical_command": {"type": "string", "minLength": 1},
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semiconductor_solve", "current_transfer", "hdiv_field", "magnetic_solve", "diode_magnetic_field"],
+      "properties": {
+        "semiconductor_solve": {"const": false},
+        "current_transfer": {"const": false},
+        "hdiv_field": {"const": false},
+        "magnetic_solve": {"const": false},
+        "diode_magnetic_field": {"const": false}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 6, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "vector3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "group_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "entity_tags", "element_count", "meaning"],
+      "properties": {
+        "dimension": {"enum": [2, 3]},
+        "tag": {"type": "integer", "minimum": 1},
+        "entity_tags": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "element_count": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string"}
+      }
+    },
+    "interface_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "physical_group_name", "physical_tag", "triangle_count", "area_m2", "relative_area_error", "tetrahedron_owners_per_triangle", "owner_region_ids"],
+      "properties": {
+        "id": {"type": "string"},
+        "physical_group_name": {"type": "string"},
+        "physical_tag": {"type": "integer", "minimum": 1},
+        "triangle_count": {"type": "integer", "minimum": 1},
+        "area_m2": {"type": "number", "exclusiveMinimum": 0.0},
+        "relative_area_error": {"type": "number", "minimum": 0.0},
+        "tetrahedron_owners_per_triangle": {"const": 2},
+        "owner_region_ids": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}
+      }
+    },
+    "volume_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["physical_tag", "tetrahedron_count", "volume_m3", "relative_volume_error"],
+      "properties": {
+        "physical_tag": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "volume_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "relative_volume_error": {"type": "number", "minimum": 0.0}
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-study-execution-failure.schema.json",
+  "title": "MFEM periodic straight-conductor study execution failure v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "benchmark",
+    "completed_configuration_ids",
+    "failure"
+  ],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-straight-conductor-study-execution-failure.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-study-execution-failure/v0"},
+    "status": {"const": "rejected"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "mfem-straight-conductor-v0"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "completed_configuration_ids": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$schema",
+        "schema_version",
+        "status",
+        "configuration_id",
+        "study",
+        "reason",
+        "message",
+        "returncode",
+        "timeout_s",
+        "command",
+        "artifacts"
+      ],
+      "properties": {
+        "$schema": {"type": "string"},
+        "schema_version": {"const": "mfem-straight-conductor-execution-failure/v0"},
+        "status": {"const": "rejected"},
+        "configuration_id": {"type": "string", "minLength": 1},
+        "study": {"enum": ["mesh", "domain"]},
+        "reason": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1},
+        "returncode": {"type": ["integer", "null"]},
+        "timeout_s": {"type": "integer", "minimum": 1},
+        "command": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "artifacts": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    }
+  }
+}

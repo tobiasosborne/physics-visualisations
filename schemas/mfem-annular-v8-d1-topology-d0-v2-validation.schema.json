@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v2-validation.schema.json",
+  "title": "Independent MFEM annular v8 D1 topology D0 v2 validation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "benchmark_semantic_sha256", "benchmark_snapshot_sha256", "producer_seal_sha256", "report_sha256", "mesh_sha256", "independently_reparsed_mesh", "independently_recomputed_complete_fixed_order_oracle", "independently_reran_compile_probe_describe", "producer_status_and_gates_recomputed", "gates", "production_d1_run", "pde_run"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0-validation/v2"},
+    "status": {"enum": ["accepted-no-solve-evidence", "rejected-no-solve-evidence"]},
+    "benchmark_semantic_sha256": {"$ref": "#/$defs/sha256"},
+    "benchmark_snapshot_sha256": {"$ref": "#/$defs/sha256"},
+    "producer_seal_sha256": {"$ref": "#/$defs/sha256"},
+    "report_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_sha256": {"$ref": "#/$defs/sha256"},
+    "independently_reparsed_mesh": {"const": true},
+    "independently_recomputed_complete_fixed_order_oracle": {"const": true},
+    "independently_reran_compile_probe_describe": {"const": true},
+    "producer_status_and_gates_recomputed": {"const": true},
+    "gates": {"$ref": "#/$defs/gates"},
+    "production_d1_run": {"const": false},
+    "pde_run": {"const": false}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gates": {
+      "type": "object",
+      "minProperties": 25,
+      "maxProperties": 25,
+      "propertyNames": {"enum": ["api_signatures_compile_and_describe_without_runtime_assembly", "wall_time_within_cap", "peak_rss_within_cap", "address_space_cap_enforced", "tetrahedra_within_cap", "hcurl_true_dofs_within_cap", "hdiv_true_dofs_within_cap", "tetrahedron_quality_within_gate", "conforming_face_owner_count_valid", "source_surface_has_exactly_two_source_owners", "disk_surfaces_have_exactly_two_air_owners", "embedded_surface_normals_are_positive", "source_surface_matches_declared_rectangle", "disk_attributes_match_declared_geometry", "outer_surface_has_one_air_owner", "outer_surface_is_all_and_only_exterior_faces", "outer_surface_matches_declared_sphere", "outer_surface_normals_are_outward", "source_area_within_tolerance", "disk_areas_within_polygon_tolerance", "outer_only_tesla_essential_marker", "fixed_order_dual_route_oracle_agrees", "fixed_order_ordinary_high_repeats_agree", "fixed_oracle_matches_pre_registration", "no_pde_or_production_mesh_mfem_operation"]},
+      "additionalProperties": {"type": "boolean"}
+    }
+  }
+}

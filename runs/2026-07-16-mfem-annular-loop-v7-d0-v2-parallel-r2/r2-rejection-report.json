@@ -1,0 +1,36 @@
+{
+  "schema_version": "mfem-annular-v7-d0-v2-r2-rejection/v0",
+  "status": "transfer-preflight-rejected",
+  "question": "Can retained SaveAsOne H/B data be faithfully reopened through the one-rank ParMesh/ParGridFunction path before comparing a parallel true-DOF residual?",
+  "producer": {
+    "mfem_version": "4.9.0",
+    "image_id": "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600",
+    "adapter_source_sha256": "ace0234403b87d4fbf9771190d4e81a5100411b5c6d0b388091e83f9bd1ce850",
+    "mpi_ranks": 1
+  },
+  "attempted_api": "ParGridFunction(ParMesh*,const GridFunction*,partitioning=nullptr)",
+  "mfem_api_semantics": "MFEM 4.9 pgridfunc.hpp states that data from the global GridFunction are not copied when partitioning is null.",
+  "observed_failure": {
+    "returncode": 1,
+    "log": "native-fine.log",
+    "log_sha256": "49a2b9ab7d094be2ccd41739a40d1347b388aead27f9ee101feda6df542e67a6",
+    "verification": "roundtrip_h.Size() == serial_h.Size() && roundtrip_b.Size() == serial_b.Size()",
+    "message": "MFEM serial/parallel round-trip vector sizes differ",
+    "exact_vector_sizes_available": false,
+    "native_output_written": false
+  },
+  "interpretation": "The null-partition constructor is not a faithful data-transfer path. This run is retained only as a failed transfer preflight; it measured neither a serialization delta nor a parallel residual.",
+  "gates": {
+    "faithful_transfer": false,
+    "parallel_true_dof_residual_evaluated": false,
+    "d1_permitted": false,
+    "d1_run": false
+  },
+  "operations": {
+    "solve": false,
+    "mesh_generation": false,
+    "projection": false,
+    "coefficient_reordering": false,
+    "rescaling": false
+  }
+}

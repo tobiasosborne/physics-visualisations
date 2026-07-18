@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/dc-study.schema.json",
+  "title": "DEVSIM DC verification study specification v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "base_benchmark",
+    "bias_sweep",
+    "mesh_refinement",
+    "nonlinear_tolerance_refinement",
+    "observable_definitions",
+    "acceptance",
+    "execution",
+    "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "dc-study/v0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "base_benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "bias_sweep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cathode_bias_v", "accepted_biases_v", "accepted_solve_order_v", "maximum_continuation_step_v", "diagnostic_paths"],
+      "properties": {
+        "cathode_bias_v": {"type": "number"},
+        "accepted_biases_v": {"$ref": "#/$defs/nonemptyNumberArray"},
+        "accepted_solve_order_v": {"$ref": "#/$defs/nonemptyNumberArray"},
+        "maximum_continuation_step_v": {"type": "number", "exclusiveMinimum": 0},
+        "diagnostic_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "solve_order_v", "report_biases_v", "disposition", "reason"],
+            "properties": {
+              "id": {"type": "string"},
+              "solve_order_v": {"$ref": "#/$defs/nonemptyNumberArray"},
+              "report_biases_v": {"$ref": "#/$defs/nonemptyNumberArray"},
+              "disposition": {"const": "excluded"},
+              "reason": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "mesh_refinement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refinement_ratio", "levels", "comparison_pairs", "accepted_reference_level"],
+      "properties": {
+        "refinement_ratio": {"type": "number", "exclusiveMinimum": 1},
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/meshLevel"}
+        },
+        "comparison_pairs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "prefixItems": [{"type": "string"}, {"type": "string"}],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "accepted_reference_level": {"type": "string"}
+      }
+    },
+    "nonlinear_tolerance_refinement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_level", "comparison_biases_v", "levels", "linear_solver_policy"],
+      "properties": {
+        "mesh_level": {"type": "string"},
+        "comparison_biases_v": {"$ref": "#/$defs/nonemptyNumberArray"},
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/toleranceLevel"}
+        },
+        "linear_solver_policy": {"type": "string", "minLength": 1}
+      }
+    },
+    "observable_definitions": {"type": "object", "minProperties": 1},
+    "acceptance": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number", "minimum": 0}
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver_process_timeout_s", "serial", "thread_count", "canonical_command"],
+      "properties": {
+        "solver_process_timeout_s": {"type": "integer", "minimum": 1},
+        "serial": {"const": true},
+        "thread_count": {"const": 1},
+        "canonical_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "nonemptyNumberArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "number"}
+    },
+    "meshLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "contact_spacing_m", "junction_spacing_m"],
+      "properties": {
+        "id": {"type": "string"},
+        "contact_spacing_m": {"type": "number", "exclusiveMinimum": 0},
+        "junction_spacing_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "toleranceLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "absolute_error", "relative_error", "maximum_iterations"],
+      "properties": {
+        "id": {"type": "string"},
+        "absolute_error": {"type": "number", "exclusiveMinimum": 0},
+        "relative_error": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_iterations": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

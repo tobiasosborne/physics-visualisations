@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-v1.schema.json",
+  "title": "MFEM annular-loop v8 D1 one-shot discriminator contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "claim", "purpose", "dependency", "accepted_d0", "model", "discretization", "observables", "acceptance", "execution", "publication", "implementation", "outcome_semantics"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-annular-v8-d1-v1.schema.json"},
+    "schema_version": {"const": "mfem-annular-v8-d1/v1"},
+    "id": {"const": "mfem-annular-loop-v8-d1-v1"},
+    "claim": {"const": "single-mesh-analytic-discriminator-not-field-acceptance"},
+    "purpose": {"type": "string", "minLength": 1},
+    "dependency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["solver", "version", "mfem_commit", "license", "base_image_id"],
+      "properties": {
+        "solver": {"const": "MFEM TeslaSolver"},
+        "version": {"const": "4.9.0"},
+        "mfem_commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "license": {"const": "BSD-3-Clause"},
+        "base_image_id": {"pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "accepted_d0": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark", "report", "validation", "producer_seal", "validation_seal", "mesh", "required_status"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/reference"},
+        "report": {"$ref": "#/$defs/reference"},
+        "validation": {"$ref": "#/$defs/reference"},
+        "producer_seal": {"$ref": "#/$defs/reference"},
+        "validation_seal": {"$ref": "#/$defs/reference"},
+        "mesh": {"$ref": "#/$defs/reference"},
+        "required_status": {"const": "accepted-no-solve-evidence"}
+      }
+    },
+    "model": {"type": "object", "additionalProperties": true, "required": ["source", "domain", "boundary_condition"]},
+    "discretization": {"type": "object", "additionalProperties": true, "required": ["h1_fec", "hcurl_fec", "hdiv_fec", "source_rhs", "primary_solver", "quadrature_orders"]},
+    "observables": {"type": "object", "additionalProperties": true, "required": ["measurement_boundary", "source_section", "observation_disks", "legacy_diagnostics"]},
+    "acceptance": {
+      "const": {
+        "source_integral_relative_error": 1e-14,
+        "source_callback_relative_error": 1e-14,
+        "source_volume_relative_error": 1e-12,
+        "source_riesz_relative_residual": 1e-10,
+        "source_riesz_maximum_iterations": 500,
+        "primary_relative_residual": 1e-10,
+        "primary_maximum_iterations": 50,
+        "source_gradient_compatibility": 1e-10,
+        "clean_source_weak_divergence": 1e-10,
+        "h_recovery_relative_residual": 1e-10,
+        "h_dual_relative_difference": 1e-12,
+        "div_b_relative_l2": 1e-10,
+        "ampere_current_relative_error": 0.02,
+        "functional_quadrature_relative_change": 0.01,
+        "disk_average_bz_relative_error": 0.01
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["image_tag", "image_id", "producer_executable", "producer_executable_sha256", "preflight_executable", "preflight_executable_sha256", "mpi_ranks", "threads", "memory_bytes", "wall_timeout_s", "preflight_timeout_s", "pids_limit", "network", "retry_count"],
+      "properties": {
+        "image_tag": {"const": "physics-visualisations-mfem-annular-v8-d1:dev"},
+        "image_id": {"pattern": "^sha256:[0-9a-f]{64}$"},
+        "producer_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1"},
+        "producer_executable_sha256": {"$ref": "#/$defs/sha256"},
+        "preflight_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight"},
+        "preflight_executable_sha256": {"$ref": "#/$defs/sha256"},
+        "mpi_ranks": {"const": 1}, "threads": {"const": 1},
+        "memory_bytes": {"const": 12884901888},
+        "wall_timeout_s": {"const": 600}, "preflight_timeout_s": {"const": 300},
+        "pids_limit": {"const": 64}, "network": {"const": "none"},
+        "retry_count": {"const": 0}
+      }
+    },
+    "publication": {"type": "object", "additionalProperties": true, "required": ["canonical_output", "fresh_staging", "failure_evidence", "producer_seal", "validation_seal"]},
+    "implementation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["frozen_adapter", "producer_source", "mesh_preflight_source", "accessors_patch", "source_patch", "producer_accessors_patch", "outer_only_patch", "dockerfile", "runner", "contract_schema", "preflight_schema", "producer_schema", "report_schema", "validation_schema"],
+      "properties": {
+        "frozen_adapter": {"$ref": "#/$defs/reference"}, "producer_source": {"$ref": "#/$defs/reference"},
+        "mesh_preflight_source": {"$ref": "#/$defs/reference"}, "accessors_patch": {"$ref": "#/$defs/reference"},
+        "source_patch": {"$ref": "#/$defs/reference"}, "producer_accessors_patch": {"$ref": "#/$defs/reference"},
+        "outer_only_patch": {"$ref": "#/$defs/reference"}, "dockerfile": {"$ref": "#/$defs/reference"},
+        "runner": {"$ref": "#/$defs/reference"}, "contract_schema": {"$ref": "#/$defs/reference"},
+        "preflight_schema": {"$ref": "#/$defs/reference"}, "producer_schema": {"$ref": "#/$defs/reference"},
+        "report_schema": {"$ref": "#/$defs/reference"}, "validation_schema": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "outcome_semantics": {"const": {"pass": "d1-pass-proceed-to-convergence", "fail": "d1-rejected", "release_acceptance": false}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "byte_length": {"type": "integer", "minimum": 1}}
+    }
+  }
+}

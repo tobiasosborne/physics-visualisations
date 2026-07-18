@@ -1,0 +1,17 @@
+{
+  "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.mfem_straight_conductor_mesh_d0 generate --benchmark benchmarks/mfem-straight-conductor-v1-mesh-d0.json --output-dir runs/2026-07-16-mfem-straight-conductor-v1-mesh-d0",
+  "configuration_ids": [
+    "coarse-d0"
+  ],
+  "operations": {
+    "field": false,
+    "finite_element_form": false,
+    "gmsh_mesh_generation": true,
+    "mfem_mesh_load": true,
+    "mfem_periodic_topology": true,
+    "solve": false,
+    "tesla": false
+  },
+  "schema_version": "mfem-straight-conductor-mesh-d0-command/v0",
+  "working_directory": "."
+}

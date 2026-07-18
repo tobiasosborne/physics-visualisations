@@ -1,0 +1,25 @@
+{
+  "double_control": {
+    "status": "not-run-because-mesh-preparation-failed"
+  },
+  "full_sweep_permitted": false,
+  "gates": [
+    {
+      "comparison": "==",
+      "id": "mesh-preparation:completed",
+      "observed": 0.0,
+      "passed": false,
+      "threshold": 1.0,
+      "unit": "boolean"
+    }
+  ],
+  "processes": [],
+  "status": "failed",
+  "study_sha256": "466e1be3a66519ba79fe6a90c2ad639a14c77c1a643e91dd6c88135735718722",
+  "summaries": {
+    "log": "logs/mesh-preparation.log",
+    "log_sha256": "6138ef2b450bd4ac09c7749b044d60797d7755cab1e1385cb3d2f136efce0d19",
+    "mesh_preparation_error": "KeyError: 'counts'",
+    "scientific_evaluation": "not-run-because-mesh-preparation-failed"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "metrics": {
+    "bounding_box_m": {
+      "x": [
+        0.0,
+        4e-06
+      ],
+      "y": [
+        0.0,
+        1e-06
+      ],
+      "z": [
+        0.0,
+        1e-06
+      ]
+    },
+    "junction_left_spacing_m": 9.805612821256806e-10,
+    "junction_mean_spacing_m": 9.8056137337294e-10,
+    "junction_right_spacing_m": 9.805614646201996e-10,
+    "junction_spacing_asymmetry_relative": 9.305614313952339e-08,
+    "maximum_signed_six_volume_m3": 6.976243821976418e-22,
+    "minimum_signed_six_volume_m3": 2.723781339235637e-23,
+    "node_count": 26313,
+    "tetrahedron_count": 115776,
+    "triangle_count": 25944,
+    "unique_x_count": 537,
+    "unique_y_count": 7,
+    "unique_z_count": 7
+  },
+  "physical_groups": {
+    "Anode": {
+      "dimension": 2,
+      "element_count": 72,
+      "entity_tags": [
+        1
+      ],
+      "meaning": "full x-min contact face",
+      "tag": 2
+    },
+    "Bulk": {
+      "dimension": 3,
+      "element_count": 115776,
+      "entity_tags": [
+        1,
+        2
+      ],
+      "meaning": "the two conformal semiconductor volumes",
+      "tag": 1
+    },
+    "Cathode": {
+      "dimension": 2,
+      "element_count": 72,
+      "entity_tags": [
+        7
+      ],
+      "meaning": "full x-max contact face",
+      "tag": 3
+    },
+    "Junction": {
+      "dimension": 2,
+      "element_count": 72,
+      "entity_tags": [
+        2
+      ],
+      "meaning": "internal conformal face at x=2 micrometres; geometry identity only",
+      "tag": 4
+    },
+    "Sidewalls": {
+      "dimension": 2,
+      "element_count": 25728,
+      "entity_tags": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "meaning": "combined y-min, y-max, z-min, and z-max boundary faces",
+      "tag": 5
+    }
+  },
+  "topology_sha256": "e6513134a728338f45b487d8b704a4ca2b5205f84787aa4bd87916db19edacbd"
+}

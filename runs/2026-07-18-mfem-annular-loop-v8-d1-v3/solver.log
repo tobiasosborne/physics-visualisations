@@ -1,0 +1,57 @@
+command: ["docker", "run", "--rm", "--name", "physics-visualisations-mfem-v8-d1-once", "--network", "none", "--read-only", "--memory", "12884901888", "--memory-swap", "12884901888", "--cpus", "1", "--pids-limit", "64", "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "OMP_NUM_THREADS=1", "--env", "OPENBLAS_NUM_THREADS=1", "--env", "MKL_NUM_THREADS=1", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777", "--env", "MFEM_V8_D1_OUTPUT=/work/producer-observables.json", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v3.in-progress/input.msh,dst=/input/annular-v8-d1-topology.msh,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v3.in-progress,dst=/work", "--workdir", "/work", "--entrypoint", "/bin/sh", "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e", "-c", "set +e; mpirun -np 1 /opt/mfem-v4.9/bin/mfem-annular-v8-d1-v3 --mesh /input/annular-v8-d1-topology.msh --output-directory /work --mesh-is-si --order 1 --uniform-refinements 0 --air-radius-m 1.6000000000000001 --inner-radius-m 0.20000000000000001 --outer-radius-m 0.29999999999999999 --axial-min-m -0.050000000000000003 --axial-max-m 0.050000000000000003 --current-a 1 --smooth-compact-source --compact-normalization-coefficient 36 --projected-source-rhs --riesz-projected-source-rhs --cross-section-points 96 --ampere-points-per-side 128 --axial-segment-length-m 0.01 --axial-segment-points 128; status=$?; test -r /sys/fs/cgroup/memory.peak || exit 97; peak=$(cat /sys/fs/cgroup/memory.peak) || exit 98; printf '%s\\n' \"$peak\" > /work/container-memory-peak-bytes.txt || exit 99; exit \"$status\""]
+returncode: 0
+stdout:
+Updating ...
+Number of H1      unknowns: 35727
+Number of H(Curl) unknowns: 242382
+Number of H(Div)  unknowns: 409435
+Assembling ... done.
+Running solver ... 
+=============================================
+Setup phase times:
+=============================================
+PCG Setup:
+  wall clock time = 2.317415 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 2.316852 seconds
+  cpu MFLOPS      = 0.000000
+
+<C*b,b>: 4.059594e-07
+
+
+Iters       ||r||_C     conv.rate  ||r||_C/||b||_C
+-----    ------------    ---------  ------------ 
+    1    9.481403e-05    0.148810    1.488097e-01
+    2    1.146996e-05    0.120973    1.800199e-02
+    3    1.927616e-06    0.168058    3.025376e-03
+    4    2.988500e-07    0.155036    4.690423e-04
+    5    4.863458e-08    0.162739    7.633152e-05
+    6    8.582048e-09    0.176460    1.346944e-05
+    7    1.857586e-09    0.216450    2.915463e-06
+    8    4.344913e-10    0.233901    6.819300e-07
+    9    8.719599e-11    0.200685    1.368533e-07
+   10    1.721391e-11    0.197416    2.701707e-08
+   11    4.071636e-12    0.236532    6.390395e-09
+   12    9.185563e-13    0.225599    1.441665e-09
+   13    2.009467e-13    0.218764    3.153839e-10
+   14    4.534957e-14    0.225680    7.117572e-11
+   15    8.212863e-15    0.181101    1.289001e-11
+   16    1.429570e-15    0.174065    2.243697e-12
+   17    2.617751e-16    0.183115    4.108536e-13
+
+
+=============================================
+Solve phase times:
+=============================================
+PCG Solve:
+  wall clock time = 5.211288 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 5.189881 seconds
+  cpu MFLOPS      = 0.000000
+
+PCG Iterations = 17
+Final PCG Relative Residual Norm = 4.10854e-13
+Computing H ... done. Solver done. 
+
+stderr:
+

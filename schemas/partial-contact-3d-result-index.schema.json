@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/partial-contact-3d-result-index.schema.json",
+  "title": "Accepted finite-contact 3D result index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study", "status", "claim_level", "source_admission", "mesh_manifest", "validation_report", "raw_results", "viewer_admissible"],
+  "properties": {
+    "$schema": {"const": "../../schemas/partial-contact-3d-result-index.schema.json"},
+    "schema_version": {"const": "partial-contact-3d-result-index/v0"},
+    "study": {"type": "object", "additionalProperties": false, "required": ["id", "sha256"], "properties": {"id": {"const": "pn-junction-3d-partial-contact-study-v0"}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "status": {"const": "accepted"},
+    "claim_level": {"const": "mesh-refined-partial-contact-3d"},
+    "source_admission": {"type": "object"},
+    "mesh_manifest": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"const": "mesh-manifest.json"}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "validation_report": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"const": "execution-report.json"}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "raw_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partial-fine-full", "control-fine-full"],
+      "properties": {
+        "partial-fine-full": {"$ref": "#/$defs/artifact"},
+        "control-fine-full": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "viewer_admissible": {"const": false}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "config_sha256"], "properties": {"path": {"type": "string", "pattern": "^raw/"}, "sha256": {"$ref": "#/$defs/hash"}, "config_sha256": {"$ref": "#/$defs/hash"}}}
+  }
+}

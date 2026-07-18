@@ -1,0 +1,138 @@
+{
+  "$schema": "../schemas/benchmark-3d-bcc-discriminator-v4.schema.json",
+  "schema_version": "pn-junction-3d-bcc-discriminator/v4",
+  "id": "pn-junction-3d-bcc-discriminator-v4",
+  "purpose": "Distinguish the locally exact ideal BCC Delaunay honeycomb from maintained Gmsh-owned embedded-site Delaunay/HXT constructions with conformal contacts, sidewalls, and junction, without using handwritten connectivity for production and without solving a PDE.",
+  "dependencies": {
+    "gmsh": {
+      "name": "Gmsh",
+      "required_version": "4.15.2",
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "role": "production-candidate geometry, embedded sites, boundary meshing, and Delaunay/HXT connectivity"
+    },
+    "devsim": {
+      "name": "DEVSIM",
+      "required_version": "2.10.0",
+      "license": "Apache-2.0",
+      "role": "solver-owned circumcentric geometry import only; no equation or solve"
+    }
+  },
+  "upstream_source_evidence": {
+    "repository": "https://github.com/devsim/devsim.git",
+    "tag": "v2.10.0rc1",
+    "commit": "58a9a87083db00c6cadc0b4011c801db2cec5844",
+    "files": [
+      {
+        "path": "src/GeomModels/TetrahedronEdgeCouple.cc",
+        "sha256": "36cdaec6f8de5ff99a7b9ba1186ebc22b547bad9106f54d5fecc0ecd8fd4e4f0"
+      },
+      {
+        "path": "src/GeomModels/TetrahedronNodeVolume.cc",
+        "sha256": "c7981105a7fa2b24fa2a3062a5289b81c8eea464f1f8a3f9dc37a5a76d2f4ae6"
+      }
+    ],
+    "diagnosis": "DEVSIM sums unsigned circumcentric subface magnitudes. Ideal signed-Delaunay cancellation is not sufficient; the Gmsh-emitted production topology must independently pass the unsigned dual and row gates."
+  },
+  "predecessor_v3": {
+    "benchmark_path": "benchmarks/pn-junction-3d-topology-discriminator-v3.json",
+    "benchmark_sha256": "972e5d6833f23470808f77e3b7be91ef4c41a1aeb07a97c70e17bcf4e38a6872",
+    "report_path": "runs/2026-07-16-pn-junction-3d-topology-discriminator-v3/report.json",
+    "report_sha256": "74a5c4aa77e2c7b8089f83536d254d75d034d8a482a25cd7f3b257ba39f3d482",
+    "checksums_path": "runs/2026-07-16-pn-junction-3d-topology-discriminator-v3/SHA256SUMS",
+    "checksums_sha256": "400b2d6c3dedf40c2e8fda1eff34d9f8851d839dbc3265078d2ca1301eb1c3cb",
+    "required_decision": "rejected"
+  },
+  "geometry": {
+    "length_m": 0.000004,
+    "junction_x_m": 0.000002,
+    "width_m": 0.000001,
+    "depth_m": 0.000001
+  },
+  "physical_groups": {
+    "Bulk": {"dimension": 3, "tag": 1},
+    "Anode": {"dimension": 2, "tag": 2},
+    "Cathode": {"dimension": 2, "tag": 3},
+    "Junction": {"dimension": 2, "tag": 4},
+    "Sidewalls": {"dimension": 2, "tag": 5}
+  },
+  "unit_boundary": {
+    "coordinate_m_to_cm_factor": 100.0,
+    "coordinate_cm_to_m_factor": 0.01,
+    "edge_couple_cm2_to_m2_factor": 0.0001,
+    "node_volume_cm3_to_m3_factor": 0.000001
+  },
+  "analytic_discriminator": {
+    "role": "diagnostic-only",
+    "lattice_range": 3,
+    "interior_disphenoid_points": [
+      [-0.5, 0.5, 0.5],
+      [0.5, 0.5, 0.5],
+      [0.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0]
+    ],
+    "boundary_orthoscheme_points": [
+      [0.0, 0.0, 0.0],
+      [0.5, 0.0, 0.0],
+      [0.5, 0.5, 0.0],
+      [0.5, 0.5, 0.5]
+    ],
+    "production_connectivity_permitted": false
+  },
+  "production_candidates": [
+    {
+      "id": "embedded-bcc-delaunay",
+      "family": "gmsh-embedded-bcc-delaunay",
+      "algorithm_3d": 1,
+      "lattice_spacing_m": 0.0000005,
+      "boundary_site_spacing_m": 0.0000005,
+      "generation_coordinates": "devsim-native-cm"
+    },
+    {
+      "id": "embedded-bcc-hxt",
+      "family": "gmsh-embedded-bcc-hxt",
+      "algorithm_3d": 10,
+      "lattice_spacing_m": 0.0000005,
+      "boundary_site_spacing_m": 0.0000005,
+      "generation_coordinates": "devsim-native-cm"
+    }
+  ],
+  "admission": {
+    "deterministic_topology": true,
+    "physical_volume_relative_error": 1e-12,
+    "minimum_normalized_six_volume": 1e-12,
+    "builtin_replay_max_global_scaled_error": 1e-10,
+    "edge_couple_comparison_floor_m2": 1e-30,
+    "node_volume_comparison_floor_m3": 1e-36,
+    "dual_to_physical_volume_relative_error": 1e-12,
+    "minimum_edge_couple_m2": 0.0,
+    "ownership_mismatch_count": 0,
+    "coverage_mismatch_count": 0,
+    "maximum_x_flux_weight_imbalance": 1e-12,
+    "maximum_normalized_coefficient_deviation": 1e-12,
+    "maximum_quadratic_row_relative_spread": 1e-12,
+    "minimum_automorphism_preserved_fraction": 0.999999999999,
+    "delaunay_violation_count": 0,
+    "maximum_tet_edge_to_min_altitude": 5.0,
+    "minimum_mean_ratio_quality": 0.5
+  },
+  "diagnostics": {
+    "coordinate_identity_tolerance_m": 1e-15,
+    "barycentric_tolerance": 1e-8,
+    "delaunay_clearance_tolerance": 1e-8
+  },
+  "execution": {
+    "serial": true,
+    "thread_count": 1,
+    "random_seed": 1,
+    "repeat_count": 2,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_bcc_discriminator_v4 generate --benchmark benchmarks/pn-junction-3d-bcc-discriminator-v4.json --output-dir runs/2026-07-16-pn-junction-3d-bcc-discriminator-v4",
+    "validation_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_bcc_discriminator_v4 validate --benchmark benchmarks/pn-junction-3d-bcc-discriminator-v4.json --report runs/2026-07-16-pn-junction-3d-bcc-discriminator-v4/report.json",
+    "pde_solve": false
+  },
+  "limitations": [
+    "Hand-enumerated BCC connectivity is diagnostic-only and cannot be emitted, scaled, or used as a production mesh.",
+    "Only Gmsh-emitted connectivity is eligible for the production admission decision.",
+    "The embedded-site recipe does not assume that Gmsh will select the ideal BCC Delaunay honeycomb or a nonfolded conformal boundary closure.",
+    "No semiconductor equation or PDE solve may run from this discriminator."
+  ]
+}

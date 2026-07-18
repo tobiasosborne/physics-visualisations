@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v3-report.schema.json",
+  "title": "MFEM annular v8 D1 topology D0 v3 report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "claim", "status", "benchmark", "predecessor_v2", "mesh_policy_correction", "producing_command", "mesh", "resources", "api_compile_probe", "fixed_order_oracle", "gates", "operations", "next_step"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0-report/v3"},
+    "claim": {"const": "topology-resource-and-api-only-no-pde"},
+    "status": {"enum": ["accepted-no-solve-evidence", "rejected-no-solve-evidence"]},
+    "benchmark": {
+      "type": "object", "additionalProperties": false, "required": ["id", "semantic_sha256"],
+      "properties": {"id": {"const": "mfem-annular-loop-v8-d1-topology-d0-v3"}, "semantic_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "predecessor_v2": {
+      "type": "object", "additionalProperties": false, "required": ["status", "report_sha256", "validation_sha256", "only_failed_gate"],
+      "properties": {
+        "status": {"const": "rejected-no-solve-evidence"},
+        "report_sha256": {"$ref": "#/$defs/sha256"},
+        "validation_sha256": {"$ref": "#/$defs/sha256"},
+        "only_failed_gate": {"const": "tetrahedron_quality_within_gate"}
+      }
+    },
+    "mesh_policy_correction": {"type": "object", "minProperties": 1},
+    "producing_command": {"type": "string", "minLength": 1},
+    "mesh": {"type": "object", "required": ["path", "sha256", "byte_length", "generation", "audit"]},
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["worker_command", "worker_exit_code", "wall_elapsed_s", "wall_timeout_s", "peak_rss_bytes", "memory_cap_bytes", "address_space_limit_bytes", "measurement"],
+      "properties": {
+        "worker_command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "worker_exit_code": {"const": 0},
+        "wall_elapsed_s": {"type": "number", "exclusiveMinimum": 0},
+        "wall_timeout_s": {"const": 600},
+        "peak_rss_bytes": {"type": "integer", "minimum": 1},
+        "memory_cap_bytes": {"const": 12884901888},
+        "address_space_limit_bytes": {"const": 12884901888},
+        "measurement": {"type": "string", "minLength": 1}
+      }
+    },
+    "api_compile_probe": {"type": "object", "minProperties": 1},
+    "fixed_order_oracle": {"type": "object", "minProperties": 1},
+    "gates": {"$ref": "#/$defs/gates"},
+    "operations": {"$ref": "#/$defs/operations"},
+    "next_step": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "operations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["production_mesh_loaded_in_mfem", "field_created", "form_created", "operator_created", "assembly_performed", "solve_performed"],
+      "properties": {
+        "production_mesh_loaded_in_mfem": {"const": false}, "field_created": {"const": false},
+        "form_created": {"const": false}, "operator_created": {"const": false},
+        "assembly_performed": {"const": false}, "solve_performed": {"const": false}
+      }
+    },
+    "gates": {
+      "type": "object",
+      "minProperties": 25,
+      "maxProperties": 25,
+      "propertyNames": {"enum": ["api_signatures_compile_and_describe_without_runtime_assembly", "wall_time_within_cap", "peak_rss_within_cap", "address_space_cap_enforced", "tetrahedra_within_cap", "hcurl_true_dofs_within_cap", "hdiv_true_dofs_within_cap", "tetrahedron_quality_within_gate", "conforming_face_owner_count_valid", "source_surface_has_exactly_two_source_owners", "disk_surfaces_have_exactly_two_air_owners", "embedded_surface_normals_are_positive", "source_surface_matches_declared_rectangle", "disk_attributes_match_declared_geometry", "outer_surface_has_one_air_owner", "outer_surface_is_all_and_only_exterior_faces", "outer_surface_matches_declared_sphere", "outer_surface_normals_are_outward", "source_area_within_tolerance", "disk_areas_within_polygon_tolerance", "outer_only_tesla_essential_marker", "fixed_order_dual_route_oracle_agrees", "fixed_order_ordinary_high_repeats_agree", "fixed_oracle_matches_pre_registration", "no_pde_or_production_mesh_mfem_operation"]},
+      "additionalProperties": {"type": "boolean"}
+    }
+  }
+}

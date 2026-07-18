@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-report.schema.json",
+  "title": "Closed-circuit current-transfer MFEM reader/API v1 report",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "claim_level", "bindings", "dependencies", "producer", "reader", "mesh_audit", "gates", "status", "successor_policy", "operations", "limitations"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-report.schema.json"},
+    "schema_version": {"const": "mfem-current-transfer-reader-api-report/v1"},
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "semantic_sha256", "file_sha256"],
+      "properties": {"id": {"const": "mfem-current-transfer-reader-api-v1"}, "semantic_sha256": {"$ref": "#/$defs/sha256"}, "file_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "claim_level": {"const": "reader-api-preflight-only-no-field-no-form-no-solve"},
+    "bindings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["current_transfer_contract_sha256", "fixture_sha256", "mesh_manifest_sha256", "mesh_sha256", "topology_sha256"],
+      "properties": {"current_transfer_contract_sha256": {"$ref": "#/$defs/sha256"}, "fixture_sha256": {"$ref": "#/$defs/sha256"}, "mesh_manifest_sha256": {"$ref": "#/$defs/sha256"}, "mesh_sha256": {"$ref": "#/$defs/sha256"}, "topology_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "dependencies": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string"}},
+    "producer": {"type": "object"},
+    "reader": {"type": "object"},
+    "mesh_audit": {"type": "object"},
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}},
+    "status": {"enum": ["accepted-reader-api-preflight", "rejected-reader-api-preflight"]},
+    "successor_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reader_api_compatible", "transfer_solve_permitted", "accepted_direct_3d_source_present"],
+      "properties": {"reader_api_compatible": {"type": "boolean"}, "transfer_solve_permitted": {"const": false}, "accepted_direct_3d_source_present": {"const": false}}
+    },
+    "operations": {"const": {"mesh_load": true, "parallel_mesh_wrap": true, "finite_element_spaces": true, "submesh": false, "grid_function": false, "form": false, "matrix": false, "operator": false, "assembly": false, "solve": false}},
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "observed", "operator", "threshold", "passed"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "observed": {}, "operator": {"const": "=="}, "threshold": {}, "passed": {"type": "boolean"}}
+    }
+  }
+}

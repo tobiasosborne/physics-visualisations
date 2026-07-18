@@ -1,0 +1,110 @@
+{
+  "$schema": "../schemas/mfem-annular-v8-d1-v2.schema.json",
+  "schema_version": "mfem-annular-v8-d1/v2",
+  "id": "mfem-annular-loop-v8-d1-v2",
+  "claim": "single-mesh-analytic-discriminator-not-field-acceptance",
+  "purpose": "Hash-distinct successor to the sealed v1 no-solve preflight rejection. It changes only the source-volume identity gate: instead of an inapplicable regular-96-gon formula, it compares MFEM's imported Source-attribute tetrahedral volume with an independently summed value from the byte-exact already accepted D0 MSH. The Tesla producer, physical model, mesh, spaces, solver, conformal observables, thresholds, containment, no-retry policy, and pass-only-to-convergence semantics are unchanged.",
+  "dependency": {
+    "solver": "MFEM TeslaSolver",
+    "version": "4.9.0",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"
+  },
+  "accepted_d0": {
+    "benchmark": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/benchmark.json", "sha256": "94ad2d2ff303c6509decfd6496809e6c148d9b73ca8d9d09aab21f4995dec95a", "byte_length": 4475},
+    "report": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/topology-report.json", "sha256": "3973d39a1073f7a32b2aee472f605e8c831b746580bb5f20eac02c8960f466ae", "byte_length": 18192},
+    "validation": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/validation-report.json", "sha256": "2cf9211fa55469cfd93adad0c96a047386eed06265f8f69e824cd4d3e2ed57d5", "byte_length": 2193},
+    "producer_seal": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/SHA256SUMS", "sha256": "77a66a2cd31e930cfc007b473ec8e6c28e935c6ed9ab3b6ad17b92ae292ade0c", "byte_length": 414},
+    "validation_seal": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/VALIDATION_SHA256SUMS", "sha256": "3681c82bf1ebec200dc43ec46ab5c02850e2881554fa703f947edce7d2bcc12e", "byte_length": 166},
+    "mesh": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/annular-v8-d1-topology.msh", "sha256": "9e9c91cb18caf72131c309e94bf6a537f5ed0b9ad248e175841f347bc2116527", "byte_length": 10263258},
+    "required_status": "accepted-no-solve-evidence"
+  },
+  "rejected_v1": {
+    "contract": {"path": "benchmarks/mfem-annular-loop-v8-d1-v1.json", "sha256": "c8a8a90e7208699b37680a07534130a5e8bec60bcdc7223c9e1a564ce59ef729", "byte_length": 10128},
+    "benchmark_snapshot": {"path": "runs/2026-07-18-mfem-annular-loop-v8-d1-v1/benchmark.json", "sha256": "c8a8a90e7208699b37680a07534130a5e8bec60bcdc7223c9e1a564ce59ef729", "byte_length": 10128},
+    "failure": {"path": "runs/2026-07-18-mfem-annular-loop-v8-d1-v1/failure.json", "sha256": "15a215dbb01d95ebce615f3f39163e00c7648b5571289824dc1658b42e7a760e", "byte_length": 1536},
+    "preflight_log": {"path": "runs/2026-07-18-mfem-annular-loop-v8-d1-v1/preflight.log", "sha256": "e1d148db399b75cd61772fd37afb0eab966b8e1ee19678b59bdc9e08d1424e95", "byte_length": 1688},
+    "producer_seal": {"path": "runs/2026-07-18-mfem-annular-loop-v8-d1-v1/SHA256SUMS", "sha256": "c36fda9f29b944dbc12f6dc55b668a6c0c6698b6122204d9872cbd58a6fa804f", "byte_length": 477},
+    "required_status": "d1-execution-failed",
+    "solve_started": false,
+    "correction_axis": "source-volume identity only"
+  },
+  "model": {
+    "source": {"profile": "smooth-compact-polynomial-cross-section", "current_a": 1.0, "inner_radius_m": 0.2, "outer_radius_m": 0.3, "axial_min_m": -0.05, "axial_max_m": 0.05, "compact_normalization_coefficient": 36.0, "closure": "closed axisymmetric azimuthal current"},
+    "domain": {"air_radius_m": 1.6, "permeability_h_per_m": 1.2566370614359173e-6},
+    "boundary_condition": "zero tangential A on Outer attribute 1 only"
+  },
+  "discretization": {
+    "h1_fec": "H1_3D_P1", "hcurl_fec": "ND_3D_P1", "hdiv_fec": "RT_3D_P0",
+    "source_rhs": "callback H(curl) mass Riesz, MFEM DivergenceFreeProjector, MFEM mass dual",
+    "primary_solver": "MFEM HypreAMS/HyprePCG, tolerance 1e-12, maximum 50 iterations",
+    "quadrature_orders": [4, 8],
+    "retained_d0_source_volume_m3": 0.015707945898393316,
+    "retained_volume_derivation": "independent absolute tetrahedron-volume sum by physical attribute 2 from accepted D0 MSH 2.2 bytes; 91,967 tetrahedra; not observed from the failed MFEM preflight"
+  },
+  "observables": {
+    "measurement_boundary": "immediately after TeslaSolver::Solve before serialization",
+    "source_section": "attribute 101 flux of assembled MFEM discrete curl(H), expected +1 A",
+    "observation_disks": "attributes 102-104 B flux divided by retained polygonal areas and compared with accepted dual-route analytic references",
+    "legacy_diagnostics": "point/line and all-boundary weak diagnostics remain non-gating"
+  },
+  "acceptance": {
+    "source_integral_relative_error": 1e-14,
+    "source_callback_relative_error": 1e-14,
+    "source_volume_relative_error": 1e-12,
+    "source_riesz_relative_residual": 1e-10,
+    "source_riesz_maximum_iterations": 500,
+    "primary_relative_residual": 1e-10,
+    "primary_maximum_iterations": 50,
+    "source_gradient_compatibility": 1e-10,
+    "clean_source_weak_divergence": 1e-10,
+    "h_recovery_relative_residual": 1e-10,
+    "h_dual_relative_difference": 1e-12,
+    "div_b_relative_l2": 1e-10,
+    "ampere_current_relative_error": 0.02,
+    "functional_quadrature_relative_change": 0.01,
+    "disk_average_bz_relative_error": 0.01
+  },
+  "execution": {
+    "image_tag": "physics-visualisations-mfem-annular-v8-d1:v2",
+    "image_id": "sha256:1d217c96420b42340c9d419f267549851844bc864c5dcfcc2871d7218ffe4e70",
+    "producer_executable": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1",
+    "producer_executable_sha256": "c5d41f0550c49495bdc9372f3e762e3ea2efa75ed107053f16ee472a867e9e8b",
+    "preflight_executable": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight-v2",
+    "preflight_executable_sha256": "63001364d564faef7e07ccb16b531f425fef46569c3a513c6777c900634067c6",
+    "mpi_ranks": 1,
+    "threads": 1,
+    "memory_bytes": 12884901888,
+    "wall_timeout_s": 600,
+    "preflight_timeout_s": 300,
+    "pids_limit": 64,
+    "network": "none",
+    "retry_count": 0
+  },
+  "publication": {
+    "canonical_output": "runs/2026-07-18-mfem-annular-loop-v8-d1-v2",
+    "fresh_staging": "runs/.2026-07-18-mfem-annular-loop-v8-d1-v2.in-progress",
+    "failure_evidence": "terminal and sealed after either external numerical command starts; no retry under v2",
+    "producer_seal": "SHA256SUMS before atomic publication",
+    "validation_seal": "append-only validation-report.json and VALIDATION_SHA256SUMS"
+  },
+  "implementation": {
+    "frozen_adapter": {"path": "magnetics/annular_loop_adapter.cpp", "sha256": "eb80b5ca9b9831a1f96a921b6251ccabc0d556ebad879e577fa566d522d85dd3", "byte_length": 27115},
+    "producer_source": {"path": "magnetics/annular_loop_v8_d1_producer.cpp", "sha256": "eed7b3eec919afccbc771bc09a4605f4e3c42890aa9e8ed504e1cbddf5f644b7", "byte_length": 14112},
+    "mesh_preflight_source": {"path": "magnetics/annular_loop_v8_d1_mesh_preflight.cpp", "sha256": "a4d0f00fe68a6501e8501a0240a06f6fc12e3864555f06e3ff895c147ea59213", "byte_length": 13560},
+    "preflight_v2_patch": {"path": "magnetics/annular_loop_v8_d1_preflight_v2.patch", "sha256": "1e2bacf522757170ff91fba8a6f4f1a829ecffb7a55ab3987551fe13727f0b57", "byte_length": 1535},
+    "accessors_patch": {"path": "magnetics/tesla-accessors.patch", "sha256": "25e814037bc2908973cdbb5378e0baba52b5e3edb5727c3e9d31a6fd9d9fdf18", "byte_length": 1153},
+    "source_patch": {"path": "magnetics/tesla-direct-source-rhs.patch", "sha256": "0bdb2fd82d666097e2d3e7cfa5563dd204ecd2623ff5dea23282187717511460", "byte_length": 4253},
+    "producer_accessors_patch": {"path": "magnetics/tesla-producer-audit-accessors.patch", "sha256": "2d7532a6b31b41cb93380599196ed0b7fec32ab1685bb94704284d8d5c026028", "byte_length": 1004},
+    "outer_only_patch": {"path": "magnetics/tesla-outer-only-essential.patch", "sha256": "579eea5a40f9ef62943d20497262280236b8e6df8e23810863e1e36d8f1e4ddd", "byte_length": 1330},
+    "dockerfile": {"path": "magnetics/Dockerfile.mfem-annular-v8-d1-v2", "sha256": "90405ca551cbae985369329cced2a733cbe7019674e73a3b56d708753c8af49f", "byte_length": 1309},
+    "runner": {"path": "src/physics_visualisations/mfem_annular_v8_d1_v2.py", "sha256": "70fa43146d9cc5a2a0e515c192815f9a3cb30aa7ecb94fa62567d10b6ddd1382", "byte_length": 5477},
+    "contract_schema": {"path": "schemas/mfem-annular-v8-d1-v2.schema.json", "sha256": "2fd52258075b44df2d5d7987841000cb4bff7906ddaedffd449bdd10542e00d2", "byte_length": 1887},
+    "preflight_schema": {"path": "schemas/mfem-annular-v8-d1-preflight-v2.schema.json", "sha256": "c1fb493ef9c40c2bbd4be9f540fbdc74d3b3240e6ed6e544bede9b12b8c78e67", "byte_length": 2615},
+    "producer_schema": {"path": "schemas/mfem-annular-v8-d1-producer.schema.json", "sha256": "5263818456680442e1508a9c2e9dc9867e3d6708563075d4cabfe80c3358a0a4", "byte_length": 4425},
+    "report_schema": {"path": "schemas/mfem-annular-v8-d1-report-v2.schema.json", "sha256": "7d28ba24a66daeae8bd52a0f1f677b677693def7e3e4c8fa01a634c1efe9625c", "byte_length": 1074},
+    "validation_schema": {"path": "schemas/mfem-annular-v8-d1-validation-v2.schema.json", "sha256": "b5756eda9b3f9bf8e0be00f67e07a1d6f0faf0b963bebbbdb5d5806ac06b54fa", "byte_length": 1306}
+  },
+  "outcome_semantics": {"pass": "d1-pass-proceed-to-convergence", "fail": "d1-rejected", "release_acceptance": false}
+}

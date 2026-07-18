@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mesh-3d-study-manifest.schema.json",
+  "title": "Direct-3D three-level mesh preparation manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study", "level_schema", "levels"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/mesh-3d-study-manifest.schema.json"},
+    "schema_version": {"const": "mesh-3d-study-manifest/v0"},
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-3d-symmetry-study-v0"},
+        "schema_version": {"const": "benchmark-3d-symmetry-study/v0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "level_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "sha256"],
+      "properties": {
+        "uri": {"const": "https://physics-visualisations.local/schemas/mesh-3d-symmetry-level.schema.json"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coarse", "medium", "fine"],
+      "properties": {
+        "coarse": {"$ref": "#/$defs/level"},
+        "medium": {"$ref": "#/$defs/level"},
+        "fine": {"$ref": "#/$defs/level"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec_sha256", "si_msh_sha256", "native_msh_sha256", "audit_sha256", "messages_sha256", "topology_sha256", "node_count", "tetrahedron_count"],
+      "properties": {
+        "spec_sha256": {"$ref": "#/$defs/sha256"},
+        "si_msh_sha256": {"$ref": "#/$defs/sha256"},
+        "native_msh_sha256": {"$ref": "#/$defs/sha256"},
+        "audit_sha256": {"$ref": "#/$defs/sha256"},
+        "messages_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "node_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

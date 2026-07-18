@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v2-native.schema.json",
+  "title": "MFEM annular-loop v7 D0 v2 native exact replay output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "artifact_id", "assembly", "h_recovery", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v7-d0-v2-native/v0"},
+    "mode": {"const": "d0-exact-algebra-read-only"},
+    "artifact_id": {"enum": ["fine", "air-large"]},
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "h_space", "b_space", "order", "geometry", "order_w", "integration_order", "mass_integrator", "mixed_integrator", "trial_dofs", "test_dofs", "true_system_size", "inverse_permeability_per_h_m"],
+      "properties": {
+        "system": {"const": "M_H H = M_HDiv_to_HCurl(mu^-1) B"},
+        "h_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div)"},
+        "order": {"type": "integer", "minimum": 1},
+        "geometry": {"type": "string", "minLength": 1},
+        "order_w": {"type": "integer", "minimum": 0},
+        "integration_order": {"type": "integer", "minimum": 1},
+        "mass_integrator": {"const": "VectorFEMassIntegrator"},
+        "mixed_integrator": {"const": "VectorFEMassIntegrator(mu^-1)"},
+        "trial_dofs": {"type": "integer", "minimum": 1},
+        "test_dofs": {"type": "integer", "minimum": 1},
+        "true_system_size": {"type": "integer", "minimum": 1},
+        "inverse_permeability_per_h_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "h_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["residual_norm", "rhs_norm", "denominator", "relative_residual"],
+      "properties": {
+        "residual_norm": {"type": "number", "minimum": 0},
+        "rhs_norm": {"type": "number", "exclusiveMinimum": 0},
+        "mass_times_stored_h_norm": {"type": "number", "minimum": 0},
+        "denominator": {"const": "max(rhs_l2,min_positive_float64)"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "serial_replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mass_times_stored_h_norm", "rhs_norm", "residual_norm", "relative_residual"],
+      "properties": {
+        "mass_times_stored_h_norm": {"type": "number", "minimum": 0},
+        "rhs_norm": {"type": "number", "exclusiveMinimum": 0},
+        "residual_norm": {"type": "number", "minimum": 0},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "parallel_reopen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mpi_ranks", "transfer_api", "h_serial_fec", "b_serial_fec", "h_parallel_fec", "b_parallel_fec", "serial_h_vsize", "serial_b_vsize", "parallel_h_vsize", "parallel_b_vsize", "parallel_h_true_vsize", "parallel_b_true_vsize", "parallel_h_global_true_vsize", "parallel_b_global_true_vsize", "roundtrip_h_vsize", "roundtrip_b_vsize", "h_roundtrip_delta_norm", "h_roundtrip_relative_delta", "b_roundtrip_delta_norm", "b_roundtrip_relative_delta"],
+      "properties": {
+        "mpi_ranks": {"const": 1},
+        "transfer_api": {"const": "ParGridFunction(ParMesh*,const GridFunction*,nullptr)"},
+        "h_serial_fec": {"const": "ND_3D_P1"},
+        "b_serial_fec": {"const": "RT_3D_P0"},
+        "h_parallel_fec": {"const": "ND_3D_P1"},
+        "b_parallel_fec": {"const": "RT_3D_P0"},
+        "serial_h_vsize": {"type": "integer", "minimum": 1},
+        "serial_b_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_global_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_global_true_vsize": {"type": "integer", "minimum": 1},
+        "roundtrip_h_vsize": {"type": "integer", "minimum": 1},
+        "roundtrip_b_vsize": {"type": "integer", "minimum": 1},
+        "h_roundtrip_delta_norm": {"type": "number", "minimum": 0},
+        "h_roundtrip_relative_delta": {"type": "number", "minimum": 0},
+        "b_roundtrip_delta_norm": {"type": "number", "minimum": 0},
+        "b_roundtrip_relative_delta": {"type": "number", "minimum": 0}
+      }
+    },
+    "serial_parallel_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relative_residual_absolute_delta", "relative_residual_relative_change"],
+      "properties": {
+        "relative_residual_absolute_delta": {"type": "number", "minimum": 0},
+        "relative_residual_relative_change": {"type": "number", "minimum": 0}
+      }
+    },
+    "operations": {"const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false}}
+  }
+}

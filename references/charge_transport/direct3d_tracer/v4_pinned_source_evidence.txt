@@ -1,0 +1,59 @@
+Pinned ChargeTransport 1.8.0 positive-sidewall API evidence
+Release commit: e2148fe06dd40cee3625607ee24379c53b00d464
+
+src/ChargeTransport.jl
+SHA-256 4bc486e46738029d8ed99ed19381cc05d74d143d41b341ea484eeb61c389f16a
+line 113 exports set_contact!.
+
+src/ct_system.jl
+SHA-256 bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333
+
+line 1201:
+data.boundaryType = BoundaryModelType[InterfaceNone for i in 1:numberOfBoundaryRegions]
+
+line 1698:
+set_contact!(ctsys, ibreg, ; Δu) = __set_contact!(ctsys, ibreg, Δu, ctsys.data.boundaryType[ibreg])
+
+lines 1709-1711:
+# For internal boundaries, do nothing
+function __set_contact!(ctsys, ibreg, Δu, ::InterfaceModelType)
+    return
+end
+
+lines 1827-1829:
+for ibreg in grid[BFaceRegions]
+    set_contact!(ctsys, ibreg, Δu = 0.0)
+end
+
+src/ct_physics.jl
+SHA-256 67d9ed96507ca53c7b3b2875d16a12143f1699376da74cc112f315454b1db2df
+
+line 566:
+breaction!(f, u, bnode, data, ::Type{InterfaceNone}) = emptyFunction()
+
+line 692:
+bstorage!(f, u, bnode, data, ::Type{InterfaceNone}) = emptyFunction()
+
+examples/Grid_3D.jl
+SHA-256 a4790f3806d549d971708765e6ce238cecd9d0f847480147dfc6b80a391e959b
+Lines 31-36 declare positive boundary regions 1 through 5, including
+bregionNoFlux = 5. Lines 71-99 use it on outer no-flux facets.
+
+examples/PSC_2D_unstructuredGrid.jl
+SHA-256 7b8028c20befc748013a435923f4e78936c8d7085988d1508fe267011182da14
+Lines 47-48 allocate five boundary regions and declare bregionNoFlux = 5.
+Lines 101-105 use it on outer no-flux facets.
+
+examples/PSC_3D.jl
+SHA-256 6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c
+Lines 93-97 assign zero to tensor-grid sidewalls. That mapping is inconsistent
+with the pinned equilibrium loop's one-based boundaryType lookup on this call
+path and is not used by the v4 adapter.
+
+V4 supported mapping under test:
+Contact regions remain 1 and 2 with OhmicContact. All tensor-grid sidewalls
+become positive region 3. Data must initialize boundaryType[3] to exact
+InterfaceNone. The exported set_contact!(system, 3; Δu = 0.0) dispatch must
+return without changing contact voltage or boundary type. This evidence
+authorizes only that adapter/API preflight and the separately frozen bounded
+screen; it does not authorize an upstream patch or custom numerical method.

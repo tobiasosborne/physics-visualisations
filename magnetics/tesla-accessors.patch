@@ -1,0 +1,24 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.hpp b/miniapps/electromagnetics/tesla_solver.hpp
+index 2d940b9..0646d57 100644
+--- a/miniapps/electromagnetics/tesla_solver.hpp
++++ b/miniapps/electromagnetics/tesla_solver.hpp
+@@ -67,6 +67,19 @@ public:
+    void DisplayToGLVis(int visport = 19916);
+ 
+    const ParGridFunction & GetVectorPotential() { return *a_; }
++
++   // Thin adapter seam: non-owning read-only field access plus opt-in switches
++   // and diagnostics for separately patched source-representation experiments.
++   const ParGridFunction & GetMagneticFluxDensity() { return *b_; }
++   const ParGridFunction & GetMagneticField() { return *h_; }
++   const ParGridFunction & GetCurrentDensity() { return *j_; }
++   const ParGridFunction & GetRawCurrentDensity() { return *jr_; }
++   const ParGridFunction & GetSourceDual() { return *jd_; }
++   void UseDirectSourceRHS() { sourceRHSMode_ = 1; }
++   void UseRieszProjectedSourceRHS() { sourceRHSMode_ = 2; }
++   int GetSourceRieszIterations() const { return sourceRieszIterations_; }
++   real_t GetSourceRieszFinalResidual() const
++   { return sourceRieszFinalResidual_; }
+ 
+ private:
+ 

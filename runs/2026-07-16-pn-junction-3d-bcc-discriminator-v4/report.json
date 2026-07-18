@@ -1,0 +1,835 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/report-3d-bcc-discriminator-v4.schema.json",
+  "analytic_discriminator": {
+    "boundary_orthoscheme": {
+      "barycentric_coordinates": [
+        0.5,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "circumcentre": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "dual_to_physical_volume_ratio": 1.0,
+      "edge_lengths": [
+        0.5,
+        0.5,
+        0.5,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.8660254037844386
+      ],
+      "minimum_barycentric_coordinate": 0.0,
+      "physical_volume": 0.020833333333333332
+    },
+    "central_body_stencil": {
+      "automorphisms": {
+        "exchange_yz": 1.0,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      },
+      "coordinate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "incident_edge_count": 14,
+      "incident_tetrahedron_count": 24,
+      "left_right_coefficient_deviation": 0.0,
+      "linear_x_row_per_length": 5.551115123125785e-17,
+      "node_volume": 0.4999999999999998,
+      "quadratic_x_row": -2.0000000000000004,
+      "x_flux_imbalance": 1.2688263138573217e-16
+    },
+    "central_corner_stencil": {
+      "automorphisms": {
+        "exchange_yz": 1.0,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      },
+      "coordinate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "incident_edge_count": 14,
+      "incident_tetrahedron_count": 24,
+      "left_right_coefficient_deviation": 0.0,
+      "linear_x_row_per_length": -1.6653345369377356e-16,
+      "node_volume": 0.4999999999999998,
+      "quadratic_x_row": -2.000000000000001,
+      "x_flux_imbalance": 0.0
+    },
+    "interior_disphenoid": {
+      "barycentric_coordinates": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "circumcentre": [
+        0.0,
+        0.5,
+        0.25
+      ],
+      "dual_to_physical_volume_ratio": 1.0,
+      "edge_lengths": [
+        0.8660254037844386,
+        0.8660254037844386,
+        0.8660254037844386,
+        0.8660254037844386,
+        1.0,
+        1.0
+      ],
+      "minimum_barycentric_coordinate": 0.25,
+      "physical_volume": 0.08333333333333333
+    },
+    "production_connectivity_permitted": false,
+    "role": "diagnostic-only",
+    "status": "locally-viable-diagnostic"
+  },
+  "benchmark": {
+    "id": "pn-junction-3d-bcc-discriminator-v4",
+    "schema_version": "pn-junction-3d-bcc-discriminator/v4",
+    "sha256": "24748e2e6152619ada622dc7111c29212800de10867389b57511ff6d7fd43065"
+  },
+  "claim_level": "analytic-local-and-gmsh-topology-only-no-pde",
+  "decision": "rejected",
+  "dependencies": {
+    "benchmark_schema_sha256": "a3b79b1d222acfedbcc2c041d6fb7da1e0aad4d8c02d1ef4e889edbab7e7483f",
+    "devsim_extended_precision": true,
+    "devsim_mesh_adapter_source_sha256": "525f2e5be2b80c743bf207a8adc9c38cd4fdedefcb91b8ab0af2382ed99131be",
+    "devsim_version": "2.10.0",
+    "discriminator_source_sha256": "992d858f9ebd09ab524e569ca36c9dd762bf4131b0ded9878ecfb4ac664ffa6c",
+    "gmsh_parser_source_sha256": "678c83a7aeec7ceedf913214b204b6b0cde98c1a065e4b3edb8c644999343ba0",
+    "gmsh_version": "4.15.2",
+    "report_schema_sha256": "725d835e7acb07398e5415fe29fea60be66514fb58d2ba004970c9c987d641ae",
+    "v2_geometry_source_sha256": "16ef5331b22ff0e54b7fa58c5001687a7c91da3c7b3c112363ad75f4657a1f57",
+    "v3_audit_source_sha256": "12b4ebbd2a381b13026e9bf3871f777a608cfb1f26f7f9712b81cd728c1e3f17"
+  },
+  "eligible_candidate_ids": [],
+  "files": [
+    {
+      "path": "audits/embedded-bcc-delaunay.raw.json",
+      "role": "raw-audit",
+      "sha256": "552b54175b4da313bad5fa07540e3c491da3025fb2830638d43781ac6ab973f5"
+    },
+    {
+      "path": "audits/embedded-bcc-hxt.raw.json",
+      "role": "raw-audit",
+      "sha256": "ad6fe5ff1f6ebfccd3ec0d29d116c074c9ab5c2f1970d2cae6a4ea369bdd5d1c"
+    },
+    {
+      "path": "benchmark.json",
+      "role": "benchmark",
+      "sha256": "24748e2e6152619ada622dc7111c29212800de10867389b57511ff6d7fd43065"
+    },
+    {
+      "path": "logs/embedded-bcc-delaunay.conversion.log",
+      "role": "log",
+      "sha256": "a1a47d5e366e371706a938e045e26e3a2dd6e416d216d60c027d82726d196fa5"
+    },
+    {
+      "path": "logs/embedded-bcc-delaunay.devsim.log",
+      "role": "log",
+      "sha256": "a2911feac947e5327c573277d26c85ecb16b1406aa7c604359e7e67b22e6c268"
+    },
+    {
+      "path": "logs/embedded-bcc-delaunay.primary.gmsh.log",
+      "role": "log",
+      "sha256": "eb469206c3bd269ea81f8fdd08abdd424a374e93e173d893ef0714cd4f1f9358"
+    },
+    {
+      "path": "logs/embedded-bcc-delaunay.repeat.gmsh.log",
+      "role": "log",
+      "sha256": "e05992f080527588d5079142f3ee291f44163e9c78eb1db53c21adf18f90bec4"
+    },
+    {
+      "path": "logs/embedded-bcc-hxt.conversion.log",
+      "role": "log",
+      "sha256": "58f448940092236b1d64a735b10b08aa7b667df4a4dbf48e15f8d6737ffa1374"
+    },
+    {
+      "path": "logs/embedded-bcc-hxt.devsim.log",
+      "role": "log",
+      "sha256": "21fefa91289c7f74ffa0c66d08e3a700b34516020ef50a7f7800ac168ec7ef5b"
+    },
+    {
+      "path": "logs/embedded-bcc-hxt.primary.gmsh.log",
+      "role": "log",
+      "sha256": "07841b22d22ce8307ee3868622a47819c2dc1f7190ce2564b8de44dafd2c1d4b"
+    },
+    {
+      "path": "logs/embedded-bcc-hxt.repeat.gmsh.log",
+      "role": "log",
+      "sha256": "1540c82a9a2405cb35d4eadf5dcdae6edd35059dd921de597c4913b30a21d8a3"
+    },
+    {
+      "path": "meshes/embedded-bcc-delaunay.primary.native-cm.msh",
+      "role": "mesh",
+      "sha256": "14ba3736d8b0260d9ccfec132c8e97abe942f18e2bbb5b4bf7f52aba61586bac"
+    },
+    {
+      "path": "meshes/embedded-bcc-delaunay.primary.si.msh",
+      "role": "mesh",
+      "sha256": "0d3d3c6c735762fb215fbb499aac6172d5f5bd1a80a8dc6fc50c5f8955a704a2"
+    },
+    {
+      "path": "meshes/embedded-bcc-delaunay.repeat.native-cm.msh",
+      "role": "mesh",
+      "sha256": "14ba3736d8b0260d9ccfec132c8e97abe942f18e2bbb5b4bf7f52aba61586bac"
+    },
+    {
+      "path": "meshes/embedded-bcc-delaunay.repeat.si.msh",
+      "role": "mesh",
+      "sha256": "0d3d3c6c735762fb215fbb499aac6172d5f5bd1a80a8dc6fc50c5f8955a704a2"
+    },
+    {
+      "path": "meshes/embedded-bcc-hxt.primary.native-cm.msh",
+      "role": "mesh",
+      "sha256": "422301101fb21f71e4a346bc1be8e3a0fb51ab87697187d82f8dd1e9af9353c8"
+    },
+    {
+      "path": "meshes/embedded-bcc-hxt.primary.si.msh",
+      "role": "mesh",
+      "sha256": "6b6746e48c62a9ef4211a24bb8e4bac0f0cdd22aefa10624741a3d60ebbcf6fc"
+    },
+    {
+      "path": "meshes/embedded-bcc-hxt.repeat.native-cm.msh",
+      "role": "mesh",
+      "sha256": "422301101fb21f71e4a346bc1be8e3a0fb51ab87697187d82f8dd1e9af9353c8"
+    },
+    {
+      "path": "meshes/embedded-bcc-hxt.repeat.si.msh",
+      "role": "mesh",
+      "sha256": "6b6746e48c62a9ef4211a24bb8e4bac0f0cdd22aefa10624741a3d60ebbcf6fc"
+    }
+  ],
+  "integration_gap": {
+    "architecture_review_required": true,
+    "demonstrated": true,
+    "summary": "Ideal BCC cells are locally dual-exact, but neither supported Gmsh embedded-site Delaunay nor HXT emitted a conformal topology that passed the frozen dual, row, and symmetry gates."
+  },
+  "limitations": [
+    "Hand-enumerated BCC connectivity is diagnostic-only and cannot be emitted, scaled, or used as a production mesh.",
+    "Only Gmsh-emitted connectivity is eligible for the production admission decision.",
+    "The embedded-site recipe does not assume that Gmsh will select the ideal BCC Delaunay honeycomb or a nonfolded conformal boundary closure.",
+    "No semiconductor equation or PDE solve may run from this discriminator."
+  ],
+  "pde_solve_performed": false,
+  "predecessor_v3": {
+    "decision": "rejected",
+    "hashes_verified": true,
+    "pde_solve_performed": false
+  },
+  "production_candidates": [
+    {
+      "algorithm_3d": 1,
+      "audit": {
+        "circumcentres": {
+          "boundary_count": 453,
+          "delaunay_violation_count": 0,
+          "minimum_barycentric_coordinate": -0.5000000000000104,
+          "outside_count": 81,
+          "strictly_inside_count": 149
+        },
+        "dual": {
+          "dual_to_physical_volume_ratio": 1.100911458333344,
+          "edge_couple_builtin_replay_max_global_scaled_error": 2.19258253885425e-15,
+          "edge_couple_builtin_replay_max_pointwise_scaled_error": 0.38983653221118547,
+          "edge_node_volume_builtin_replay_max_global_scaled_error": 2.3753135980775875e-15,
+          "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 0.38983653221118514,
+          "minimum_edge_couple_m2": 2.102881322694837e-60,
+          "negative_edge_couple_count": 0,
+          "node_volume_builtin_replay_max_global_scaled_error": 1.0592614694129793e-15,
+          "node_volume_builtin_replay_max_pointwise_scaled_error": 2.311115933264661e-15,
+          "nonfinite_edge_couple_count": 0
+        },
+        "quality": {
+          "maximum_tet_edge_to_min_altitude": 3.162277660168409,
+          "minimum_mean_ratio_quality": 0.6315789473684209
+        },
+        "row_invariance": {
+          "maximum_normalized_coefficient_deviation": 0.4089289084723229,
+          "maximum_quadratic_row_relative_spread": 64.55955678662234,
+          "maximum_x_flux_weight_imbalance": 0.1999999999999965
+        },
+        "topology": {
+          "coverage_mismatch_count": 0,
+          "ownership_mismatch_count": 0
+        },
+        "volume_automorphisms": {
+          "exchange_yz": 0.6178623718887262,
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0
+        }
+      },
+      "devsim_import_performed": true,
+      "failure": null,
+      "family": "gmsh-embedded-bcc-delaunay",
+      "gates": [
+        {
+          "name": "deterministic-topology",
+          "observed": 1,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1,
+          "unit": "boolean"
+        },
+        {
+          "name": "physical-volume",
+          "observed": 3.219646771412954e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "positive-tetrahedron-orientation",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-normalized-six-volume",
+          "observed": 0.1788854381999808,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "normalized"
+        },
+        {
+          "name": "surface-reflect_y",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-reflect_z",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-rotate_yz_180",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-exchange_yz",
+          "observed": 0.5,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "edge-couple-built-in-replay",
+          "observed": 2.19258253885425e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "edge-node-volume-built-in-replay",
+          "observed": 2.3753135980775875e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "node-volume-built-in-replay",
+          "observed": 1.0592614694129793e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "total-dual-volume",
+          "observed": 0.10091145833334392,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "finite-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "nonnegative-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-edge-couple",
+          "observed": 2.102881322694837e-60,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.0,
+          "unit": "m^2"
+        },
+        {
+          "name": "physical-triangle-ownership",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "physical-face-coverage",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "x-flux-row-invariance",
+          "observed": 0.1999999999999965,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "normalized-coefficient-invariance",
+          "observed": 0.4089289084723229,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "quadratic-patch-row-invariance",
+          "observed": 64.55955678662234,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "tetrahedron-aspect",
+          "observed": 3.162277660168409,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 5.0,
+          "unit": "edge/min-altitude"
+        },
+        {
+          "name": "tetrahedron-mean-ratio-quality",
+          "observed": 0.6315789473684209,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.5,
+          "unit": "normalized"
+        },
+        {
+          "name": "local-delaunay",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "volume-reflect_y",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-reflect_z",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-rotate_yz_180",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-exchange_yz",
+          "observed": 0.6178623718887262,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        }
+      ],
+      "generation_coordinates": "devsim-native-cm",
+      "gmsh_output_node_count": 189,
+      "id": "embedded-bcc-delaunay",
+      "mesh_preflight": {
+        "minimum_normalized_six_volume": 0.1788854381999808,
+        "node_count": 189,
+        "nonpositive_orientation_count": 0,
+        "physical_volume_m3": 3.9999999999999864e-18,
+        "physical_volume_relative_error": 3.219646771412954e-15,
+        "positive_orientation_count": 683,
+        "primary_mesh_sha256": "0d3d3c6c735762fb215fbb499aac6172d5f5bd1a80a8dc6fc50c5f8955a704a2",
+        "raw_mesh_bytes_repeat_match": true,
+        "repeat_mesh_sha256": "0d3d3c6c735762fb215fbb499aac6172d5f5bd1a80a8dc6fc50c5f8955a704a2",
+        "repeat_topology_sha256": "16822ec23037bd9b7b9519666e3195a8436aafec8f3216004427ed939c0ab70c",
+        "tetrahedron_count": 683,
+        "topology_repeat_matches": true,
+        "topology_sha256": "16822ec23037bd9b7b9519666e3195a8436aafec8f3216004427ed939c0ab70c",
+        "triangle_count": 304
+      },
+      "not_evaluated_gates": [],
+      "pde_solve_performed": false,
+      "requested_site_count": 113,
+      "status": "rejected",
+      "surface_automorphisms": {
+        "exchange_yz": 0.5,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      }
+    },
+    {
+      "algorithm_3d": 10,
+      "audit": {
+        "circumcentres": {
+          "boundary_count": 405,
+          "delaunay_violation_count": 0,
+          "minimum_barycentric_coordinate": -0.5000000000000027,
+          "outside_count": 97,
+          "strictly_inside_count": 165
+        },
+        "dual": {
+          "dual_to_physical_volume_ratio": 1.1184895833333428,
+          "edge_couple_builtin_replay_max_global_scaled_error": 1.6155871338926257e-15,
+          "edge_couple_builtin_replay_max_pointwise_scaled_error": 0.4352941176470585,
+          "edge_node_volume_builtin_replay_max_global_scaled_error": 2.1185229388259567e-15,
+          "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 0.435294117647058,
+          "minimum_edge_couple_m2": 2.102881322694837e-60,
+          "negative_edge_couple_count": 0,
+          "node_volume_builtin_replay_max_global_scaled_error": 7.703719777548939e-16,
+          "node_volume_builtin_replay_max_pointwise_scaled_error": 2.2106326318183837e-15,
+          "nonfinite_edge_couple_count": 0
+        },
+        "quality": {
+          "maximum_tet_edge_to_min_altitude": 3.16227766016839,
+          "minimum_mean_ratio_quality": 0.631578947368422
+        },
+        "row_invariance": {
+          "maximum_normalized_coefficient_deviation": 0.40889722174876486,
+          "maximum_quadratic_row_relative_spread": 5.430379746834678,
+          "maximum_x_flux_weight_imbalance": 0.142857142857142
+        },
+        "topology": {
+          "coverage_mismatch_count": 0,
+          "ownership_mismatch_count": 0
+        },
+        "volume_automorphisms": {
+          "exchange_yz": 0.7856071964017991,
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0
+        }
+      },
+      "devsim_import_performed": true,
+      "failure": null,
+      "family": "gmsh-embedded-bcc-hxt",
+      "gates": [
+        {
+          "name": "deterministic-topology",
+          "observed": 1,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1,
+          "unit": "boolean"
+        },
+        {
+          "name": "physical-volume",
+          "observed": 7.549516567451064e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "positive-tetrahedron-orientation",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-normalized-six-volume",
+          "observed": 0.17888543819998282,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "normalized"
+        },
+        {
+          "name": "surface-reflect_y",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-reflect_z",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-rotate_yz_180",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-exchange_yz",
+          "observed": 0.5,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "edge-couple-built-in-replay",
+          "observed": 1.6155871338926257e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "edge-node-volume-built-in-replay",
+          "observed": 2.1185229388259567e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "node-volume-built-in-replay",
+          "observed": 7.703719777548939e-16,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "total-dual-volume",
+          "observed": 0.11848958333334281,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "finite-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "nonnegative-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-edge-couple",
+          "observed": 2.102881322694837e-60,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.0,
+          "unit": "m^2"
+        },
+        {
+          "name": "physical-triangle-ownership",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "physical-face-coverage",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "x-flux-row-invariance",
+          "observed": 0.142857142857142,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "normalized-coefficient-invariance",
+          "observed": 0.40889722174876486,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "quadratic-patch-row-invariance",
+          "observed": 5.430379746834678,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "tetrahedron-aspect",
+          "observed": 3.16227766016839,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 5.0,
+          "unit": "edge/min-altitude"
+        },
+        {
+          "name": "tetrahedron-mean-ratio-quality",
+          "observed": 0.631578947368422,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.5,
+          "unit": "normalized"
+        },
+        {
+          "name": "local-delaunay",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "volume-reflect_y",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-reflect_z",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-rotate_yz_180",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-exchange_yz",
+          "observed": 0.7856071964017991,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        }
+      ],
+      "generation_coordinates": "devsim-native-cm",
+      "gmsh_output_node_count": 189,
+      "id": "embedded-bcc-hxt",
+      "mesh_preflight": {
+        "minimum_normalized_six_volume": 0.17888543819998282,
+        "node_count": 189,
+        "nonpositive_orientation_count": 0,
+        "physical_volume_m3": 3.9999999999999695e-18,
+        "physical_volume_relative_error": 7.549516567451064e-15,
+        "positive_orientation_count": 667,
+        "primary_mesh_sha256": "6b6746e48c62a9ef4211a24bb8e4bac0f0cdd22aefa10624741a3d60ebbcf6fc",
+        "raw_mesh_bytes_repeat_match": true,
+        "repeat_mesh_sha256": "6b6746e48c62a9ef4211a24bb8e4bac0f0cdd22aefa10624741a3d60ebbcf6fc",
+        "repeat_topology_sha256": "335c7ebd1984fdad661e17d62bc65b6a19e619379799a6e04fa9576feb54a950",
+        "tetrahedron_count": 667,
+        "topology_repeat_matches": true,
+        "topology_sha256": "335c7ebd1984fdad661e17d62bc65b6a19e619379799a6e04fa9576feb54a950",
+        "triangle_count": 304
+      },
+      "not_evaluated_gates": [],
+      "pde_solve_performed": false,
+      "requested_site_count": 113,
+      "status": "rejected",
+      "surface_automorphisms": {
+        "exchange_yz": 0.5,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      }
+    }
+  ],
+  "schema_version": "direct3d-bcc-discriminator-report/v4",
+  "upstream_source_evidence": {
+    "commit": "58a9a87083db00c6cadc0b4011c801db2cec5844",
+    "diagnosis": "DEVSIM sums unsigned circumcentric subface magnitudes. Ideal signed-Delaunay cancellation is not sufficient; the Gmsh-emitted production topology must independently pass the unsigned dual and row gates.",
+    "files": [
+      {
+        "path": "src/GeomModels/TetrahedronEdgeCouple.cc",
+        "sha256": "36cdaec6f8de5ff99a7b9ba1186ebc22b547bad9106f54d5fecc0ecd8fd4e4f0"
+      },
+      {
+        "path": "src/GeomModels/TetrahedronNodeVolume.cc",
+        "sha256": "c7981105a7fa2b24fa2a3062a5289b81c8eea464f1f8a3f9dc37a5a76d2f4ae6"
+      }
+    ],
+    "repository": "https://github.com/devsim/devsim.git",
+    "tag": "v2.10.0rc1"
+  }
+}

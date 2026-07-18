@@ -1,0 +1,21 @@
+{
+  "schema_version": "mfem-annular-v7-d0-v3-runner-preflight-rejection/v0",
+  "status": "container-mount-preflight-rejected",
+  "image_id": "sha256:b4e230d9695c246e3e3ebfe00600da78466f9be2b43dbec0c79edb7bacba3418",
+  "attempted_artifact": "fine",
+  "observed": {
+    "docker_returncode": 125,
+    "message": "invalid mount config for type bind: relative source path is not an absolute mount path",
+    "container_created": false,
+    "mfem_started": false,
+    "tesla_started": false,
+    "producer_audit_written": false
+  },
+  "classification": "container-path-plumbing-only",
+  "interpretation": "This attempt contains no MFEM object-lifecycle or physics result. The later hash-distinct runner revision changed only the host output mount to output.resolve().",
+  "gates": {
+    "producer_residual_evaluated": false,
+    "d1_permitted": false,
+    "d1_run": false
+  }
+}

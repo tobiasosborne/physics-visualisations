@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/validation-report.schema.json",
+  "title": "Field bundle validation report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark_id", "input_bundle_sha256", "status", "gates", "warnings"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "validation-report/v0"},
+    "benchmark_id": {"type": "string"},
+    "input_bundle_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["accepted", "rejected"]},
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

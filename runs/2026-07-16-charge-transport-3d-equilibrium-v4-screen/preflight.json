@@ -1,0 +1,70 @@
+{
+    "interface_none_set_contact_noop": true,
+    "boundary_audit": {
+        "passed": true,
+        "node_count": 68,
+        "boundary_region_inventory": [
+            1,
+            2,
+            3
+        ],
+        "zero_region_face_count": 0,
+        "sidewall_region": 3,
+        "contacts": {
+            "cathode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 2
+            },
+            "anode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 1
+            }
+        },
+        "cell_count": 96,
+        "sidewall_face_count": 128
+    },
+    "boundary_type_inventory": [
+        "OhmicContact",
+        "OhmicContact",
+        "InterfaceNone"
+    ],
+    "custom_connectivity": false,
+    "vacancy_energy_calculation": false,
+    "base_benchmark_sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d",
+    "status": "passed-no-solve-api-preflight",
+    "current_evaluated": false,
+    "equation_system_created": true,
+    "pde_solve_performed": false,
+    "benchmark_sha256": "ead9440276a6c7acb277c0d3d8d64ac28bd8d0351b26d6294850235ac7314fef",
+    "mesh_owner": "ExtendableGrids.simplexgrid",
+    "claim_level": "system-and-boundary-api-only-no-pde-solve",
+    "residual_recomputed": false,
+    "schema_version": "charge-transport-direct3d-preflight/v4",
+    "biased_state_solved": false
+}

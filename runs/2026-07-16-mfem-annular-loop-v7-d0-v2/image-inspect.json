@@ -1,0 +1,83 @@
+[
+  {
+    "Architecture": "amd64",
+    "Comment": "buildkit.dockerfile.v0",
+    "Config": {
+      "Cmd": [
+        "/bin/bash"
+      ],
+      "Env": [
+        "PATH=/opt/mfem-v4.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "OMPI_CC=clang",
+        "OMPI_CXX=clang++",
+        "LD_LIBRARY_PATH=/opt/mfem-v4.9/lib:/usr/local/lib",
+        "MFEM_DIR=/opt/mfem-v4.9"
+      ],
+      "Labels": {
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.source": "https://github.com/mfem/mfem",
+        "org.opencontainers.image.version": "4.9",
+        "org.physics-visualisations.hypre.version": "2.27.0",
+        "org.physics-visualisations.mfem-annular-v7-d0-v2.adapter-source-sha256": "a7f2c5229917607cacbf2b37ccd35285c842f5c1856211bf907c6f243038411d",
+        "org.physics-visualisations.mfem-annular-v7-d0-v2.capability": "read-only-exact-algebra-no-solve",
+        "org.physics-visualisations.mfem.base-image-id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+        "org.physics-visualisations.mfem.commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+        "org.physics-visualisations.openmpi.version": "4.1.2",
+        "org.physics-visualisations.tesla.direct-source-rhs": "available-opt-in",
+        "org.physics-visualisations.tesla.lifecycle": "public-update-before-assemble",
+        "org.physics-visualisations.tesla.riesz-projected-source-rhs": "available-opt-in"
+      },
+      "User": "root",
+      "WorkingDir": "/work"
+    },
+    "Created": "2026-07-16T15:31:07.14560389+02:00",
+    "Descriptor": {
+      "digest": "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d",
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "size": 856
+    },
+    "Id": "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d",
+    "Identity": {
+      "Build": [
+        {
+          "CreatedAt": "2026-07-16T15:31:07.591394112+02:00",
+          "Ref": "cca1j15r6j110kpvwd8mu7t9a"
+        }
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-07-16T13:31:07.440901435Z"
+    },
+    "Os": "linux",
+    "RepoDigests": [
+      "physics-visualisations-mfem-annular-v7-d0-v2@sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d"
+    ],
+    "RepoTags": [
+      "physics-visualisations-mfem-annular-v7-d0-v2:contract-v0"
+    ],
+    "RootFS": {
+      "Layers": [
+        "sha256:a1360aae5271bbbf575b4057cb4158dbdfbcae76698189b55fb1039bc0207400",
+        "sha256:bfa9c70fa83cb1375993e973b1a532ed5f7cd906865c911a99a4e43614e31072",
+        "sha256:27f88c41da1a2c073a034f9faedbad34a3a7cd9c7475457beeddeaf9cc67b0f1",
+        "sha256:588b32561464fff2c21c55f5183557c73f2fd75a6ab159c86633b07ffa97ceec",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:0a8bbff3947374f4d1dae2c8bf863790f069b83669118cfc2b1c4e4efeca2960",
+        "sha256:141a590593c69fe109b1160db1b9364cd6b6a9a2987bffce3f32aa915994f35c",
+        "sha256:7b50a6622a6a590327c3f2d23b14d57fa95e4719f3c767373104a03ac366f0d5",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:a690c5c36a47c4ed61410c8a5209f6b4f7371543c32e5ee2ea349e17d72f74c1",
+        "sha256:fb4ab77c51a6bb6641ed830350be8bbaf650413a1e2819743ca526e7b1c6e592",
+        "sha256:96989139c44b09cf8d37724e04be53a056739478e7d234bf742c2abcccf8e76c",
+        "sha256:806e8463abdc2c54241e3bd2ca1a688f3e1d7b11d7922c82643754b54d833907",
+        "sha256:34d65b4ef653c92274c743cfb54f10e5453df38e9ddf27445ce6260f40caf612",
+        "sha256:0de87e6e078b65347e194334665ef1c3c1ae411e11138562576f023a1addb5e0",
+        "sha256:7c37d355e2e8883a99a371e1ee3b986a6e4e8dc8ab721f4d1fbd8b067346fa47",
+        "sha256:d2004d618e7fba10815a4ec39cedd767d90d5271f4899f0136979cd91ec74dc6",
+        "sha256:ea63c5e1aa72c88f9e8b1c01cd77f754da3921f2f2bf3e5fa030dd86c0dfeb28"
+      ],
+      "Type": "layers"
+    },
+    "Size": 628797745
+  }
+]

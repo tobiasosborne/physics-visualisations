@@ -1,0 +1,137 @@
+{
+  "$schema": "../schemas/benchmark-charge-transport-3d-tracer-v1.schema.json",
+  "schema_version": "charge-transport-direct3d-tracer/v1",
+  "id": "pn-junction-charge-transport-3d-tracer-v1",
+  "purpose": "Hash-distinct bounded Float64 architecture tracer after the 33 x 3 x 3 Double64 v0 timed out; exercises library-owned tensor-simplex 1D, 2D, and 3D full-face symmetry cases without setting production precision policy.",
+  "claim_level": "integration-architecture-tracer-not-production-acceptance",
+  "base_benchmark": {
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d"
+  },
+  "predecessor_v4": {
+    "path": "runs/2026-07-16-pn-junction-3d-bcc-discriminator-v4/report.json",
+    "sha256": "3e1b6b978d21d97f4f0b6970aa5915c20436068c41afbf05aedf9ef67151c708",
+    "required_decision": "rejected"
+  },
+  "predecessor_v0": {
+    "report_path": "runs/2026-07-16-charge-transport-3d-tracer-v0-rejected-timeout/timeout-report.json",
+    "report_sha256": "ee44cca55cc33b117d6ababfc5c7ade684436387a0bebf4e33b96c1c21f06db8",
+    "checksums_path": "runs/2026-07-16-charge-transport-3d-tracer-v0-rejected-timeout/SHA256SUMS",
+    "checksums_sha256": "38e581242047ca2dd3c87aae3419ef2b3c3fa84dc807110dbeef6b666e42313b",
+    "required_status": "rejected-timeout"
+  },
+  "environment": {
+    "project_path": "references/charge_transport/v2/Project.toml",
+    "project_sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b",
+    "manifest_path": "references/charge_transport/v2/Manifest.toml",
+    "manifest_sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1",
+    "julia_version": "1.12.5",
+    "packages": {
+      "ChargeTransport": "1.8.0",
+      "DoubleFloats": "1.9.4",
+      "ExtendableGrids": "1.14.2",
+      "JSON3": "1.14.3",
+      "VoronoiFVM": "3.5.0"
+    }
+  },
+  "upstream_sources": {
+    "charge_transport_release_commit": "e2148fe06dd40cee3625607ee24379c53b00d464",
+    "charge_transport_tree_sha1": "04d100a3c8f4ae9d32b93c2eef376e8ce025ff40",
+    "charge_transport_official_3d_example": {
+      "path": "examples/PSC_3D.jl",
+      "sha256": "6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c"
+    },
+    "charge_transport_system": {
+      "path": "src/ct_system.jl",
+      "sha256": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333"
+    },
+    "voronoi_fvm_release_commit": "3a6a837552919b06b3ab113de82dd4cef36bf1a4",
+    "voronoi_fvm_tree_sha1": "40a0ef7e917d74cf4d41a909abc2acd70f02ef5e",
+    "extendable_grids_tree_sha1": "471f189792c90418e30b0e5e226361e8f99eaef9",
+    "extendable_grids_simplexgrid": {
+      "path": "src/simplexgrid.jl",
+      "sha256": "bfaf39dd1ecef279f48ed7ed5c1b66fe5be8cf36e77d20515eaef29dddc1bf0d"
+    }
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "junction_x_m": 2e-6,
+    "width_m": 5e-7,
+    "depth_m": 5e-7,
+    "contacts": "full x-normal faces",
+    "sidewalls": "zero-flux"
+  },
+  "mesh": {
+    "owner": "ExtendableGrids.simplexgrid",
+    "recipe": "library tensor-simplex",
+    "x_node_count": 17,
+    "transverse_node_count": 2,
+    "junction_aligned": true,
+    "custom_connectivity": false,
+    "expected_boundary_face_counts": {
+      "1d": {"anode": 1, "cathode": 1, "sidewalls": 0},
+      "2d": {"anode": 1, "cathode": 1, "sidewalls": 32},
+      "3d": {"anode": 2, "cathode": 2, "sidewalls": 128}
+    }
+  },
+  "states": [
+    {"id": "equilibrium", "anode_v": 0.0, "cathode_v": 0.0},
+    {"id": "forward-0p1V", "anode_v": 0.1, "cathode_v": 0.0}
+  ],
+  "solver_control": {
+    "value_type": "Float64",
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-12,
+    "maximum_iterations": 100,
+    "roundoff_tolerance": 1e-8,
+    "maximum_roundoff_steps": 5,
+    "initial_damping": 0.5,
+    "equilibrium_homotopy_steps": 20
+  },
+  "oracles": {
+    "same_solver_dimensions": [1, 2],
+    "devsim_1d_bundle": {
+      "path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+      "sha256": "28e62588afee964b11f0d0a53ed01c1855ab8280905fb11c9ad60d24c2acca15"
+    },
+    "devsim_2d_validation": {
+      "path": "runs/2026-07-16-pn-junction-2d-symmetry-v2/validation-report.json",
+      "sha256": "3cd9c2843e286cbb8bae202f42d064979876919fe15d6129b438119717006111",
+      "required_status": "accepted"
+    },
+    "analytic": ["equilibrium mass action", "symmetric-junction built-in potential"]
+  },
+  "gates": {
+    "minimum_carrier_density_per_m3": 0.0,
+    "equilibrium_mass_action_max_abs_log_error": 1e-8,
+    "equilibrium_built_in_potential_abs_error_v": 0.08,
+    "equilibrium_current_density_abs_a_per_m2": 1e-8,
+    "maximum_transverse_potential_spread_v": 1e-8,
+    "maximum_transverse_carrier_spread_decades": 1e-6,
+    "maximum_assembled_total_carrier_residual_relative": 0.01,
+    "maximum_section_current_uniformity_relative": 0.01,
+    "maximum_terminal_to_section_mean_relative": 0.01,
+    "same_solver_dimensional_potential_max_abs_v": 1e-8,
+    "same_solver_dimensional_carrier_max_abs_decades": 1e-6,
+    "same_solver_dimensional_current_relative": 1e-6,
+    "devsim_1d_potential_max_abs_v": 0.1,
+    "devsim_1d_carrier_max_abs_decades": 2.0,
+    "devsim_1d_forward_current_relative": 0.75
+  },
+  "execution": {
+    "julia_threads": 1,
+    "process_timeout_s": 180,
+    "network_permitted": false,
+    "canonical_command": "make charge-transport-3d-tracer-v1",
+    "validation_command": "make charge-transport-3d-tracer-v1-validate"
+  },
+  "limitations": [
+    "This tiny Float64 tensor-simplex symmetry case is an integration architecture tracer, not production direct-3D semiconductor acceptance or a production precision decision.",
+    "The 0.01 residual/current thresholds sit above the measured 0.002493 Float64 conservation floor from the accepted one-dimensional integration work; they do not weaken production acceptance gates.",
+    "The accepted ChargeTransport v2 one-dimensional comparison is not an oracle for, and grants no inherited acceptance to, this direct-3D path.",
+    "The same-solver 1D and 2D calculations test dimensional consistency but are not independent implementations.",
+    "The accepted DEVSIM 1D and 2D artifacts are dimension and adapter oracles; the 2D artifact is itself bounded to a numerically one-dimensional full-face symmetry case.",
+    "Only equilibrium and +0.1 V are exercised on one tiny mesh; there is no mesh or tolerance refinement claim.",
+    "No custom mesh connectivity, discretisation, nonlinear solver, or sparse algebra is introduced."
+  ]
+}

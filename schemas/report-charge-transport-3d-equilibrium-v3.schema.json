@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v3.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "decision",
+    "claim_level",
+    "benchmark",
+    "runner",
+    "environment",
+    "execution",
+    "progress",
+    "failure",
+    "adapter_review",
+    "gates",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v3.schema.json"
+    },
+    "schema_version": {
+      "const": "charge-transport-direct3d-equilibrium-report/v3"
+    },
+    "status": {"const": "adapter-contract-invalid-before-equilibrium"},
+    "decision": {
+      "const": "hash-distinct-positive-sidewall-mapping-review-required"
+    },
+    "claim_level": {
+      "const": "adapter-boundary-region-mapping-failure-no-physics-result"
+    },
+    "benchmark": {"$ref": "#/$defs/pathHash"},
+    "runner": {
+      "allOf": [
+        {"$ref": "#/$defs/pathHash"},
+        {
+          "type": "object",
+          "required": ["byte_length"],
+          "properties": {"byte_length": {"type": "integer", "minimum": 1}}
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "manifest", "julia", "packages"],
+      "properties": {
+        "project": {"$ref": "#/$defs/pathHash"},
+        "manifest": {"$ref": "#/$defs/pathHash"},
+        "julia": {"const": "1.12.5"},
+        "packages": {
+          "const": {
+            "ChargeTransport": "1.8.0",
+            "ExtendableGrids": "1.14.2",
+            "JSON3": "1.14.3",
+            "VoronoiFVM": "3.5.0"
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_utc",
+        "end_utc",
+        "exit_code",
+        "signal",
+        "elapsed_wall_s",
+        "process_cap_s",
+        "maximum_rss_kib",
+        "cpu_percent",
+        "julia_threads",
+        "compilation_policy",
+        "network_used",
+        "stdout_path",
+        "stdout_sha256",
+        "stderr_path",
+        "stderr_sha256"
+      ],
+      "properties": {
+        "start_utc": {"type": "string", "format": "date-time"},
+        "end_utc": {"type": "string", "format": "date-time"},
+        "exit_code": {"const": 1},
+        "signal": {"type": "null"},
+        "elapsed_wall_s": {"type": "number", "exclusiveMinimum": 0},
+        "process_cap_s": {"const": 180},
+        "maximum_rss_kib": {"type": "integer", "minimum": 1},
+        "cpu_percent": {"type": "integer", "minimum": 0},
+        "julia_threads": {"const": 1},
+        "compilation_policy": {"const": "normal"},
+        "network_used": {"const": false},
+        "stdout_path": {"type": "string", "minLength": 1},
+        "stdout_sha256": {"$ref": "#/$defs/sha256"},
+        "stderr_path": {"type": "string", "minLength": 1},
+        "stderr_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed_markers",
+        "active_stage_at_failure",
+        "system_checkpoint_path",
+        "system_checkpoint_sha256",
+        "equilibrium_checkpoint_present",
+        "result_present"
+      ],
+      "properties": {
+        "completed_markers": {
+          "const": [
+            "package-config-load",
+            "grid-construction-3d",
+            "boundary-audit-3d",
+            "parameter-construction-3d",
+            "system-construction-3d",
+            "build-system-3d"
+          ]
+        },
+        "active_stage_at_failure": {"const": "equilibrium-3d"},
+        "system_checkpoint_path": {"const": "checkpoint-system-built.json"},
+        "system_checkpoint_sha256": {"$ref": "#/$defs/sha256"},
+        "equilibrium_checkpoint_present": {"const": false},
+        "result_present": {"const": false}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "category",
+        "summary",
+        "upstream_source_path",
+        "upstream_source_sha256",
+        "upstream_lines",
+        "local_source_line",
+        "source_excerpt",
+        "physics_interpretation"
+      ],
+      "properties": {
+        "type": {"const": "BoundsError"},
+        "category": {"const": "project-adapter-boundary-region-mapping"},
+        "summary": {"type": "string", "minLength": 1},
+        "upstream_source_path": {"const": "src/ct_system.jl"},
+        "upstream_source_sha256": {
+          "const": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333"
+        },
+        "upstream_lines": {"const": [1698, 1828]},
+        "local_source_line": {"const": 281},
+        "source_excerpt": {"$ref": "#/$defs/pathHash"},
+        "physics_interpretation": {"type": "string", "minLength": 1}
+      }
+    },
+    "adapter_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "current_mapping",
+        "proposed_hash_distinct_mapping",
+        "source_evidence"
+      ],
+      "properties": {
+        "outcome": {
+          "const": "supported-positive-region-interface-none-mapping-identified-proposal-only"
+        },
+        "current_mapping": {
+          "const": {
+            "contacts": [1, 2],
+            "sidewall_region": 0,
+            "boundary_type_length": 2
+          }
+        },
+        "proposed_hash_distinct_mapping": {
+          "const": {
+            "contacts": [1, 2],
+            "sidewall_region": 3,
+            "sidewall_type": "InterfaceNone",
+            "implemented": false,
+            "run": false
+          }
+        },
+        "source_evidence": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256",
+            "charge_transport_system_sha256",
+            "charge_transport_physics_sha256",
+            "official_unstructured_3d_example_sha256",
+            "official_unstructured_2d_example_sha256",
+            "official_tensor_3d_example_sha256"
+          ],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "charge_transport_system_sha256": {"$ref": "#/$defs/sha256"},
+            "charge_transport_physics_sha256": {"$ref": "#/$defs/sha256"},
+            "official_unstructured_3d_example_sha256": {"$ref": "#/$defs/sha256"},
+            "official_unstructured_2d_example_sha256": {"$ref": "#/$defs/sha256"},
+            "official_tensor_3d_example_sha256": {"$ref": "#/$defs/sha256"}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {
+            "enum": [
+              "passed-pre-solve",
+              "passed-execution",
+              "passed-static-policy",
+              "passed-scope-exclusion",
+              "not-evaluated-adapter-contract"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "../schemas/dc-sweep-spec.schema.json",
+  "schema_version": "dc-sweep-spec/v0",
+  "id": "pn-junction-1d-dc-sweep-v0",
+  "title": "Accepted fine-mesh 1D p-n junction DC sweep for scientific viewing",
+  "purpose": "Immutable eleven-state field bundle reproducing the accepted local DEVSIM DC study on its fine mesh.",
+  "base_benchmark": {
+    "id": "pn-junction-1d-v0",
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "9f59fffe3b3731882cbd7ba1e67360bf41810db543af908ad232c0911b52587e"
+  },
+  "accepted_study": {
+    "id": "pn-junction-1d-dc-study-v1",
+    "path": "benchmarks/pn-junction-1d-dc-study-v1.json",
+    "sha256": "f2b3a1e0e54460274c6e10ac56c45a6026980c132a4fa3412765be0a0d410b63",
+    "result_path": "runs/2026-07-16-pn-junction-dc-study-v1/study-result.json",
+    "result_sha256": "351fdc5ed5c7c28e040734615227f6bc564bcb98b6801d571be79d10192ad609",
+    "report_path": "runs/2026-07-16-pn-junction-dc-study-v1/validation-report.json",
+    "report_sha256": "acd6a515f4e90397358bc795c9f16349ff83af5f1a7d96fa209fdc851f5f19b1"
+  },
+  "mesh": {
+    "study_level": "fine",
+    "contact_spacing_m": 6.25e-9,
+    "junction_spacing_m": 2.5e-10,
+    "expected_node_count": 2147,
+    "expected_mesh_sha256": "e8374d4291d5a6babe4f38a6e1c077d52d978a22129f1e583653bf836f76a785"
+  },
+  "states": [
+    {"id": "reverse-0p5V", "anode_bias_v": -0.5, "cathode_bias_v": 0.0},
+    {"id": "reverse-0p4V", "anode_bias_v": -0.4, "cathode_bias_v": 0.0},
+    {"id": "reverse-0p3V", "anode_bias_v": -0.3, "cathode_bias_v": 0.0},
+    {"id": "reverse-0p2V", "anode_bias_v": -0.2, "cathode_bias_v": 0.0},
+    {"id": "reverse-0p1V", "anode_bias_v": -0.1, "cathode_bias_v": 0.0},
+    {"id": "equilibrium", "anode_bias_v": 0.0, "cathode_bias_v": 0.0},
+    {"id": "forward-0p1V", "anode_bias_v": 0.1, "cathode_bias_v": 0.0},
+    {"id": "forward-0p2V", "anode_bias_v": 0.2, "cathode_bias_v": 0.0},
+    {"id": "forward-0p3V", "anode_bias_v": 0.3, "cathode_bias_v": 0.0},
+    {"id": "forward-0p4V", "anode_bias_v": 0.4, "cathode_bias_v": 0.0},
+    {"id": "forward-0p5V", "anode_bias_v": 0.5, "cathode_bias_v": 0.0}
+  ],
+  "solver": {
+    "name": "DEVSIM",
+    "required_version": "2.10.0",
+    "extended_precision_required": true,
+    "continuation_path_source": "accepted-study.accepted_solve_order_v",
+    "nonlinear_tolerance_source": "accepted-study.nonlinear_tolerance_refinement.baseline"
+  },
+  "reproduction_acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "positive_carrier_minimum_per_m3": 0.0,
+    "equilibrium_current_density_abs_a_per_m2": 1e-10,
+    "terminal_balance_relative_error": 1e-6,
+    "current_uniformity_relative_error": 1e-6,
+    "low_injection_ratio": 0.01,
+    "study_current_relative_error": 1e-12,
+    "study_equilibrium_current_abs_error_a_per_m2": 1e-20,
+    "study_potential_probe_max_abs_error_v": 1e-12,
+    "study_carrier_probe_max_abs_error_decades": 1e-12,
+    "study_electric_field_probe_relative_rms_error": 1e-12
+  },
+  "display": {
+    "default_state": "equilibrium",
+    "default_field": "electron_density",
+    "geometry": "symmetry-extrusion",
+    "label": "symmetry extrusion"
+  },
+  "execution": {
+    "solver_process_timeout_s": 60,
+    "thread_count": 1,
+    "canonical_command": "uv run python -m physics_visualisations.dc_sweep generate --spec benchmarks/pn-junction-1d-dc-sweep-v0.json --output-dir runs/2026-07-16-pn-junction-dc-sweep-v0 --fixture viewer/public/data/pn-junction-1d-dc-sweep-v0.field-bundle.json"
+  },
+  "validity_claim": "Accepted only as a deterministic fine-mesh reproduction of the local DEVSIM study from -0.5 V through +0.5 V; independent-solver evidence is separate."
+}

@@ -1,0 +1,1299 @@
+{
+  "$schema": "../../schemas/validation-report-2d-refinement-study.schema.json",
+  "claim_level": "refinement-evidence-only",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:equilibrium:potential_probe_max_abs_error_v",
+      "observed": 6.998343437158994e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:equilibrium:carrier_probe_max_abs_error_decades",
+      "observed": 0.0012072261899049863,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:equilibrium:current_relative_error",
+      "observed": 9.993938810759846e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:equilibrium:electric_field_overlap_relative_l2",
+      "observed": 0.009375317727350056,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:equilibrium:electric_field_voltage_drop_relative_error",
+      "observed": 6.637881844929347e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:forward-0p1V:potential_probe_max_abs_error_v",
+      "observed": 4.885222362710495e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:forward-0p1V:carrier_probe_max_abs_error_decades",
+      "observed": 0.000944426614591265,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:forward-0p1V:current_relative_error",
+      "observed": 0.00014556214916308495,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:forward-0p1V:electric_field_overlap_relative_l2",
+      "observed": 0.00968577094802101,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:coarse-medium:forward-0p1V:electric_field_voltage_drop_relative_error",
+      "observed": 5.257094529157976e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:equilibrium:potential_probe_max_abs_error_v",
+      "observed": 3.501807492090059e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:equilibrium:carrier_probe_max_abs_error_decades",
+      "observed": 0.0006059833239557832,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:equilibrium:current_relative_error",
+      "observed": 3.5592257713616295e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:equilibrium:electric_field_overlap_relative_l2",
+      "observed": 0.0046804175007508575,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:equilibrium:electric_field_voltage_drop_relative_error",
+      "observed": 9.999388244622364e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:forward-0p1V:potential_probe_max_abs_error_v",
+      "observed": 2.427346855476964e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:forward-0p1V:carrier_probe_max_abs_error_decades",
+      "observed": 0.0004688734367768177,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:forward-0p1V:current_relative_error",
+      "observed": 5.493767118775781e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:forward-0p1V:electric_field_overlap_relative_l2",
+      "observed": 0.0048348055142057285,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-fine:forward-0p1V:electric_field_voltage_drop_relative_error",
+      "observed": 7.983343609474375e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p5V:potential_probe_max_abs_error_v",
+      "observed": 0.00014732808866418923,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p5V:carrier_probe_max_abs_error_decades",
+      "observed": 0.002475533086279569,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p5V:current_relative_error",
+      "observed": 1.1160790605468735e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p5V:electric_field_overlap_relative_l2",
+      "observed": 0.0029940133889721603,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p5V:electric_field_voltage_drop_relative_error",
+      "observed": 8.836418470325166e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p4V:potential_probe_max_abs_error_v",
+      "observed": 0.000116827311283485,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p4V:carrier_probe_max_abs_error_decades",
+      "observed": 0.0019624391405557162,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p4V:current_relative_error",
+      "observed": 1.2667790409079878e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p4V:electric_field_overlap_relative_l2",
+      "observed": 0.0030647088648565078,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p4V:electric_field_voltage_drop_relative_error",
+      "observed": 7.326407654134292e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p3V:potential_probe_max_abs_error_v",
+      "observed": 9.036048111515926e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p3V:carrier_probe_max_abs_error_decades",
+      "observed": 0.001517443328857837,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p3V:current_relative_error",
+      "observed": 1.4883016164889539e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p3V:electric_field_overlap_relative_l2",
+      "observed": 0.003148051377547282,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p3V:electric_field_voltage_drop_relative_error",
+      "observed": 6.031283400486091e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p2V:potential_probe_max_abs_error_v",
+      "observed": 6.80627572723358e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p2V:carrier_probe_max_abs_error_decades",
+      "observed": 0.0013203030932587012,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p2V:current_relative_error",
+      "observed": 1.84526100542513e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p2V:electric_field_overlap_relative_l2",
+      "observed": 0.0032470894260434313,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p2V:electric_field_voltage_drop_relative_error",
+      "observed": 4.9270193719160727e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p1V:potential_probe_max_abs_error_v",
+      "observed": 4.984805053059871e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p1V:carrier_probe_max_abs_error_decades",
+      "observed": 0.0008364321283522713,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p1V:current_relative_error",
+      "observed": 2.4796371874598844e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p1V:electric_field_overlap_relative_l2",
+      "observed": 0.003366147814325271,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:reverse-0p1V:electric_field_voltage_drop_relative_error",
+      "observed": 3.991360601999443e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:equilibrium:potential_probe_max_abs_error_v",
+      "observed": 3.5487951430768216e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:equilibrium:carrier_probe_max_abs_error_decades",
+      "observed": 0.0005957693669014219,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:equilibrium:current_relative_error",
+      "observed": 3.2202713387145663e-26,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:equilibrium:electric_field_overlap_relative_l2",
+      "observed": 0.0035114285238304023,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:equilibrium:electric_field_voltage_drop_relative_error",
+      "observed": 3.203846095202443e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p1V:potential_probe_max_abs_error_v",
+      "observed": 2.4389889585696434e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p1V:carrier_probe_max_abs_error_decades",
+      "observed": 0.00046974094207641315,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p1V:current_relative_error",
+      "observed": 4.818161695247912e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p1V:electric_field_overlap_relative_l2",
+      "observed": 0.003691930812011926,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p1V:electric_field_voltage_drop_relative_error",
+      "observed": 2.5458014773655734e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p2V:potential_probe_max_abs_error_v",
+      "observed": 1.6068649462241957e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p2V:carrier_probe_max_abs_error_decades",
+      "observed": 0.0003336503711093286,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p2V:current_relative_error",
+      "observed": 5.31555891219126e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p2V:electric_field_overlap_relative_l2",
+      "observed": 0.003921176835382807,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p2V:electric_field_voltage_drop_relative_error",
+      "observed": 2.000310863988501e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p3V:potential_probe_max_abs_error_v",
+      "observed": 1.0028549188793867e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p3V:carrier_probe_max_abs_error_decades",
+      "observed": 0.00023375177507567457,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p3V:current_relative_error",
+      "observed": 5.3648514916609085e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p3V:electric_field_overlap_relative_l2",
+      "observed": 0.004221397173945489,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p3V:electric_field_voltage_drop_relative_error",
+      "observed": 1.5521716439463047e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p4V:potential_probe_max_abs_error_v",
+      "observed": 5.800995245747176e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p4V:carrier_probe_max_abs_error_decades",
+      "observed": 0.00016351242784296005,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p4V:current_relative_error",
+      "observed": 5.303131282883816e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p4V:electric_field_overlap_relative_l2",
+      "observed": 0.0046354778354881585,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p4V:electric_field_voltage_drop_relative_error",
+      "observed": 1.1876507052346215e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p5V:potential_probe_max_abs_error_v",
+      "observed": 2.9628283456095694e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p5V:carrier_probe_max_abs_error_decades",
+      "observed": 0.00011589801455258453,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p5V:current_relative_error",
+      "observed": 5.20757624379786e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p5V:electric_field_overlap_relative_l2",
+      "observed": 0.0052667549783061264,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-1d:forward-0p5V:electric_field_voltage_drop_relative_error",
+      "observed": 8.871471776542727e-09,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-coarse:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-coarse:equilibrium:terminal-balance",
+      "observed": 5.4396509440200526e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-coarse:equilibrium:current-uniformity",
+      "observed": 2.77602139966206e-25,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-coarse:forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-coarse:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-coarse:forward-0p1V:current-uniformity",
+      "observed": 3.0806436671618584e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-medium:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-medium:equilibrium:terminal-balance",
+      "observed": 1.2327887973206941e-26,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-medium:equilibrium:current-uniformity",
+      "observed": 6.103319683596323e-25,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-medium:forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-medium:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-medium:forward-0p1V:current-uniformity",
+      "observed": 4.275262779647221e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:reverse-0p5V:positive-carriers",
+      "observed": 57969838.895748384,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p5V:current-uniformity",
+      "observed": 1.3262781967253378e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:reverse-0p4V:positive-carriers",
+      "observed": 63899304.977612704,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p4V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p4V:current-uniformity",
+      "observed": 1.3019482281675247e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:reverse-0p3V:positive-carriers",
+      "observed": 85162276.61959456,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p3V:current-uniformity",
+      "observed": 1.2626993352732537e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:reverse-0p2V:positive-carriers",
+      "observed": 150115283.41909483,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p2V:terminal-balance",
+      "observed": 1.2231159943998665e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p2V:current-uniformity",
+      "observed": 1.1902997922567587e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:reverse-0p1V:positive-carriers",
+      "observed": 578757761.6959425,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p1V:terminal-balance",
+      "observed": 1.8249968133361745e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:reverse-0p1V:current-uniformity",
+      "observed": 1.0277287054522214e-11,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:equilibrium:terminal-balance",
+      "observed": 5.774492381575353e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:equilibrium:current-uniformity",
+      "observed": 1.2658426395121155e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p1V:current-uniformity",
+      "observed": 5.8480765461573905e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:forward-0p2V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p2V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p2V:current-uniformity",
+      "observed": 7.649915376981889e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:forward-0p3V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p3V:current-uniformity",
+      "observed": 7.427358086762542e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:forward-0p4V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p4V:terminal-balance",
+      "observed": 1.3015298904667225e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p4V:current-uniformity",
+      "observed": 6.5339403560783474e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "primary-fine:forward-0p5V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary-fine:forward-0p5V:current-uniformity",
+      "observed": 5.213027276248038e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "fine-extended-repeat:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-repeat:equilibrium:terminal-balance",
+      "observed": 5.774492381575353e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-repeat:equilibrium:current-uniformity",
+      "observed": 1.3795278007598044e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">=",
+      "id": "fine-extended-repeat:forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-repeat:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-repeat:forward-0p1V:current-uniformity",
+      "observed": 5.8480765461573905e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "fine-extended-tight:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-tight:equilibrium:terminal-balance",
+      "observed": 5.774492381575353e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-tight:equilibrium:current-uniformity",
+      "observed": 1.3795278007598044e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">=",
+      "id": "fine-extended-tight:forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-tight:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-extended-tight:forward-0p1V:current-uniformity",
+      "observed": 5.8480765461573905e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    }
+  ],
+  "input_hashes": {
+    "inherited_2d_benchmark_sha256": "f6f0658d652723f54d983030145d4d0be73235f9a7a33ef2f171ea7c48a24c0e",
+    "mesh_manifest_sha256": "443404bae9c4bb88ef945c142bcaf5c04f7d343e4dc1aca67841060ea64cba27",
+    "one_dimensional_bundle_sha256": "13aca65e54b4e412ef58ab54b854014fc1439ee7af12b398f7031f40350d0757",
+    "raw_study_result_sha256": "a2962825869e954074522a9d05fe12a97cf5896d89a14460dece2dd7746f9b28",
+    "study_file_sha256": "f7ecee4e4cc84c395bef2cbc9cf59abf03a1ef74ad719342755a67d76b76c7e3"
+  },
+  "limitations": [
+    "This report does not alter v1's rejected 1e-12 V transverse-symmetry bound.",
+    "A future v2 metric/budget decision must be frozen before judging a v2 field bundle.",
+    "All PDE, flux, nonlinear, and mesh generation operations remain owned by DEVSIM and Gmsh."
+  ],
+  "potential_transverse_floor_v": {
+    "fine-double-control": {},
+    "fine-extended-repeat": {
+      "equilibrium": 4.1266573491682834e-12,
+      "forward-0p1V": 3.787054003723256e-12
+    },
+    "fine-extended-tight": {
+      "equilibrium": 4.1266573491682834e-12,
+      "forward-0p1V": 3.787054003723256e-12
+    },
+    "primary-coarse": {
+      "equilibrium": 1.958905260224242e-12,
+      "forward-0p1V": 1.7888746040028991e-12
+    },
+    "primary-fine": {
+      "equilibrium": 4.1266573491682834e-12,
+      "forward-0p1V": 3.787054003723256e-12,
+      "forward-0p2V": 3.3900764140337714e-12,
+      "forward-0p3V": 2.920177988308126e-12,
+      "forward-0p4V": 2.357475326064673e-12,
+      "forward-0p5V": 1.671385252421942e-12,
+      "reverse-0p1V": 4.420713795028064e-12,
+      "reverse-0p2V": 4.6778136919556346e-12,
+      "reverse-0p3V": 4.904632255886554e-12,
+      "reverse-0p4V": 5.106193246007251e-12,
+      "reverse-0p5V": 5.286771020962533e-12
+    },
+    "primary-medium": {
+      "equilibrium": 2.9235086573820013e-12,
+      "forward-0p1V": 2.6822016829797235e-12
+    }
+  },
+  "schema_version": "validation-report-2d-refinement-study/v0",
+  "status": "characterized",
+  "study_id": "pn-junction-2d-refinement-study-v0",
+  "study_sha256": "caa97c2061ba61e1f11c57e5946f9b0b3f8f0e918644b541605684facf28f279",
+  "summaries": {
+    "controls": {
+      "fine-double-control": {
+        "interpretation": "Double precision could not satisfy the inherited potential solve tolerance; extended precision remains mandatory.",
+        "log_sha256": "ae2d7a8f2bf4c96dfd5465a83f17c359e7dc7a32a6c977cf9ba3516a6a8870ae",
+        "status": "nonconverged-control"
+      },
+      "fine-extended-repeat": {
+        "equilibrium": {
+          "observable_difference": {
+            "carrier_probe_max_abs_error_decades": 0.0,
+            "current_relative_error": 1.2001081101910752e-13,
+            "electric_field_overlap_relative_l2": 2.1505676649852462e-33,
+            "electric_field_voltage_drop_relative_error": 0.0,
+            "potential_probe_max_abs_error_v": 0.0
+          },
+          "potential_transverse_range_v": 4.1266573491682834e-12,
+          "primary_potential_transverse_range_v": 4.1266573491682834e-12
+        },
+        "forward-0p1V": {
+          "observable_difference": {
+            "carrier_probe_max_abs_error_decades": 0.0,
+            "current_relative_error": 0.0,
+            "electric_field_overlap_relative_l2": 0.0,
+            "electric_field_voltage_drop_relative_error": 0.0,
+            "potential_probe_max_abs_error_v": 0.0
+          },
+          "potential_transverse_range_v": 3.787054003723256e-12,
+          "primary_potential_transverse_range_v": 3.787054003723256e-12
+        }
+      },
+      "fine-extended-tight": {
+        "equilibrium": {
+          "observable_difference": {
+            "carrier_probe_max_abs_error_decades": 0.0,
+            "current_relative_error": 1.2001081101910752e-13,
+            "electric_field_overlap_relative_l2": 2.1505676649852462e-33,
+            "electric_field_voltage_drop_relative_error": 0.0,
+            "potential_probe_max_abs_error_v": 0.0
+          },
+          "potential_transverse_range_v": 4.1266573491682834e-12,
+          "primary_potential_transverse_range_v": 4.1266573491682834e-12
+        },
+        "forward-0p1V": {
+          "observable_difference": {
+            "carrier_probe_max_abs_error_decades": 0.0,
+            "current_relative_error": 0.0,
+            "electric_field_overlap_relative_l2": 0.0,
+            "electric_field_voltage_drop_relative_error": 0.0,
+            "potential_probe_max_abs_error_v": 0.0
+          },
+          "potential_transverse_range_v": 3.787054003723256e-12,
+          "primary_potential_transverse_range_v": 3.787054003723256e-12
+        }
+      }
+    },
+    "fine_to_1d": [
+      {
+        "carrier_probe_max_abs_error_decades": 0.002475533086279569,
+        "current_relative_error": 1.1160790605468735e-05,
+        "electric_field_overlap_relative_l2": 0.0029940133889721603,
+        "electric_field_voltage_drop_relative_error": 8.836418470325166e-08,
+        "potential_probe_max_abs_error_v": 0.00014732808866418923,
+        "state_id": "reverse-0p5V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0019624391405557162,
+        "current_relative_error": 1.2667790409079878e-05,
+        "electric_field_overlap_relative_l2": 0.0030647088648565078,
+        "electric_field_voltage_drop_relative_error": 7.326407654134292e-08,
+        "potential_probe_max_abs_error_v": 0.000116827311283485,
+        "state_id": "reverse-0p4V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.001517443328857837,
+        "current_relative_error": 1.4883016164889539e-05,
+        "electric_field_overlap_relative_l2": 0.003148051377547282,
+        "electric_field_voltage_drop_relative_error": 6.031283400486091e-08,
+        "potential_probe_max_abs_error_v": 9.036048111515926e-05,
+        "state_id": "reverse-0p3V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0013203030932587012,
+        "current_relative_error": 1.84526100542513e-05,
+        "electric_field_overlap_relative_l2": 0.0032470894260434313,
+        "electric_field_voltage_drop_relative_error": 4.9270193719160727e-08,
+        "potential_probe_max_abs_error_v": 6.80627572723358e-05,
+        "state_id": "reverse-0p2V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0008364321283522713,
+        "current_relative_error": 2.4796371874598844e-05,
+        "electric_field_overlap_relative_l2": 0.003366147814325271,
+        "electric_field_voltage_drop_relative_error": 3.991360601999443e-08,
+        "potential_probe_max_abs_error_v": 4.984805053059871e-05,
+        "state_id": "reverse-0p1V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0005957693669014219,
+        "current_relative_error": 3.2202713387145663e-26,
+        "electric_field_overlap_relative_l2": 0.0035114285238304023,
+        "electric_field_voltage_drop_relative_error": 3.203846095202443e-08,
+        "potential_probe_max_abs_error_v": 3.5487951430768216e-05,
+        "state_id": "equilibrium"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.00046974094207641315,
+        "current_relative_error": 4.818161695247912e-05,
+        "electric_field_overlap_relative_l2": 0.003691930812011926,
+        "electric_field_voltage_drop_relative_error": 2.5458014773655734e-08,
+        "potential_probe_max_abs_error_v": 2.4389889585696434e-05,
+        "state_id": "forward-0p1V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0003336503711093286,
+        "current_relative_error": 5.31555891219126e-05,
+        "electric_field_overlap_relative_l2": 0.003921176835382807,
+        "electric_field_voltage_drop_relative_error": 2.000310863988501e-08,
+        "potential_probe_max_abs_error_v": 1.6068649462241957e-05,
+        "state_id": "forward-0p2V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.00023375177507567457,
+        "current_relative_error": 5.3648514916609085e-05,
+        "electric_field_overlap_relative_l2": 0.004221397173945489,
+        "electric_field_voltage_drop_relative_error": 1.5521716439463047e-08,
+        "potential_probe_max_abs_error_v": 1.0028549188793867e-05,
+        "state_id": "forward-0p3V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.00016351242784296005,
+        "current_relative_error": 5.303131282883816e-05,
+        "electric_field_overlap_relative_l2": 0.0046354778354881585,
+        "electric_field_voltage_drop_relative_error": 1.1876507052346215e-08,
+        "potential_probe_max_abs_error_v": 5.800995245747176e-06,
+        "state_id": "forward-0p4V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.00011589801455258453,
+        "current_relative_error": 5.20757624379786e-05,
+        "electric_field_overlap_relative_l2": 0.0052667549783061264,
+        "electric_field_voltage_drop_relative_error": 8.871471776542727e-09,
+        "potential_probe_max_abs_error_v": 2.9628283456095694e-06,
+        "state_id": "forward-0p5V"
+      }
+    ],
+    "mesh_comparisons": [
+      {
+        "carrier_probe_max_abs_error_decades": 0.0012072261899049863,
+        "coarser": "coarse",
+        "current_relative_error": 9.993938810759846e-27,
+        "electric_field_overlap_relative_l2": 0.009375317727350056,
+        "electric_field_voltage_drop_relative_error": 6.637881844929347e-07,
+        "finer": "medium",
+        "potential_probe_max_abs_error_v": 6.998343437158994e-05,
+        "state_id": "equilibrium"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.000944426614591265,
+        "coarser": "coarse",
+        "current_relative_error": 0.00014556214916308495,
+        "electric_field_overlap_relative_l2": 0.00968577094802101,
+        "electric_field_voltage_drop_relative_error": 5.257094529157976e-07,
+        "finer": "medium",
+        "potential_probe_max_abs_error_v": 4.885222362710495e-05,
+        "state_id": "forward-0p1V"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0006059833239557832,
+        "coarser": "medium",
+        "current_relative_error": 3.5592257713616295e-27,
+        "electric_field_overlap_relative_l2": 0.0046804175007508575,
+        "electric_field_voltage_drop_relative_error": 9.999388244622364e-08,
+        "finer": "fine",
+        "potential_probe_max_abs_error_v": 3.501807492090059e-05,
+        "state_id": "equilibrium"
+      },
+      {
+        "carrier_probe_max_abs_error_decades": 0.0004688734367768177,
+        "coarser": "medium",
+        "current_relative_error": 5.493767118775781e-05,
+        "electric_field_overlap_relative_l2": 0.0048348055142057285,
+        "electric_field_voltage_drop_relative_error": 7.983343609474375e-08,
+        "finer": "fine",
+        "potential_probe_max_abs_error_v": 2.427346855476964e-05,
+        "state_id": "forward-0p1V"
+      }
+    ]
+  }
+}

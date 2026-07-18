@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/closed-circuit-magnetics-benchmark.schema.json",
+  "title": "Closed-circuit diode self-field acceptance contract v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "purpose",
+    "source_contract",
+    "solver",
+    "coordinate_frame",
+    "fields",
+    "acceptance",
+    "execution",
+    "validity_claim",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "closed-circuit-magnetics-benchmark/v0"},
+    "id": {"const": "pn-junction-closed-circuit-magnetics-v0"},
+    "purpose": {"type": "string", "minLength": 1},
+    "source_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "accepted_schema", "accepted_claim"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+        "path": {"const": "benchmarks/pn-junction-closed-circuit-transfer-v0.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "accepted_schema": {"const": "current-transfer-report/v0"},
+        "accepted_claim": {"const": "closed-circuit-current-transfer"}
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "required_version",
+        "finite_element_library",
+        "vector_potential_space",
+        "magnetic_flux_space",
+        "project_owned_numerical_core"
+      ],
+      "properties": {
+        "name": {"const": "MFEM"},
+        "required_version": {"const": "4.9"},
+        "finite_element_library": {"const": "MFEM/Hypre"},
+        "vector_potential_space": {"const": "Nedelec H(curl)"},
+        "magnetic_flux_space": {"const": "Raviart-Thomas H(div)"},
+        "project_owned_numerical_core": {"const": false}
+      }
+    },
+    "coordinate_frame": {"$ref": "#/$defs/frame"},
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnetic_vector_potential", "magnetic_flux_density"],
+      "properties": {
+        "magnetic_vector_potential": {
+          "const": {
+            "unit": "T*m",
+            "association": "Nedelec-Hcurl-grid-function",
+            "basis_family": "Nedelec"
+          }
+        },
+        "magnetic_flux_density": {
+          "const": {
+            "unit": "T",
+            "association": "Raviart-Thomas-Hdiv-grid-function",
+            "basis_family": "Raviart-Thomas"
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_gates", "all_required_gates_must_pass"],
+      "properties": {
+        "required_gates": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {"$ref": "#/$defs/gate_contract"}
+        },
+        "all_required_gates_must_pass": {"const": true}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serial", "network_after_bootstrap", "production_activation"],
+      "properties": {
+        "serial": {"const": true},
+        "network_after_bootstrap": {"const": false},
+        "production_activation": {
+          "const": "blocked until accepted direct-3D transfer and fresh MFEM diode-self-field evidence exist"
+        }
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1},
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handedness", "axes", "origin_m", "coordinate_unit"],
+      "properties": {
+        "id": {"const": "closed-circuit-cartesian"},
+        "handedness": {"const": "right-handed"},
+        "axes": {"const": ["x", "y", "z"]},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "coordinate_unit": {"const": "m"}
+      }
+    },
+    "gate_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "threshold": {"type": "number", "minimum": 0.0},
+        "comparison": {"const": "<="},
+        "unit": {"const": "relative"}
+      }
+    }
+  }
+}

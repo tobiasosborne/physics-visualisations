@@ -1,0 +1,55 @@
+Gmsh messages:
+Info: Meshing 1D...
+Info: Meshing curve 1 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 2 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 3 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 4 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 5 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 6 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 7 (Line)
+Progress: Meshing 1D...
+Info: Done meshing 1D (timing omitted)
+Info: Meshing 2D...
+Info: Meshing surface 1 (Transfinite)
+Progress: Meshing 2D...
+Info: Meshing surface 2 (Transfinite)
+Progress: Meshing 2D...
+Info: Done meshing 2D (timing omitted)
+Info: 2959 nodes 5932 elements
+Info: Writing 'pn-junction-2d-symmetry.msh'...
+Info: Done writing 'pn-junction-2d-symmetry.msh'
+
+DEVSIM import output:
+DEVSIM process-global library initialization output omitted.
+Physical group name Anode has 0 Tetrahedra.
+Physical group name Anode has 0 Triangles.
+Physical group name Anode has 10 Lines.
+Physical group name Anode has 11 Points.
+Physical group name Bulk has 0 Tetrahedra.
+Physical group name Bulk has 5360 Triangles.
+Physical group name Bulk has 8318 Lines.
+Physical group name Bulk has 2959 Points.
+Physical group name Cathode has 0 Tetrahedra.
+Physical group name Cathode has 0 Triangles.
+Physical group name Cathode has 10 Lines.
+Physical group name Cathode has 11 Points.
+Physical group name Junction has 0 Tetrahedra.
+Physical group name Junction has 0 Triangles.
+Physical group name Junction has 10 Lines.
+Physical group name Junction has 11 Points.
+Physical group name Sidewalls has 0 Tetrahedra.
+Physical group name Sidewalls has 0 Triangles.
+Physical group name Sidewalls has 536 Lines.
+Physical group name Sidewalls has 538 Points.
+Device pn_junction_2d_symmetry_import_probe has 2959 coordinates with max index 2959
+Region bulk has 2959 nodes.
+Contact anode in region bulk with 11 nodes
+Contact cathode in region bulk with 11 nodes
+
+No semiconductor PDE models, equations, fields, or solves were created.

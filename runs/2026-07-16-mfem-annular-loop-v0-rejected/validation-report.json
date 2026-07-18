@@ -1,0 +1,487 @@
+{
+  "$schema": "../../schemas/validation-report.schema.json",
+  "benchmark_id": "mfem-annular-loop-v0",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "source-analytic-integral",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:linear-residual",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:weak-divergence-J",
+      "observed": 0,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:div-B",
+      "observed": 0,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:clean-current",
+      "observed": 1.0,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:linear-residual",
+      "observed": 4748550.0,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:weak-divergence-J",
+      "observed": 1.023868123343624e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:div-B",
+      "observed": 2.115572752356866e-07,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:clean-current",
+      "observed": 1.0,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:linear-residual",
+      "observed": 30346.5,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:weak-divergence-J",
+      "observed": 1.176684838677924e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:div-B",
+      "observed": 3.092476151118689e-07,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:clean-current",
+      "observed": 0.43836859690133556,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:linear-residual",
+      "observed": 46245.1,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:weak-divergence-J",
+      "observed": 1.7465425174953678e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:div-B",
+      "observed": 9.547692522933344e-10,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:clean-current",
+      "observed": 0.3998605958615562,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:linear-residual",
+      "observed": 30346.5,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:weak-divergence-J",
+      "observed": 1.176684838677924e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:div-B",
+      "observed": 3.092476151118689e-07,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:clean-current",
+      "observed": 0.43836859690133556,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:source-callback",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:linear-residual",
+      "observed": 8929.95,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:weak-divergence-J",
+      "observed": 6.423361341895296e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:div-B",
+      "observed": 2.566533399310849e-07,
+      "passed": false,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:clean-current",
+      "observed": 0.43838282375400606,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-center:analytic-Bz",
+      "observed": 3880.2721075288637,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p1:analytic-Bz",
+      "observed": 6832.256530025077,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p2:analytic-Bz",
+      "observed": 5286.45388440579,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-center:analytic-Bz",
+      "observed": 362.5081368681322,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p1:analytic-Bz",
+      "observed": 1673.5358840090635,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p2:analytic-Bz",
+      "observed": 1103.7727361983445,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-to-fine-Bz",
+      "observed": 1.0000000000000058,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:decreasing-change",
+      "observed": 1.0000000000000058,
+      "passed": false,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:nominal-to-large-Bz",
+      "observed": 1.2451285318665841,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:decreasing-change",
+      "observed": 1.2451285318665841,
+      "passed": false,
+      "threshold": 1.1672134585861071,
+      "unit": "1"
+    }
+  ],
+  "input_bundle_sha256": "188e3d66ce329dc83a65292e5d4c619b4edf2ed9cee6a0f39121f5f150ff2dbc",
+  "schema_version": "validation-report/v0",
+  "status": "rejected",
+  "warnings": [
+    "A uses TeslaSolver's AMS-selected gauge representative; only B is gauge invariant.",
+    "The annular source is analytic and is not transferred from the semiconductor.",
+    "The current discontinuity is embedded by coefficient projection, not a conformal material interface.",
+    "Cross-section current is a declared midpoint sampling diagnostic of solver-owned J."
+  ]
+}

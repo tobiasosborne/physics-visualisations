@@ -1,0 +1,163 @@
+{
+  "$schema": "../schemas/silicon-model-pack.schema.json",
+  "schema_version": "silicon-model-pack/v1",
+  "id": "silicon-moderate-doping-v1",
+  "title": "Provenance-backed crystalline-silicon moderate-doping model inputs",
+  "claim": "Selectable bulk model expressions and explicit numerical inputs; not a fabrication calibration or cross-solver acceptance artifact.",
+  "mobility": {
+    "model": "arora-1982-low-field",
+    "driving_dopant_density": "N_D_plus_N_A_fully_ionized",
+    "field_regime": "low-field",
+    "temperature_k": {"minimum": 250.0, "maximum": 500.0, "unit": "K"},
+    "total_ionized_dopant_density_per_m3": {"minimum": 0.0, "maximum": 1e26, "unit": "m^-3"},
+    "reported_fit_relative_uncertainty": 0.13,
+    "electron": {
+      "mobility_minimum_reference_cm2_per_v_s": 88.0,
+      "mobility_minimum_temperature_power": -0.57,
+      "mobility_difference_prefactor_cm2_k_power_per_v_s": 7.4e8,
+      "mobility_difference_temperature_power": -2.33,
+      "reference_dopant_density_per_cm3": 1.26e17,
+      "reference_dopant_temperature_power": 2.4,
+      "transition_exponent_reference": 0.88,
+      "transition_exponent_temperature_power": -0.146
+    },
+    "hole": {
+      "mobility_minimum_reference_cm2_per_v_s": 54.3,
+      "mobility_minimum_temperature_power": -0.57,
+      "mobility_difference_prefactor_cm2_k_power_per_v_s": 1.36e8,
+      "mobility_difference_temperature_power": -2.23,
+      "reference_dopant_density_per_cm3": 2.35e17,
+      "reference_dopant_temperature_power": 2.4,
+      "transition_exponent_reference": 0.88,
+      "transition_exponent_temperature_power": -0.146
+    },
+    "source_id": "arora-1982"
+  },
+  "intrinsic_carrier_density": {
+    "model": "misiakos-tsamakis-1993-normalized-at-300K",
+    "prefactor_per_cm3": 5.29e19,
+    "reference_temperature_k": 300.0,
+    "temperature_power": 2.54,
+    "activation_temperature_k": 6726.0,
+    "measured_temperature_k": {"minimum": 78.0, "maximum": 340.0, "unit": "K"},
+    "normalization": {
+      "method": "multiplicative-shape-preserving",
+      "temperature_k": 300.0,
+      "target_per_cm3": 9.65e9,
+      "source_id": "altermatt-2003"
+    },
+    "output_unit": "m^-3",
+    "source_ids": ["misiakos-tsamakis-1993", "altermatt-2003"]
+  },
+  "recombination": {
+    "srh": {
+      "model": "single-level-shockley-read-hall",
+      "trap_energy_relative_to_intrinsic_j": 0.0,
+      "electron_lifetime_s": 1e-5,
+      "hole_lifetime_s": 1e-5,
+      "lifetime_semantics": "explicit-effective-bulk-lifetimes",
+      "calibration_claim": "numerical-regression-input-only",
+      "source_ids": ["shockley-read-1952", "hall-1952"]
+    },
+    "traditional_auger": {
+      "model": "traditional-dziewior-schmid",
+      "electron_coefficient_m6_per_s": 2.8e-43,
+      "hole_coefficient_m6_per_s": 9.9e-44,
+      "coefficient_temperature_k": 300.0,
+      "source_ids": ["dziewior-schmid-1977", "richter-2012"]
+    },
+    "radiative": {
+      "model": "trupke-2003-300K",
+      "coefficient_m3_per_s": 4.73e-21,
+      "coefficient_temperature_k": 300.0,
+      "source_id": "trupke-2003"
+    },
+    "net_rate_sign": "positive-recombination-negative-generation"
+  },
+  "integration": {
+    "project_units": "SI",
+    "devsim": {
+      "minimum_version": "2.10.0",
+      "native_units": "cm, V, s, C",
+      "supported_models": ["edge-mobility-expression", "SRH-node-expression", "Auger-node-expression", "radiative-node-expression"],
+      "limitation": "The opt-in adapter replaces generation expressions only when explicitly requested; accepted baseline adapters never load this pack implicitly."
+    },
+    "charge_transport": {
+      "minimum_version": "1.8.0",
+      "native_units": "SI",
+      "supported_models": ["region-mobility-parameter", "builtin-SRH", "builtin-Auger", "builtin-radiative"],
+      "limitation": "The frozen mapping is regionwise constant; a graded nodal-mobility flux choice requires a separate benchmark decision."
+    }
+  },
+  "validity_envelope": {
+    "combined_temperature_k": {"minimum": 300.0, "maximum": 300.0, "unit": "K"},
+    "moderate_total_ionized_dopant_density_per_m3": {"minimum": 0.0, "maximum": 1e24, "unit": "m^-3"},
+    "statistics": "maxwell-boltzmann",
+    "ionisation": "complete",
+    "claim": "Bulk, low-field, isothermal crystalline silicon with total ionized doping no greater than 1e18 cm^-3; model-by-model source envelopes remain narrower where stated."
+  },
+  "excluded_physics": [
+    "fabrication calibration",
+    "surface recombination",
+    "Fermi-Dirac statistics",
+    "band-gap narrowing",
+    "incomplete ionisation",
+    "high-field mobility",
+    "impact ionisation",
+    "reverse breakdown",
+    "tunnelling",
+    "quantum correction",
+    "self-heating",
+    "cross-solver acceptance"
+  ],
+  "provenance": {
+    "arora-1982": {
+      "citation": "N. D. Arora, J. R. Hauser, and D. J. Roulston, IEEE Transactions on Electron Devices 29, 292-295 (1982)",
+      "doi": "10.1109/T-ED.1982.20698",
+      "url": "https://doi.org/10.1109/T-ED.1982.20698",
+      "used_for": "Low-field electron and hole mobility versus total ionized dopant density and temperature."
+    },
+    "misiakos-tsamakis-1993": {
+      "citation": "K. Misiakos and D. Tsamakis, Journal of Applied Physics 74, 3293-3297 (1993)",
+      "doi": "10.1063/1.354551",
+      "url": "https://doi.org/10.1063/1.354551",
+      "used_for": "Measured 78-340 K intrinsic-carrier-density temperature dependence."
+    },
+    "altermatt-2003": {
+      "citation": "P. P. Altermatt, A. Schenk, F. Geelhaar, and G. Heiser, Journal of Applied Physics 93, 1598-1604 (2003)",
+      "doi": "10.1063/1.1529297",
+      "url": "https://doi.org/10.1063/1.1529297",
+      "used_for": "The 9.65e9 cm^-3 intrinsic-carrier-density reference at 300 K."
+    },
+    "shockley-read-1952": {
+      "citation": "W. Shockley and W. T. Read, Jr., Physical Review 87, 835-842 (1952)",
+      "doi": "10.1103/PhysRev.87.835",
+      "url": "https://doi.org/10.1103/PhysRev.87.835",
+      "used_for": "Single-level trap-assisted recombination expression."
+    },
+    "hall-1952": {
+      "citation": "R. N. Hall, Physical Review 87, 387 (1952)",
+      "doi": "10.1103/PhysRev.87.387",
+      "url": "https://doi.org/10.1103/PhysRev.87.387",
+      "used_for": "Independent contemporary trap-assisted recombination formulation."
+    },
+    "dziewior-schmid-1977": {
+      "citation": "J. Dziewior and W. Schmid, Applied Physics Letters 31, 346-348 (1977)",
+      "doi": "10.1063/1.89694",
+      "url": "https://doi.org/10.1063/1.89694",
+      "used_for": "Traditional 300 K electron and hole Auger coefficients."
+    },
+    "richter-2012": {
+      "citation": "A. Richter, S. W. Glunz, F. Werner, J. Schmidt, and A. Cuevas, Physical Review B 86, 165202 (2012)",
+      "doi": "10.1103/PhysRevB.86.165202",
+      "url": "https://doi.org/10.1103/PhysRevB.86.165202",
+      "used_for": "Reported traditional Dziewior-Schmid coefficients and their limitations; the advanced CE-Auger parametrisation is not enabled in v1."
+    },
+    "trupke-2003": {
+      "citation": "T. Trupke et al., Journal of Applied Physics 94, 4930-4937 (2003)",
+      "doi": "10.1063/1.1610231",
+      "url": "https://doi.org/10.1063/1.1610231",
+      "used_for": "The 4.73e-15 cm^3/s intrinsic-silicon radiative coefficient at 300 K."
+    }
+  }
+}

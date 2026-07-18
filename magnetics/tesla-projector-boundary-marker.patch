@@ -1,0 +1,19 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.hpp b/miniapps/electromagnetics/tesla_solver.hpp
+index 388994b..f95770a 100644
+--- a/miniapps/electromagnetics/tesla_solver.hpp
++++ b/miniapps/electromagnetics/tesla_solver.hpp
+@@ -111,11 +111,14 @@ public:
+                   "zero tangential boundary marker size mismatch");
+       ess_bdr_ = marker;
+       non_k_bdr_ = marker;
++      DivFreeProj_->SetEssentialBoundaryMarker(marker);
+    }
+    const Array<int> & GetEssentialBoundaryMarker() const { return ess_bdr_; }
+    const Array<int> & GetZeroTangentialBoundaryMarker() const
+    { return non_k_bdr_; }
+    const Array<int> & GetEssentialTrueDofs() const { return ess_bdr_tdofs_; }
++   const Array<int> & GetSourceProjectorBoundaryMarker() const
++   { return DivFreeProj_->GetEssentialBoundaryMarker(); }
+ 
+ private:
+ 

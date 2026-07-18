@@ -1,0 +1,166 @@
+{
+  "$schema": "../schemas/manufactured-semiconductor-benchmark.schema.json",
+  "schema_version": "manufactured-semiconductor-benchmark/v0",
+  "id": "semiconductor-manufactured-operators-v0",
+  "title": "SI manufactured Poisson and bipolar-continuity operator verification",
+  "purpose": "Verify signs, units, flux associations, local balance export, and refinement behaviour without representing the artificial sources as a physical semiconductor model.",
+  "evidence_status": "adapter-ready-no-production-solve",
+  "dependencies": {
+    "devsim": {
+      "required_version": "2.10.0",
+      "bernoulli_expression": "B(argument)",
+      "license": "Apache-2.0",
+      "native_unit_boundary": {
+        "coordinate_cm_per_m": 100.0,
+        "density_per_cm3_per_per_m3": 1e-6,
+        "mobility_cm2_per_v_s_per_m2_per_v_s": 1e4,
+        "permittivity_f_per_cm_per_f_per_m": 0.01,
+        "electric_field_v_per_cm_per_v_per_m": 0.01,
+        "current_density_a_per_cm2_per_a_per_m2": 0.0001,
+        "charge_density_c_per_cm3_per_c_per_m3": 1e-6,
+        "charge_source_a_per_cm3_per_a_per_m3": 1e-6
+      }
+    },
+    "mesh_generator": {
+      "name": "DEVSIM native 1D mesh",
+      "reason": "The manufactured case is one-dimensional and uses DEVSIM's supported native line mesh; introducing Gmsh would add no independent topology question to this operator test."
+    }
+  },
+  "bernoulli": {
+    "definition": "B(x)=x/expm1(x), B(0)=1",
+    "reference_precision_decimal_digits": 80,
+    "cases": [
+      {"id": "large-negative", "argument": -1000.0, "comparison": "absolute", "tolerance": 1e-12},
+      {"id": "moderate-negative", "argument": -50.0, "comparison": "relative", "tolerance": 2e-14},
+      {"id": "negative-one", "argument": -1.0, "comparison": "relative", "tolerance": 2e-14},
+      {"id": "small-negative", "argument": -1e-12, "comparison": "absolute", "tolerance": 2e-15},
+      {"id": "zero", "argument": 0.0, "comparison": "absolute", "tolerance": 0.0},
+      {"id": "small-positive", "argument": 1e-12, "comparison": "absolute", "tolerance": 2e-15},
+      {"id": "positive-one", "argument": 1.0, "comparison": "relative", "tolerance": 2e-14},
+      {"id": "large-positive-normal", "argument": 700.0, "comparison": "relative", "tolerance": 2e-14},
+      {"id": "large-positive-underflow", "argument": 1000.0, "comparison": "absolute", "tolerance": 0.0}
+    ]
+  },
+  "domain": {
+    "dimension": 1,
+    "axis": "x",
+    "x_min_m": 0.0,
+    "x_max_m": 2e-6,
+    "cross_section_area_m2": 1e-12
+  },
+  "material": {
+    "relative_permittivity": 11.1,
+    "vacuum_permittivity_f_per_m": 8.85e-12,
+    "elementary_charge_c": 1.6e-19,
+    "boltzmann_constant_j_per_k": 1.3806503e-23,
+    "temperature_k": 300.0,
+    "electron_mobility_m2_per_v_s": 0.04,
+    "hole_mobility_m2_per_v_s": 0.02,
+    "statistics": "maxwell-boltzmann-einstein"
+  },
+  "manufactured_solution": {
+    "wave_cycles": 1,
+    "potential": {
+      "offset_v": 0.1,
+      "amplitude_v": 0.025,
+      "shape": "sin(k*x)"
+    },
+    "electron_density": {
+      "baseline_per_m3": 1e21,
+      "amplitude_fraction": 0.2,
+      "shape": "sin(k*x)"
+    },
+    "hole_density": {
+      "baseline_per_m3": 2e20,
+      "amplitude_fraction": 0.15,
+      "shape": "cos(k*x)"
+    },
+    "operator_signs": {
+      "poisson": "-div(epsilon*grad(psi))=rho",
+      "electron_continuity": "div(Jn)+Gn_charge=0",
+      "hole_continuity": "div(Jp)+Gp_charge=0"
+    }
+  },
+  "boundary_conditions": {
+    "x_min": {
+      "type": "manufactured-dirichlet",
+      "potential_v": 0.1,
+      "electron_density_per_m3": 1e21,
+      "hole_density_per_m3": 2.3e20
+    },
+    "x_max": {
+      "type": "manufactured-dirichlet",
+      "potential_v": 0.1,
+      "electron_density_per_m3": 1e21,
+      "hole_density_per_m3": 2.3e20
+    },
+    "source_semantics": "independent-manufactured-charge-sources-not-a-physical-shared-recombination-law"
+  },
+  "mesh_refinement": {
+    "levels": [
+      {"id": "coarse", "maximum_spacing_m": 1e-7},
+      {"id": "medium", "maximum_spacing_m": 5e-8},
+      {"id": "fine", "maximum_spacing_m": 2.5e-8}
+    ],
+    "junction_or_material_interface": false
+  },
+  "field_contracts": {
+    "potential": {"association": "node", "basis_order": 1, "unit": "V", "value_type": "float64"},
+    "electron_density": {"association": "node", "basis_order": 1, "unit": "m^-3", "value_type": "float64"},
+    "hole_density": {"association": "node", "basis_order": 1, "unit": "m^-3", "value_type": "float64"},
+    "electron_current_density": {"association": "edge", "basis_order": 0, "unit": "A/m^2", "value_type": "float64", "orientation": "edge-node-0-to-node-1-conventional-current"},
+    "hole_current_density": {"association": "edge", "basis_order": 0, "unit": "A/m^2", "value_type": "float64", "orientation": "edge-node-0-to-node-1-conventional-current"},
+    "electron_continuity_residual_density": {"association": "node-dual-cell", "basis_order": 0, "unit": "A/m^3", "value_type": "float64", "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume"},
+    "hole_continuity_residual_density": {"association": "node-dual-cell", "basis_order": 0, "unit": "A/m^3", "value_type": "float64", "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume"}
+  },
+  "acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "adapter_contract": {
+      "assembly_rhs_maximum_relative": 1e-12,
+      "contact_potential_maximum_abs_v": 1e-12,
+      "contact_carrier_maximum_relative": 1e-12,
+      "terminal_current_mapping_maximum_relative": 1e-12
+    },
+    "relative_l2_definition": "sqrt(integral((numeric-exact)^2)/integral(exact^2)) using the solver field basis and physical SI measure",
+    "pairwise_order_definition": "log(error_coarse/error_fine)/log(maximum_spacing_coarse/maximum_spacing_fine) for every adjacent pair",
+    "finest_relative_l2": {
+      "potential": 1e-4,
+      "electron_density": 1e-4,
+      "hole_density": 1e-4,
+      "electron_current_density": 5e-3,
+      "hole_current_density": 5e-3
+    },
+    "minimum_pairwise_order": {
+      "potential": 1.8,
+      "electron_density": 1.8,
+      "hole_density": 1.8,
+      "electron_current_density": 0.8,
+      "hole_current_density": 0.8
+    },
+    "continuity_residual": {
+      "maximum_local_relative": 1e-8,
+      "global_relative": 1e-10,
+      "normalisation_floor_a": 1e-30,
+      "local_definition": "max_bulk_pde_row(abs(integrated_residual_a)/max(sum_abs_incident_flux_source_boundary_a,normalisation_floor_a)); Dirichlet contact rows are separate constraint rows",
+      "global_definition": "abs(sum_node(integrated_residual_a))/max(sum_abs_boundary_current_a,sum_abs_integrated_source_on_bulk_pde_rows_a,normalisation_floor_a); contact-node source is omitted because contact rows replace bulk rows"
+    }
+  },
+  "execution": {
+    "preflight_command": "uv run --frozen python -m physics_visualisations.manufactured_verification preflight --spec benchmarks/semiconductor-manufactured-operators-v0.json",
+    "bernoulli_probe_command": "uv run --frozen python -m physics_visualisations.manufactured_verification bernoulli-probe --spec benchmarks/semiconductor-manufactured-operators-v0.json",
+    "assembly_probe_command": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter assembly-probe --spec benchmarks/semiconductor-manufactured-operators-v0.json --level-id coarse",
+    "production_solver_command": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter run --spec benchmarks/semiconductor-manufactured-operators-v0.json --output-dir runs/<dated-manufactured-run> --admit-benchmark-sha256 <exact-spec-sha256>",
+    "production_solver_status": "adapter-ready-not-run",
+    "solver_options": {
+      "type": "dc",
+      "solver_type": "direct",
+      "absolute_error": 1e-20,
+      "relative_error": 1e-12,
+      "maximum_iterations": 50,
+      "info": true
+    },
+    "assembly_rhs_relative_tolerance": 1e-12,
+    "level_timeout_s": 90,
+    "timeout_s": 300
+  }
+}

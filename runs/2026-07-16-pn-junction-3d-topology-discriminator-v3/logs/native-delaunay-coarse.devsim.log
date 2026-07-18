@@ -1,0 +1,24 @@
+Physical group name Anode has 0 Tetrahedra.
+Physical group name Anode has 4 Triangles.
+Physical group name Anode has 8 Lines.
+Physical group name Anode has 5 Points.
+Physical group name Bulk has 91 Tetrahedra.
+Physical group name Bulk has 218 Triangles.
+Physical group name Bulk has 166 Lines.
+Physical group name Bulk has 40 Points.
+Physical group name Cathode has 0 Tetrahedra.
+Physical group name Cathode has 4 Triangles.
+Physical group name Cathode has 8 Lines.
+Physical group name Cathode has 5 Points.
+Physical group name Junction has 0 Tetrahedra.
+Physical group name Junction has 4 Triangles.
+Physical group name Junction has 8 Lines.
+Physical group name Junction has 5 Points.
+Physical group name Sidewalls has 0 Tetrahedra.
+Physical group name Sidewalls has 64 Triangles.
+Physical group name Sidewalls has 100 Lines.
+Physical group name Sidewalls has 36 Points.
+Device direct3d_v2_d0_device has 40 coordinates with max index 40
+Region bulk has 40 nodes.
+Contact anode in region bulk with 5 nodes
+Contact cathode in region bulk with 5 nodes

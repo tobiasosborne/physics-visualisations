@@ -1,0 +1,29 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.hpp b/miniapps/electromagnetics/tesla_solver.hpp
+index 06d7814..9a54b51 100644
+--- a/miniapps/electromagnetics/tesla_solver.hpp
++++ b/miniapps/electromagnetics/tesla_solver.hpp
+@@ -89,6 +89,24 @@ public:
+    const RT_ParFESpace & GetMagneticFluxSpace() const
+    { return *HDivFESpace_; }
+ 
++   // Project integration seam for meshes that retain internal observation
++   // surfaces as positive boundary attributes. The caller supplies the full
++   // exact marker before Update()/Assemble(); Tesla continues to own the
++   // essential-DOF extraction and all subsequent boundary treatment. Both
++   // arrays must match: non_k_bdr_ controls the zero tangential-A boundary
++   // projection and ess_bdr_ controls elimination in FormLinearSystem.
++   void SetZeroTangentialBoundaryMarker(const Array<int> &marker)
++   {
++      MFEM_VERIFY(marker.Size() == ess_bdr_.Size(),
++                  "zero tangential boundary marker size mismatch");
++      ess_bdr_ = marker;
++      non_k_bdr_ = marker;
++   }
++   const Array<int> & GetEssentialBoundaryMarker() const { return ess_bdr_; }
++   const Array<int> & GetZeroTangentialBoundaryMarker() const
++   { return non_k_bdr_; }
++   const Array<int> & GetEssentialTrueDofs() const { return ess_bdr_tdofs_; }
++
+ private:
+ 
+    int myid_;

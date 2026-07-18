@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v3-producer-report.schema.json",
+  "title": "MFEM annular-loop v7 producer-side D0 report",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "benchmark", "producer", "runs", "comparison", "gates", "d1_permitted", "d1_run"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-annular-v7-d0-v3-producer-report.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v3-producer-report/v0"},
+    "status": {"enum": ["producer-audit-accepted", "producer-audit-rejected"]},
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "semantic_sha256"],
+      "properties": {"id": {"const": "mfem-annular-loop-v7-d0-v3-producer-audit"}, "semantic_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "producer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["image_tag", "image_id", "executable", "executable_sha256", "mfem_version", "mpi_ranks", "threads"],
+      "properties": {
+        "image_tag": {"type": "string"}, "image_id": {"type": "string"},
+        "executable": {"type": "string"}, "executable_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "mfem_version": {"const": "4.9.0"}, "mpi_ranks": {"const": 1}, "threads": {"const": 1}
+      }
+    },
+    "runs": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["artifact_id", "input_sha256", "command", "returncode", "audit_path", "audit_sha256", "audit", "output_hashes"],
+        "properties": {
+          "artifact_id": {"enum": ["fine", "air-large"]},
+          "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "command": {"type": "array", "items": {"type": "string"}},
+          "returncode": {"const": 0},
+          "audit_path": {"type": "string"}, "audit_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "audit": {"type": "object"},
+          "output_hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+        }
+      }
+    },
+    "comparison": {
+      "type": "object", "additionalProperties": false,
+      "required": ["inputs_byte_identical", "stored_residual_absolute_delta", "stored_residual_relative_delta"],
+      "properties": {
+        "inputs_byte_identical": {"const": true},
+        "stored_residual_absolute_delta": {"type": "number", "minimum": 0},
+        "stored_residual_relative_delta": {"type": "number", "minimum": 0}
+      }
+    },
+    "gates": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "observed", "threshold", "passed"],
+        "properties": {
+          "id": {"type": "string"}, "observed": {"type": ["number", "boolean"]},
+          "threshold": {"type": ["number", "boolean"]}, "passed": {"type": "boolean"}
+        }
+      }
+    },
+    "d1_permitted": {"type": "boolean"},
+    "d1_run": {"const": false}
+  }
+}

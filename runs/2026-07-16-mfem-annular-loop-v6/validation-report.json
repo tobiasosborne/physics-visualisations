@@ -1,0 +1,1178 @@
+{
+  "$schema": "../../schemas/validation-report.schema.json",
+  "benchmark_id": "mfem-annular-loop-v6",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "source-analytic-integral",
+      "observed": 2.1084395886461046e-81,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:mass-riesz-iteration-limit",
+      "observed": 39.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:mass-riesz-residual",
+      "observed": 9.800388117959316e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:source-rhs-gradient-compatibility",
+      "observed": 3.9715630238801637e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:linear-residual",
+      "observed": 6.79023e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:primary-iteration-limit",
+      "observed": 16.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:weak-divergence-J",
+      "observed": 5.181464096267492e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:div-B",
+      "observed": 5.581183170244307e-15,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:ampere-current",
+      "observed": 0.08109129089825506,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "coarse:ampere-quadrature-repeat",
+      "observed": 0.002358375714806238,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "coarse:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:mass-riesz-iteration-limit",
+      "observed": 46.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:mass-riesz-residual",
+      "observed": 6.062277331536854e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:source-rhs-gradient-compatibility",
+      "observed": 4.839983275427391e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:linear-residual",
+      "observed": 8.82752e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:primary-iteration-limit",
+      "observed": 16.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:weak-divergence-J",
+      "observed": 3.2501137658696076e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:div-B",
+      "observed": 1.696308122518002e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:ampere-current",
+      "observed": 0.04772230181098913,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "medium:ampere-quadrature-repeat",
+      "observed": 0.001208134267594252,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "medium:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:mass-riesz-iteration-limit",
+      "observed": 66.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:mass-riesz-residual",
+      "observed": 7.151552329021672e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:source-rhs-gradient-compatibility",
+      "observed": 5.096573548082302e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:linear-residual",
+      "observed": 3.25928e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:primary-iteration-limit",
+      "observed": 17.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:weak-divergence-J",
+      "observed": 1.7120816558551892e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:div-B",
+      "observed": 6.220848425565474e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:ampere-current",
+      "observed": 0.14078287499652853,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:ampere-quadrature-repeat",
+      "observed": 0.0006032846907118028,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fine:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:mass-riesz-iteration-limit",
+      "observed": 66.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:mass-riesz-residual",
+      "observed": 9.302128952563244e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:source-rhs-gradient-compatibility",
+      "observed": 5.128765527559791e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:linear-residual",
+      "observed": 4.00229e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:primary-iteration-limit",
+      "observed": 15.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:weak-divergence-J",
+      "observed": 1.6964441951431795e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:div-B",
+      "observed": 6.14094300783617e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:ampere-current",
+      "observed": 0.10546390078654855,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-short:ampere-quadrature-repeat",
+      "observed": 0.0007008820869758292,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-short:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:mass-riesz-iteration-limit",
+      "observed": 67.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:mass-riesz-residual",
+      "observed": 7.68344346873343e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:source-rhs-gradient-compatibility",
+      "observed": 5.061804513210749e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:linear-residual",
+      "observed": 2.77688e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:primary-iteration-limit",
+      "observed": 16.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:weak-divergence-J",
+      "observed": 1.672470099367345e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:div-B",
+      "observed": 6.231904745928874e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:ampere-current",
+      "observed": 0.1103166739427145,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-nominal:ampere-quadrature-repeat",
+      "observed": 0.0017300114221695528,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-nominal:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:source-callback",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mass-riesz-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:mass-riesz-iteration-limit",
+      "observed": 66.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:mass-riesz-residual",
+      "observed": 7.151552329021672e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:source-rhs-gradient-compatibility",
+      "observed": 5.096573548082302e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:mesh-source-volume",
+      "observed": 2.2087185287941092e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mesh-interface-count",
+      "observed": 4.0,
+      "passed": true,
+      "threshold": 4.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mesh-outer-boundary-count",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:mfem-boundary-attribute-max",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:linear-residual",
+      "observed": 3.25928e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:primary-reported-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:primary-iteration-limit",
+      "observed": 17.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:weak-divergence-J",
+      "observed": 1.7120816558551892e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:div-B",
+      "observed": 6.220848425565474e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:ampere-current",
+      "observed": 0.14078287499652853,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:ampere-quadrature-repeat",
+      "observed": 0.0006032846907118028,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:A-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:A-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:B-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:B-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:J-space",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "air-large:J-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-center:analytic-segment-Bz",
+      "observed": 0.033562413688735734,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p1:analytic-segment-Bz",
+      "observed": 0.20494999428801294,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:axis-z-0p2:analytic-segment-Bz",
+      "observed": 0.2570737195633114,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-center:analytic-segment-Bz",
+      "observed": 0.033562413688735734,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p1:analytic-segment-Bz",
+      "observed": 0.20494999428801294,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-large:axis-z-0p2:analytic-segment-Bz",
+      "observed": 0.2570737195633114,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:medium-to-fine-segment-Bz",
+      "observed": 0.3380809096794254,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh:decreasing-change",
+      "observed": 0.3380809096794254,
+      "passed": false,
+      "threshold": 0.2744009720324743,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:nominal-to-large-segment-Bz",
+      "observed": 0.07030272713360358,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "air-domain:decreasing-change",
+      "observed": 0.07030272713360358,
+      "passed": false,
+      "threshold": 0.04009555416343525,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh:medium-source-riesz-L2-decrease",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh:fine-source-riesz-L2-decrease",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    }
+  ],
+  "input_bundle_sha256": "cf5c5e771b6ecb797177f88e640df9231b0d849663ca33880b34bd48b1b3db31",
+  "schema_version": "validation-report/v0",
+  "status": "rejected",
+  "warnings": [
+    "A uses TeslaSolver's AMS-selected gauge representative; only B is gauge invariant.",
+    "The annular source is analytic and is not transferred from the semiconductor.",
+    "Smooth compact J_phi is represented by the MFEM H(curl) mass Riesz solve before upstream divergence cleaning; coefficient interpolation is not used for the accepted source path.",
+    "Cross-section current is a declared midpoint sampling diagnostic of solver-owned J and is non-gating for the Riesz successor.",
+    "The source Riesz L2 error and projector difference/loss are reported from MFEM fields; only the Riesz L2 mesh trend is gated.",
+    "Ampere integrates Tesla-owned H in Nedelec H(curl); the 256/512 repeats gate line-quadrature stability without changing the frozen 128-point physical-current gate.",
+    "Analytic and convergence gates use the frozen 0.01 m axial H segment functional, not point evaluation of H(div) B."
+  ]
+}

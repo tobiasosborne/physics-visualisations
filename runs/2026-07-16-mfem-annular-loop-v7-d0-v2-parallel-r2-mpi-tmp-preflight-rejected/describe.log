@@ -1,0 +1,56 @@
+command: ["docker", "run", "--rm", "--network", "none", "--read-only", "--user", "1000:1000", "--env", "OMP_NUM_THREADS=1", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations,dst=/repo,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2,dst=/output", "--workdir", "/repo", "--entrypoint", "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2", "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600", "--mode", "describe"]
+returncode: 1
+stdout:
+
+stderr:
+--------------------------------------------------------------------------
+A call to mkdir was unable to create the desired directory:
+
+  Directory: /tmp/ompi.cb6511d330da.1000
+  Error:     Read-only file system
+
+Please check to ensure you have adequate permissions to perform
+the desired operation.
+--------------------------------------------------------------------------
+[cb6511d330da:00007] [[19800,0],0] ORTE_ERROR_LOG: Error in file ../../../orte/util/session_dir.c at line 107
+[cb6511d330da:00007] [[19800,0],0] ORTE_ERROR_LOG: Error in file ../../../orte/util/session_dir.c at line 346
+--------------------------------------------------------------------------
+It looks like orte_init failed for some reason; your parallel process is
+likely to abort.  There are many reasons that a parallel process can
+fail during orte_init; some of which are due to configuration or
+environment problems.  This failure appears to be an internal failure;
+here's some additional information (which may only be relevant to an
+Open MPI developer):
+
+  orte_session_dir failed
+  --> Returned value Error (-1) instead of ORTE_SUCCESS
+--------------------------------------------------------------------------
+[cb6511d330da:00001] [[INVALID],INVALID] ORTE_ERROR_LOG: Unable to start a daemon on the local node in file ../../../../../../orte/mca/ess/singleton/ess_singleton_module.c at line 716
+[cb6511d330da:00001] [[INVALID],INVALID] ORTE_ERROR_LOG: Unable to start a daemon on the local node in file ../../../../../../orte/mca/ess/singleton/ess_singleton_module.c at line 172
+--------------------------------------------------------------------------
+It looks like orte_init failed for some reason; your parallel process is
+likely to abort.  There are many reasons that a parallel process can
+fail during orte_init; some of which are due to configuration or
+environment problems.  This failure appears to be an internal failure;
+here's some additional information (which may only be relevant to an
+Open MPI developer):
+
+  orte_ess_init failed
+  --> Returned value Unable to start a daemon on the local node (-127) instead of ORTE_SUCCESS
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+It looks like MPI_INIT failed for some reason; your parallel process is
+likely to abort.  There are many reasons that a parallel process can
+fail during MPI_INIT; some of which are due to configuration or environment
+problems.  This failure appears to be an internal failure; here's some
+additional information (which may only be relevant to an Open MPI
+developer):
+
+  ompi_mpi_init: ompi_rte_init failed
+  --> Returned "Unable to start a daemon on the local node" (-127) instead of "Success" (0)
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[cb6511d330da:00001] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!

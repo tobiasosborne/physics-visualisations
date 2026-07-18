@@ -1,0 +1,3532 @@
+{
+  "$schema": "../../schemas/validation-report.schema.json",
+  "benchmark_id": "pn-junction-1d-dc-study-v1",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:-0.5V",
+      "observed": 7.22224308404784e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:-0.5V",
+      "observed": 57950904.69865267,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:-0.5V",
+      "observed": 2.6302306060099356e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:-0.4V",
+      "observed": 9.628086258404464e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:-0.4V",
+      "observed": 63875659.297380544,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:-0.4V",
+      "observed": 3.0821280590960693e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:-0.4V",
+      "observed": 3.0821280590960693e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:-0.3V",
+      "observed": 2.2476468750747512e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:-0.3V",
+      "observed": 85146358.39977302,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:-0.3V",
+      "observed": 3.759119132801405e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:-0.2V",
+      "observed": 2.037390723924732e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:-0.2V",
+      "observed": 150079349.81411794,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:-0.2V",
+      "observed": 3.669242019340446e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:-0.1V",
+      "observed": 4.463751681495382e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:-0.1V",
+      "observed": 578659851.917854,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:-0.1V",
+      "observed": 3.6498667287068884e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.0V",
+      "observed": 3.4085148504750564e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.0V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current:coarse:+0.0V",
+      "observed": 4.920028034586151e-25,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.1V",
+      "observed": 8.650226870609376e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.1V",
+      "observed": 6.4226542415958946e-12,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:+0.1V",
+      "observed": 1.7363615042046834e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:+0.1V",
+      "observed": 3.4727230084093667e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.2V",
+      "observed": 1.9248039780518075e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.2V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.2V",
+      "observed": 3.0921406360489204e-10,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:+0.2V",
+      "observed": 2.714955900107774e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.3V",
+      "observed": 2.0448900181647757e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.3V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.3V",
+      "observed": 1.4572486138185788e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:+0.3V",
+      "observed": 1.9028593471064459e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.4V",
+      "observed": 1.4372872861982163e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.4V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.4V",
+      "observed": 6.8547722724781e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:+0.4V",
+      "observed": 1.3016105507720935e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:+0.4V",
+      "observed": 1.3016105507720935e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:coarse:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:coarse:+0.5V",
+      "observed": 3.903768286645055e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:coarse:+0.5V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:coarse:+0.5V",
+      "observed": 3.214908145744803e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:coarse:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:coarse:+0.5V",
+      "observed": 3.555688506573493e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:-0.5V",
+      "observed": 1.6447969456245474e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:-0.5V",
+      "observed": 57964675.91981851,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:-0.5V",
+      "observed": 2.630289982609586e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:-0.4V",
+      "observed": 1.2212146469083393e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:-0.4V",
+      "observed": 63887180.9396748,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:-0.4V",
+      "observed": 1.54110340434837e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:-0.4V",
+      "observed": 3.08220680869674e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:-0.3V",
+      "observed": 1.4075221283189078e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:-0.3V",
+      "observed": 85157929.54389113,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:-0.2V",
+      "observed": 1.7303909663224254e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:-0.2V",
+      "observed": 150096492.56864867,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:-0.2V",
+      "observed": 2.4462506240807117e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:-0.1V",
+      "observed": 8.423741255545982e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:-0.1V",
+      "observed": 578715982.8192325,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.0V",
+      "observed": 4.896140419755818e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.0V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current:medium:+0.0V",
+      "observed": 1.1741492584486962e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.1V",
+      "observed": 1.109103977785682e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.1V",
+      "observed": 6.422382203880508e-12,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:+0.1V",
+      "observed": 1.7363817276380214e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:+0.1V",
+      "observed": 3.4727634552760424e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.2V",
+      "observed": 6.313900389167774e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.2V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.2V",
+      "observed": 3.0920179148669e-10,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:+0.2V",
+      "observed": 1.357468151453712e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.3V",
+      "observed": 2.4621799609158712e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.3V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.3V",
+      "observed": 1.4571949708875628e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:+0.3V",
+      "observed": 1.9028373913503083e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.4V",
+      "observed": 7.60184550982371e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.4V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.4V",
+      "observed": 6.854541809721536e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:+0.4V",
+      "observed": 2.6031879268469874e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:medium:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:medium:+0.5V",
+      "observed": 2.310018402020432e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:medium:+0.5V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:medium:+0.5V",
+      "observed": 3.214812258201354e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:medium:+0.5V",
+      "observed": 1.7778203293176226e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:medium:+0.5V",
+      "observed": 3.555640658635245e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:-0.5V",
+      "observed": 8.524963909467739e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:-0.5V",
+      "observed": 57961992.507698745,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:-0.5V",
+      "observed": 1.3151536478235736e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:-0.5V",
+      "observed": 3.9454609434707204e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:-0.4V",
+      "observed": 2.9209106896301534e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:-0.4V",
+      "observed": 63889043.66905362,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:-0.4V",
+      "observed": 3.082229874292507e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:-0.4V",
+      "observed": 3.082229874292507e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:-0.3V",
+      "observed": 6.25430092291616e-32,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:-0.3V",
+      "observed": 85152017.94477178,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:-0.3V",
+      "observed": 3.759264437823352e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:-0.2V",
+      "observed": 2.7819461455398224e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:-0.2V",
+      "observed": 150103588.24267727,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:-0.2V",
+      "observed": 2.446277128997679e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:-0.1V",
+      "observed": 1.2925214124665866e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:-0.1V",
+      "observed": 578728812.9595572,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:-0.1V",
+      "observed": 1.8250420677579733e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:-0.1V",
+      "observed": 3.6500841355159466e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.0V",
+      "observed": 2.0569228966469757e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.0V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current:fine:+0.0V",
+      "observed": 2.2667226200531567e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.1V",
+      "observed": 4.3096869271410746e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.1V",
+      "observed": 6.4223267159443016e-12,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:+0.1V",
+      "observed": 1.7363968794132252e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.2V",
+      "observed": 8.681649043173674e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.2V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.2V",
+      "observed": 3.0919874053655613e-10,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:+0.2V",
+      "observed": 2.7149500627837255e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.3V",
+      "observed": 3.7850273546404225e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.3V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.3V",
+      "observed": 1.457180790662166e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:+0.3V",
+      "observed": 1.90284528626287e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.4V",
+      "observed": 2.2807639497448895e-21,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.4V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.4V",
+      "observed": 6.854477236747216e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:+0.4V",
+      "observed": 1.3015989159660125e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:+0.4V",
+      "observed": 2.603197831932025e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:fine:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:fine:+0.5V",
+      "observed": 3.1778324047545274e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:fine:+0.5V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:fine:+0.5V",
+      "observed": 3.214783083692873e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:fine:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:fine:+0.5V",
+      "observed": 1.777826613962318e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:-0.5V",
+      "observed": 1.6447969456245474e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:-0.5V",
+      "observed": 57964675.91981851,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:-0.5V",
+      "observed": 2.630289982609586e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:-0.4V",
+      "observed": 1.2212146469083393e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:-0.4V",
+      "observed": 63887180.9396748,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:-0.4V",
+      "observed": 1.54110340434837e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:-0.4V",
+      "observed": 3.08220680869674e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:-0.3V",
+      "observed": 1.4075221283189078e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:-0.3V",
+      "observed": 85157929.54389113,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:-0.2V",
+      "observed": 1.7303909663224254e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:-0.2V",
+      "observed": 150096492.56864867,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:-0.2V",
+      "observed": 2.4462506240807117e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:-0.1V",
+      "observed": 8.423741255545982e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:-0.1V",
+      "observed": 578715982.8192325,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.0V",
+      "observed": 4.896140419755818e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.0V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current:baseline:+0.0V",
+      "observed": 1.1741492584486962e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.1V",
+      "observed": 1.109103977785682e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.1V",
+      "observed": 6.422382203880508e-12,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:+0.1V",
+      "observed": 1.7363817276380214e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:+0.1V",
+      "observed": 3.4727634552760424e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.2V",
+      "observed": 6.313900389167774e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.2V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.2V",
+      "observed": 3.0920179148669e-10,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:+0.2V",
+      "observed": 1.357468151453712e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.3V",
+      "observed": 2.4621799609158712e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.3V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.3V",
+      "observed": 1.4571949708875628e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:+0.3V",
+      "observed": 1.9028373913503083e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.4V",
+      "observed": 7.60184550982371e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.4V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.4V",
+      "observed": 6.854541809721536e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:+0.4V",
+      "observed": 2.6031879268469874e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:baseline:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:baseline:+0.5V",
+      "observed": 2.310018402020432e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:baseline:+0.5V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:baseline:+0.5V",
+      "observed": 3.214812258201354e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:baseline:+0.5V",
+      "observed": 1.7778203293176226e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:baseline:+0.5V",
+      "observed": 3.555640658635245e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:-0.5V",
+      "observed": 1.6447969456245474e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:-0.5V",
+      "observed": 57964675.91981851,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:-0.5V",
+      "observed": 2.630289982609586e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:-0.4V",
+      "observed": 1.2212146469083393e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:-0.4V",
+      "observed": 63887180.9396748,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:-0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:-0.4V",
+      "observed": 1.54110340434837e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:-0.4V",
+      "observed": 3.08220680869674e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:-0.3V",
+      "observed": 1.4075221283189078e-31,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:-0.3V",
+      "observed": 85157929.54389113,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:-0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:-0.3V",
+      "observed": 1.879615686594236e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:-0.2V",
+      "observed": 1.7303909663224254e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:-0.2V",
+      "observed": 150096492.56864867,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:-0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:-0.2V",
+      "observed": 2.4462506240807117e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:-0.1V",
+      "observed": 8.423741255545982e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:-0.1V",
+      "observed": 578715982.8192325,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:-0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:-0.1V",
+      "observed": 1.8250168777330365e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.0V",
+      "observed": 4.896140419755818e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.0V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.0V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current:tight:+0.0V",
+      "observed": 1.1741492584486962e-24,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.1V",
+      "observed": 1.109103977785682e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.1V",
+      "observed": 6.422382203880508e-12,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:+0.1V",
+      "observed": 1.7363817276380214e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:+0.1V",
+      "observed": 3.4727634552760424e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.2V",
+      "observed": 6.313900389167774e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.2V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.2V",
+      "observed": 3.0920179148669e-10,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:+0.2V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:+0.2V",
+      "observed": 1.357468151453712e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.3V",
+      "observed": 2.4621799609158712e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.3V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.3V",
+      "observed": 1.4571949708875628e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:+0.3V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:+0.3V",
+      "observed": 1.9028373913503083e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.4V",
+      "observed": 7.60184550982371e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.4V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.4V",
+      "observed": 6.854541809721536e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:+0.4V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:+0.4V",
+      "observed": 2.6031879268469874e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:tight:+0.5V",
+      "observed": 2.310018402020432e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:tight:+0.5V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "low-injection:tight:+0.5V",
+      "observed": 3.214812258201354e-05,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "minority-excess/dopant-density"
+    },
+    {
+      "comparison": "<=",
+      "id": "terminal-balance:tight:+0.5V",
+      "observed": 1.7778203293176226e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "current-uniformity:tight:+0.5V",
+      "observed": 3.555640658635245e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:-0.5V",
+      "observed": 2.257416484216497e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:-0.5V",
+      "observed": 6.011633000385652e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:-0.5V",
+      "observed": 0.0008586628326021639,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:-0.5V",
+      "observed": 0.004781285164949876,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:-0.5V",
+      "observed": 2.864199289489205e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:-0.4V",
+      "observed": 2.5549745866533065e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:-0.4V",
+      "observed": 4.877920385631951e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:-0.4V",
+      "observed": 0.000677461590402828,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:-0.4V",
+      "observed": 0.004840341941663269,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:-0.4V",
+      "observed": 2.386821909956819e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:-0.3V",
+      "observed": 2.985727025655074e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:-0.3V",
+      "observed": 3.8633665565279696e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:-0.3V",
+      "observed": 0.0005339122935623664,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:-0.3V",
+      "observed": 0.00490798521576229,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:-0.3V",
+      "observed": 1.974282998177755e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:-0.2V",
+      "observed": 3.6495791914703025e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:-0.2V",
+      "observed": 2.981023317200071e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:-0.2V",
+      "observed": 0.0004350575820701863,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:-0.2V",
+      "observed": 0.004986341512800786,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:-0.2V",
+      "observed": 1.6200745513580232e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:-0.1V",
+      "observed": 4.576033274578816e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:-0.1V",
+      "observed": 2.2358742258143938e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:-0.1V",
+      "observed": 0.00034009205224094785,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:-0.1V",
+      "observed": 0.00507851291847605,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:-0.1V",
+      "observed": 1.3179971691784784e-07,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:+0.1V",
+      "observed": 1.1646882143819636e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:+0.1V",
+      "observed": 1.1394186415769614e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:+0.1V",
+      "observed": 0.00022145288866326496,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:+0.1V",
+      "observed": 0.005325471008401295,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:+0.1V",
+      "observed": 8.472819060929289e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:+0.2V",
+      "observed": 7.218238922127485e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:+0.2V",
+      "observed": 7.651954111898007e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:+0.2V",
+      "observed": 0.00015475064304126818,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:+0.2V",
+      "observed": 0.005499303734899937,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:+0.2V",
+      "observed": 6.681887936121743e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:+0.3V",
+      "observed": 1.1538296916352536e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:+0.3V",
+      "observed": 4.863834517310206e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:+0.3V",
+      "observed": 0.00010586393466915922,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:+0.3V",
+      "observed": 0.00573130897897274,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:+0.3V",
+      "observed": 5.20357311052007e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:+0.4V",
+      "observed": 1.274371092787212e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:+0.4V",
+      "observed": 2.8631277753099482e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:+0.4V",
+      "observed": 7.122951231863794e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:+0.4V",
+      "observed": 0.006061114431872147,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:+0.4V",
+      "observed": 3.995872976071832e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:coarse-medium:+0.5V",
+      "observed": 1.3456729451777796e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:coarse-medium:+0.5V",
+      "observed": 1.4874810159160035e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:coarse-medium:+0.5V",
+      "observed": 4.745184245535938e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:coarse-medium:+0.5V",
+      "observed": 0.006578432472122243,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:coarse-medium:+0.5V",
+      "observed": 2.988107092505749e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:-0.5V",
+      "observed": 6.58213494296325e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:-0.5V",
+      "observed": 1.072811677749197e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:-0.5V",
+      "observed": 0.00015126553572031298,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:-0.5V",
+      "observed": 0.0023761735626082092,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:-0.5V",
+      "observed": 8.742894460443901e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:-0.4V",
+      "observed": 7.483411915368028e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:-0.4V",
+      "observed": 8.754211065387096e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:-0.4V",
+      "observed": 0.00011606090204807629,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:-0.4V",
+      "observed": 0.0024048184921985,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:-0.4V",
+      "observed": 7.250805634219338e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:-0.3V",
+      "observed": 8.795506521898697e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:-0.3V",
+      "observed": 6.974916584523427e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:-0.3V",
+      "observed": 9.20658237077987e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:-0.3V",
+      "observed": 0.00243759249892925,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:-0.3V",
+      "observed": 5.970755730612565e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:-0.2V",
+      "observed": 1.0834797355141492e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:-0.2V",
+      "observed": 5.415445345602343e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:-0.2V",
+      "observed": 7.668438084351692e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:-0.2V",
+      "observed": 0.0024755131672555644,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:-0.2V",
+      "observed": 4.8790860643458185e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:-0.1V",
+      "observed": 1.3802435232751716e-05,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:-0.1V",
+      "observed": 4.0876781199905565e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:-0.1V",
+      "observed": 6.097076607503027e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:-0.1V",
+      "observed": 0.0025200654666097883,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:-0.1V",
+      "observed": 3.9538760285483624e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:+0.1V",
+      "observed": 8.725986197644724e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:+0.1V",
+      "observed": 2.1099047374795177e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:+0.1V",
+      "observed": 4.108710749406441e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:+0.1V",
+      "observed": 0.002639199418082966,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:+0.1V",
+      "observed": 2.5239602142649608e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:+0.2V",
+      "observed": 5.068187621539722e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:+0.2V",
+      "observed": 1.425831256562926e-06,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:+0.2V",
+      "observed": 2.8709235207813322e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:+0.2V",
+      "observed": 0.0027228974244927016,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:+0.2V",
+      "observed": 1.9841859056655282e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:+0.3V",
+      "observed": 4.149003925027962e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:+0.3V",
+      "observed": 9.118355524390109e-07,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:+0.3V",
+      "observed": 1.960422045144128e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:+0.3V",
+      "observed": 0.0028344576729810696,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:+0.3V",
+      "observed": 1.5406728914002366e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:+0.4V",
+      "observed": 3.804968226415508e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:+0.4V",
+      "observed": 5.399332078243058e-07,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:+0.4V",
+      "observed": 1.3117730773615222e-05,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:+0.4V",
+      "observed": 0.002992846697419354,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:+0.4V",
+      "observed": 1.1799011845846701e-08,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-terminal-current:medium-fine:+0.5V",
+      "observed": 3.535015532979705e-06,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-potential-probes:medium-fine:+0.5V",
+      "observed": 2.8215095651540345e-07,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-carrier-probes:medium-fine:+0.5V",
+      "observed": 8.634283027220135e-06,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-overlap-l2:medium-fine:+0.5V",
+      "observed": 0.0032410310970617307,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-electric-field-voltage-drop:medium-fine:+0.5V",
+      "observed": 8.811875320140997e-09,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-terminal-current:baseline-tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-potential-probes:baseline-tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-carrier-probes:baseline-tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.002,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-overlap-l2:baseline-tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-voltage-drop:baseline-tight:-0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-terminal-current:baseline-tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-potential-probes:baseline-tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-carrier-probes:baseline-tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.002,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-overlap-l2:baseline-tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-voltage-drop:baseline-tight:+0.1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-terminal-current:baseline-tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-potential-probes:baseline-tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-carrier-probes:baseline-tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.002,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-overlap-l2:baseline-tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative-l2"
+    },
+    {
+      "comparison": "<=",
+      "id": "tolerance-electric-field-voltage-drop:baseline-tight:+0.5V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "relative"
+    }
+  ],
+  "input_bundle_sha256": "17abc0e4fe7f8ceb544fcea2658b91e355227febcd08091332753c5f7ec1b7d2",
+  "schema_version": "validation-report/v0",
+  "status": "accepted",
+  "warnings": [
+    "Independent ChargeTransport.jl/VoronoiFVM.jl agreement is not part of this study and remains required for the full 1D milestone."
+  ]
+}

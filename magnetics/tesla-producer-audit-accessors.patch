@@ -1,0 +1,24 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.hpp b/miniapps/electromagnetics/tesla_solver.hpp
+index 633b6f2..06d7814 100644
+--- a/miniapps/electromagnetics/tesla_solver.hpp
++++ b/miniapps/electromagnetics/tesla_solver.hpp
+@@ -76,6 +76,19 @@ public:
+    real_t GetSourceRieszFinalResidual() const
+    { return sourceRieszFinalResidual_; }
+ 
++   // Hash-distinct, read-only producer-audit seam. These non-owning
++   // references expose the exact persistent objects used by Solve() for the
++   // H-recovery equation; the audit adapter does not mutate them.
++   const ParGridFunction & GetMagneticFieldDual() const { return *bd_; }
++   ParBilinearForm & GetMagneticFieldMassForm()
++   { return *hCurlMass_; }
++   ParMixedBilinearForm & GetMagneticFluxToFieldForm()
++   { return *hDivHCurlMuInv_; }
++   const ND_ParFESpace & GetMagneticFieldSpace() const
++   { return *HCurlFESpace_; }
++   const RT_ParFESpace & GetMagneticFluxSpace() const
++   { return *HDivFESpace_; }
++
+ private:
+ 
+    int myid_;

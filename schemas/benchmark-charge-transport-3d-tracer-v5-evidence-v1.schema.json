@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v5-evidence-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "original_benchmark",
+    "schema", "validator", "raw_evidence", "correction_policy", "execution",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v5-evidence-v1.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer-v5-evidence/v1"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v5-evidence-v1"},
+    "purpose": {"type": "string", "minLength": 1},
+    "original_benchmark": {"$ref": "#/$defs/pathHash"},
+    "schema": {"$ref": "#/$defs/pathHashLength"},
+    "validator": {"$ref": "#/$defs/pathHashLength"},
+    "raw_evidence": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/pathHash"}
+    },
+    "correction_policy": {
+      "const": {
+        "scope": "offline evidence adapter only",
+        "allowed_change": "match raw binary64 coordinates bijectively to the frozen 17x2x2 tensor inventory using the original validator near-equality predicate",
+        "field_value_change": false,
+        "current_value_change": false,
+        "residual_value_change": false,
+        "gate_or_threshold_change": false,
+        "solver_rerun": false,
+        "existing_exact_seal_copies": "reuse only when byte-identical after the interrupted original seal"
+      }
+    },
+    "execution": {
+      "const": {
+        "pde_solve_performed": false,
+        "canonical_seal_command": "make charge-transport-3d-v5-evidence-v1-seal",
+        "validation_command": "make charge-transport-3d-v5-evidence-v1-validate"
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

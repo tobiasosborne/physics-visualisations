@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v2-report.schema.json",
+  "title": "MFEM annular-loop v7 D0 v2 exact replay report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "benchmark_snapshot", "producer", "immutable_v1_report", "artifacts", "replays", "gate", "transfer_gate", "status", "d1_permitted", "operations", "limitations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-annular-v7-d0-v2-report.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v2-report/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "semantic_sha256"],
+      "properties": {
+        "id": {"const": "mfem-annular-loop-v7-d0-v2"},
+        "semantic_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "benchmark_snapshot": {"$ref": "#/$defs/fileIdentity"},
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_mode", "image_tag", "image_id", "container_executable", "executable_sha256", "adapter_source_sha256", "mfem_version", "capability"],
+      "properties": {
+        "execution_mode": {"const": "container-image"},
+        "image_tag": {"const": "physics-visualisations-mfem-annular-v7-d0-v2:parallel-r2"},
+        "image_id": {"const": "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600"},
+        "container_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2"},
+        "executable_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_source_sha256": {"const": "ace0234403b87d4fbf9771190d4e81a5100411b5c6d0b388091e83f9bd1ce850"},
+        "mfem_version": {"const": "4.9.0"},
+        "capability": {"const": "read-only-exact-algebra-no-solve"}
+      }
+    },
+    "immutable_v1_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "observed_relative_residual", "interpretation"],
+      "properties": {
+        "path": {"const": "runs/2026-07-16-mfem-annular-loop-v7-d0/d0-report.json"},
+        "sha256": {"const": "7dbd3ae26b2d066325cb201f0a4e6238e1bc6484f4d5d420e9cda11e138b47bc"},
+        "observed_relative_residual": {"const": 0.003875927858663248},
+        "interpretation": {"const": "non-exact coefficient/linear-form replay retained as immutable diagnostic evidence"}
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "mesh_sha256", "h_sha256", "b_sha256"],
+        "properties": {
+          "id": {"enum": ["fine", "air-large"]},
+          "mesh_sha256": {"$ref": "#/$defs/sha256"},
+          "h_sha256": {"$ref": "#/$defs/sha256"},
+          "b_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "replays": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "native_sha256", "assembly", "h_recovery", "serial_replay", "parallel_reopen", "serial_parallel_comparison"],
+        "properties": {
+          "artifact_id": {"enum": ["fine", "air-large"]},
+          "native_sha256": {"$ref": "#/$defs/sha256"},
+          "assembly": {"$ref": "#/$defs/assembly"},
+          "h_recovery": {"$ref": "#/$defs/hRecovery"},
+          "serial_replay": {"$ref": "#/$defs/serialReplay"},
+          "parallel_reopen": {"$ref": "#/$defs/parallelReopen"},
+          "serial_parallel_comparison": {"$ref": "#/$defs/serialParallelComparison"}
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "observed_max_relative_residual", "comparison", "threshold", "passed"],
+      "properties": {
+        "id": {"const": "exact-stored-H-relative-residual"},
+        "observed_max_relative_residual": {"type": "number", "minimum": 0},
+        "comparison": {"const": "<="},
+        "threshold": {"const": 1e-10},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "transfer_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "observed_max_relative_delta", "comparison", "threshold", "passed"],
+      "properties": {
+        "id": {"const": "save-as-one-parallel-roundtrip"},
+        "observed_max_relative_delta": {"type": "number", "minimum": 0},
+        "comparison": {"const": "<="},
+        "threshold": {"const": 0.0},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "status": {"enum": ["exact-replay-pass", "exact-replay-rejected"]},
+    "d1_permitted": {"type": "boolean"},
+    "operations": {"const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false, "acceptance": false}},
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "exact-replay-pass"}}},
+      "then": {"properties": {"d1_permitted": {"const": true}, "gate": {"properties": {"passed": {"const": true}}}, "transfer_gate": {"properties": {"passed": {"const": true}}}}},
+      "else": {"properties": {"d1_permitted": {"const": false}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "fileIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"const": "benchmark.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "h_space", "b_space", "order", "geometry", "order_w", "integration_order", "mass_integrator", "mixed_integrator", "trial_dofs", "test_dofs", "true_system_size", "inverse_permeability_per_h_m"],
+      "properties": {
+        "system": {"const": "M_H H = M_HDiv_to_HCurl(mu^-1) B"},
+        "h_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div)"},
+        "order": {"type": "integer", "minimum": 1},
+        "geometry": {"type": "string", "minLength": 1},
+        "order_w": {"type": "integer", "minimum": 0},
+        "integration_order": {"type": "integer", "minimum": 1},
+        "mass_integrator": {"const": "VectorFEMassIntegrator"},
+        "mixed_integrator": {"const": "VectorFEMassIntegrator(mu^-1)"},
+        "trial_dofs": {"type": "integer", "minimum": 1},
+        "test_dofs": {"type": "integer", "minimum": 1},
+        "true_system_size": {"type": "integer", "minimum": 1},
+        "inverse_permeability_per_h_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "hRecovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["residual_norm", "rhs_norm", "denominator", "relative_residual"],
+      "properties": {
+        "residual_norm": {"type": "number", "minimum": 0},
+        "rhs_norm": {"type": "number", "exclusiveMinimum": 0},
+        "mass_times_stored_h_norm": {"type": "number", "minimum": 0},
+        "denominator": {"const": "max(rhs_l2,min_positive_float64)"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "serialReplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mass_times_stored_h_norm", "rhs_norm", "residual_norm", "relative_residual"],
+      "properties": {
+        "mass_times_stored_h_norm": {"type": "number", "minimum": 0},
+        "rhs_norm": {"type": "number", "exclusiveMinimum": 0},
+        "residual_norm": {"type": "number", "minimum": 0},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "parallelReopen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mpi_ranks", "transfer_api", "h_serial_fec", "b_serial_fec", "h_parallel_fec", "b_parallel_fec", "serial_h_vsize", "serial_b_vsize", "parallel_h_vsize", "parallel_b_vsize", "parallel_h_true_vsize", "parallel_b_true_vsize", "parallel_h_global_true_vsize", "parallel_b_global_true_vsize", "roundtrip_h_vsize", "roundtrip_b_vsize", "h_roundtrip_delta_norm", "h_roundtrip_relative_delta", "b_roundtrip_delta_norm", "b_roundtrip_relative_delta"],
+      "properties": {
+        "mpi_ranks": {"const": 1},
+        "transfer_api": {"const": "ParGridFunction(ParMesh*,const GridFunction*,nullptr)"},
+        "h_serial_fec": {"const": "ND_3D_P1"},
+        "b_serial_fec": {"const": "RT_3D_P0"},
+        "h_parallel_fec": {"const": "ND_3D_P1"},
+        "b_parallel_fec": {"const": "RT_3D_P0"},
+        "serial_h_vsize": {"type": "integer", "minimum": 1},
+        "serial_b_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_h_global_true_vsize": {"type": "integer", "minimum": 1},
+        "parallel_b_global_true_vsize": {"type": "integer", "minimum": 1},
+        "roundtrip_h_vsize": {"type": "integer", "minimum": 1},
+        "roundtrip_b_vsize": {"type": "integer", "minimum": 1},
+        "h_roundtrip_delta_norm": {"type": "number", "minimum": 0},
+        "h_roundtrip_relative_delta": {"type": "number", "minimum": 0},
+        "b_roundtrip_delta_norm": {"type": "number", "minimum": 0},
+        "b_roundtrip_relative_delta": {"type": "number", "minimum": 0}
+      }
+    },
+    "serialParallelComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relative_residual_absolute_delta", "relative_residual_relative_change"],
+      "properties": {
+        "relative_residual_absolute_delta": {"type": "number", "minimum": 0},
+        "relative_residual_relative_change": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

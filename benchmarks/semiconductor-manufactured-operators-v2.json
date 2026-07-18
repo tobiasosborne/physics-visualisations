@@ -1,0 +1,307 @@
+{
+  "$schema": "../schemas/manufactured-semiconductor-benchmark.schema.json",
+  "schema_version": "manufactured-semiconductor-benchmark/v1",
+  "id": "semiconductor-manufactured-operators-v2",
+  "title": "SI manufactured Poisson and bipolar-continuity operator verification",
+  "purpose": "Verify signs, units, flux associations, local balance export, and refinement behaviour without representing the artificial sources as a physical semiconductor model.",
+  "evidence_status": "adapter-ready-no-production-solve",
+  "dependencies": {
+    "devsim": {
+      "required_version": "2.10.0",
+      "bernoulli_expression": "B(argument)",
+      "license": "Apache-2.0",
+      "native_unit_boundary": {
+        "coordinate_cm_per_m": 100,
+        "density_per_cm3_per_per_m3": 0.000001,
+        "mobility_cm2_per_v_s_per_m2_per_v_s": 10000,
+        "permittivity_f_per_cm_per_f_per_m": 0.01,
+        "electric_field_v_per_cm_per_v_per_m": 0.01,
+        "current_density_a_per_cm2_per_a_per_m2": 0.0001,
+        "charge_density_c_per_cm3_per_c_per_m3": 0.000001,
+        "charge_source_a_per_cm3_per_a_per_m3": 0.000001
+      }
+    },
+    "mesh_generator": {
+      "name": "DEVSIM native 1D mesh",
+      "reason": "The manufactured case is one-dimensional and uses DEVSIM's supported native line mesh; introducing Gmsh would add no independent topology question to this operator test."
+    }
+  },
+  "bernoulli": {
+    "definition": "B(x)=x/expm1(x), B(0)=1",
+    "reference_precision_decimal_digits": 80,
+    "cases": [
+      {
+        "id": "large-negative",
+        "argument": -1000,
+        "comparison": "absolute",
+        "tolerance": 1e-12
+      },
+      {
+        "id": "moderate-negative",
+        "argument": -50,
+        "comparison": "relative",
+        "tolerance": 2e-14
+      },
+      {
+        "id": "negative-one",
+        "argument": -1,
+        "comparison": "relative",
+        "tolerance": 2e-14
+      },
+      {
+        "id": "small-negative",
+        "argument": -1e-12,
+        "comparison": "absolute",
+        "tolerance": 2e-15
+      },
+      {
+        "id": "zero",
+        "argument": 0,
+        "comparison": "absolute",
+        "tolerance": 0
+      },
+      {
+        "id": "small-positive",
+        "argument": 1e-12,
+        "comparison": "absolute",
+        "tolerance": 2e-15
+      },
+      {
+        "id": "positive-one",
+        "argument": 1,
+        "comparison": "relative",
+        "tolerance": 2e-14
+      },
+      {
+        "id": "large-positive-normal",
+        "argument": 700,
+        "comparison": "relative",
+        "tolerance": 2e-14
+      },
+      {
+        "id": "large-positive-underflow",
+        "argument": 1000,
+        "comparison": "absolute",
+        "tolerance": 0
+      }
+    ]
+  },
+  "domain": {
+    "dimension": 1,
+    "axis": "x",
+    "x_min_m": 0,
+    "x_max_m": 0.000002,
+    "cross_section_area_m2": 1e-12
+  },
+  "material": {
+    "relative_permittivity": 11.1,
+    "vacuum_permittivity_f_per_m": 8.85e-12,
+    "elementary_charge_c": 1.6e-19,
+    "boltzmann_constant_j_per_k": 1.3806503e-23,
+    "temperature_k": 300,
+    "electron_mobility_m2_per_v_s": 0.04,
+    "hole_mobility_m2_per_v_s": 0.02,
+    "statistics": "maxwell-boltzmann-einstein"
+  },
+  "manufactured_solution": {
+    "wave_cycles": 1,
+    "potential": {
+      "offset_v": 0.1,
+      "amplitude_v": 0.025,
+      "shape": "sin(k*x)"
+    },
+    "electron_density": {
+      "baseline_per_m3": 1e+21,
+      "amplitude_fraction": 0.2,
+      "shape": "sin(k*x)"
+    },
+    "hole_density": {
+      "baseline_per_m3": 200000000000000000000,
+      "amplitude_fraction": 0.15,
+      "shape": "cos(k*x)"
+    },
+    "operator_signs": {
+      "poisson": "-div(epsilon*grad(psi))=rho",
+      "electron_continuity": "div(Jn)+Gn_charge=0",
+      "hole_continuity": "div(Jp)+Gp_charge=0"
+    }
+  },
+  "boundary_conditions": {
+    "x_min": {
+      "type": "manufactured-dirichlet",
+      "potential_v": 0.1,
+      "electron_density_per_m3": 1e+21,
+      "hole_density_per_m3": 230000000000000000000
+    },
+    "x_max": {
+      "type": "manufactured-dirichlet",
+      "potential_v": 0.1,
+      "electron_density_per_m3": 1e+21,
+      "hole_density_per_m3": 230000000000000000000
+    },
+    "source_semantics": "independent-manufactured-charge-sources-not-a-physical-shared-recombination-law"
+  },
+  "mesh_refinement": {
+    "levels": [
+      {
+        "id": "coarse",
+        "maximum_spacing_m": 1.25e-8
+      },
+      {
+        "id": "medium",
+        "maximum_spacing_m": 6.25e-9
+      },
+      {
+        "id": "fine",
+        "maximum_spacing_m": 3.12501e-9
+      }
+    ],
+    "junction_or_material_interface": false,
+    "successor_basis": {
+      "parent_benchmark_id": "semiconductor-manufactured-operators-v1",
+      "parent_benchmark_sha256": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901",
+      "parent_run_path": "runs/2026-07-16-semiconductor-manufactured-operators-v1",
+      "parent_validation_report_sha256": "5100eda452d1f2bdb3d6d5f2a19bf6cb6c156e0ce1ccaafdb3f43e45aa167e14",
+      "parent_solver_evidence_sha256": "b9e503d29c390bb400abd2358cb61513171e6c3b17f30439c82036bce0363661",
+      "parent_outcome": "rejected",
+      "observed_adjacent_pair_orders": {
+        "potential": [
+          2.01285054248645,
+          2.0032226191221683
+        ],
+        "electron_density": [
+          2.0237353532768108,
+          2.005893946769352
+        ],
+        "hole_density": [
+          1.999655710237848,
+          1.9999701775069574
+        ],
+        "electron_current_density": [
+          1.003162200241874,
+          1.0007880474885702
+        ],
+        "hole_current_density": [
+          1.0028498676422115,
+          1.000710982167678
+        ]
+      },
+      "selection_rule": "Before any v2 solve, choose three further near-dyadic refinements ending at one eighth of the v1 fine spacing; the fine request includes a 1e-14 m guard established by a no-solve DEVSIM mesh API probe because the exact decimal request was exceeded by 2.89e-18 m in emitted coordinates. V1 currents were first order, so the predicted worst fine current error is below 0.005 with a factor greater than 1.7, while the second-order density errors also fall below 0.0001."
+    }
+  },
+  "field_contracts": {
+    "potential": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "V",
+      "value_type": "float64"
+    },
+    "electron_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64"
+    },
+    "hole_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64"
+    },
+    "electron_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "unit": "A/m^2",
+      "value_type": "float64",
+      "orientation": "edge-node-0-to-node-1-conventional-current"
+    },
+    "hole_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "unit": "A/m^2",
+      "value_type": "float64",
+      "orientation": "edge-node-0-to-node-1-conventional-current"
+    },
+    "electron_continuity_residual_density": {
+      "association": "node-dual-cell",
+      "basis_order": 0,
+      "unit": "A/m^3",
+      "value_type": "float64",
+      "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume"
+    },
+    "hole_continuity_residual_density": {
+      "association": "node-dual-cell",
+      "basis_order": 0,
+      "unit": "A/m^3",
+      "value_type": "float64",
+      "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume"
+    }
+  },
+  "acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "adapter_contract": {
+      "assembly_rhs_maximum_relative": 1e-12,
+      "contact_potential_maximum_abs_v": 1e-12,
+      "contact_carrier_maximum_relative": 1e-12,
+      "terminal_current_mapping_maximum_relative": 1e-12
+    },
+    "relative_l2_definition": "sqrt(integral((numeric-exact)^2)/integral(exact^2)) using the solver field basis and physical SI measure",
+    "pairwise_order_definition": "log(error_coarse/error_fine)/log(maximum_spacing_coarse/maximum_spacing_fine) for every adjacent pair",
+    "finest_relative_l2": {
+      "potential": 0.0001,
+      "electron_density": 0.0001,
+      "hole_density": 0.0001,
+      "electron_current_density": 0.005,
+      "hole_current_density": 0.005
+    },
+    "minimum_pairwise_order": {
+      "potential": 1.8,
+      "electron_density": 1.8,
+      "hole_density": 1.8,
+      "electron_current_density": 0.8,
+      "hole_current_density": 0.8
+    },
+    "continuity_residual": {
+      "maximum_local_relative": 1e-8,
+      "global_relative": 1e-10,
+      "normalisation_floor_a": 1e-30,
+      "local_definition": "max_bulk_pde_row(abs(integrated_residual_a)/max(sum_abs_incident_flux_source_boundary_a,normalisation_floor_a)); Dirichlet contact rows are separate constraint rows",
+      "global_definition": "abs(sum_node(integrated_residual_a))/max(sum_abs_boundary_current_a,sum_abs_integrated_source_on_bulk_pde_rows_a,normalisation_floor_a); contact-node source is omitted because contact rows replace bulk rows"
+    }
+  },
+  "execution": {
+    "preflight_command": "uv run --frozen python -m physics_visualisations.manufactured_verification preflight --spec benchmarks/semiconductor-manufactured-operators-v2.json",
+    "bernoulli_probe_command": "uv run --frozen python -m physics_visualisations.manufactured_verification bernoulli-probe --spec benchmarks/semiconductor-manufactured-operators-v2.json",
+    "assembly_probe_command": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter assembly-probe --spec benchmarks/semiconductor-manufactured-operators-v2.json --level-id coarse",
+    "production_solver_command": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter run --spec benchmarks/semiconductor-manufactured-operators-v2.json --output-dir runs/<dated-manufactured-run> --admit-benchmark-sha256 <exact-spec-sha256>",
+    "production_solver_status": "adapter-ready-not-run",
+    "solver_options": {
+      "type": "dc",
+      "solver_type": "direct",
+      "absolute_error": 1e-18,
+      "relative_error": 1e-12,
+      "maximum_iterations": 50,
+      "info": true
+    },
+    "assembly_rhs_relative_tolerance": 1e-12,
+    "level_timeout_s": 90,
+    "timeout_s": 300
+  },
+  "contact_current_convention": {
+    "analytic_current_orientation": "positive-conventional-current-density-is-plus-x",
+    "edge_model_orientation": "edge-node-0-at-x-min-to-node-1-at-x-max",
+    "devsim_api_orientation": "positive-from-contact-into-region",
+    "x_min_api_relation": "I_contact_native=+J_edge_native[0]*EdgeCouple[0]",
+    "x_max_api_relation": "I_contact_native=-J_edge_native[-1]*EdgeCouple[-1]",
+    "region_outward_relation": "I_region_outward=-I_contact",
+    "upstream_orientation_evidence": {
+      "repository": "https://github.com/devsim/devsim",
+      "revision": "9babeb345111560498594b83350bdd4a87c5bf52",
+      "release_context": "v2.10.0try1-source-audited-and-replayed-against-installed-2.10.0",
+      "current_assembly_path": "src/AutoEquation/ExprContactEquation.cc",
+      "orientation_path": "src/Equation/ContactEquation.cc",
+      "current_assembly_call": "integrateEdgeModelOverNodes(edgemodel_current,EdgeCouple,1.0,-1.0)",
+      "orientation_rule": "GetHeadOrTail returns n0_sign for edge head/node0 and n1_sign for edge tail/node1"
+    }
+  }
+}

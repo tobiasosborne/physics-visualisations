@@ -1,0 +1,10 @@
+Searching DEVSIM_MATH_LIBS="libopenblas.so:liblapack.so:libblas.so"
+Loading "libopenblas.so": MISSING DLL
+Loading "liblapack.so": ALL BLAS/LAPACK LOADED
+Skipping libblas.so
+loading UMFPACK 5.1 as direct solver
+x_max
+ (region: manufactured_semiconductor)
+ (contact: x_min)
+ (contact: x_max)
+{"level_id": "coarse", "status": "converged"}

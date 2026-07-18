@@ -1,0 +1,24 @@
+diff --git a/miniapps/common/pfem_extras.hpp b/miniapps/common/pfem_extras.hpp
+index 5b2b4d3..f78dcec 100644
+--- a/miniapps/common/pfem_extras.hpp
++++ b/miniapps/common/pfem_extras.hpp
+@@ -142,6 +142,19 @@ public:
+ 
+    void Update();
+ 
++   // Allow an integration adapter to make the scalar projector test space
++   // match the physical boundary used by the associated H(curl) problem.
++   // Embedded observation faces may carry positive MFEM boundary attributes
++   // without being physical Dirichlet boundaries.
++   void SetEssentialBoundaryMarker(const Array<int> &marker)
++   {
++      MFEM_VERIFY(marker.Size() == ess_bdr_.Size(),
++                  "projector essential boundary marker size mismatch");
++      ess_bdr_ = marker;
++      H1FESpace_->GetEssentialTrueDofs(ess_bdr_, ess_bdr_tdofs_);
++   }
++   const Array<int> & GetEssentialBoundaryMarker() const { return ess_bdr_; }
++
+ private:
+    void InitSolver() const;
+ 

@@ -1,0 +1,6 @@
+command: ["docker", "run", "--rm", "--name", "physics-visualisations-mfem-v8-d1-preflight", "--network", "none", "--read-only", "--memory", "12884901888", "--memory-swap", "12884901888", "--cpus", "1", "--pids-limit", "64", "--user", "1000:1000", "--env", "HOME=/tmp", "--env", "OMP_NUM_THREADS=1", "--env", "OPENBLAS_NUM_THREADS=1", "--env", "MKL_NUM_THREADS=1", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v3.in-progress/input.msh,dst=/input/annular-v8-d1-topology.msh,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/.2026-07-18-mfem-annular-loop-v8-d1-v3.in-progress,dst=/work", "--workdir", "/work", "--entrypoint", "mpirun", "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e", "-np", "1", "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight-v2", "--mesh", "/input/annular-v8-d1-topology.msh", "--output", "/work/preflight.json"]
+returncode: 0
+stdout:
+
+stderr:
+

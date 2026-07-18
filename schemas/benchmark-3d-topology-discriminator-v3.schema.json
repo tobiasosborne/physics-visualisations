@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-3d-topology-discriminator-v3.schema.json",
+  "title": "Direct-3D topology discriminator v3 benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "purpose",
+    "dependencies",
+    "upstream_source_evidence",
+    "predecessor_v2",
+    "geometry",
+    "physical_groups",
+    "unit_boundary",
+    "candidates",
+    "admission",
+    "diagnostics",
+    "execution",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/benchmark-3d-topology-discriminator-v3.schema.json"
+    },
+    "schema_version": {
+      "const": "pn-junction-3d-topology-discriminator/v3"
+    },
+    "id": {"const": "pn-junction-3d-topology-discriminator-v3"},
+    "purpose": {"type": "string", "minLength": 1},
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gmsh", "devsim"],
+      "properties": {
+        "gmsh": {"$ref": "#/$defs/dependency"},
+        "devsim": {"$ref": "#/$defs/dependency"}
+      }
+    },
+    "upstream_source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "commit", "files", "diagnosis"],
+      "properties": {
+        "repository": {"const": "https://github.com/devsim/devsim.git"},
+        "tag": {"const": "v2.10.0rc1"},
+        "commit": {"const": "58a9a87083db00c6cadc0b4011c801db2cec5844"},
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        },
+        "diagnosis": {"type": "string", "minLength": 1}
+      }
+    },
+    "predecessor_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_path",
+        "benchmark_sha256",
+        "report_path",
+        "report_sha256",
+        "checksums_path",
+        "checksums_sha256",
+        "required_status"
+      ],
+      "properties": {
+        "benchmark_path": {"type": "string", "minLength": 1},
+        "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+        "report_path": {"type": "string", "minLength": 1},
+        "report_sha256": {"$ref": "#/$defs/sha256"},
+        "checksums_path": {"type": "string", "minLength": 1},
+        "checksums_sha256": {"$ref": "#/$defs/sha256"},
+        "required_status": {"const": "rejected"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "junction_x_m", "width_m", "depth_m"],
+      "properties": {
+        "length_m": {"type": "number", "exclusiveMinimum": 0},
+        "junction_x_m": {"type": "number", "exclusiveMinimum": 0},
+        "width_m": {"type": "number", "exclusiveMinimum": 0},
+        "depth_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bulk", "Anode", "Cathode", "Junction", "Sidewalls"],
+      "properties": {
+        "Bulk": {"$ref": "#/$defs/group"},
+        "Anode": {"$ref": "#/$defs/group"},
+        "Cathode": {"$ref": "#/$defs/group"},
+        "Junction": {"$ref": "#/$defs/group"},
+        "Sidewalls": {"$ref": "#/$defs/group"}
+      }
+    },
+    "unit_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_m_to_cm_factor",
+        "coordinate_cm_to_m_factor",
+        "edge_couple_cm2_to_m2_factor",
+        "node_volume_cm3_to_m3_factor"
+      ],
+      "properties": {
+        "coordinate_m_to_cm_factor": {"const": 100.0},
+        "coordinate_cm_to_m_factor": {"const": 0.01},
+        "edge_couple_cm2_to_m2_factor": {"const": 0.0001},
+        "node_volume_cm3_to_m3_factor": {"const": 0.000001}
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/candidate",
+          "properties": {
+            "id": {"const": "symmetric-yz-extrusion"},
+            "family": {"const": "reflection-symmetric-yz-extrusion"},
+            "algorithm_3d": {"const": 1},
+            "mesh_size_m": {"const": 0.000001},
+            "x_layers_per_half": {"const": 2},
+            "generation_coordinates": {"const": "si-m"}
+          }
+        },
+        {
+          "$ref": "#/$defs/candidate",
+          "properties": {
+            "id": {"const": "native-delaunay-coarse"},
+            "family": {"const": "native-3d-delaunay"},
+            "algorithm_3d": {"const": 1},
+            "mesh_size_m": {"const": 0.000001},
+            "x_layers_per_half": {"const": 0},
+            "generation_coordinates": {"const": "devsim-native-cm"}
+          }
+        },
+        {
+          "$ref": "#/$defs/candidate",
+          "properties": {
+            "id": {"const": "native-hxt-coarse"},
+            "family": {"const": "native-3d-hxt"},
+            "algorithm_3d": {"const": 10},
+            "mesh_size_m": {"const": 0.000001},
+            "x_layers_per_half": {"const": 0},
+            "generation_coordinates": {"const": "devsim-native-cm"}
+          }
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deterministic_topology",
+        "physical_volume_relative_error",
+        "minimum_normalized_six_volume",
+        "builtin_replay_max_global_scaled_error",
+        "edge_couple_comparison_floor_m2",
+        "node_volume_comparison_floor_m3",
+        "dual_to_physical_volume_relative_error",
+        "minimum_edge_couple_m2",
+        "ownership_mismatch_count",
+        "coverage_mismatch_count",
+        "maximum_x_flux_weight_imbalance",
+        "maximum_normalized_coefficient_deviation",
+        "maximum_quadratic_row_relative_spread",
+        "minimum_automorphism_preserved_fraction",
+        "delaunay_violation_count",
+        "maximum_tet_edge_to_min_altitude",
+        "minimum_mean_ratio_quality"
+      ],
+      "properties": {
+        "deterministic_topology": {"const": true},
+        "physical_volume_relative_error": {"type": "number", "minimum": 0},
+        "minimum_normalized_six_volume": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "builtin_replay_max_global_scaled_error": {
+          "type": "number",
+          "minimum": 0
+        },
+        "edge_couple_comparison_floor_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "node_volume_comparison_floor_m3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dual_to_physical_volume_relative_error": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_edge_couple_m2": {"type": "number", "minimum": 0},
+        "ownership_mismatch_count": {"const": 0},
+        "coverage_mismatch_count": {"const": 0},
+        "maximum_x_flux_weight_imbalance": {"type": "number", "minimum": 0},
+        "maximum_normalized_coefficient_deviation": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_quadratic_row_relative_spread": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_automorphism_preserved_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "delaunay_violation_count": {"const": 0},
+        "maximum_tet_edge_to_min_altitude": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimum_mean_ratio_quality": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_identity_tolerance_m",
+        "barycentric_tolerance",
+        "delaunay_clearance_tolerance"
+      ],
+      "properties": {
+        "coordinate_identity_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "barycentric_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "delaunay_clearance_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial",
+        "thread_count",
+        "random_seed",
+        "repeat_count",
+        "canonical_command",
+        "validation_command",
+        "pde_solve"
+      ],
+      "properties": {
+        "serial": {"const": true},
+        "thread_count": {"const": 1},
+        "random_seed": {"type": "integer", "minimum": 0},
+        "repeat_count": {"const": 2},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "validation_command": {"type": "string", "minLength": 1},
+        "pde_solve": {"const": false}
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "license", "role"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "required_version": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag"],
+      "properties": {
+        "dimension": {"type": "integer", "minimum": 2, "maximum": 3},
+        "tag": {"type": "integer", "minimum": 1}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "algorithm_3d",
+        "mesh_size_m",
+        "x_layers_per_half",
+        "generation_coordinates"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "family": {"type": "string", "minLength": 1},
+        "algorithm_3d": {"type": "integer", "minimum": 1},
+        "mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+        "x_layers_per_half": {"type": "integer", "minimum": 0},
+        "generation_coordinates": {
+          "enum": ["si-m", "devsim-native-cm"]
+        }
+      }
+    }
+  }
+}

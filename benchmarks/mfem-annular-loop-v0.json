@@ -1,0 +1,96 @@
+{
+  "$schema": "../schemas/magnetics-benchmark.schema.json",
+  "schema_version": "magnetics-benchmark/v0",
+  "id": "mfem-annular-loop-v0",
+  "purpose": "First analytic integration benchmark for MFEM TeslaSolver using a physically normalized closed azimuthal volume current in air.",
+  "dependency": {
+    "solver": "MFEM TeslaSolver",
+    "version": "4.9",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "container_image": "ghcr.io/mfem/containers/cpu",
+    "container_digest": "sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f"
+  },
+  "geometry": {
+    "coordinate_system": "right-handed Cartesian SI",
+    "axis": "+z",
+    "origin_m": [0.0, 0.0, 0.0],
+    "air_shape": "sphere",
+    "mesh_source": "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh"
+  },
+  "source": {
+    "type": "closed-azimuthal-volume-current",
+    "inner_radius_m": 0.2,
+    "outer_radius_m": 0.3,
+    "axial_min_m": -0.05,
+    "axial_max_m": 0.05,
+    "current_a": 1.0,
+    "direction": "+phi",
+    "current_density_definition": "J=I/((r_out-r_in)*(z_max-z_min))*e_phi inside the annular rectangular cross-section and zero outside",
+    "normalization_definition": "integral(J_phi dr dz)=I on every fixed-phi cross-section"
+  },
+  "physics": {
+    "coordinate_unit": "m",
+    "current_density_unit": "A/m^2",
+    "vector_potential_unit": "T*m",
+    "magnetic_flux_density_unit": "T",
+    "permeability_h_per_m": 1.2566370614359173e-6,
+    "boundary_condition": "zero tangential vector potential on the spherical outer boundary",
+    "gauge_handling": "MFEM TeslaSolver curl-curl nullspace with Hypre AMS SetSingularProblem; A is the solver-selected gauge representative and is not an acceptance oracle",
+    "analytic_oracle": "free-space on-axis Bz from exact integration of circular filament loops over the rectangular current cross-section"
+  },
+  "discretization": {
+    "fe_order": 1,
+    "a_space": "Nedelec H(curl)",
+    "b_space": "Raviart-Thomas H(div), discrete curl of A",
+    "j_space": "Nedelec H(curl)",
+    "source_cleaning": "MFEM common::DivergenceFreeProjector",
+    "nurbs_conversion_refinements": 1,
+    "pcg_relative_tolerance": 1e-12,
+    "pcg_max_iterations": 50,
+    "mass_pcg_relative_tolerance": 1e-12,
+    "mass_pcg_max_iterations": 500,
+    "projector_pcg_relative_tolerance": 1e-14,
+    "projector_pcg_max_iterations": 200,
+    "cross_section_quadrature_points_per_axis": 48
+  },
+  "studies": {
+    "mesh": [
+      {"id": "coarse", "air_radius_m": 1.2, "uniform_refinements": 0},
+      {"id": "medium", "air_radius_m": 1.2, "uniform_refinements": 1},
+      {"id": "fine", "air_radius_m": 1.2, "uniform_refinements": 2}
+    ],
+    "air_domain": [
+      {"id": "air-short", "air_radius_m": 0.6, "uniform_refinements": 1},
+      {"id": "air-nominal", "air_radius_m": 1.2, "uniform_refinements": 2},
+      {"id": "air-large", "air_radius_m": 2.4, "uniform_refinements": 3}
+    ]
+  },
+  "probes": [
+    {"id": "axis-center", "position_m": [0.0, 0.0, 0.0], "analytic_bz_oracle": true},
+    {"id": "axis-z-0p1", "position_m": [0.0, 0.0, 0.1], "analytic_bz_oracle": true},
+    {"id": "axis-z-0p2", "position_m": [0.0, 0.0, 0.2], "analytic_bz_oracle": true},
+    {"id": "source-midplane", "position_m": [0.25, 0.0, 0.0], "analytic_bz_oracle": false}
+  ],
+  "acceptance": {
+    "source_integral_relative_error": 1e-14,
+    "source_callback_relative_error": 1e-14,
+    "clean_current_relative_error": 0.02,
+    "clean_weak_divergence_relative_residual": 1e-10,
+    "div_b_relative_l2": 1e-10,
+    "linear_relative_residual": 1e-10,
+    "analytic_bz_relative_error": 0.01,
+    "mesh_bz_relative_change": 0.01,
+    "air_domain_bz_relative_change": 0.01,
+    "require_decreasing_mesh_change": true,
+    "require_decreasing_air_domain_change": true
+  },
+  "execution": {
+    "mpi_ranks": 1,
+    "threads": 1,
+    "run_timeout_s": 180,
+    "image_tag": "physics-visualisations-mfem:4.9",
+    "canonical_command": "uv run python -m physics_visualisations.magnetics generate --benchmark benchmarks/mfem-annular-loop-v0.json --output-dir runs/2026-07-16-mfem-annular-loop-v0"
+  },
+  "validity_claim": "Analytic MFEM integration benchmark only; no semiconductor-current transfer and no diode self-field claim."
+}

@@ -1,0 +1,803 @@
+Searching DEVSIM_MATH_LIBS="libopenblas.so:liblapack.so:libblas.so"
+Loading "libopenblas.so": MISSING DLL
+Loading "liblapack.so": ALL BLAS/LAPACK LOADED
+Skipping libblas.so
+loading UMFPACK 5.1 as direct solver
+junction
+cathode
+ (region: silicon)
+ (contact: anode)
+ (contact: cathode)
+number of equations 269
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 1.00000e+00	AbsError: 1.49589e-01
+    Region: "silicon"	RelError: 1.00000e+00	AbsError: 1.49589e-01
+      Equation: "PotentialEquation"	RelError: 1.00000e+00	AbsError: 1.49589e-01
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 4.96087e-01	AbsError: 1.47254e-01
+    Region: "silicon"	RelError: 4.96087e-01	AbsError: 1.47254e-01
+      Equation: "PotentialEquation"	RelError: 4.96087e-01	AbsError: 1.47254e-01
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 8.90843e+00	AbsError: 8.04796e-02
+    Region: "silicon"	RelError: 8.90843e+00	AbsError: 8.04796e-02
+      Equation: "PotentialEquation"	RelError: 8.90843e+00	AbsError: 8.04796e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.72399e+00	AbsError: 5.16817e-02
+    Region: "silicon"	RelError: 1.72399e+00	AbsError: 5.16817e-02
+      Equation: "PotentialEquation"	RelError: 1.72399e+00	AbsError: 5.16817e-02
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 4.22721e-01	AbsError: 4.34850e-02
+    Region: "silicon"	RelError: 4.22721e-01	AbsError: 4.34850e-02
+      Equation: "PotentialEquation"	RelError: 4.22721e-01	AbsError: 4.34850e-02
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+    Region: "silicon"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+      Equation: "PotentialEquation"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+    Region: "silicon"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+      Equation: "PotentialEquation"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+    Region: "silicon"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+      Equation: "PotentialEquation"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+Iteration: 8
+  Device: "pn_junction_1d_v0"	RelError: 9.95075e-06	AbsError: 3.55883e-06
+    Region: "silicon"	RelError: 9.95075e-06	AbsError: 3.55883e-06
+      Equation: "PotentialEquation"	RelError: 9.95075e-06	AbsError: 3.55883e-06
+Iteration: 9
+  Device: "pn_junction_1d_v0"	RelError: 1.86786e-10	AbsError: 6.68031e-11
+    Region: "silicon"	RelError: 1.86786e-10	AbsError: 6.68031e-11
+      Equation: "PotentialEquation"	RelError: 1.86786e-10	AbsError: 6.68031e-11
+Iteration: 10
+  Device: "pn_junction_1d_v0"	RelError: 1.06523e-19	AbsError: 3.80975e-20
+    Region: "silicon"	RelError: 1.06523e-19	AbsError: 3.80975e-20
+      Equation: "PotentialEquation"	RelError: 1.06523e-19	AbsError: 3.80975e-20
+Iteration: 11
+  Device: "pn_junction_1d_v0"	RelError: 6.80158e-34	AbsError: 3.43284e-35
+    Region: "silicon"	RelError: 6.80158e-34	AbsError: 3.43284e-35
+      Equation: "PotentialEquation"	RelError: 6.80158e-34	AbsError: 3.43284e-35
+Warning: Replacing equation with equation of the same name.
+Region: silicon, Equation: PotentialEquation, Variable: Potential
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.95098e-32	AbsError: 3.57265e-17
+    Region: "silicon"	RelError: 2.95098e-32	AbsError: 3.57265e-17
+      Equation: "ElectronContinuityEquation"	RelError: 3.36463e-33	AbsError: 1.75733e-17
+      Equation: "HoleContinuityEquation"	RelError: 2.19947e-33	AbsError: 1.81532e-17
+      Equation: "PotentialEquation"	RelError: 2.39457e-32	AbsError: 5.09716e-35
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.25373e+03	AbsError: 2.42790e+15
+    Region: "silicon"	RelError: 2.25373e+03	AbsError: 2.42790e+15
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.21466e+15
+      Equation: "HoleContinuityEquation"	RelError: 1.23579e+03	AbsError: 1.21324e+15
+      Equation: "PotentialEquation"	RelError: 1.89398e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 6.12262e+01	AbsError: 3.29773e+14
+    Region: "silicon"	RelError: 6.12262e+01	AbsError: 3.29773e+14
+      Equation: "ElectronContinuityEquation"	RelError: 9.98716e-01	AbsError: 1.59019e+14
+      Equation: "HoleContinuityEquation"	RelError: 9.98663e-01	AbsError: 1.70755e+14
+      Equation: "PotentialEquation"	RelError: 5.92288e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.01020e+03	AbsError: 3.08384e+13
+    Region: "silicon"	RelError: 1.01020e+03	AbsError: 3.08384e+13
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.28514e+13
+      Equation: "HoleContinuityEquation"	RelError: 1.10003e+01	AbsError: 1.79870e+13
+      Equation: "PotentialEquation"	RelError: 2.02945e-01	AbsError: 2.57843e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.61707e+00	AbsError: 3.14773e+12
+    Region: "silicon"	RelError: 1.61707e+00	AbsError: 3.14773e+12
+      Equation: "ElectronContinuityEquation"	RelError: 9.97794e-01	AbsError: 4.53170e+10
+      Equation: "HoleContinuityEquation"	RelError: 5.99247e-01	AbsError: 3.10241e+12
+      Equation: "PotentialEquation"	RelError: 2.00272e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 3.62865e-01	AbsError: 2.91056e+12
+    Region: "silicon"	RelError: 3.62865e-01	AbsError: 2.91056e+12
+      Equation: "ElectronContinuityEquation"	RelError: 3.42728e-01	AbsError: 1.33662e+11
+      Equation: "HoleContinuityEquation"	RelError: 6.54598e-04	AbsError: 2.77690e+12
+      Equation: "PotentialEquation"	RelError: 1.94820e-02	AbsError: 9.91895e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 4.05223e-05	AbsError: 1.44273e+08
+    Region: "silicon"	RelError: 4.05223e-05	AbsError: 1.44273e+08
+      Equation: "ElectronContinuityEquation"	RelError: 4.03583e-05	AbsError: 1.95421e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.48187e-07	AbsError: 1.42319e+08
+      Equation: "PotentialEquation"	RelError: 1.58444e-08	AbsError: 1.81885e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 1.35647e-13	AbsError: 1.06301e-01
+    Region: "silicon"	RelError: 1.35647e-13	AbsError: 1.06301e-01
+      Equation: "ElectronContinuityEquation"	RelError: 1.35596e-13	AbsError: 1.60870e-04
+      Equation: "HoleContinuityEquation"	RelError: 3.22836e-17	AbsError: 1.06140e-01
+      Equation: "PotentialEquation"	RelError: 1.85844e-17	AbsError: 1.14818e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 3.53594e-27	AbsError: 1.48700e-15
+    Region: "silicon"	RelError: 3.53594e-27	AbsError: 1.48700e-15
+      Equation: "ElectronContinuityEquation"	RelError: 3.43944e-27	AbsError: 6.50760e-16
+      Equation: "HoleContinuityEquation"	RelError: 1.93002e-30	AbsError: 8.36244e-16
+      Equation: "PotentialEquation"	RelError: 9.45694e-29	AbsError: 5.45175e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.00962e+03	AbsError: 2.26301e+15
+    Region: "silicon"	RelError: 2.00962e+03	AbsError: 2.26301e+15
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.13254e+15
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.13046e+15
+      Equation: "PotentialEquation"	RelError: 1.16155e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 1.00466e+03	AbsError: 2.83440e+14
+    Region: "silicon"	RelError: 1.00466e+03	AbsError: 2.83440e+14
+      Equation: "ElectronContinuityEquation"	RelError: 9.98643e-01	AbsError: 1.37219e+14
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.46221e+14
+      Equation: "PotentialEquation"	RelError: 4.65672e+00	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.00549e+03	AbsError: 2.27358e+13
+    Region: "silicon"	RelError: 1.00549e+03	AbsError: 2.27358e+13
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 8.26824e+12
+      Equation: "HoleContinuityEquation"	RelError: 6.44357e+00	AbsError: 1.44676e+13
+      Equation: "PotentialEquation"	RelError: 4.74104e-02	AbsError: 2.55887e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.63018e+00	AbsError: 3.42586e+12
+    Region: "silicon"	RelError: 1.63018e+00	AbsError: 3.42586e+12
+      Equation: "ElectronContinuityEquation"	RelError: 9.99273e-01	AbsError: 6.95276e+10
+      Equation: "HoleContinuityEquation"	RelError: 6.14472e-01	AbsError: 3.35633e+12
+      Equation: "PotentialEquation"	RelError: 1.64358e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 2.72979e-02	AbsError: 3.15263e+12
+    Region: "silicon"	RelError: 2.72979e-02	AbsError: 3.15263e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.51948e-02	AbsError: 1.32915e+11
+      Equation: "HoleContinuityEquation"	RelError: 7.14669e-04	AbsError: 3.01972e+12
+      Equation: "PotentialEquation"	RelError: 1.38848e-03	AbsError: 1.05086e-05
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 2.17158e-06	AbsError: 1.58216e+08
+    Region: "silicon"	RelError: 2.17158e-06	AbsError: 1.58216e+08
+      Equation: "ElectronContinuityEquation"	RelError: 2.02665e-06	AbsError: 1.90952e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.43354e-07	AbsError: 1.56307e+08
+      Equation: "PotentialEquation"	RelError: 1.56998e-09	AbsError: 1.99182e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 6.02771e-15	AbsError: 1.39971e-01
+    Region: "silicon"	RelError: 6.02771e-15	AbsError: 1.39971e-01
+      Equation: "ElectronContinuityEquation"	RelError: 5.97713e-15	AbsError: 1.89932e-04
+      Equation: "HoleContinuityEquation"	RelError: 4.88223e-17	AbsError: 1.39781e-01
+      Equation: "PotentialEquation"	RelError: 1.76111e-18	AbsError: 1.38388e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.97890e-29	AbsError: 2.86482e-16
+    Region: "silicon"	RelError: 1.97890e-29	AbsError: 2.86482e-16
+      Equation: "ElectronContinuityEquation"	RelError: 1.81318e-29	AbsError: 1.04356e-16
+      Equation: "HoleContinuityEquation"	RelError: 5.09041e-31	AbsError: 1.82126e-16
+      Equation: "PotentialEquation"	RelError: 1.14821e-30	AbsError: 9.75952e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 6.89386e+04	AbsError: 2.12736e+15
+    Region: "silicon"	RelError: 6.89386e+04	AbsError: 2.12736e+15
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.06496e+15
+      Equation: "HoleContinuityEquation"	RelError: 6.79290e+04	AbsError: 1.06240e+15
+      Equation: "PotentialEquation"	RelError: 1.05983e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 2.05236e+03	AbsError: 2.49046e+14
+    Region: "silicon"	RelError: 2.05236e+03	AbsError: 2.49046e+14
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.20713e+14
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.28333e+14
+      Equation: "PotentialEquation"	RelError: 5.43615e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.27363e+01	AbsError: 1.62556e+13
+    Region: "silicon"	RelError: 1.27363e+01	AbsError: 1.62556e+13
+      Equation: "ElectronContinuityEquation"	RelError: 6.75385e+00	AbsError: 4.41251e+12
+      Equation: "HoleContinuityEquation"	RelError: 5.87026e+00	AbsError: 1.18431e+13
+      Equation: "PotentialEquation"	RelError: 1.12235e-01	AbsError: 2.58353e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.37797e+00	AbsError: 3.45422e+12
+    Region: "silicon"	RelError: 1.37797e+00	AbsError: 3.45422e+12
+      Equation: "ElectronContinuityEquation"	RelError: 7.45490e-01	AbsError: 8.52819e+10
+      Equation: "HoleContinuityEquation"	RelError: 6.18548e-01	AbsError: 3.36894e+12
+      Equation: "PotentialEquation"	RelError: 1.39366e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 3.86061e-02	AbsError: 3.25503e+12
+    Region: "silicon"	RelError: 3.86061e-02	AbsError: 3.25503e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.19913e-02	AbsError: 1.32608e+11
+      Equation: "HoleContinuityEquation"	RelError: 6.89921e-04	AbsError: 3.12242e+12
+      Equation: "PotentialEquation"	RelError: 1.59248e-02	AbsError: 1.12011e-05
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 2.00876e-06	AbsError: 1.77307e+08
+    Region: "silicon"	RelError: 2.00876e-06	AbsError: 1.77307e+08
+      Equation: "ElectronContinuityEquation"	RelError: 1.85860e-06	AbsError: 1.88206e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.27722e-07	AbsError: 1.75425e+08
+      Equation: "PotentialEquation"	RelError: 2.24334e-08	AbsError: 2.25690e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 6.35389e-15	AbsError: 1.74729e-01
+    Region: "silicon"	RelError: 6.35389e-15	AbsError: 1.74729e-01
+      Equation: "ElectronContinuityEquation"	RelError: 6.26951e-15	AbsError: 2.21649e-04
+      Equation: "HoleContinuityEquation"	RelError: 5.88555e-17	AbsError: 1.74507e-01
+      Equation: "PotentialEquation"	RelError: 2.55302e-17	AbsError: 1.76806e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 8.49246e-29	AbsError: 7.65571e-16
+    Region: "silicon"	RelError: 8.49246e-29	AbsError: 7.65571e-16
+      Equation: "ElectronContinuityEquation"	RelError: 4.69033e-29	AbsError: 3.09112e-16
+      Equation: "HoleContinuityEquation"	RelError: 1.22876e-30	AbsError: 4.56460e-16
+      Equation: "PotentialEquation"	RelError: 3.67926e-29	AbsError: 2.99560e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.00306e+03	AbsError: 2.01427e+15
+    Region: "silicon"	RelError: 2.00306e+03	AbsError: 2.01427e+15
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.00752e+15
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.00675e+15
+      Equation: "PotentialEquation"	RelError: 5.06167e+00	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 2.03021e+03	AbsError: 2.21715e+14
+    Region: "silicon"	RelError: 2.03021e+03	AbsError: 2.21715e+14
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.07639e+14
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.14076e+14
+      Equation: "PotentialEquation"	RelError: 3.22122e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.01972e+01	AbsError: 1.23354e+13
+    Region: "silicon"	RelError: 1.01972e+01	AbsError: 1.23354e+13
+      Equation: "ElectronContinuityEquation"	RelError: 4.49551e+00	AbsError: 2.36825e+12
+      Equation: "HoleContinuityEquation"	RelError: 5.62715e+00	AbsError: 9.96713e+12
+      Equation: "PotentialEquation"	RelError: 7.45271e-02	AbsError: 2.57248e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.25106e+00	AbsError: 3.66013e+12
+    Region: "silicon"	RelError: 1.25106e+00	AbsError: 3.66013e+12
+      Equation: "ElectronContinuityEquation"	RelError: 6.08220e-01	AbsError: 9.49656e+10
+      Equation: "HoleContinuityEquation"	RelError: 6.30744e-01	AbsError: 3.56516e+12
+      Equation: "PotentialEquation"	RelError: 1.20971e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 1.87129e-02	AbsError: 3.45458e+12
+    Region: "silicon"	RelError: 1.87129e-02	AbsError: 3.45458e+12
+      Equation: "ElectronContinuityEquation"	RelError: 5.80070e-03	AbsError: 1.31686e+11
+      Equation: "HoleContinuityEquation"	RelError: 7.61078e-04	AbsError: 3.32289e+12
+      Equation: "PotentialEquation"	RelError: 1.21511e-02	AbsError: 1.17245e-05
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 6.41412e-07	AbsError: 1.90710e+08
+    Region: "silicon"	RelError: 6.41412e-07	AbsError: 1.90710e+08
+      Equation: "ElectronContinuityEquation"	RelError: 4.95344e-07	AbsError: 1.83285e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.25494e-07	AbsError: 1.88877e+08
+      Equation: "PotentialEquation"	RelError: 2.05736e-08	AbsError: 2.42932e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 1.84398e-15	AbsError: 2.12812e-01
+    Region: "silicon"	RelError: 1.84398e-15	AbsError: 2.12812e-01
+      Equation: "ElectronContinuityEquation"	RelError: 1.73923e-15	AbsError: 2.60518e-04
+      Equation: "HoleContinuityEquation"	RelError: 8.01667e-17	AbsError: 2.12551e-01
+      Equation: "PotentialEquation"	RelError: 2.45840e-17	AbsError: 2.04293e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 2.37486e-29	AbsError: 6.24577e-16
+    Region: "silicon"	RelError: 2.37486e-29	AbsError: 6.24577e-16
+      Equation: "ElectronContinuityEquation"	RelError: 4.61624e-30	AbsError: 1.96241e-16
+      Equation: "HoleContinuityEquation"	RelError: 5.93771e-31	AbsError: 4.28336e-16
+      Equation: "PotentialEquation"	RelError: 1.85386e-29	AbsError: 2.31652e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.01747e+03	AbsError: 1.91699e+15
+    Region: "silicon"	RelError: 2.01747e+03	AbsError: 1.91699e+15
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 9.57465e+14
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 9.59527e+14
+      Equation: "PotentialEquation"	RelError: 1.94722e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 2.00126e+03	AbsError: 1.99780e+14
+    Region: "silicon"	RelError: 2.00126e+03	AbsError: 1.99780e+14
+      Equation: "ElectronContinuityEquation"	RelError: 9.99000e+02	AbsError: 9.75134e+13
+      Equation: "HoleContinuityEquation"	RelError: 9.99000e+02	AbsError: 1.02266e+14
+      Equation: "PotentialEquation"	RelError: 3.26051e+00	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 6.63424e+00	AbsError: 1.02928e+13
+    Region: "silicon"	RelError: 6.63424e+00	AbsError: 1.02928e+13
+      Equation: "ElectronContinuityEquation"	RelError: 1.32248e+00	AbsError: 1.77897e+12
+      Equation: "HoleContinuityEquation"	RelError: 5.28113e+00	AbsError: 8.51381e+12
+      Equation: "PotentialEquation"	RelError: 3.06294e-02	AbsError: 2.56434e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 8.03657e-01	AbsError: 3.82717e+12
+    Region: "silicon"	RelError: 8.03657e-01	AbsError: 3.82717e+12
+      Equation: "ElectronContinuityEquation"	RelError: 1.60341e-01	AbsError: 1.01172e+11
+      Equation: "HoleContinuityEquation"	RelError: 6.32630e-01	AbsError: 3.72600e+12
+      Equation: "PotentialEquation"	RelError: 1.06866e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 4.58994e-03	AbsError: 3.62588e+12
+    Region: "silicon"	RelError: 4.58994e-03	AbsError: 3.62588e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.54432e-03	AbsError: 1.30765e+11
+      Equation: "HoleContinuityEquation"	RelError: 8.37944e-04	AbsError: 3.49511e+12
+      Equation: "PotentialEquation"	RelError: 1.20768e-03	AbsError: 1.21849e-05
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 3.45411e-07	AbsError: 2.01834e+08
+    Region: "silicon"	RelError: 3.45411e-07	AbsError: 2.01834e+08
+      Equation: "ElectronContinuityEquation"	RelError: 2.16866e-07	AbsError: 1.78235e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.26230e-07	AbsError: 2.00052e+08
+      Equation: "PotentialEquation"	RelError: 2.31469e-09	AbsError: 2.57727e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 8.92690e-16	AbsError: 2.46712e-01
+    Region: "silicon"	RelError: 8.92690e-16	AbsError: 2.46712e-01
+      Equation: "ElectronContinuityEquation"	RelError: 7.86256e-16	AbsError: 3.00005e-04
+      Equation: "HoleContinuityEquation"	RelError: 1.03464e-16	AbsError: 2.46412e-01
+      Equation: "PotentialEquation"	RelError: 2.97012e-18	AbsError: 2.29983e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.15512e-29	AbsError: 1.28649e-15
+    Region: "silicon"	RelError: 1.15512e-29	AbsError: 1.28649e-15
+      Equation: "ElectronContinuityEquation"	RelError: 5.67490e-30	AbsError: 5.11176e-16
+      Equation: "HoleContinuityEquation"	RelError: 1.25418e-30	AbsError: 7.75314e-16
+      Equation: "PotentialEquation"	RelError: 4.62212e-30	AbsError: 5.43887e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 7.56372e+00	AbsError: 1.83203e+15
+    Region: "silicon"	RelError: 7.56372e+00	AbsError: 1.83203e+15
+      Equation: "ElectronContinuityEquation"	RelError: 6.74876e-01	AbsError: 9.17165e+14
+      Equation: "HoleContinuityEquation"	RelError: 6.71670e-01	AbsError: 9.14862e+14
+      Equation: "PotentialEquation"	RelError: 6.21717e+00	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 3.77026e+01	AbsError: 1.83509e+14
+    Region: "silicon"	RelError: 3.77026e+01	AbsError: 1.83509e+14
+      Equation: "ElectronContinuityEquation"	RelError: 4.95056e-01	AbsError: 9.38979e+13
+      Equation: "HoleContinuityEquation"	RelError: 4.85023e-01	AbsError: 8.96109e+13
+      Equation: "PotentialEquation"	RelError: 3.67225e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 5.80891e-01	AbsError: 8.73098e+12
+    Region: "silicon"	RelError: 5.80891e-01	AbsError: 8.73098e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.80185e-01	AbsError: 1.52604e+12
+      Equation: "HoleContinuityEquation"	RelError: 2.49264e-01	AbsError: 7.20494e+12
+      Equation: "PotentialEquation"	RelError: 5.14416e-02	AbsError: 2.57756e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.77015e-01	AbsError: 3.03283e+12
+    Region: "silicon"	RelError: 1.77015e-01	AbsError: 3.03283e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.68185e-02	AbsError: 8.45956e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.80997e-02	AbsError: 2.94823e+12
+      Equation: "PotentialEquation"	RelError: 1.20971e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 1.17228e-02	AbsError: 2.83410e+12
+    Region: "silicon"	RelError: 1.17228e-02	AbsError: 2.83410e+12
+      Equation: "ElectronContinuityEquation"	RelError: 6.56787e-04	AbsError: 1.13588e+11
+      Equation: "HoleContinuityEquation"	RelError: 5.84834e-04	AbsError: 2.72051e+12
+      Equation: "PotentialEquation"	RelError: 1.04812e-02	AbsError: 1.02077e-05
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.52674e-07	AbsError: 1.42771e+08
+    Region: "silicon"	RelError: 1.52674e-07	AbsError: 1.42771e+08
+      Equation: "ElectronContinuityEquation"	RelError: 5.64287e-08	AbsError: 1.36956e+06
+      Equation: "HoleContinuityEquation"	RelError: 8.17629e-08	AbsError: 1.41402e+08
+      Equation: "PotentialEquation"	RelError: 1.44820e-08	AbsError: 1.85968e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 2.06669e-16	AbsError: 1.12979e-01
+    Region: "silicon"	RelError: 2.06669e-16	AbsError: 1.12979e-01
+      Equation: "ElectronContinuityEquation"	RelError: 1.58553e-16	AbsError: 1.36320e-04
+      Equation: "HoleContinuityEquation"	RelError: 3.54952e-17	AbsError: 1.12843e-01
+      Equation: "PotentialEquation"	RelError: 1.26208e-17	AbsError: 1.19055e-19
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.52719e-29	AbsError: 3.72152e-16
+    Region: "silicon"	RelError: 1.52719e-29	AbsError: 3.72152e-16
+      Equation: "ElectronContinuityEquation"	RelError: 1.17791e-30	AbsError: 1.51346e-16
+      Equation: "HoleContinuityEquation"	RelError: 3.83444e-31	AbsError: 2.20806e-16
+      Equation: "PotentialEquation"	RelError: 1.37106e-29	AbsError: 1.31649e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 8.43867e+00	AbsError: 1.91699e+15
+    Region: "silicon"	RelError: 8.43867e+00	AbsError: 1.91699e+15
+      Equation: "ElectronContinuityEquation"	RelError: 6.89787e-01	AbsError: 9.57465e+14
+      Equation: "HoleContinuityEquation"	RelError: 6.86373e-01	AbsError: 9.59527e+14
+      Equation: "PotentialEquation"	RelError: 7.06251e+00	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 4.62454e+01	AbsError: 2.02613e+14
+    Region: "silicon"	RelError: 4.62454e+01	AbsError: 2.02613e+14
+      Equation: "ElectronContinuityEquation"	RelError: 5.29845e-01	AbsError: 1.03732e+14
+      Equation: "HoleContinuityEquation"	RelError: 5.31554e-01	AbsError: 9.88810e+13
+      Equation: "PotentialEquation"	RelError: 4.51840e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 6.67124e-01	AbsError: 1.09312e+13
+    Region: "silicon"	RelError: 6.67124e-01	AbsError: 1.09312e+13
+      Equation: "ElectronContinuityEquation"	RelError: 2.86472e-01	AbsError: 2.62903e+12
+      Equation: "HoleContinuityEquation"	RelError: 3.04056e-01	AbsError: 8.30219e+12
+      Equation: "PotentialEquation"	RelError: 7.65953e-02	AbsError: 2.58602e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 1.99666e-01	AbsError: 2.86031e+12
+    Region: "silicon"	RelError: 1.99666e-01	AbsError: 2.86031e+12
+      Equation: "ElectronContinuityEquation"	RelError: 1.07461e-01	AbsError: 7.75881e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.82677e-02	AbsError: 2.78272e+12
+      Equation: "PotentialEquation"	RelError: 1.39366e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 1.47831e-02	AbsError: 2.65722e+12
+    Region: "silicon"	RelError: 1.47831e-02	AbsError: 2.65722e+12
+      Equation: "ElectronContinuityEquation"	RelError: 6.00935e-04	AbsError: 1.13560e+11
+      Equation: "HoleContinuityEquation"	RelError: 5.44815e-04	AbsError: 2.54366e+12
+      Equation: "PotentialEquation"	RelError: 1.36374e-02	AbsError: 9.67821e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.49463e-07	AbsError: 1.30064e+08
+    Region: "silicon"	RelError: 1.49463e-07	AbsError: 1.30064e+08
+      Equation: "ElectronContinuityEquation"	RelError: 5.01488e-08	AbsError: 1.38496e+06
+      Equation: "HoleContinuityEquation"	RelError: 8.37532e-08	AbsError: 1.28679e+08
+      Equation: "PotentialEquation"	RelError: 1.55610e-08	AbsError: 1.69623e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 1.69702e-16	AbsError: 8.83775e-02
+    Region: "silicon"	RelError: 1.69702e-16	AbsError: 8.83775e-02
+      Equation: "ElectronContinuityEquation"	RelError: 1.31495e-16	AbsError: 1.13333e-04
+      Equation: "HoleContinuityEquation"	RelError: 2.54476e-17	AbsError: 8.82641e-02
+      Equation: "PotentialEquation"	RelError: 1.27585e-17	AbsError: 9.89621e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 2.52141e-29	AbsError: 4.28046e-16
+    Region: "silicon"	RelError: 2.52141e-29	AbsError: 4.28046e-16
+      Equation: "ElectronContinuityEquation"	RelError: 3.41409e-30	AbsError: 1.77014e-16
+      Equation: "HoleContinuityEquation"	RelError: 6.24242e-31	AbsError: 2.51032e-16
+      Equation: "PotentialEquation"	RelError: 2.11758e-29	AbsError: 1.71422e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 7.89456e+00	AbsError: 2.01427e+15
+    Region: "silicon"	RelError: 7.89456e+00	AbsError: 2.01427e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.10012e-01	AbsError: 1.00752e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.09197e-01	AbsError: 1.00675e+15
+      Equation: "PotentialEquation"	RelError: 6.47535e+00	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 5.72116e+00	AbsError: 2.25527e+14
+    Region: "silicon"	RelError: 5.72116e+00	AbsError: 2.25527e+14
+      Equation: "ElectronContinuityEquation"	RelError: 5.59800e-01	AbsError: 1.15607e+14
+      Equation: "HoleContinuityEquation"	RelError: 5.70144e-01	AbsError: 1.09920e+14
+      Equation: "PotentialEquation"	RelError: 4.59121e+00	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 8.16426e-01	AbsError: 1.33819e+13
+    Region: "silicon"	RelError: 8.16426e-01	AbsError: 1.33819e+13
+      Equation: "ElectronContinuityEquation"	RelError: 3.32889e-01	AbsError: 3.63171e+12
+      Equation: "HoleContinuityEquation"	RelError: 4.36386e-01	AbsError: 9.75016e+12
+      Equation: "PotentialEquation"	RelError: 4.71507e-02	AbsError: 2.55807e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 2.34215e-01	AbsError: 2.82490e+12
+    Region: "silicon"	RelError: 2.34215e-01	AbsError: 2.82490e+12
+      Equation: "ElectronContinuityEquation"	RelError: 1.40536e-01	AbsError: 6.70062e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.72437e-02	AbsError: 2.75789e+12
+      Equation: "PotentialEquation"	RelError: 1.64358e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 3.26996e-03	AbsError: 2.55198e+12
+    Region: "silicon"	RelError: 3.26996e-03	AbsError: 2.55198e+12
+      Equation: "ElectronContinuityEquation"	RelError: 1.53027e-03	AbsError: 1.12783e+11
+      Equation: "HoleContinuityEquation"	RelError: 5.61519e-04	AbsError: 2.43920e+12
+      Equation: "PotentialEquation"	RelError: 1.17817e-03	AbsError: 8.99861e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.97036e-07	AbsError: 1.14369e+08
+    Region: "silicon"	RelError: 1.97036e-07	AbsError: 1.14369e+08
+      Equation: "ElectronContinuityEquation"	RelError: 1.03336e-07	AbsError: 1.37888e+06
+      Equation: "HoleContinuityEquation"	RelError: 9.26340e-08	AbsError: 1.12990e+08
+      Equation: "PotentialEquation"	RelError: 1.06558e-09	AbsError: 1.47299e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 2.59383e-16	AbsError: 6.88167e-02
+    Region: "silicon"	RelError: 2.59383e-16	AbsError: 6.88167e-02
+      Equation: "ElectronContinuityEquation"	RelError: 2.37952e-16	AbsError: 9.44260e-05
+      Equation: "HoleContinuityEquation"	RelError: 2.05754e-17	AbsError: 6.87223e-02
+      Equation: "PotentialEquation"	RelError: 8.54976e-19	AbsError: 7.48824e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.94767e-30	AbsError: 1.16538e-16
+    Region: "silicon"	RelError: 1.94767e-30	AbsError: 1.16538e-16
+      Equation: "ElectronContinuityEquation"	RelError: 1.31582e-30	AbsError: 3.71999e-17
+      Equation: "HoleContinuityEquation"	RelError: 2.10587e-31	AbsError: 7.93384e-17
+      Equation: "PotentialEquation"	RelError: 4.21262e-31	AbsError: 3.59567e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 9.22182e+00	AbsError: 2.12736e+15
+    Region: "silicon"	RelError: 9.22182e+00	AbsError: 2.12736e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.30185e-01	AbsError: 1.06496e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.30252e-01	AbsError: 1.06240e+15
+      Equation: "PotentialEquation"	RelError: 7.76138e+00	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 8.34960e+01	AbsError: 2.54621e+14
+    Region: "silicon"	RelError: 8.34960e+01	AbsError: 2.54621e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.00133e-01	AbsError: 1.30831e+14
+      Equation: "HoleContinuityEquation"	RelError: 6.09759e-01	AbsError: 1.23789e+14
+      Equation: "PotentialEquation"	RelError: 8.22861e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.02323e+00	AbsError: 1.82933e+13
+    Region: "silicon"	RelError: 1.02323e+00	AbsError: 1.82933e+13
+      Equation: "ElectronContinuityEquation"	RelError: 3.98579e-01	AbsError: 6.57976e+12
+      Equation: "HoleContinuityEquation"	RelError: 4.90296e-01	AbsError: 1.17135e+13
+      Equation: "PotentialEquation"	RelError: 1.34353e-01	AbsError: 2.57456e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 3.03558e-01	AbsError: 2.60759e+12
+    Region: "silicon"	RelError: 3.03558e-01	AbsError: 2.60759e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.06143e-01	AbsError: 5.17239e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.73876e-02	AbsError: 2.55587e+12
+      Equation: "PotentialEquation"	RelError: 2.00272e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 5.83245e-02	AbsError: 2.34332e+12
+    Region: "silicon"	RelError: 5.83245e-02	AbsError: 2.34332e+12
+      Equation: "ElectronContinuityEquation"	RelError: 4.14115e-02	AbsError: 1.12467e+11
+      Equation: "HoleContinuityEquation"	RelError: 5.20343e-04	AbsError: 2.23086e+12
+      Equation: "PotentialEquation"	RelError: 1.63926e-02	AbsError: 8.42951e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 4.10370e-06	AbsError: 1.01808e+08
+    Region: "silicon"	RelError: 4.10370e-06	AbsError: 1.01808e+08
+      Equation: "ElectronContinuityEquation"	RelError: 3.99711e-06	AbsError: 1.38684e+06
+      Equation: "HoleContinuityEquation"	RelError: 9.60880e-08	AbsError: 1.00421e+08
+      Equation: "PotentialEquation"	RelError: 1.05043e-08	AbsError: 1.31608e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 9.90073e-15	AbsError: 4.94080e-02
+    Region: "silicon"	RelError: 9.90073e-15	AbsError: 4.94080e-02
+      Equation: "ElectronContinuityEquation"	RelError: 9.87883e-15	AbsError: 7.73819e-05
+      Equation: "HoleContinuityEquation"	RelError: 1.32207e-17	AbsError: 4.93306e-02
+      Equation: "PotentialEquation"	RelError: 8.67918e-18	AbsError: 5.93498e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.19701e-28	AbsError: 5.24640e-16
+    Region: "silicon"	RelError: 1.19701e-28	AbsError: 5.24640e-16
+      Equation: "ElectronContinuityEquation"	RelError: 8.70426e-29	AbsError: 2.19913e-16
+      Equation: "HoleContinuityEquation"	RelError: 6.82013e-31	AbsError: 3.04727e-16
+      Equation: "PotentialEquation"	RelError: 3.19767e-29	AbsError: 1.84136e-32
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 1.32949e+01	AbsError: 2.26301e+15
+    Region: "silicon"	RelError: 1.32949e+01	AbsError: 2.26301e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.56876e-01	AbsError: 1.13254e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.56821e-01	AbsError: 1.13046e+15
+      Equation: "PotentialEquation"	RelError: 1.17812e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 2.17339e+01	AbsError: 2.91856e+14
+    Region: "silicon"	RelError: 2.17339e+01	AbsError: 2.91856e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.53229e-01	AbsError: 1.50420e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.25729e-01	AbsError: 1.41437e+14
+      Equation: "PotentialEquation"	RelError: 2.03550e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.08703e+00	AbsError: 2.61437e+13
+    Region: "silicon"	RelError: 1.08703e+00	AbsError: 2.61437e+13
+      Equation: "ElectronContinuityEquation"	RelError: 4.81598e-01	AbsError: 1.18093e+13
+      Equation: "HoleContinuityEquation"	RelError: 4.95693e-01	AbsError: 1.43344e+13
+      Equation: "PotentialEquation"	RelError: 1.09742e-01	AbsError: 2.55654e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 3.81311e-01	AbsError: 2.52677e+12
+    Region: "silicon"	RelError: 3.81311e-01	AbsError: 2.52677e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.78193e-01	AbsError: 2.67292e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.74919e-02	AbsError: 2.50004e+12
+      Equation: "PotentialEquation"	RelError: 2.56269e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.35889e-02	AbsError: 2.18817e+12
+    Region: "silicon"	RelError: 8.35889e-02	AbsError: 2.18817e+12
+      Equation: "ElectronContinuityEquation"	RelError: 7.86360e-02	AbsError: 1.11485e+11
+      Equation: "HoleContinuityEquation"	RelError: 5.35716e-04	AbsError: 2.07669e+12
+      Equation: "PotentialEquation"	RelError: 4.41711e-03	AbsError: 7.71559e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.37436e-05	AbsError: 8.70923e+07
+    Region: "silicon"	RelError: 1.37436e-05	AbsError: 8.70923e+07
+      Equation: "ElectronContinuityEquation"	RelError: 1.36354e-05	AbsError: 1.38918e+06
+      Equation: "HoleContinuityEquation"	RelError: 1.06695e-07	AbsError: 8.57031e+07
+      Equation: "PotentialEquation"	RelError: 1.49856e-09	AbsError: 1.11462e-10
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 3.87228e-14	AbsError: 3.52579e-02
+    Region: "silicon"	RelError: 3.87228e-14	AbsError: 3.52579e-02
+      Equation: "ElectronContinuityEquation"	RelError: 3.86972e-14	AbsError: 6.30176e-05
+      Equation: "HoleContinuityEquation"	RelError: 2.39114e-17	AbsError: 3.51949e-02
+      Equation: "PotentialEquation"	RelError: 1.65456e-18	AbsError: 4.25176e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 8.91661e-28	AbsError: 1.20780e-16
+    Region: "silicon"	RelError: 8.91661e-28	AbsError: 1.20780e-16
+      Equation: "ElectronContinuityEquation"	RelError: 8.89997e-28	AbsError: 3.63820e-17
+      Equation: "HoleContinuityEquation"	RelError: 1.74138e-31	AbsError: 8.43976e-17
+      Equation: "PotentialEquation"	RelError: 1.49070e-30	AbsError: 3.00646e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 1.91063e+01	AbsError: 2.42790e+15
+    Region: "silicon"	RelError: 1.91063e+01	AbsError: 2.42790e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.86002e-01	AbsError: 1.21466e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.85986e-01	AbsError: 1.21324e+15
+      Equation: "PotentialEquation"	RelError: 1.75343e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 1.03302e+01	AbsError: 3.41730e+14
+    Region: "silicon"	RelError: 1.03302e+01	AbsError: 3.41730e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.86253e-01	AbsError: 1.76847e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.80702e-01	AbsError: 1.64883e+14
+      Equation: "PotentialEquation"	RelError: 8.86322e+00	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.48892e+00	AbsError: 3.66896e+13
+    Region: "silicon"	RelError: 1.48892e+00	AbsError: 3.66896e+13
+      Equation: "ElectronContinuityEquation"	RelError: 5.10406e-01	AbsError: 1.85175e+13
+      Equation: "HoleContinuityEquation"	RelError: 4.97629e-01	AbsError: 1.81720e+13
+      Equation: "PotentialEquation"	RelError: 4.80888e-01	AbsError: 2.58236e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 3.98185e-01	AbsError: 2.24388e+12
+    Region: "silicon"	RelError: 3.98185e-01	AbsError: 2.24388e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.86527e-01	AbsError: 1.59297e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.60849e-02	AbsError: 2.22795e+12
+      Equation: "PotentialEquation"	RelError: 3.55735e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.72398e-02	AbsError: 1.92751e+12
+    Region: "silicon"	RelError: 8.72398e-02	AbsError: 1.92751e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.52022e-02	AbsError: 1.09493e+11
+      Equation: "HoleContinuityEquation"	RelError: 4.67164e-04	AbsError: 1.81802e+12
+      Equation: "PotentialEquation"	RelError: 1.57051e-03	AbsError: 6.98773e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.38210e-05	AbsError: 7.22614e+07
+    Region: "silicon"	RelError: 1.38210e-05	AbsError: 7.22614e+07
+      Equation: "ElectronContinuityEquation"	RelError: 1.37371e-05	AbsError: 1.36715e+06
+      Equation: "HoleContinuityEquation"	RelError: 8.35076e-08	AbsError: 7.08943e+07
+      Equation: "PotentialEquation"	RelError: 3.73916e-10	AbsError: 9.32664e-11
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 3.32899e-14	AbsError: 2.32179e-02
+    Region: "silicon"	RelError: 3.32899e-14	AbsError: 2.32179e-02
+      Equation: "ElectronContinuityEquation"	RelError: 3.32735e-14	AbsError: 4.78508e-05
+      Equation: "HoleContinuityEquation"	RelError: 1.60590e-17	AbsError: 2.31701e-02
+      Equation: "PotentialEquation"	RelError: 3.60521e-19	AbsError: 2.92783e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 8.97561e-28	AbsError: 4.50032e-17
+    Region: "silicon"	RelError: 8.97561e-28	AbsError: 4.50032e-17
+      Equation: "ElectronContinuityEquation"	RelError: 8.96922e-28	AbsError: 2.00625e-17
+      Equation: "HoleContinuityEquation"	RelError: 3.49098e-31	AbsError: 2.49407e-17
+      Equation: "PotentialEquation"	RelError: 2.90529e-31	AbsError: 1.37689e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 1.42717e+02	AbsError: 2.63526e+15
+    Region: "silicon"	RelError: 1.42717e+02	AbsError: 2.63526e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.93485e-01	AbsError: 1.31713e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.93485e-01	AbsError: 1.31813e+15
+      Equation: "PotentialEquation"	RelError: 1.41130e+02	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 3.27577e+01	AbsError: 4.11595e+14
+    Region: "silicon"	RelError: 3.27577e+01	AbsError: 4.11595e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.90107e-01	AbsError: 2.14156e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.85199e-01	AbsError: 1.97439e+14
+      Equation: "PotentialEquation"	RelError: 3.12824e+01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 4.36757e+00	AbsError: 5.42678e+13
+    Region: "silicon"	RelError: 4.36757e+00	AbsError: 5.42678e+13
+      Equation: "ElectronContinuityEquation"	RelError: 5.12575e-01	AbsError: 3.02383e+13
+      Equation: "HoleContinuityEquation"	RelError: 4.98888e-01	AbsError: 2.40295e+13
+      Equation: "PotentialEquation"	RelError: 3.35610e+00	AbsError: 2.57748e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 4.19765e-01	AbsError: 2.21966e+12
+    Region: "silicon"	RelError: 4.19765e-01	AbsError: 2.21966e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.85850e-01	AbsError: 9.64098e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.57759e-02	AbsError: 2.12325e+12
+      Equation: "PotentialEquation"	RelError: 5.81391e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.70600e-02	AbsError: 1.71145e+12
+    Region: "silicon"	RelError: 8.70600e-02	AbsError: 1.71145e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.51355e-02	AbsError: 1.07267e+11
+      Equation: "HoleContinuityEquation"	RelError: 4.12439e-04	AbsError: 1.60418e+12
+      Equation: "PotentialEquation"	RelError: 1.51208e-03	AbsError: 6.15720e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.20764e-05	AbsError: 5.73655e+07
+    Region: "silicon"	RelError: 1.20764e-05	AbsError: 5.73655e+07
+      Equation: "ElectronContinuityEquation"	RelError: 1.20116e-05	AbsError: 1.34006e+06
+      Equation: "HoleContinuityEquation"	RelError: 6.39661e-08	AbsError: 5.60254e+07
+      Equation: "PotentialEquation"	RelError: 8.70430e-10	AbsError: 7.36011e-11
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 2.28692e-14	AbsError: 1.39481e-02
+    Region: "silicon"	RelError: 2.28692e-14	AbsError: 1.39481e-02
+      Equation: "ElectronContinuityEquation"	RelError: 2.28589e-14	AbsError: 3.67637e-05
+      Equation: "HoleContinuityEquation"	RelError: 1.01463e-17	AbsError: 1.39113e-02
+      Equation: "PotentialEquation"	RelError: 1.96658e-19	AbsError: 1.80575e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 6.70706e-28	AbsError: 5.67492e-17
+    Region: "silicon"	RelError: 6.70706e-28	AbsError: 5.67492e-17
+      Equation: "ElectronContinuityEquation"	RelError: 6.69984e-28	AbsError: 3.38210e-17
+      Equation: "HoleContinuityEquation"	RelError: 2.44093e-31	AbsError: 2.29282e-17
+      Equation: "PotentialEquation"	RelError: 4.77253e-31	AbsError: 2.30116e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 5.14261e+01	AbsError: 2.90560e+15
+    Region: "silicon"	RelError: 5.14261e+01	AbsError: 2.90560e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.93922e-01	AbsError: 1.45203e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.93922e-01	AbsError: 1.45358e+15
+      Equation: "PotentialEquation"	RelError: 4.98383e+01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 2.79453e+02	AbsError: 5.15741e+14
+    Region: "silicon"	RelError: 2.79453e+02	AbsError: 5.15741e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.90276e-01	AbsError: 2.70434e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.85481e-01	AbsError: 2.45308e+14
+      Equation: "PotentialEquation"	RelError: 2.77978e+02	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.26270e+01	AbsError: 8.42278e+13
+    Region: "silicon"	RelError: 1.26270e+01	AbsError: 8.42278e+13
+      Equation: "ElectronContinuityEquation"	RelError: 5.12578e-01	AbsError: 5.03456e+13
+      Equation: "HoleContinuityEquation"	RelError: 5.01169e-01	AbsError: 3.38822e+13
+      Equation: "PotentialEquation"	RelError: 1.16132e+01	AbsError: 2.58079e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 5.20908e-01	AbsError: 2.97729e+12
+    Region: "silicon"	RelError: 5.20908e-01	AbsError: 2.97729e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.86054e-01	AbsError: 2.77669e+11
+      Equation: "HoleContinuityEquation"	RelError: 7.52963e-02	AbsError: 2.69962e+12
+      Equation: "PotentialEquation"	RelError: 1.59558e-01	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.86200e-02	AbsError: 1.44699e+12
+    Region: "silicon"	RelError: 8.86200e-02	AbsError: 1.44699e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.48944e-02	AbsError: 1.03140e+11
+      Equation: "HoleContinuityEquation"	RelError: 3.52081e-04	AbsError: 1.34385e+12
+      Equation: "PotentialEquation"	RelError: 3.37349e-03	AbsError: 5.19552e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 1.00209e-05	AbsError: 4.18114e+07
+    Region: "silicon"	RelError: 1.00209e-05	AbsError: 4.18114e+07
+      Equation: "ElectronContinuityEquation"	RelError: 9.97255e-06	AbsError: 1.27208e+06
+      Equation: "HoleContinuityEquation"	RelError: 4.44521e-08	AbsError: 4.05394e+07
+      Equation: "PotentialEquation"	RelError: 3.85784e-09	AbsError: 5.35286e-11
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 1.36791e-14	AbsError: 6.77667e-03
+    Region: "silicon"	RelError: 1.36791e-14	AbsError: 6.77667e-03
+      Equation: "ElectronContinuityEquation"	RelError: 1.36735e-14	AbsError: 2.55566e-05
+      Equation: "HoleContinuityEquation"	RelError: 5.47060e-18	AbsError: 6.75112e-03
+      Equation: "PotentialEquation"	RelError: 2.13425e-19	AbsError: 9.44211e-21
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 4.41994e-28	AbsError: 6.25042e-17
+    Region: "silicon"	RelError: 4.41994e-28	AbsError: 6.25042e-17
+      Equation: "ElectronContinuityEquation"	RelError: 4.40765e-28	AbsError: 3.04357e-17
+      Equation: "HoleContinuityEquation"	RelError: 1.70841e-31	AbsError: 3.20685e-17
+      Equation: "PotentialEquation"	RelError: 1.05797e-30	AbsError: 1.87784e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 3.17895e+02	AbsError: 3.28156e+15
+    Region: "silicon"	RelError: 3.17895e+02	AbsError: 3.28156e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.93891e-01	AbsError: 1.64127e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.93890e-01	AbsError: 1.64030e+15
+      Equation: "PotentialEquation"	RelError: 3.16307e+02	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 3.66181e+00	AbsError: 6.89514e+14
+    Region: "silicon"	RelError: 3.66181e+00	AbsError: 6.89514e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.90450e-01	AbsError: 3.66529e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.85339e-01	AbsError: 3.22985e+14
+      Equation: "PotentialEquation"	RelError: 2.18603e+00	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.59318e+00	AbsError: 1.34933e+14
+    Region: "silicon"	RelError: 1.59318e+00	AbsError: 1.34933e+14
+      Equation: "ElectronContinuityEquation"	RelError: 5.12229e-01	AbsError: 8.21874e+13
+      Equation: "HoleContinuityEquation"	RelError: 5.04952e-01	AbsError: 5.27455e+13
+      Equation: "PotentialEquation"	RelError: 5.75994e-01	AbsError: 2.56077e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 5.73775e-01	AbsError: 5.65806e+12
+    Region: "silicon"	RelError: 5.73775e-01	AbsError: 5.65806e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.82863e-01	AbsError: 7.83067e+11
+      Equation: "HoleContinuityEquation"	RelError: 7.45199e-02	AbsError: 4.87499e+12
+      Equation: "PotentialEquation"	RelError: 2.16392e-01	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.42245e-02	AbsError: 1.15860e+12
+    Region: "silicon"	RelError: 8.42245e-02	AbsError: 1.15860e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.38489e-02	AbsError: 9.54094e+10
+      Equation: "HoleContinuityEquation"	RelError: 3.08503e-04	AbsError: 1.06319e+12
+      Equation: "PotentialEquation"	RelError: 6.70733e-05	AbsError: 4.02789e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 7.61633e-06	AbsError: 2.63079e+07
+    Region: "silicon"	RelError: 7.61633e-06	AbsError: 2.63079e+07
+      Equation: "ElectronContinuityEquation"	RelError: 7.58741e-06	AbsError: 1.14357e+06
+      Equation: "HoleContinuityEquation"	RelError: 2.82417e-08	AbsError: 2.51643e+07
+      Equation: "PotentialEquation"	RelError: 6.79483e-10	AbsError: 3.26189e-11
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 6.26911e-15	AbsError: 2.84720e-03
+    Region: "silicon"	RelError: 6.26911e-15	AbsError: 2.84720e-03
+      Equation: "ElectronContinuityEquation"	RelError: 6.26598e-15	AbsError: 2.69898e-04
+      Equation: "HoleContinuityEquation"	RelError: 3.04973e-18	AbsError: 2.57730e-03
+      Equation: "PotentialEquation"	RelError: 8.39899e-20	AbsError: 4.37651e-21
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 1.58015e-28	AbsError: 6.65999e-17
+    Region: "silicon"	RelError: 1.58015e-28	AbsError: 6.65999e-17
+      Equation: "ElectronContinuityEquation"	RelError: 1.57941e-28	AbsError: 3.32295e-17
+      Equation: "HoleContinuityEquation"	RelError: 4.42386e-32	AbsError: 3.33703e-17
+      Equation: "PotentialEquation"	RelError: 3.03054e-32	AbsError: 1.35323e-33
+number of equations 807
+Iteration: 0
+  Device: "pn_junction_1d_v0"	RelError: 2.07922e+00	AbsError: 3.85575e+15
+    Region: "silicon"	RelError: 2.07922e+00	AbsError: 3.85575e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.93813e-01	AbsError: 1.92745e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.93813e-01	AbsError: 1.92830e+15
+      Equation: "PotentialEquation"	RelError: 4.91592e-01	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_1d_v0"	RelError: 1.74554e+00	AbsError: 1.02765e+15
+    Region: "silicon"	RelError: 1.74554e+00	AbsError: 1.02765e+15
+      Equation: "ElectronContinuityEquation"	RelError: 6.90170e-01	AbsError: 5.56948e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.85686e-01	AbsError: 4.70697e+14
+      Equation: "PotentialEquation"	RelError: 2.69681e-01	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_1d_v0"	RelError: 1.19544e+00	AbsError: 2.33065e+14
+    Region: "silicon"	RelError: 1.19544e+00	AbsError: 2.33065e+14
+      Equation: "ElectronContinuityEquation"	RelError: 5.11723e-01	AbsError: 1.35025e+14
+      Equation: "HoleContinuityEquation"	RelError: 5.08408e-01	AbsError: 9.80401e+13
+      Equation: "PotentialEquation"	RelError: 1.75305e-01	AbsError: 2.58570e-02
+Iteration: 3
+  Device: "pn_junction_1d_v0"	RelError: 4.23625e-01	AbsError: 2.75284e+13
+    Region: "silicon"	RelError: 4.23625e-01	AbsError: 2.75284e+13
+      Equation: "ElectronContinuityEquation"	RelError: 2.86380e-01	AbsError: 5.46857e+12
+      Equation: "HoleContinuityEquation"	RelError: 7.28625e-02	AbsError: 2.20599e+13
+      Equation: "PotentialEquation"	RelError: 6.43835e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_1d_v0"	RelError: 8.42315e-02	AbsError: 1.06262e+12
+    Region: "silicon"	RelError: 8.42315e-02	AbsError: 1.06262e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.39295e-02	AbsError: 2.10551e+11
+      Equation: "HoleContinuityEquation"	RelError: 2.83235e-04	AbsError: 8.52074e+11
+      Equation: "PotentialEquation"	RelError: 1.88087e-05	AbsError: 3.01891e-06
+Iteration: 5
+  Device: "pn_junction_1d_v0"	RelError: 6.17992e-06	AbsError: 2.60806e+07
+    Region: "silicon"	RelError: 6.17992e-06	AbsError: 2.60806e+07
+      Equation: "ElectronContinuityEquation"	RelError: 6.16549e-06	AbsError: 1.33064e+07
+      Equation: "HoleContinuityEquation"	RelError: 1.41675e-08	AbsError: 1.27741e+07
+      Equation: "PotentialEquation"	RelError: 2.59056e-10	AbsError: 3.80663e-11
+Iteration: 6
+  Device: "pn_junction_1d_v0"	RelError: 4.22805e-15	AbsError: 1.71602e-02
+    Region: "silicon"	RelError: 4.22805e-15	AbsError: 1.71602e-02
+      Equation: "ElectronContinuityEquation"	RelError: 4.21798e-15	AbsError: 8.92029e-03
+      Equation: "HoleContinuityEquation"	RelError: 9.74720e-18	AbsError: 8.23987e-03
+      Equation: "PotentialEquation"	RelError: 3.18957e-19	AbsError: 4.54082e-20
+Iteration: 7
+  Device: "pn_junction_1d_v0"	RelError: 4.05366e-29	AbsError: 9.73759e-16
+    Region: "silicon"	RelError: 4.05366e-29	AbsError: 9.73759e-16
+      Equation: "ElectronContinuityEquation"	RelError: 3.96916e-29	AbsError: 4.82059e-16
+      Equation: "HoleContinuityEquation"	RelError: 7.27825e-31	AbsError: 4.91700e-16
+      Equation: "PotentialEquation"	RelError: 1.17156e-31	AbsError: 1.67542e-32

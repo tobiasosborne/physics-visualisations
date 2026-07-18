@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "nodes": 17455,
+    "source_tetrahedra": 10076,
+    "volume_elements": {
+      "Tetrahedron 4": 95515
+    }
+  },
+  "generator": {
+    "algorithm_3d": 1,
+    "element_order": 1,
+    "license": "GPL-2.0-or-later with Gmsh linking exception",
+    "msh_format": "2.2 ASCII",
+    "name": "Gmsh",
+    "random_factor": 1e-12,
+    "random_seed": 1,
+    "threads": 1,
+    "version": "4.15.2"
+  },
+  "geometry": {
+    "air_radius_m": 1.6,
+    "analytic_source_volume_m3": 0.015707963267948963,
+    "axial_max_m": 0.05,
+    "axial_min_m": -0.05,
+    "inner_radius_m": 0.2,
+    "occ_source_volume_m3": 0.015707963267948967,
+    "outer_radius_m": 0.3,
+    "source_volume_relative_error": 2.2087185287941092e-16
+  },
+  "mesh_policy": {
+    "air_mesh_size_m": 0.1,
+    "mesh_size_policy": "source-volume-constant-background",
+    "source_mesh_size_m": 0.02
+  },
+  "mesh_sha256": "12adcd4a1a047a404b3c97a0f1e61845202f1ee8ebbf58e464438320a02fd7b0",
+  "schema_version": "magnetics-mesh-audit/v0",
+  "source_edge_length_statistics": {
+    "maximum_m": 0.04146675631684798,
+    "median_m": 0.02489701031786469,
+    "minimum_m": 0.012856858328993503,
+    "p95_m": 0.03488826059979989
+  },
+  "topology": {
+    "outer_boundary_surface_count": 1,
+    "physical_boundary_attributes": {
+      "Outer": 1
+    },
+    "physical_volume_attributes": {
+      "Air": 1,
+      "Source": 2
+    },
+    "source_interface_surface_count": 4,
+    "volume_count": 2
+  }
+}

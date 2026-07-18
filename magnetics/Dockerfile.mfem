@@ -1,0 +1,103 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+# This is MFEM's own CPU development image, pinned by immutable OCI digest.
+# It supplies OpenMPI 4.1.2, Hypre 2.27.0, METIS, Clang 14, and CMake 3.22.1.
+FROM ghcr.io/mfem/containers/cpu@sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f AS builder
+
+USER root
+
+ARG MFEM_COMMIT=d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec
+ARG MFEM_ARCHIVE_SHA256=5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539
+
+WORKDIR /opt/mfem-build
+
+RUN curl --fail --location --silent --show-error \
+      "https://github.com/mfem/mfem/archive/${MFEM_COMMIT}.tar.gz" \
+      --output mfem.tar.gz \
+    && echo "${MFEM_ARCHIVE_SHA256}  mfem.tar.gz" | sha256sum --check --strict \
+    && mkdir source \
+    && tar --extract --gzip --file mfem.tar.gz --directory source \
+      --strip-components=1 \
+    && cmake \
+      -S source \
+      -B build \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_CXX_COMPILER=mpicxx \
+      -DCMAKE_INSTALL_PREFIX=/opt/mfem-v4.9 \
+      -DBUILD_SHARED_LIBS=ON \
+      -DMFEM_ENABLE_TESTING=OFF \
+      -DMFEM_USE_CUDA=OFF \
+      -DMFEM_USE_HIP=OFF \
+      -DMFEM_USE_METIS=ON \
+      -DMFEM_USE_MPI=ON \
+      -DMFEM_USE_OPENMP=OFF \
+      -DHYPRE_DIR=/usr/local \
+      -DMETIS_DIR=/usr \
+    && cmake --build build --target tesla --parallel 4 \
+    && cmake --install build \
+    && install -D -m 0755 \
+      build/miniapps/electromagnetics/tesla \
+      /opt/mfem-v4.9/bin/tesla \
+    && mkdir -p /opt/mfem-v4.9/share/mfem \
+    && cp -a source/data /opt/mfem-v4.9/share/mfem/data \
+    && cp -a source/miniapps/common /opt/mfem-v4.9/share/mfem/common \
+    && mkdir -p /opt/mfem-v4.9/share/mfem/electromagnetics \
+    && cp source/miniapps/electromagnetics/tesla_solver.cpp \
+      source/miniapps/electromagnetics/tesla_solver.hpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/ \
+    && cp source/LICENSE source/NOTICE /opt/mfem-v4.9/
+
+COPY magnetics/tesla-accessors.patch /tmp/tesla-accessors.patch
+COPY magnetics/tesla-direct-source-rhs.patch /tmp/tesla-direct-source-rhs.patch
+COPY magnetics/annular_loop_adapter.cpp /tmp/annular_loop_adapter.cpp
+
+RUN cd /opt/mfem-build/source \
+    && patch --strip=1 < /tmp/tesla-accessors.patch \
+    && patch --strip=1 < /tmp/tesla-direct-source-rhs.patch \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-build/build \
+      -I/opt/mfem-build/source \
+      -I/opt/mfem-build/source/miniapps/electromagnetics \
+      /tmp/annular_loop_adapter.cpp \
+      miniapps/electromagnetics/tesla_solver.cpp \
+      -L/opt/mfem-build/build/miniapps/common \
+      -L/opt/mfem-v4.9/lib \
+      -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common \
+      -lmfem \
+      -L/usr/local/lib \
+      -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-annular-loop \
+    && cp /tmp/annular_loop_adapter.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/annular_loop_adapter.cpp \
+    && cp /tmp/tesla-accessors.patch \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/tesla-accessors.patch \
+    && cp /tmp/tesla-direct-source-rhs.patch \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/tesla-direct-source-rhs.patch
+
+FROM ghcr.io/mfem/containers/cpu@sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f
+
+USER root
+
+COPY --from=builder /opt/mfem-v4.9 /opt/mfem-v4.9
+COPY --from=builder \
+  /opt/mfem-build/build/miniapps/common/libmfem-common.so.4.9.0 \
+  /opt/mfem-v4.9/lib/libmfem-common.so.4.9.0
+
+RUN ln -s libmfem-common.so.4.9.0 /opt/mfem-v4.9/lib/libmfem-common.so.4.9 \
+    && ln -s libmfem-common.so.4.9 /opt/mfem-v4.9/lib/libmfem-common.so
+
+ENV MFEM_DIR=/opt/mfem-v4.9
+ENV PATH=/opt/mfem-v4.9/bin:${PATH}
+ENV LD_LIBRARY_PATH=/opt/mfem-v4.9/lib:/usr/local/lib
+
+WORKDIR /work
+
+LABEL org.opencontainers.image.source="https://github.com/mfem/mfem" \
+      org.opencontainers.image.version="4.9" \
+      org.physics-visualisations.mfem.commit="d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec" \
+      org.physics-visualisations.tesla.lifecycle="public-update-before-assemble" \
+      org.physics-visualisations.tesla.direct-source-rhs="available-opt-in" \
+      org.physics-visualisations.tesla.riesz-projected-source-rhs="available-opt-in" \
+      org.physics-visualisations.hypre.version="2.27.0" \
+      org.physics-visualisations.openmpi.version="4.1.2"

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-3d-symmetry-study-v1.schema.json",
+  "title": "Frozen Gmsh/DEVSIM 3D full-face symmetry refinement study v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "inputs",
+    "geometry",
+    "model_contract",
+    "mesh_levels",
+    "state_policy",
+    "controls",
+    "solver",
+    "unit_boundary",
+    "observable_definitions",
+    "acceptance",
+    "field_delivery",
+    "execution",
+    "validity_claim",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-3d-symmetry-study-v1.schema.json"},
+    "schema_version": {"const": "benchmark-3d-symmetry-study/v1"},
+    "id": {"const": "pn-junction-3d-symmetry-study-v1"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "inputs": {"type": "object"},
+    "geometry": {"type": "object"},
+    "model_contract": {"type": "object"},
+    "mesh_levels": {"type": "array", "minItems": 3, "maxItems": 3},
+    "state_policy": {"type": "object"},
+    "controls": {"type": "array", "minItems": 2, "maxItems": 2},
+    "solver": {"type": "object"},
+    "unit_boundary": {"type": "object"},
+    "observable_definitions": {"type": "object"},
+    "acceptance": {"type": "object"},
+    "field_delivery": {"type": "object"},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serial", "thread_count", "process_timeouts_s", "screen_command", "canonical_command"],
+      "properties": {
+        "serial": {"const": true},
+        "thread_count": {"const": 1},
+        "process_timeouts_s": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["screen", "full"],
+          "properties": {
+            "screen": {"const": 3600},
+            "full": {"const": 28800}
+          }
+        },
+        "screen_command": {"const": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_3d screen --study benchmarks/pn-junction-3d-symmetry-study-v1.json --output-dir runs/2026-07-16-pn-junction-3d-symmetry-study-v1"},
+        "canonical_command": {"const": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_3d generate --study benchmarks/pn-junction-3d-symmetry-study-v1.json --output-dir runs/2026-07-16-pn-junction-3d-symmetry-study-v1"}
+      }
+    },
+    "validity_claim": {"type": "string"},
+    "limitations": {"type": "array", "minItems": 6, "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,7 @@
+make charge-transport-3d-v4-preflight
+
+Expanded command:
+/usr/bin/time -v timeout --signal=TERM --kill-after=5s 180s env JULIA_NUM_THREADS=1 julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/preflight_v4.jl benchmarks/pn-junction-charge-transport-3d-equilibrium-v4.json benchmarks/pn-junction-1d-v0.json runs/2026-07-16-charge-transport-3d-equilibrium-v4-preflight/preflight.json
+
+Read-only validation:
+make charge-transport-3d-v4-preflight-validate

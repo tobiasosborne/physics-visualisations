@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schemas/mfem-annular-v7-d0-v2-validation.schema.json",
+  "benchmark_semantic_sha256": "8615ae77b0af1590ab7b49311741407ce675725af08ad3a60a54294fb13bca00",
+  "checks": {
+    "byte_identical_replay": true,
+    "canonical_benchmark_snapshot": true,
+    "exact_assembly_metadata": true,
+    "gate_recomputed": true,
+    "immutable_v1_evidence": true,
+    "input_artifact_hashes": true,
+    "native_schemas_and_hashes": true,
+    "producer_and_logs": true
+  },
+  "d1_permitted": false,
+  "gate": {
+    "comparison": "<=",
+    "id": "exact-stored-H-relative-residual",
+    "observed_max_relative_residual": 1,
+    "passed": false,
+    "threshold": 1e-10
+  },
+  "limitations": [
+    "This replays only Tesla's stored-H recovery algebra.",
+    "A pass does not validate the rejected v6 magnetic observables or authorize release acceptance."
+  ],
+  "report_sha256": "6db6a53e06ab9b81e7ecf09154a8fc3a387359d5288f177d0867f2c6da628f9b",
+  "schema_version": "mfem-annular-v7-d0-v2-validation/v0",
+  "status": "independent-reopen-rejected"
+}

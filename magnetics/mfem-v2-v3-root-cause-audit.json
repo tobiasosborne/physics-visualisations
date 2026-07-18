@@ -1,0 +1,214 @@
+{
+  "schema_version": "mfem-magnetics-root-cause-audit/v0",
+  "date": "2026-07-16",
+  "status": "bounded-audit-single-coarse-diagnostic-complete-full-v4-stopped",
+  "question": "What do the rejected uniform v2 and smooth compact v3 studies localize before another MFEM solve is authorized?",
+  "evidence": {
+    "v2": {
+      "benchmark": "benchmarks/mfem-annular-loop-v2.json",
+      "benchmark_sha256": "10b5f4dbdb39cc9638a14b469001363cb6d4ca7276beba1133f1d4037a4550b3",
+      "result": "runs/2026-07-16-mfem-annular-loop-v2/study-result.json",
+      "result_sha256": "2f6507aa5738d75bd6ee7d604122ebfac37f6df6fc902d57f859b827f52525de",
+      "validation": "rejected: 68 of 89 gates passed"
+    },
+    "v3": {
+      "benchmark": "benchmarks/mfem-annular-loop-v3.json",
+      "benchmark_sha256": "99986dd1fec818272ad5bad73860030e8c7e923f8461410f50feae25d3d20bce",
+      "result": "runs/2026-07-16-mfem-annular-loop-v3/study-result.json",
+      "result_sha256": "688f8e8dc88254273eae1fefb53825b7e29492459203be5202384d0d95dfe4c2",
+      "validation": "rejected: 68 of 89 gates passed"
+    }
+  },
+  "pinned_mfem_path": {
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "spaces": "TeslaSolver constructs H1(order), ND H(curl)(order), and RT H(div)(order) on the same ParMesh. A, raw J, and cleaned J use the ND space; B uses the RT space and is the discrete curl of A.",
+    "source_sequence": "jr_->ProjectCoefficient(jCoef_); DivFreeProj_->Mult(*jr_, *j_); hCurlMass_->AddMult(*j_, *jd_)",
+    "cleaning": "MFEM common::DivergenceFreeProjector subtracts the discrete H1-gradient component obtained from its weak-divergence Poisson solve; project code does not implement or rescale this operation.",
+    "tesla_source": "https://github.com/mfem/mfem/blob/d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec/miniapps/electromagnetics/tesla_solver.cpp",
+    "projector_source": "https://github.com/mfem/mfem/blob/d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec/miniapps/common/pfem_extras.cpp"
+  },
+  "observations": {
+    "identical_space_control": {
+      "statement": "v2 and v3 use byte-identical meshes per configuration and therefore identical FE-space sizes; only the source callback and independent oracle differ.",
+      "mesh_coarse": {"elements": 15145, "A_J_nd_true_dofs": 19432, "B_rt_true_dofs": 31505},
+      "mesh_medium": {"elements": 30482, "A_J_nd_true_dofs": 38394, "B_rt_true_dofs": 62956},
+      "mesh_fine": {"elements": 78946, "A_J_nd_true_dofs": 97624, "B_rt_true_dofs": 161896}
+    },
+    "source_volume_mesh_audit": [
+      {
+        "id": "coarse",
+        "requested_source_size_m": 0.04,
+        "source_tetrahedra": 114,
+        "source_volume_per_element_cube_root_m": 0.051650160479490906
+      },
+      {
+        "id": "medium",
+        "requested_source_size_m": 0.022,
+        "source_tetrahedra": 166,
+        "source_volume_per_element_cube_root_m": 0.04556911522243944
+      },
+      {
+        "id": "fine",
+        "requested_source_size_m": 0.0125,
+        "source_tetrahedra": 198,
+        "source_volume_per_element_cube_root_m": 0.04296863546910374
+      }
+    ],
+    "mesh_policy_mechanism": "magnetics_mesh.py sets air size on all OCC points and source size only on points belonging to source boundary surfaces, with MeshSizeExtendFromBoundary=1. It does not define a source-volume background size field. The 3.2x requested size reduction produces only 1.74x as many source tetrahedra.",
+    "exact_continuum_l2_norms": {
+      "v2_uniform_a_per_m2_sqrt_m3": 12.533141373155003,
+      "v2_derivation": "sqrt(50*pi) for the frozen 1 A geometry",
+      "v3_compact_a_per_m2_sqrt_m3": 15.039769647786002,
+      "v3_derivation": "sqrt(72*pi) for the frozen coefficient 36"
+    },
+    "source_metrics": {
+      "v2": {
+        "raw_l2_over_exact_coarse_medium_fine": [1.8294712573495346, 1.5624691786762346, 1.4088451211859625],
+        "raw_current_a_coarse_medium_fine": [0.9090798018890404, 0.9056052206972436, 0.9030257718331435],
+        "clean_current_a_coarse_medium_fine": [0.9341775305087945, 0.9154267579066069, 0.8762473684647322],
+        "clean_l2_over_raw_l2_coarse_medium_fine": [0.9810100283450021, 0.985413933453898, 0.9870880481311083]
+      },
+      "v3": {
+        "raw_l2_over_exact_coarse_medium_fine": [0.6639116726148591, 0.6193685255156276, 0.6427551738423859],
+        "raw_current_a_coarse_medium_fine": [0.7787862362651556, 0.741054871775103, 0.7113377830400999],
+        "clean_current_a_coarse_medium_fine": [0.7193371559101717, 0.6565880651388072, 0.6491288767359907],
+        "clean_l2_over_raw_l2_coarse_medium_fine": [0.9885305045743741, 0.9899963290812522, 0.9882267164602113]
+      }
+    },
+    "field_response": {
+      "v2_fine": {"clean_current_a": 0.8762473684647322, "ampere_current_a": 1.7742454406647268, "ampere_over_clean_current": 2.024822560977697, "B_l2_t_sqrt_m3": 0.0000017021914445314919},
+      "v3_fine": {"clean_current_a": 0.6491288767359907, "ampere_current_a": 0.3702175495771892, "ampere_over_clean_current": 0.5703298109903091, "B_l2_t_sqrt_m3": 4.53890097781557e-7},
+      "statement": "The Ampere/clean-current ratio changes from about 2.02 to 0.57, so the raw-source defect does not by itself prove that contour evaluation and the A-to-B response are correct."
+    },
+    "exploratory_order2_association_control": {
+      "path": "runs/exploratory-mfem-v3-order2-coarse/metrics.json",
+      "metrics_sha256": "5f78de1b6692794664b6fdbf96c83fa5d710c4f69696eb705ed1d7c64e612dad",
+      "status": "diagnostic-only-never-acceptance",
+      "order1_same_mesh": {"raw_cut_current_a": 0.7787862362651556, "clean_cut_current_a": 0.7193371559101717, "tangential_B_ampere_current_a": 0.47777456532455786},
+      "order2_same_mesh": {"raw_cut_current_a": 1.6170483337216535, "clean_cut_current_a": 1.6023251905303331, "tangential_B_ampere_current_a": 1.2471879830820845},
+      "finding": "The order-only swings are far larger than approximation convergence can establish on one mesh. They expose invalid associations: the cut samples normal J_y from H(curl), while the contour samples tangential B from H(div). Neither trace is the conforming component of its space."
+    }
+  },
+  "bounded_findings": [
+    {
+      "id": "F1",
+      "confidence": "high",
+      "finding": "The declared source-size sequence is not a realized volumetric source refinement. Source under-resolution invalidates the intended mesh-convergence interpretation before any conclusion about MFEM order-1 asymptotics."
+    },
+    {
+      "id": "F2",
+      "confidence": "high",
+      "finding": "A material source-representation error exists before divergence cleaning: raw v3 L2 norm is only 62% to 66% of the exact norm, while v2 raw norms remain 41% high even on fine. The old cut-current numbers cannot quantify this error because their normal H(curl) trace is association-invalid."
+    },
+    {
+      "id": "F3",
+      "confidence": "high",
+      "finding": "The tangential jump in uniform v2 is not the sole cause. Smooth interface-zero v3 retains the same failed-gate count and worse raw-current recovery on the same meshes."
+    },
+    {
+      "id": "F4",
+      "confidence": "high",
+      "finding": "PCG convergence and discrete divergence are not root causes of the rejected metrics: both profiles pass those gates by wide margins."
+    },
+    {
+      "id": "F5",
+      "confidence": "high",
+      "finding": "The v2/v3 clean-current, Ampere, and point-B gates use noncanonical observables. J in H(curl) has conforming tangential, not normal, traces; B in H(div) has conforming normal, not tangential, traces. MFEM's H(curl) H field must own Ampere line integrals, and point B must be replaced by a de Rham-compatible functional."
+    }
+  ],
+  "predeclared_v4_experiment": {
+    "status": "single-coarse-diagnostic-rejected-full-study-not-justified",
+    "objective": "Discriminate source-volume meshing and direct weak-source assembly from curl-curl response using association-correct de Rham functionals without changing physics or numeric acceptance budgets.",
+    "physical_model": "Use the v3 smooth compact 1 A source, permeability, spherical boundary, probes, Ampere contour, and 80-digit oracle unchanged.",
+    "mesh_change": {
+      "library_mechanism": "Use Gmsh 4.15.2 Constant background mesh-size field with VolumesList=[source_volume], VIn=source_mesh_size_m, VOut=air_mesh_size_m, IncludeBoundary=1; set it through gmsh.model.mesh.field.setAsBackgroundMesh.",
+      "disable_competing_sizes": ["Mesh.MeshSizeFromPoints=0", "Mesh.MeshSizeFromCurvature=0", "Mesh.MeshSizeExtendFromBoundary=0"],
+      "frozen_controls": "Keep OCC fragment geometry, first-order tetrahedra, MSH 2.2 ASCII, Delaunay 3D algorithm 1, random factor 1e-12, random seed 1, and one thread.",
+      "mesh_study": [
+        {"id": "coarse", "air_radius_m": 1.6, "source_mesh_size_m": 0.04, "air_mesh_size_m": 0.10},
+        {"id": "medium", "air_radius_m": 1.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.10},
+        {"id": "fine", "air_radius_m": 1.6, "source_mesh_size_m": 0.01, "air_mesh_size_m": 0.10}
+      ],
+      "air_study": [
+        {"id": "air-short", "air_radius_m": 0.8, "source_mesh_size_m": 0.01, "air_mesh_size_m": 0.10},
+        {"id": "air-nominal", "air_radius_m": 1.2, "source_mesh_size_m": 0.01, "air_mesh_size_m": 0.10},
+        {"id": "air-large", "air_radius_m": 1.6, "source_mesh_size_m": 0.01, "air_mesh_size_m": 0.10}
+      ],
+      "new_mesh_audit": "Record tetrahedron counts separately for physical Air and Source volumes plus source element edge-length minimum, median, 95th percentile, and maximum. A full study must realize monotonically increasing source tetrahedron counts; the edge statistics are reported rather than compared with an undeclared pre-solve multiplier."
+    },
+    "order_change": "Keep Tesla FE order 1 for A Nedelec, B Raviart-Thomas, and recovered H Nedelec. The exploratory order-2 control is permanently diagnostic-only and is not evidence for selecting order 2.",
+    "source_rhs_change": "Bypass Tesla's H(curl)-J ProjectCoefficient/DivergenceFreeProjector source representation for the solve. Use MFEM ParLinearForm plus VectorFEDomainLFIntegrator to assemble integral(W_i dot J) directly from the untouched compact callback, as recommended by MFEM's Maxwell notes. Keep the pristine CurlCurlIntegrator, essential-A treatment, AMS, and PCG.",
+    "diagnostic_additions": [
+      "Compute the direct source dual-vector compatibility norm ||G^T f||/||f|| after zeroing essential scalar boundary DOFs; retain the existing 1e-10 compatibility budget.",
+      "Use Tesla-owned H in Nedelec H(curl) for the 128-point-per-side Ampere contour and record non-gating 256 and 512 repeats; preserve the 2% current-recovery threshold.",
+      "Replace point Bz with mu0/L times the H(curl) line integral on a frozen axis-aligned segment of length L=0.01 m centered at each old probe. The independent 80-digit oracle integrates the on-axis Biot-Savart kernel over the identical segment.",
+      "Use the segment averages for the unchanged 1% analytic, mesh-change, and air-domain thresholds.",
+      "Record old H(curl)-J normal cut and H(div)-B tangential/point samples only as explicitly association-invalid legacy diagnostics; they cannot pass or fail v4."
+    ],
+    "acceptance": "Preserve all numeric budgets: source normalization/callback 1e-14, RHS gradient compatibility/divB/linear residual 1e-10, H-Ampere current recovery 2%, and analytic/mesh/air segment-average changes 1%. Remove the invalid clean-J cut gate rather than weakening it; no legacy invalid observable can make v4 pass.",
+    "expected_discrimination": [
+      "If G^T f is compatible and H-Ampere plus H-segment observables converge, the principal defects were source continuity forcing and invalid post-processing associations.",
+      "If G^T f fails, the direct callback quadrature/source or boundary compatibility is defective and no curl-curl result is admissible.",
+      "If G^T f passes but H-Ampere fails with stable 128/256/512 quadrature, localize next work to curl-curl response or outer-boundary/mesh convergence.",
+      "If Ampere quadrature repeats disagree, localize the problem to line sampling before interpreting the solve.",
+      "If Ampere passes but axial H-segment averages fail, localize field-shape or air-boundary convergence separately from total-current recovery."
+    ],
+    "primary_gmsh_reference": "https://gmsh.info/doc/texinfo/gmsh.html#Gmsh-mesh-size-fields"
+  },
+  "single_coarse_diagnostic_result": {
+    "path": "runs/2026-07-16-mfem-annular-loop-v4-coarse-diagnostic/diagnostic-result.json",
+    "result_sha256": "fbd283024dd404a90ba8664c32ef9d3cc9d9b34cb67086901bdcf05f10043209",
+    "raw_metrics_sha256": "0cde22d9b2ad8010170bc4f7fed760958e40672623956edad0f7eaca6828b3f9",
+    "solver_log_sha256": "9d8d687ab1e198e96e67b4720aecdbedde0bca0f21efe65cdf2b79eaed1b72a3",
+    "image_id": "sha256:303a9c391aa68b184e2e9697e22a56784db9f8672aa143a1b6d41a353a0a265b",
+    "mesh": {"total_tetrahedra": 82087, "source_tetrahedra": 1467, "source_edge_median_m": 0.04739121227851216, "source_edge_maximum_m": 0.0747665495773579},
+    "source_rhs_gradient_compatibility": 0.0008919688488021171,
+    "compatibility_threshold": 1e-10,
+    "pcg_iterations": 17,
+    "pcg_final_relative_residual": 5992.78,
+    "H_ampere_current_a_at_points_per_side_128_256_512": [1001.9843693770133, 1020.9644969291813, 1017.941604625684],
+    "axial_segment_relative_errors_at_z_0_0p1_0p2": [155.28325951411563, 375.48987099943815, 297.2057038915081],
+    "discrimination": "The Constant volume field realizes materially more source resolution, but the direct coefficient load is not orthogonal to discrete gradients and therefore is not in the discrete curl-curl range. The incompatible load causes the singular AMS/PCG solve and every H observable to fail. The full six-run v4 is not scientifically justified."
+  },
+  "v5_riesz_source_diagnostic": {
+    "status": "single-coarse-diagnostic-complete-algebraically-admissible-physical-gates-fail",
+    "path": "runs/2026-07-16-mfem-annular-loop-v5-riesz-coarse-diagnostic/diagnostic-result.json",
+    "result_sha256": "b42cca6051f34cf6da14c764028eb0577f8bf61bb70971b10422f7e4fa541a5e",
+    "raw_metrics_sha256": "bf53ff4a297688afb4e482476f22fb86cee62ecf449193cae7bce59956a55a65",
+    "solver_log_sha256": "871be5816fbae93dc9a0a2a6fa9f0f0a852625fd7c22007ff9878557e2a04d76",
+    "image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "source_path": "callback ParLinearForm f -> separate MFEM H(curl) mass PCG M*jr=f -> upstream DivergenceFreeProjector(jr,j) -> upstream hCurlMass M*j dual -> unchanged curlcurl/AMS/PCG",
+    "mesh": {"total_tetrahedra": 82087, "source_tetrahedra": 1467, "source_edge_median_m": 0.04739121227851216, "source_edge_maximum_m": 0.0747665495773579},
+    "source_rhs_gradient_compatibility": 3.9715630238801637e-16,
+    "mass_riesz_pcg": {"iterations": 39, "final_relative_residual": 9.800388117959316e-13},
+    "source_riesz_callback_relative_l2_error": 0.42183073689701045,
+    "projector_difference_relative_l2": 0.00022173516846704707,
+    "projector_norm_loss_relative": 2.4583448239025805e-8,
+    "primary_pcg": {"iterations": 16, "final_relative_residual": 6.79023e-13},
+    "H_ampere_current_a_at_points_per_side_128_256_512": [0.9189087091017449, 0.9212670848165512, 0.9210656699713572],
+    "axial_segment_relative_errors_at_z_0_0p1_0p2": [0.035362826980864216, 0.1506833246727125, 0.1856004837761744],
+    "discrimination": "The Riesz-to-upstream-projector path restores exact discrete curl-range compatibility and both linear solves converge. The coarse representation and H observables still fail the unchanged accuracy budgets, so the one run is diagnostic evidence rather than acceptance."
+  },
+  "failed_v5_mass_form_lifecycle_attempt": {
+    "path": "runs/2026-07-16-mfem-annular-loop-v5-riesz-coarse-diagnostic-failed-mass-form-lifecycle",
+    "status": "preserved-checksummed-no-numerical-result",
+    "cause": "ParBilinearForm::FormLinearSystem consumed Tesla's persistent hCurlMass_ local matrix before the unchanged later AddMult. The correction uses a separate identically integrated MFEM mass form for the Riesz system."
+  },
+  "frozen_v6_full_successor": {
+    "status": "preflight-and-mutation-tests-only-not-executed",
+    "benchmark": "benchmarks/mfem-annular-loop-v6.json",
+    "benchmark_sha256": "ccd9f8a3c824b009d24a271a3e53248696daa0a386fd852363dd322699455f9c",
+    "preflight_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "preflight_status": "ready-no-solve-run; canonical generation preflights before meshing and process failure emits rejected evidence",
+    "mesh_source_sizes_m": [0.04, 0.02, 0.01],
+    "mesh_fixed_air_radius_m": 1.6,
+    "mesh_fixed_air_size_m": 0.1,
+    "air_radii_m": [0.8, 1.2, 1.6],
+    "air_fixed_source_size_m": 0.01,
+    "air_fixed_mesh_size_m": 0.1,
+    "observables": ["mass-Riesz convergence and callback L2 error", "projector difference and norm loss", "source RHS gradient compatibility", "primary AMS/PCG residual", "H-Ampere 128/256/512 repeats", "axial H-segment oracle error", "div(B)", "mesh and air segment changes"],
+    "threshold_policy": "Preserve all v3 numeric budgets; replace association-invalid gates without relaxing any value. Active segment, quadrature-stability, Riesz, compatibility, divergence, and residual thresholds are frozen by preflight. Riesz L2 error must strictly decrease through source refinement.",
+    "acceptance_integrity": "Every analytic probe requires its segment oracle and error; the validator recomputes those errors plus all mesh/air comparisons from per-run metrics, checks scientific/comparison hashes, gates Riesz and primary convergence/iteration/residual evidence, and validates raw artifact hashes on replay. Stored derived comparisons are never trusted as acceptance evidence."
+  },
+  "stop": "Do not launch any v6 configuration without explicit authorization. Do not alter thresholds, rescale a field, or modify the immutable v4/v5 bundles."
+}

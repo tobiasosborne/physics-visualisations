@@ -1,0 +1,105 @@
+{
+  "$schema": "../schemas/mfem-annular-v8-d1-topology-d0-v3.schema.json",
+  "schema_version": "mfem-annular-v8-d1-topology-d0/v3",
+  "id": "mfem-annular-loop-v8-d1-topology-d0-v3",
+  "claim": "topology-resource-and-api-only-no-pde",
+  "purpose": "Hash-distinct quality-only successor to the independently retained v2 rejection. It inherits the complete v2 physical, geometry, observer, API, oracle, resource, and acceptance policy and adds one supported Gmsh Distance/Threshold background field around exact physical observer attributes 101-104. It does not change the 0.1 tetrahedron mean-ratio gate and cannot authorize or perform a magnetic PDE run.",
+  "predecessor_v2": {
+    "benchmark": {
+      "path": "benchmarks/mfem-annular-loop-v8-d1-topology-d0-v2.json",
+      "sha256": "a74c4a479d60d7268ec74469ddd2ad2e6b146facc846b9631048866ece2d3674",
+      "byte_length": 19652
+    },
+    "report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/topology-report.json",
+      "sha256": "d295ef63aa0860732ac8c34893a597bb952c9e2dc092777289df7d6ef9ed762d",
+      "byte_length": 14818
+    },
+    "validation": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/validation-report.json",
+      "sha256": "06900ad1ed50caa11d53226edfbc3518f48026c7b7897358d48746786693d829",
+      "byte_length": 2056
+    },
+    "producer_seal": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/SHA256SUMS",
+      "sha256": "72cbc3e28824b18e16f6f20faa1cfd05ce2de65a7ad488f08a2f19c8e652ac7a",
+      "byte_length": 414
+    },
+    "validation_seal": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/VALIDATION_SHA256SUMS",
+      "sha256": "305d05f79ce428b874d2ace704704a8c184b6000c1f3a079c9a303183f943b3a",
+      "byte_length": 166
+    },
+    "mesh": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/annular-v8-d1-topology.msh",
+      "sha256": "6f847d2b629ec559ad4c001bba08699c2c3f55694e402485fcb38ee1a640aaee",
+      "byte_length": 9826025
+    },
+    "required_status": "rejected-no-solve-evidence",
+    "only_failed_gate": "tetrahedron_quality_within_gate"
+  },
+  "mesh_correction": {
+    "owner": "Gmsh-4.15.2-native-background-fields",
+    "distance_field": {
+      "type": "Distance",
+      "physical_surface_attributes": [101, 102, 103, 104],
+      "sampling": 100
+    },
+    "threshold_field": {
+      "type": "Threshold",
+      "size_min_m": 0.0025,
+      "size_max_m": 0.1,
+      "distance_min_m": 0.0,
+      "distance_max_m": 0.1,
+      "sigmoid": false,
+      "stop_at_distance_max": false
+    },
+    "background_min": "Min(v2-background, observer-threshold)",
+    "post_generation_optimizer": "none",
+    "physics_changed": false,
+    "acceptance_gate_changed": false
+  },
+  "acceptance": {
+    "tetrahedron_mean_ratio_minimum": 0.1,
+    "tetrahedra_maximum": 600000,
+    "memory_bytes": 12884901888,
+    "wall_timeout_s": 600,
+    "mpi_ranks": 1,
+    "threads": 1
+  },
+  "operations": {
+    "production_mesh_loaded_in_mfem": false,
+    "field_created": false,
+    "form_created": false,
+    "operator_created": false,
+    "assembly_performed": false,
+    "solve_performed": false
+  },
+  "execution": {
+    "runner": {
+      "path": "src/physics_visualisations/mfem_annular_v8_d1_topology_d0_v3.py",
+      "sha256": "35d7f1e64c16fa62485833b2da0cf5e69b5fd210228edd8c1b3b7a4b8e60449d",
+      "byte_length": 24748
+    },
+    "contract_schema": {
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3.schema.json",
+      "sha256": "2d1ced9776f9dad89b1f9a4e7865f5e9e06f71729f4ea78f0b5bb9a5bc4c0ae6",
+      "byte_length": 4538
+    },
+    "report_schema": {
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3-report.schema.json",
+      "sha256": "279fc908490668de08eef1717a6dab9e1c4554c17bdb9bbabaf497b30ca5ef17",
+      "byte_length": 4413
+    },
+    "validation_schema": {
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3-validation.schema.json",
+      "sha256": "29e86ee24236bd403490ce024507c28a0373667207a53960195060ca25dd0a40",
+      "byte_length": 2859
+    },
+    "preflight_command": "make mfem-annular-v8-d1-d0-v3-preflight",
+    "bounded_d0_command": "make mfem-annular-v8-d1-d0-v3-build",
+    "independent_validation_command": "make mfem-annular-v8-d1-d0-v3-validate",
+    "read_only_reopen_command": "make mfem-annular-v8-d1-d0-v3-reopen",
+    "production_d1_command": "intentionally absent and unauthorized"
+  }
+}

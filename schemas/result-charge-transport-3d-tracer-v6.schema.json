@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/result-charge-transport-3d-tracer-v6.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "claim_level", "benchmark_sha256",
+    "base_benchmark_sha256", "mesh_owner", "boundary_audit",
+    "boundary_type_inventory", "value_type", "vacancy_energy_calculation",
+    "current_unit_policy", "precision_policy", "states"
+  ],
+  "properties": {
+    "schema_version": {"const": "charge-transport-direct3d-tracer-result/v6"},
+    "status": {"const": "solver-finite-biased-tracer"},
+    "claim_level": {"const": "bounded-single-mesh-biased-direct3d-tracer"},
+    "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "base_benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_owner": {"const": "ExtendableGrids.simplexgrid"},
+    "boundary_audit": {"type": "object"},
+    "boundary_type_inventory": {"const": ["OhmicContact", "OhmicContact", "InterfaceNone"]},
+    "value_type": {"const": "Double64"},
+    "vacancy_energy_calculation": {"const": false},
+    "current_unit_policy": {"type": "object"},
+    "precision_policy": {
+      "const": {
+        "unknown_assembly_algebra": "Double64",
+        "physical_parameter_source": "Float64",
+        "json_scientific_export": "Float64 rounded once after diagnostics",
+        "double64_is_ieee_binary128": false
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "object"}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

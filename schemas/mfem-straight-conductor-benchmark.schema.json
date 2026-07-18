@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-benchmark.schema.json",
+  "title": "MFEM periodic straight-conductor analytic benchmark v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "purpose",
+    "dependency",
+    "geometry",
+    "source",
+    "physics",
+    "discretization",
+    "studies",
+    "analytic_comparison",
+    "acceptance",
+    "execution",
+    "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-straight-conductor-benchmark.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-benchmark/v0"},
+    "id": {"const": "mfem-straight-conductor-v0"},
+    "purpose": {"type": "string", "minLength": 1},
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver", "base_image", "adapter"],
+      "properties": {
+        "solver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "commit", "license", "archive_sha256"],
+          "properties": {
+            "name": {"const": "MFEM TeslaSolver"},
+            "version": {"const": "4.9"},
+            "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+            "license": {"const": "BSD-3-Clause"},
+            "archive_sha256": {"pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "base_image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tag", "id", "upstream_digest", "dockerfile"],
+          "properties": {
+            "tag": {"const": "physics-visualisations-mfem:4.9"},
+            "id": {"pattern": "^sha256:[a-f0-9]{64}$"},
+            "upstream_digest": {"pattern": "^sha256:[a-f0-9]{64}$"},
+            "dockerfile": {"const": "magnetics/Dockerfile.mfem"}
+          }
+        },
+        "adapter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "source_sha256",
+            "dockerfile",
+            "dockerfile_sha256",
+            "image_tag",
+            "image_id"
+          ],
+          "properties": {
+            "source": {"const": "magnetics/straight_conductor_adapter.cpp"},
+            "source_sha256": {"pattern": "^[a-f0-9]{64}$"},
+            "dockerfile": {"const": "magnetics/Dockerfile.mfem-straight-conductor"},
+            "dockerfile_sha256": {"pattern": "^[a-f0-9]{64}$"},
+            "image_tag": {"const": "physics-visualisations-mfem-straight-conductor:4.9-v0"},
+            "image_id": {
+              "oneOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_system",
+        "axis",
+        "origin_m",
+        "cross_section",
+        "axial_boundary",
+        "periodic_length_m",
+        "outer_boundary_condition",
+        "end_effect_disposition"
+      ],
+      "properties": {
+        "coordinate_system": {"const": "right-handed Cartesian SI"},
+        "axis": {"const": "+z"},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "cross_section": {"const": "square"},
+        "axial_boundary": {"const": "MFEM topological periodic identification in z"},
+        "periodic_length_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "outer_boundary_condition": {"const": "zero tangential A on four transverse faces"},
+        "end_effect_disposition": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "profile",
+        "inner_conductor_radius_m",
+        "return_inner_radius_m",
+        "return_outer_radius_m",
+        "current_a",
+        "inner_direction",
+        "return_direction",
+        "inner_current_density_definition",
+        "return_current_density_definition",
+        "closure_claim"
+      ],
+      "properties": {
+        "type": {"const": "periodic-coaxial-volume-current"},
+        "profile": {"const": "smooth-radial-polynomial"},
+        "inner_conductor_radius_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "return_inner_radius_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "return_outer_radius_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "current_a": {"type": "number", "exclusiveMinimum": 0.0},
+        "inner_direction": {"const": "+z"},
+        "return_direction": {"const": "-z"},
+        "inner_current_density_definition": {"type": "string", "minLength": 1},
+        "return_current_density_definition": {"type": "string", "minLength": 1},
+        "closure_claim": {"type": "string", "minLength": 1}
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_unit",
+        "current_density_unit",
+        "vector_potential_unit",
+        "magnetic_flux_density_unit",
+        "permeability_h_per_m",
+        "formulation",
+        "gauge_handling",
+        "analytic_oracle"
+      ],
+      "properties": {
+        "coordinate_unit": {"const": "m"},
+        "current_density_unit": {"const": "A/m^2"},
+        "vector_potential_unit": {"const": "T*m"},
+        "magnetic_flux_density_unit": {"const": "T"},
+        "permeability_h_per_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "formulation": {"const": "curl(mu^-1 curl(A))=J, B=curl(A)"},
+        "gauge_handling": {"type": "string", "minLength": 1},
+        "analytic_oracle": {"type": "string", "minLength": 1}
+      }
+    },
+    "discretization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "element",
+        "fe_order",
+        "a_space",
+        "b_space",
+        "j_space",
+        "source_cleaning",
+        "source_rhs_representation",
+        "primary_linear_solver",
+        "preconditioner",
+        "linear_relative_tolerance",
+        "linear_max_iterations",
+        "mass_pcg_relative_tolerance",
+        "mass_pcg_max_iterations",
+        "projector_pcg_relative_tolerance",
+        "projector_pcg_max_iterations",
+        "callback_current_quadrature_points_per_axis",
+        "field_current_quadrature_points_per_axis",
+        "ampere_points",
+        "analytic_shell_quadrature_order"
+      ],
+      "properties": {
+        "element": {"const": "MFEM Cartesian hexahedron"},
+        "fe_order": {"type": "integer", "minimum": 1},
+        "a_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div), discrete curl of A"},
+        "j_space": {"const": "Nedelec H(curl)"},
+        "source_cleaning": {"const": "MFEM common::DivergenceFreeProjector"},
+        "source_rhs_representation": {"const": "callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual"},
+        "primary_linear_solver": {"const": "MFEM HyprePCG"},
+        "preconditioner": {"const": "MFEM HypreAMS SetSingularProblem"},
+        "linear_relative_tolerance": {"type": "number", "exclusiveMinimum": 0.0},
+        "linear_max_iterations": {"type": "integer", "minimum": 1},
+        "mass_pcg_relative_tolerance": {"type": "number", "exclusiveMinimum": 0.0},
+        "mass_pcg_max_iterations": {"type": "integer", "minimum": 1},
+        "projector_pcg_relative_tolerance": {"type": "number", "exclusiveMinimum": 0.0},
+        "projector_pcg_max_iterations": {"type": "integer", "minimum": 1},
+        "callback_current_quadrature_points_per_axis": {"type": "integer", "minimum": 32},
+        "field_current_quadrature_points_per_axis": {"type": "integer", "minimum": 32},
+        "ampere_points": {"type": "integer", "minimum": 32},
+        "analytic_shell_quadrature_order": {"type": "integer", "minimum": 2}
+      }
+    },
+    "studies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh", "domain"],
+      "properties": {
+        "mesh": {"$ref": "#/$defs/configurations"},
+        "domain": {"$ref": "#/$defs/configurations"}
+      }
+    },
+    "analytic_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shell_radial_min_m", "shell_radial_max_m", "z_extent", "ampere_loops"],
+      "properties": {
+        "shell_radial_min_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "shell_radial_max_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "z_extent": {"const": "complete periodic cell"},
+        "ampere_loops": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "radius_m", "z_m"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "radius_m": {"type": "number", "exclusiveMinimum": 0.0},
+              "z_m": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "callback_current_relative_error",
+        "projected_current_relative_error",
+        "net_current_relative_error",
+        "source_rhs_gradient_compatibility",
+        "mass_riesz_relative_residual",
+        "clean_weak_divergence_relative_residual",
+        "div_b_relative_l2",
+        "gauge_gradient_orthogonality_relative",
+        "linear_relative_residual",
+        "analytic_shell_b_relative_l2_error",
+        "ampere_current_relative_error",
+        "ampere_quadrature_relative_change",
+        "mesh_observable_relative_change",
+        "domain_observable_relative_change"
+      ],
+      "properties": {
+        "callback_current_relative_error": {"type": "number", "minimum": 0.0},
+        "projected_current_relative_error": {"type": "number", "minimum": 0.0},
+        "net_current_relative_error": {"type": "number", "minimum": 0.0},
+        "source_rhs_gradient_compatibility": {"type": "number", "minimum": 0.0},
+        "mass_riesz_relative_residual": {"type": "number", "minimum": 0.0},
+        "clean_weak_divergence_relative_residual": {"type": "number", "minimum": 0.0},
+        "div_b_relative_l2": {"type": "number", "minimum": 0.0},
+        "gauge_gradient_orthogonality_relative": {"type": "number", "minimum": 0.0},
+        "linear_relative_residual": {"type": "number", "minimum": 0.0},
+        "analytic_shell_b_relative_l2_error": {"type": "number", "minimum": 0.0},
+        "ampere_current_relative_error": {"type": "number", "minimum": 0.0},
+        "ampere_quadrature_relative_change": {"type": "number", "minimum": 0.0},
+        "mesh_observable_relative_change": {"type": "number", "minimum": 0.0},
+        "domain_observable_relative_change": {"type": "number", "minimum": 0.0}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mpi_ranks", "threads", "run_timeout_s", "canonical_command"],
+      "properties": {
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "run_timeout_s": {"type": "integer", "minimum": 1},
+        "canonical_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "configurations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "outer_half_width_m", "cells_x", "cells_y", "cells_z"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "outer_half_width_m": {"type": "number", "exclusiveMinimum": 0.0},
+          "cells_x": {"type": "integer", "minimum": 4},
+          "cells_y": {"type": "integer", "minimum": 4},
+          "cells_z": {"type": "integer", "minimum": 3}
+        }
+      }
+    }
+  }
+}

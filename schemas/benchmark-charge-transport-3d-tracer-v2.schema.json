@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "claim_level",
+    "base_benchmark", "predecessor_v4", "predecessor_v0", "predecessor_v1",
+    "environment", "upstream_sources", "geometry", "mesh", "states",
+    "solver_control", "oracles", "gates", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v2.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer/v2"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v2"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "integration-architecture-tracer-not-production-acceptance"},
+    "base_benchmark": {"$ref": "#/$defs/pathHash"},
+    "predecessor_v4": {"type": "object"},
+    "predecessor_v0": {"type": "object"},
+    "predecessor_v1": {"type": "object"},
+    "environment": {"type": "object"},
+    "upstream_sources": {"type": "object"},
+    "geometry": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "recipe", "x_node_count", "transverse_node_count", "junction_aligned", "custom_connectivity", "expected_boundary_face_counts"],
+      "properties": {
+        "owner": {"const": "ExtendableGrids.simplexgrid"},
+        "recipe": {"const": "library tensor-simplex"},
+        "x_node_count": {"const": 17},
+        "transverse_node_count": {"const": 2},
+        "junction_aligned": {"const": true},
+        "custom_connectivity": {"const": false},
+        "expected_boundary_face_counts": {"type": "object"}
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "object"}
+    },
+    "solver_control": {
+      "type": "object",
+      "properties": {"value_type": {"const": "Float64"}},
+      "required": ["value_type"]
+    },
+    "oracles": {"type": "object"},
+    "gates": {"type": "object", "minProperties": 1},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["julia_threads", "process_timeout_s", "julia_compile_policy", "network_permitted", "canonical_command", "validation_command"],
+      "properties": {
+        "julia_threads": {"const": 1},
+        "process_timeout_s": {"const": 180},
+        "julia_compile_policy": {"const": ["--compile=min", "--optimize=0"]},
+        "network_permitted": {"const": false},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "validation_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

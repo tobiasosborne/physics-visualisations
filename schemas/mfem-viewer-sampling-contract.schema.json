@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-viewer-sampling-contract.schema.json",
+  "title": "MFEM authoritative-field to browser-sampling contract v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "status",
+    "source_admission",
+    "runtime",
+    "coordinate_frame",
+    "mesh_sampling",
+    "field_sampling",
+    "binary_formats",
+    "render_error_budgets",
+    "rendering_policy",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-viewer-sampling-contract/v0"},
+    "id": {"const": "mfem-viewer-sampling-v0"},
+    "status": {"const": "contract-only-no-producer-output"},
+    "source_admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["combined_schema", "combined_status", "magnetics_schema", "magnetics_status", "magnetics_claim"],
+      "properties": {
+        "combined_schema": {"const": "combined-field-bundle-index/v0"},
+        "combined_status": {"const": "accepted"},
+        "magnetics_schema": {"const": "magnetics-field-bundle-index/v0"},
+        "magnetics_status": {"const": "accepted"},
+        "magnetics_claim": {"const": "closed-circuit-diode-self-field"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "version", "commit", "base_image_id", "adapter_source", "runner_source", "mpi_ranks", "threads", "timeout_s", "network"],
+      "properties": {
+        "owner": {"const": "MFEM"},
+        "version": {"const": "4.9"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+        "adapter_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"const": "magnetics/viewer_sampling_adapter.cpp"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "runner_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"const": "src/physics_visualisations/mfem_viewer_sampling.py"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "timeout_s": {"const": 600},
+        "network": {"const": "forbidden-after-bootstrap"}
+      }
+    },
+    "coordinate_frame": {"$ref": "#/$defs/frame"},
+    "mesh_sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "element", "geometry_order", "positions_association", "cells_association", "cell_sample", "topology_policy", "center_reconstruction_abs_m"],
+      "properties": {
+        "dimension": {"const": 3},
+        "element": {"const": "tetrahedron"},
+        "geometry_order": {"const": 1},
+        "positions_association": {"const": "node"},
+        "cells_association": {"const": "cell"},
+        "cell_sample": {"const": "reference-tetrahedron-barycentre-evaluated-by-MFEM-GridFunction-GetVectorValue"},
+        "topology_policy": {"const": "preserve-MFEM-serial-mesh-node-and-element-order-without-refinement-resampling-or-smoothing"},
+        "center_reconstruction_abs_m": {"const": 1e-15}
+      }
+    },
+    "field_sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnetic_vector_potential", "magnetic_flux_density"],
+      "properties": {
+        "magnetic_vector_potential": {
+          "allOf": [
+            {"$ref": "#/$defs/field_policy"},
+            {
+              "properties": {
+                "source_association": {"const": "Nedelec-Hcurl-grid-function"},
+                "source_basis_family": {"const": "Nedelec"},
+                "unit": {"const": "T*m"}
+              }
+            }
+          ]
+        },
+        "magnetic_flux_density": {
+          "allOf": [
+            {"$ref": "#/$defs/field_policy"},
+            {
+              "properties": {
+                "source_association": {"const": "Raviart-Thomas-Hdiv-grid-function"},
+                "source_basis_family": {"const": "Raviart-Thomas"},
+                "unit": {"const": "T"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "binary_formats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["analysis_scalar", "render_scalar", "index_scalar", "byte_order", "layout", "component_order"],
+      "properties": {
+        "analysis_scalar": {"const": "float64"},
+        "render_scalar": {"const": "float32"},
+        "index_scalar": {"const": "uint32"},
+        "byte_order": {"const": "little-endian"},
+        "layout": {"const": "row-major-tightly-packed"},
+        "component_order": {"const": ["x", "y", "z"]}
+      }
+    },
+    "render_error_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positions_max_abs_m", "field_max_abs_over_global_abs_max", "zero_denominator_floor"],
+      "properties": {
+        "positions_max_abs_m": {"const": 1e-7},
+        "field_max_abs_over_global_abs_max": {"const": 1e-6},
+        "zero_denominator_floor": {"const": 1e-300}
+      }
+    },
+    "rendering_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_faithful", "analysis_values_authoritative", "renderer_may_repair", "field_lines_available", "streamline_generation"],
+      "properties": {
+        "mesh_faithful": {"const": true},
+        "analysis_values_authoritative": {"const": true},
+        "renderer_may_repair": {"const": false},
+        "field_lines_available": {"const": false},
+        "streamline_generation": {"const": "forbidden-no-validated-integrator"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handedness", "axes", "origin_m", "coordinate_unit"],
+      "properties": {
+        "id": {"const": "closed-circuit-cartesian"},
+        "handedness": {"const": "right-handed"},
+        "axes": {"const": ["x", "y", "z"]},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "coordinate_unit": {"const": "m"}
+      }
+    },
+    "field_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_association", "source_basis_family", "unit", "browser_association", "analysis_probe_dtype", "render_dtype", "averaging"],
+      "properties": {
+        "source_association": {"enum": ["Nedelec-Hcurl-grid-function", "Raviart-Thomas-Hdiv-grid-function"]},
+        "source_basis_family": {"enum": ["Nedelec", "Raviart-Thomas"]},
+        "unit": {"enum": ["T*m", "T"]},
+        "browser_association": {"const": "cell"},
+        "analysis_probe_dtype": {"const": "float64"},
+        "render_dtype": {"const": "float32"},
+        "averaging": {"const": "none"}
+      }
+    }
+  }
+}

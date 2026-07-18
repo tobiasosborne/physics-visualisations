@@ -1,0 +1,11 @@
+{
+  "emit_bundle": false,
+  "id": "primary-coarse",
+  "mesh_level": "coarse",
+  "precision": "extended",
+  "solver_tolerance": "baseline",
+  "state_ids": [
+    "equilibrium",
+    "forward-0p1V"
+  ]
+}

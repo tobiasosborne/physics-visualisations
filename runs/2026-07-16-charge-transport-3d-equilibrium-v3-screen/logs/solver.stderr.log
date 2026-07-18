@@ -1,0 +1,59 @@
+stage=package-config-load complete
+stage=build-system-3d start
+stage=grid-construction-3d complete
+stage=boundary-audit-3d complete
+stage=parameter-construction-3d complete
+stage=system-construction-3d complete
+stage=build-system-3d complete
+stage=equilibrium-3d start
+ERROR: LoadError: BoundsError: attempt to access 2-element Vector{Union{Type{GateContact}, Type{InterfaceNone}, Type{InterfaceRecombination}, Type{MixedOhmicSchottkyContact}, Type{OhmicContact}, Type{SchottkyBarrierLowering}, Type{SchottkyContact}}} at index [0]
+Stacktrace:
+  [1] throw_boundserror(A::Vector{Union{Type{GateContact}, Type{InterfaceNone}, Type{InterfaceRecombination}, Type{MixedOhmicSchottkyContact}, Type{OhmicContact}, Type{SchottkyBarrierLowering}, Type{SchottkyContact}}}, I::Tuple{Int64})
+    @ Base ./essentials.jl:15
+  [2] getindex
+    @ ./essentials.jl:919 [inlined]
+  [3] getindex
+    @ ./abstractarray.jl:1345 [inlined]
+  [4] #set_contact!#41
+    @ ~/.julia/packages/ChargeTransport/YBo5F/src/ct_system.jl:1698 [inlined]
+  [5] _equilibrium_solve!(::Val{false}, ctsys::System; inival::VoronoiFVM.SparseSolutionArray{Float64, 2, Int32}, control::VoronoiFVM.SolverControl, nonlinear_steps::Float64, verbose::Bool, yabstol::Float64, ytol::Float64, maxiter::Int64)
+    @ ChargeTransport ~/.julia/packages/ChargeTransport/YBo5F/src/ct_system.jl:1828
+  [6] _equilibrium_solve!
+    @ ~/.julia/packages/ChargeTransport/YBo5F/src/ct_system.jl:1814 [inlined]
+  [7] equilibrium_solve!(ctsys::System; inival::VoronoiFVM.SparseSolutionArray{Float64, 2, Int32}, control::VoronoiFVM.SolverControl, nonlinear_steps::Float64, vacancyEnergyCalculation::Bool, verbose::Bool, yabstol::Float64, ytol::Float64, maxiter::Int64)
+    @ ChargeTransport ~/.julia/packages/ChargeTransport/YBo5F/src/ct_system.jl:1803
+  [8] main()
+    @ Main ~/Projects/physics-visualisations/references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl:281
+  [9] top-level scope
+    @ ~/Projects/physics-visualisations/references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl:320
+ [10] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [12] _start()
+    @ Base ./client.jl:550
+in expression starting at /home/tobias/Projects/physics-visualisations/references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl:320
+Command exited with non-zero status 1
+	Command being timed: "timeout --signal=TERM --kill-after=5s 180s env JULIA_NUM_THREADS=1 julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/run_equilibrium_v3.jl benchmarks/pn-junction-charge-transport-3d-equilibrium-v3.json benchmarks/pn-junction-1d-v0.json runs/2026-07-16-charge-transport-3d-equilibrium-v3-screen"
+	User time (seconds): 67.61
+	System time (seconds): 1.88
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:09.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1454144
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 327422
+	Voluntary context switches: 14
+	Involuntary context switches: 281
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

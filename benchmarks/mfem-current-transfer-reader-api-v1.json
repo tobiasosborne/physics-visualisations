@@ -1,0 +1,95 @@
+{
+  "$schema": "../schemas/mfem-current-transfer-reader-api-v1.schema.json",
+  "schema_version": "mfem-current-transfer-reader-api-contract/v1",
+  "id": "mfem-current-transfer-reader-api-v1",
+  "purpose": "Reopen the current closed-circuit transfer contract and immutable mesh-seam-v1 through a hash-distinct pinned MFEM 4.9 reader/compiler path without constructing a transfer field, variational form, matrix, or solve.",
+  "claim_level": "reader-api-preflight-only-no-field-no-form-no-solve",
+  "current_transfer_contract": {
+    "path": "benchmarks/pn-junction-closed-circuit-transfer-v0.json",
+    "sha256": "bfe1e6f072e31174edfba6161aea8923a31f3e470aaf92767bc38a66c1272c3e",
+    "byte_length": 14919,
+    "semantic_sha256": "8177b9442ca69608b24c6d7be091e657988fb750f0eab1e80fd459ec80878dd5"
+  },
+  "input_fixture": {
+    "path": "tests/fixtures/closed-circuit-mfem-transfer-preflight-control.json",
+    "sha256": "e0272f58bfce092305a28395c93066bd22fae356be03742d6626bd4e36d78404",
+    "byte_length": 6439,
+    "semantic_sha256": "a425d628aa4b9a941e1a3330e6cfe387a9814a2fac505b06b783c6818afa3606"
+  },
+  "immutable_mesh_seam_v1": [
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/README.md", "sha256": "0f63d9c0cca2ea46e2138619f2cfb97f57cb9eae1e6907408308ff965f00f361", "byte_length": 958},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/SHA256SUMS", "sha256": "7b9b25285dd21f5dd844374d5c738a8c81a0f1ce9db8d33fbbda08aeb9aa0429", "byte_length": 504},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/closed-circuit-nominal.msh", "sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2", "byte_length": 1276777},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/environment.json", "sha256": "655a0e6b5af880dc83e26d65da83d3838c993bfc40331460f111b90663d48ca0", "byte_length": 1148},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/mesh-generation.log", "sha256": "2b7dd603e0feb354319867d7280624e45d88a32c58926828bf51a3c196190b90", "byte_length": 450},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/mesh-manifest.json", "sha256": "45bf8d65fbc1735cb6c6f04d8c1d52e0a5dae159f9072227c4b09c06f62ca1d8", "byte_length": 18564},
+    {"path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/mesh-spec.json", "sha256": "e72206faed33a86227f99e50075a189815c48cec5eb9266a529020b39d2874e2", "byte_length": 8384}
+  ],
+  "immutable_predecessor_preflight": [
+    {"path": "runs/2026-07-16-closed-circuit-current-transfer-api-preflight/README.md", "sha256": "cb33ae72515951b1dbd360dd338d9aa5e7a8160394515165b62fc85d1bfc5352", "byte_length": 870},
+    {"path": "runs/2026-07-16-closed-circuit-current-transfer-api-preflight/SHA256SUMS", "sha256": "a7e6170f8c4f0dcd91e70ad1c3c9738ff99b3487f8f0edfb19e5acdd82870f56", "byte_length": 339},
+    {"path": "runs/2026-07-16-closed-circuit-current-transfer-api-preflight/environment.json", "sha256": "a1a1c497af2b9560513d0c3b42cd3b2ad48200862d609e4e0c54261a37a72b1f", "byte_length": 959},
+    {"path": "runs/2026-07-16-closed-circuit-current-transfer-api-preflight/reader-preflight.json", "sha256": "0842341c5f71f34449fa5a2940271e34f6e3a8d8274616de02518eb082f52227", "byte_length": 803}
+  ],
+  "mesh": {
+    "manifest_path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/mesh-manifest.json",
+    "manifest_sha256": "45bf8d65fbc1735cb6c6f04d8c1d52e0a5dae159f9072227c4b09c06f62ca1d8",
+    "artifact_path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/closed-circuit-nominal.msh",
+    "artifact_sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2",
+    "topology_sha256": "1aeed7f1b1591818a0cd395b7b21131a30d00f58364717e107c66de35d029a82",
+    "format": "Gmsh MSH 2.2 ASCII",
+    "coordinate_unit": "m",
+    "domain_id": "nominal"
+  },
+  "dependencies": {
+    "mfem_name": "MFEM",
+    "mfem_version": "4.9.0",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "mfem_license": "BSD-3-Clause",
+    "mfem_base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "gmsh_version": "4.15.2"
+  },
+  "expected": {
+    "node_count": 4462,
+    "element_count": 25086,
+    "face_count": 50900,
+    "boundary_element_count": 3144,
+    "volume_attribute_counts": {"1": 218, "2": 70, "3": 200, "4": 100, "5": 272, "6": 101, "7": 505, "8": 101, "9": 272, "10": 100, "11": 200, "12": 65, "100": 22882},
+    "boundary_attribute_counts": {"201": 14, "202": 14, "203": 14, "204": 14, "205": 14, "206": 14, "207": 14, "208": 14, "209": 14, "210": 14, "211": 14, "212": 14, "301": 1520, "302": 1456},
+    "boundary_attributes": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 301, 302],
+    "interface_owner_attributes": {"201": [1, 2], "202": [2, 3], "203": [3, 4], "204": [4, 5], "205": [5, 6], "206": [6, 7], "207": [7, 8], "208": [8, 9], "209": [9, 10], "210": [10, 11], "211": [11, 12], "212": [1, 12]},
+    "current_true_dofs": 227958,
+    "multiplier_true_dofs": 100344,
+    "operations": {"mesh_load": true, "parallel_mesh_wrap": true, "finite_element_spaces": true, "submesh": false, "grid_function": false, "form": false, "matrix": false, "operator": false, "assembly": false, "solve": false}
+  },
+  "execution": {
+    "generator_source": {"path": "src/physics_visualisations/mfem_current_transfer_reader_v1.py", "sha256": "70a10c07ad85be2d68e7881d930edbad116bb2d50dc0f783ef68c2c8c9d312b9", "byte_length": 27488},
+    "reader": {
+      "source": {"path": "magnetics/closed_circuit_transfer_reader_v1.cpp", "sha256": "11853e8b9fa3bae5fefdf6f1c467f43e3af6e6767260fdffd17148b227329d19", "byte_length": 9668},
+      "dockerfile": {"path": "magnetics/Dockerfile.mfem-current-transfer-reader-v1", "sha256": "800fd734b8eced4e874c9fc074801530d38e54ea8d5c7c84b82bb332b6651d33", "byte_length": 1410},
+      "image_tag": "physics-visualisations-mfem-current-transfer-reader:v1",
+      "image_id": "sha256:08e1d1736c5b3f878aaa1121626b3ed7efbe67d4386d845fbee7c90abf41e276",
+      "executable": "/opt/mfem-v4.9/bin/mfem-current-transfer-reader-v1",
+      "executable_sha256": "3742d07e41cbd6c6db610c84c35bba1c5e5555182fa3f79d30c3b7bd620ec89a",
+      "labels": {
+        "org.opencontainers.image.source": "https://github.com/mfem/mfem",
+        "org.opencontainers.image.version": "4.9",
+        "org.physics-visualisations.mfem.commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+        "org.physics-visualisations.mfem.base-image-id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+        "org.physics-visualisations.current-transfer-reader-v1.source-sha256": "11853e8b9fa3bae5fefdf6f1c467f43e3af6e6767260fdffd17148b227329d19",
+        "org.physics-visualisations.current-transfer-reader-v1.capability": "read-only-reader-api-no-form-no-matrix-no-solve"
+      },
+      "capability": "read-only-reader-api-no-form-no-matrix-no-solve"
+    },
+    "timeout_s": 120,
+    "canonical_command": "uv run --frozen python -m physics_visualisations.mfem_current_transfer_reader_v1 generate --benchmark benchmarks/mfem-current-transfer-reader-api-v1.json --output-dir runs/2026-07-16-closed-circuit-current-transfer-reader-v1"
+  },
+  "successor_policy": {"reader_api_compatible_only_if_all_gates_pass": true, "transfer_solve_permitted": false, "requires_accepted_direct_3d_source": true},
+  "limitations": [
+    "This contract tests only the exact mesh reader, named-face ownership, and declared RT/L2 finite-element API seam.",
+    "No ParSubMesh, GridFunction, variational form, matrix, operator, assembly, linear solver, or field artifact is created.",
+    "The synthetic 1 A fixture is a control document and is not an accepted direct-3D semiconductor source.",
+    "A passing reader preflight cannot activate current transfer, magnetostatics, or a diode magnetic-field claim.",
+    "The immutable mesh is a topology-only artifact and contains no admitted semiconductor current field."
+  ]
+}

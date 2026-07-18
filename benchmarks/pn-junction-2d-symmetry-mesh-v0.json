@@ -1,0 +1,101 @@
+{
+  "$schema": "../schemas/mesh-2d-symmetry.schema.json",
+  "schema_version": "mesh-spec/v0",
+  "id": "pn-junction-2d-symmetry-mesh-v0",
+  "title": "Conformal rectangular mesh for the future 2D p-n symmetry benchmark",
+  "purpose": "Freeze and verify only the Gmsh-to-DEVSIM geometry seam; this specification contains no semiconductor PDE or accepted 2D solve.",
+  "coordinate_system": {
+    "unit": "m",
+    "plane": "x-y",
+    "x_direction": "anode-to-cathode",
+    "y_direction": "bottom-sidewall-to-top-sidewall",
+    "z_m": 0.0
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "height_m": 1e-6,
+    "junction_x_m": 2e-6,
+    "surfaces": 2,
+    "junction_is_conformal_curve": true
+  },
+  "topology": {
+    "dimension": 2,
+    "element_type": "triangle",
+    "element_order": 1,
+    "triangle_orientation": "counterclockwise-positive-x-y"
+  },
+  "transfinite": {
+    "x_nodes_per_half": 135,
+    "y_nodes": 11,
+    "horizontal_progression_toward_junction": 0.976,
+    "surface_arrangement": "AlternateRight",
+    "recombine": false
+  },
+  "generator": {
+    "name": "Gmsh",
+    "required_version": "4.15.2",
+    "api": "python",
+    "kernel": "built-in-geo",
+    "msh_file_version": "2.2",
+    "encoding": "ascii",
+    "save_all": false,
+    "num_threads": 1
+  },
+  "physical_groups": {
+    "Bulk": {
+      "dimension": 2,
+      "tag": 1,
+      "meaning": "entire semiconductor rectangle, represented by both conformal surfaces"
+    },
+    "Anode": {
+      "dimension": 1,
+      "tag": 2,
+      "meaning": "full x-min contact"
+    },
+    "Cathode": {
+      "dimension": 1,
+      "tag": 3,
+      "meaning": "full x-max contact"
+    },
+    "Junction": {
+      "dimension": 1,
+      "tag": 4,
+      "meaning": "internal conformal line at x=2 micrometres; geometry identity only"
+    },
+    "Sidewalls": {
+      "dimension": 1,
+      "tag": 5,
+      "meaning": "combined y-min and y-max boundaries"
+    }
+  },
+  "devsim_import_probe": {
+    "required_version": "2.10.0",
+    "region_physical_group": "Bulk",
+    "region_name": "bulk",
+    "contact_physical_groups": {
+      "Anode": "anode",
+      "Cathode": "cathode"
+    },
+    "msh_4_1_supported": false
+  },
+  "acceptance": {
+    "node_count": 2959,
+    "triangle_count": 5360,
+    "unique_x_count": 269,
+    "unique_y_count": 11,
+    "anode_line_element_count": 10,
+    "cathode_line_element_count": 10,
+    "junction_line_element_count": 10,
+    "sidewall_line_element_count": 536,
+    "coordinate_deduplication_tolerance_m": 1e-17,
+    "junction_adjacent_spacing_m": 1.9731058867163325e-9,
+    "junction_spacing_relative_tolerance": 1e-9,
+    "minimum_signed_double_area_m2": 0.0
+  },
+  "limitations": [
+    "This is a geometry and import contract, not a converged or accepted 2D semiconductor result.",
+    "MSH 2.2 ASCII is required solely because DEVSIM 2.10.0 rejects Gmsh's default MSH 4.1 format.",
+    "The single Bulk region preserves a junction curve as mesh provenance; later doping remains a solver-model concern.",
+    "The structured transfinite mesh is specific to the full-face-contact symmetry benchmark and is not a finite-contact mesh policy."
+  ]
+}

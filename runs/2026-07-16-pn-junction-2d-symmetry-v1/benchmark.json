@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/benchmark-2d-symmetry-v1.schema.json",
+  "schema_version": "benchmark-2d-symmetry/v1",
+  "id": "pn-junction-2d-symmetry-v1",
+  "title": "Association-corrected DEVSIM 2D full-face p-n junction symmetry tracer",
+  "purpose": "Content-addressed successor to v0: preserve every physical model, denominator, and acceptance threshold while correcting only the horizontal-edge selector to operate on SI endpoint coordinates.",
+  "supersedes": {
+    "id": "pn-junction-2d-symmetry-v0",
+    "path": "benchmarks/pn-junction-2d-symmetry-v0.json",
+    "sha256": "b1850a97b82579724e263bcb51aec2a33192b28830645d86f9bec26da1e83d76",
+    "disposition": "rejected-observable-selector",
+    "reason": "Gmsh sub-attometre row-coordinate roundoff is harmless under the frozen 1e-17 m coordinate identity tolerance but is amplified to about 1e-12 by normalized DEVSIM edge directions, so v0's abs(unity)<=1e-14 selector omitted true horizontal edges. No numerical result or acceptance threshold promoted this correction."
+  },
+  "observable_correction": {
+    "replaces": "abs(DEVSIM-unity)<=1e-14",
+    "with": "abs(y_node1_m-y_node0_m)<=coordinate_identity_tolerance_m",
+    "tolerance_source": "supersedes.observable_definitions.coordinate_identity_tolerance_m",
+    "acceptance_thresholds_changed": false
+  },
+  "execution": {
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_2d generate --benchmark benchmarks/pn-junction-2d-symmetry-v1.json --output-dir runs/2026-07-16-pn-junction-2d-symmetry-v1",
+    "output_dir": "runs/2026-07-16-pn-junction-2d-symmetry-v1"
+  },
+  "validity_claim": "Valid only as a single-mesh, full-face-contact, numerically one-dimensional 2D integration tracer over -0.5 V through +0.5 V. It is not the Milestone 3 mesh-refined 2D acceptance artifact."
+}

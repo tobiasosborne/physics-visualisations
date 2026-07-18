@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-d0-validation.schema.json",
+  "title": "Independent reopen of straight-conductor mesh/API D0",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "report_sha256", "raw_periodic_mesh_sha256", "mfem_input_mesh_sha256", "checks", "gate_count", "status"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-d0-validation.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-mesh-d0-validation/v0"},
+    "benchmark": {"type": "object"}, "report_sha256": {"$ref": "#/$defs/sha256"}, "raw_periodic_mesh_sha256": {"$ref": "#/$defs/sha256"}, "mfem_input_mesh_sha256": {"$ref": "#/$defs/sha256"},
+    "checks": {"const": {"benchmark_snapshot_exact": true, "raw_to_sanitized_periodic_section_only": true, "mesh_topology_recomputed": true, "mfem_probe_rerun": true, "all_gates_recomputed_pass": true, "field_created": false, "finite_element_form_created": false, "solve_performed": false}},
+    "gate_count": {"type": "integer", "minimum": 1}, "status": {"const": "accepted-independent-reopen"}
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

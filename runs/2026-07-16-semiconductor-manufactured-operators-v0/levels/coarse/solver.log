@@ -1,0 +1,301 @@
+number of equations 63
+Iteration: 0
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 8.88178e-03	AbsError: 3.29417e+12
+    Region: "manufactured_semiconductor"	RelError: 8.88178e-03	AbsError: 3.29417e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.86113e-03	AbsError: 2.64901e+12
+      Equation: "HoleContinuityEquation"	RelError: 3.25790e-03	AbsError: 6.45165e+11
+      Equation: "PotentialEquation"	RelError: 2.76275e-03	AbsError: 2.06635e-04
+Iteration: 1
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.74987e-05	AbsError: 1.49878e+10
+    Region: "manufactured_semiconductor"	RelError: 3.74987e-05	AbsError: 1.49878e+10
+      Equation: "ElectronContinuityEquation"	RelError: 7.61691e-06	AbsError: 9.12004e+09
+      Equation: "HoleContinuityEquation"	RelError: 2.98818e-05	AbsError: 5.86775e+09
+      Equation: "PotentialEquation"	RelError: 4.72424e-19	AbsError: 5.09971e-20
+Iteration: 2
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 7.63278e-20	AbsError: 1.66339e-05
+    Region: "manufactured_semiconductor"	RelError: 7.63278e-20	AbsError: 1.66339e-05
+      Equation: "ElectronContinuityEquation"	RelError: 2.52271e-21	AbsError: 2.01242e-06
+      Equation: "HoleContinuityEquation"	RelError: 7.38051e-20	AbsError: 1.46215e-05
+      Equation: "PotentialEquation"	RelError: 4.88516e-34	AbsError: 6.11654e-35
+Iteration: 3
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 1.10672e-33	AbsError: 1.01954e-18
+    Region: "manufactured_semiconductor"	RelError: 1.10672e-33	AbsError: 1.01954e-18
+      Equation: "ElectronContinuityEquation"	RelError: 8.30382e-34	AbsError: 9.86350e-19
+      Equation: "HoleContinuityEquation"	RelError: 1.91561e-34	AbsError: 3.31871e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 4
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 6.41982e-34	AbsError: 5.42503e-19
+    Region: "manufactured_semiconductor"	RelError: 6.41982e-34	AbsError: 5.42503e-19
+      Equation: "ElectronContinuityEquation"	RelError: 4.38012e-34	AbsError: 5.20283e-19
+      Equation: "HoleContinuityEquation"	RelError: 1.19192e-34	AbsError: 2.22207e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 5
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 6.27674e-34	AbsError: 5.56856e-19
+    Region: "manufactured_semiconductor"	RelError: 6.27674e-34	AbsError: 5.56856e-19
+      Equation: "ElectronContinuityEquation"	RelError: 4.52244e-34	AbsError: 5.41490e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 6
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 6.11325e-34	AbsError: 5.24194e-19
+    Region: "manufactured_semiconductor"	RelError: 6.11325e-34	AbsError: 5.24194e-19
+      Equation: "ElectronContinuityEquation"	RelError: 4.27115e-34	AbsError: 5.07339e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 7
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 6.50978e-34	AbsError: 5.84760e-19
+    Region: "manufactured_semiconductor"	RelError: 6.50978e-34	AbsError: 5.84760e-19
+      Equation: "ElectronContinuityEquation"	RelError: 4.75548e-34	AbsError: 5.69393e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 8
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.74751e-34	AbsError: 2.42672e-19
+    Region: "manufactured_semiconductor"	RelError: 3.74751e-34	AbsError: 2.42672e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.90542e-34	AbsError: 2.25818e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 9
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 10
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 11
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 12
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 13
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 14
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 15
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 16
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 17
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 18
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 19
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 20
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 21
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 22
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 23
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 24
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 25
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 26
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 27
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 28
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 29
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 30
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 31
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 32
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 33
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 34
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 35
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 36
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 37
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 38
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 39
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 40
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 41
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 42
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 43
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 44
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+    Region: "manufactured_semiconductor"	RelError: 3.54378e-34	AbsError: 2.06882e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.70169e-34	AbsError: 1.90028e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 45
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+    Region: "manufactured_semiconductor"	RelError: 4.01167e-34	AbsError: 2.67447e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.25736e-34	AbsError: 2.52081e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 46
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+    Region: "manufactured_semiconductor"	RelError: 3.56621e-34	AbsError: 2.09387e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.72412e-34	AbsError: 1.92533e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 47
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+    Region: "manufactured_semiconductor"	RelError: 3.86566e-34	AbsError: 2.51142e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.11135e-34	AbsError: 2.35775e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 48
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+    Region: "manufactured_semiconductor"	RelError: 3.43103e-34	AbsError: 1.94291e-19
+      Equation: "ElectronContinuityEquation"	RelError: 1.58893e-34	AbsError: 1.77437e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.94307e-35	AbsError: 1.68543e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 49
+  Device: "manufactured_device_coarse_627a8fe55cb045889f22ecd3bc632235"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+    Region: "manufactured_semiconductor"	RelError: 3.85787e-34	AbsError: 2.50272e-19
+      Equation: "ElectronContinuityEquation"	RelError: 2.10356e-34	AbsError: 2.34906e-19
+      Equation: "HoleContinuityEquation"	RelError: 9.06520e-35	AbsError: 1.53663e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35

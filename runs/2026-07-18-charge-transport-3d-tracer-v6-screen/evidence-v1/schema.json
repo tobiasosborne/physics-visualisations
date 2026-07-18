@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v6-evidence-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "original_benchmark",
+    "schema", "validator", "integration_sources", "raw_evidence",
+    "correction_policy", "audit_policy", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v6-evidence-v1.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer-v6-evidence/v1"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v6-evidence-v1"},
+    "purpose": {"type": "string", "minLength": 1},
+    "original_benchmark": {"$ref": "#/$defs/pathHash"},
+    "schema": {"$ref": "#/$defs/pathHashLength"},
+    "validator": {"$ref": "#/$defs/pathHashLength"},
+    "integration_sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/pathHashLength"}
+    },
+    "raw_evidence": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/pathHash"}
+    },
+    "correction_policy": {
+      "const": {
+        "scope": "offline evidence adapter plus no-solve constructor audit only",
+        "producer_diagnostics_preserved": true,
+        "gate_measurement_source": "independently recomputed Float64 scientific export",
+        "field_value_change": false,
+        "current_value_change": false,
+        "residual_vector_change": false,
+        "oracle_change": false,
+        "gate_or_threshold_change": false,
+        "pde_solver_rerun": false
+      }
+    },
+    "audit_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_field_inventory", "physics_callback_inventory", "fvm_system_field_inventory", "sparse_solution_field_inventory", "required_equalities"],
+      "properties": {
+        "data_field_inventory": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "physics_callback_inventory": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "fvm_system_field_inventory": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "sparse_solution_field_inventory": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "required_equalities": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "execution": {
+      "const": {
+        "julia_threads": 1,
+        "preflight_timeout_s": 180,
+        "address_space_cap_bytes": 12884901888,
+        "network_permitted": false,
+        "pde_solve_performed": false,
+        "preflight_command": "make charge-transport-3d-v6-evidence-v1-preflight",
+        "preflight_validation_command": "make charge-transport-3d-v6-evidence-v1-preflight-validate",
+        "canonical_seal_command": "make charge-transport-3d-v6-evidence-v1-seal",
+        "validation_command": "make charge-transport-3d-v6-evidence-v1-validate"
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

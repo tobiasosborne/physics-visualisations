@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-3d-symmetry-study.schema.json",
+  "title": "Frozen Gmsh/DEVSIM 3D full-face symmetry refinement study v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "inputs",
+    "geometry",
+    "model_contract",
+    "mesh_levels",
+    "state_policy",
+    "controls",
+    "solver",
+    "unit_boundary",
+    "observable_definitions",
+    "acceptance",
+    "field_delivery",
+    "execution",
+    "validity_claim",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "benchmark-3d-symmetry-study/v0"},
+    "id": {"const": "pn-junction-3d-symmetry-study-v0"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_benchmark", "mesh_seam", "one_dimensional_reference", "two_dimensional_reference", "independent_reference"],
+      "properties": {
+        "base_benchmark": {"$ref": "#/$defs/json_reference"},
+        "mesh_seam": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "spec_path", "spec_sha256", "manifest_path", "manifest_sha256", "msh_path", "msh_sha256", "topology_sha256", "status", "pde_solve_performed"],
+          "properties": {
+            "id": {"const": "pn-junction-3d-symmetry-mesh-v0"},
+            "spec_path": {"type": "string"},
+            "spec_sha256": {"$ref": "#/$defs/sha256"},
+            "manifest_path": {"type": "string"},
+            "manifest_sha256": {"$ref": "#/$defs/sha256"},
+            "msh_path": {"type": "string"},
+            "msh_sha256": {"$ref": "#/$defs/sha256"},
+            "topology_sha256": {"$ref": "#/$defs/sha256"},
+            "status": {"const": "import-compatible"},
+            "pde_solve_performed": {"const": false}
+          }
+        },
+        "one_dimensional_reference": {"$ref": "#/$defs/bundle_reference"},
+        "two_dimensional_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "benchmark_path", "benchmark_sha256", "report_path", "report_sha256", "bundle_path", "bundle_sha256", "profile_path", "profile_sha256", "profile_role", "required_status", "required_claim_level"],
+          "properties": {
+            "id": {"const": "pn-junction-2d-symmetry-v2"},
+            "benchmark_path": {"type": "string"},
+            "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+            "report_path": {"type": "string"},
+            "report_sha256": {"$ref": "#/$defs/sha256"},
+            "bundle_path": {"type": "string"},
+            "bundle_sha256": {"$ref": "#/$defs/sha256"},
+            "profile_path": {"type": "string"},
+            "profile_sha256": {"$ref": "#/$defs/sha256"},
+            "profile_role": {"type": "string"},
+            "required_status": {"const": "accepted"},
+            "required_claim_level": {"const": "mesh-refined-2d-symmetry"}
+          }
+        },
+        "independent_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["solver", "adapter", "report_path", "report_sha256", "report_schema_version", "reference_sweep_path", "reference_sweep_sha256", "required_status", "required_gate_count", "required_passed_gate_count"],
+          "properties": {
+            "solver": {"const": "ChargeTransport.jl-1.8.0/VoronoiFVM.jl-3.5.0"},
+            "adapter": {"const": "independent-julia-reference-v2"},
+            "report_path": {"type": "string"},
+            "report_sha256": {"$ref": "#/$defs/sha256"},
+            "report_schema_version": {"const": "charge-transport-cross-solver-comparison-v2/0"},
+            "reference_sweep_path": {"type": "string"},
+            "reference_sweep_sha256": {"$ref": "#/$defs/sha256"},
+            "required_status": {"const": "accepted"},
+            "required_gate_count": {"const": 149},
+            "required_passed_gate_count": {"const": 149}
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "width_m", "depth_m", "junction_x_m", "contacts", "sidewalls", "expected_solution_symmetry"],
+      "properties": {
+        "length_m": {"const": 4e-6},
+        "width_m": {"const": 1e-6},
+        "depth_m": {"const": 1e-6},
+        "junction_x_m": {"const": 2e-6},
+        "contacts": {"const": "full-x-min-and-x-max-faces"},
+        "sidewalls": {"const": "electrically-insulating-y-and-z-faces"},
+        "expected_solution_symmetry": {"const": "one-dimensional-in-x"}
+      }
+    },
+    "model_contract": {"type": "object"},
+    "mesh_levels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/mesh_level"}
+    },
+    "state_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screen_state_ids", "accepted_state_ids", "fine_full_sweep_condition", "continuation_path_v", "maximum_continuation_step_v"],
+      "properties": {
+        "screen_state_ids": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"enum": ["equilibrium", "forward-0p1V"]}},
+        "accepted_state_ids": {"type": "array", "minItems": 11, "maxItems": 11, "items": {"type": "string"}, "uniqueItems": true},
+        "fine_full_sweep_condition": {"const": "all-three-level-screening-and-refinement-gates-pass"},
+        "continuation_path_v": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "number"}},
+        "maximum_continuation_step_v": {"const": 0.1}
+      }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "mesh_level", "state_ids", "precision", "solver_tolerance", "role"],
+        "properties": {
+          "id": {"type": "string"},
+          "mesh_level": {"const": "fine"},
+          "state_ids": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"enum": ["equilibrium", "forward-0p1V"]}},
+          "precision": {"enum": ["extended", "double"]},
+          "solver_tolerance": {"enum": ["baseline", "tight"]},
+          "role": {"enum": ["nonlinear-tolerance", "extended-precision-control"]}
+        }
+      }
+    },
+    "solver": {"type": "object"},
+    "unit_boundary": {"type": "object"},
+    "observable_definitions": {"type": "object"},
+    "acceptance": {"type": "object"},
+    "field_delivery": {"type": "object"},
+    "execution": {"type": "object"},
+    "validity_claim": {"type": "string"},
+    "limitations": {"type": "array", "minItems": 6, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "json_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "path": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "bundle_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "spec_path", "spec_sha256", "bundle_path", "bundle_sha256", "mesh_sha256", "required_status"],
+      "properties": {
+        "id": {"type": "string"},
+        "spec_path": {"type": "string"},
+        "spec_sha256": {"$ref": "#/$defs/sha256"},
+        "bundle_path": {"type": "string"},
+        "bundle_sha256": {"$ref": "#/$defs/sha256"},
+        "mesh_sha256": {"$ref": "#/$defs/sha256"},
+        "required_status": {"const": "accepted"}
+      }
+    },
+    "mesh_level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "x_nodes_per_half", "y_nodes", "z_nodes", "horizontal_progression_toward_junction", "expected_node_count", "expected_tetrahedron_count"],
+      "properties": {
+        "id": {"enum": ["coarse", "medium", "fine"]},
+        "x_nodes_per_half": {"type": "integer", "minimum": 3},
+        "y_nodes": {"type": "integer", "minimum": 3},
+        "z_nodes": {"type": "integer", "minimum": 3},
+        "horizontal_progression_toward_junction": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0},
+        "expected_node_count": {"type": "integer", "minimum": 1},
+        "expected_tetrahedron_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-validation.schema.json",
+  "benchmark": {
+    "file_sha256": "26b5c60c25fb67f5e68a1bfc3a3610053825e8f019bf19cda5ae7e99ea53fa60",
+    "id": "mfem-current-transfer-reader-api-v1",
+    "semantic_sha256": "93983feaa44e9671af196eb49fb913f855f3aa4bcdbd35284ddc29ed9123055c"
+  },
+  "checks": {
+    "assembly_performed": false,
+    "current_transfer_contract_reopened": true,
+    "form_created": false,
+    "grid_function_created": false,
+    "matrix_created": false,
+    "mesh_seam_v1_reopened": true,
+    "mesh_topology_recomputed": true,
+    "mfem_reader_rerun": true,
+    "predecessor_preflight_reopened": true,
+    "solve_performed": false,
+    "submesh_created": false
+  },
+  "gate_count": 40,
+  "mesh_sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2",
+  "report_sha256": "009c8b0adba8cfd5dd581a75079cd7c2b64345b886200952b5d16f9512654b76",
+  "schema_version": "mfem-current-transfer-reader-api-validation/v1",
+  "status": "accepted-independent-reader-reopen"
+}

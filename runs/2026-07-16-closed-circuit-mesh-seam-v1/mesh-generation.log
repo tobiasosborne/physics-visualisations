@@ -1,0 +1,9 @@
+Gmsh version: 4.15.2
+Domain: nominal
+OpenCASCADE fragments: 12 conductor volumes + 1 air volume
+Export: MSH 2.2 ASCII, first-order tetrahedra, metres, one thread
+Warning: Gmsh OCC reported BOPAlgo_AlertNotSplittableEdge while fragmenting already face-matched boxes; topology audits are decisive.
+Nodes: 4462
+Tetrahedra: 25086
+All 12 full-face interfaces have two tetrahedron owners.
+No semiconductor, current-transfer, H(div), or magnetic solve ran.

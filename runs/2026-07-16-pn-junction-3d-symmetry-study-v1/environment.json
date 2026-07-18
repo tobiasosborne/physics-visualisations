@@ -1,0 +1,15 @@
+{
+  "execution_policy": {
+    "process_timeouts_s": {
+      "full": 28800,
+      "screen": 3600
+    },
+    "serial": true,
+    "thread_count": 1
+  },
+  "execution_policy_sha256": "1b5ef0fcafb616172c0d4e6095de69438f3e4d1a5357c96a0d7e55dd2c76d0fc",
+  "lockfile_sha256": "2f800ff0d9ddc2211eda491fdaeba179790e2262bbb0bd8d557716ed0cd685dc",
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "thread_count": 1
+}

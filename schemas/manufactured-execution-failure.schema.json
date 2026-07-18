@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/manufactured-execution-failure.schema.json",
+  "title": "Manufactured DEVSIM execution failure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "benchmark", "stage", "level_id", "reason", "returncode", "timeout_s", "command", "completed_level_ids", "artifacts"],
+  "properties": {
+    "$schema": {"const": "../../schemas/manufactured-execution-failure.schema.json"},
+    "schema_version": {"const": "manufactured-execution-failure/v0"},
+    "status": {"const": "rejected"},
+    "benchmark": {
+      "type": "object", "additionalProperties": false, "required": ["id", "sha256"],
+      "properties": {"id": {"enum": ["semiconductor-manufactured-operators-v0", "semiconductor-manufactured-operators-v1", "semiconductor-manufactured-operators-v2"]}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+      "oneOf": [
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v0"}, "sha256": {"const": "53361508258886423bccc754c76cda1127135b61e817c3befabc74269faa778c"}}},
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v1"}, "sha256": {"const": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"}}},
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v2"}, "sha256": {"const": "1b16b8a9086880098f9c11ed7cc07850beee2b793a9f7ad04f703e9d2b725066"}}}
+      ]
+    },
+    "stage": {"enum": ["admission", "assembly", "solve", "result-validation", "study-validation"]},
+    "level_id": {"type": ["string", "null"], "enum": ["coarse", "medium", "fine", null]},
+    "reason": {"enum": ["benchmark-hash-mismatch", "output-directory-not-empty", "solver-contract-error", "timeout", "nonzero-exit", "malformed-result", "rejected-result"]},
+    "returncode": {"type": ["integer", "null"]},
+    "timeout_s": {"type": "integer", "minimum": 1, "maximum": 600},
+    "command": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "completed_level_ids": {"type": "array", "maxItems": 3, "uniqueItems": true, "items": {"enum": ["coarse", "medium", "fine"]}},
+    "artifacts": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+  }
+}

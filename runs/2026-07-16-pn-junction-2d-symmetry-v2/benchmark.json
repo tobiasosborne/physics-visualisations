@@ -1,0 +1,88 @@
+{
+  "$schema": "../schemas/benchmark-2d-symmetry-v2.schema.json",
+  "schema_version": "benchmark-2d-symmetry/v2",
+  "id": "pn-junction-2d-symmetry-v2",
+  "title": "Mesh-refined DEVSIM 2D full-face p-n junction symmetry acceptance",
+  "purpose": "Accept the bounded numerically one-dimensional 2D symmetry case only after content-addressing the three-level refinement characterization, freezing its observed numerical floor, and executing a fresh eleven-state extended-precision solve on the fine Gmsh mesh.",
+  "inherits": {
+    "id": "pn-junction-2d-symmetry-v1",
+    "path": "benchmarks/pn-junction-2d-symmetry-v1.json",
+    "sha256": "f6f0658d652723f54d983030145d4d0be73235f9a7a33ef2f171ea7c48a24c0e",
+    "disposition": "preserved-rejected-tracer"
+  },
+  "refinement_evidence": {
+    "study_id": "pn-junction-2d-refinement-study-v0",
+    "study_path": "benchmarks/pn-junction-2d-refinement-study-v0.json",
+    "study_sha256": "caa97c2061ba61e1f11c57e5946f9b0b3f8f0e918644b541605684facf28f279",
+    "report_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/validation-report.json",
+    "report_sha256": "bbcdb4f06c46f7926244108decf7d7e988bebe176b0efe743611d1fa013ef2d0",
+    "report_file_sha256": "cbc36eb34eec724c24ac51498382be2fe86269102080a019be9d13b30d99b2e1",
+    "raw_result_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/raw-study-result.json",
+    "raw_result_file_sha256": "a2962825869e954074522a9d05fe12a97cf5896d89a14460dece2dd7746f9b28",
+    "required_status": "characterized",
+    "required_claim_level": "refinement-evidence-only",
+    "required_gate_count": 132,
+    "required_passed_gate_count": 132
+  },
+  "fine_mesh": {
+    "id": "pn-junction-2d-refinement-fine",
+    "msh_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/mesh-fine-si.msh",
+    "msh_sha256": "c8cef0310d6417de8cb69845e2f30ec49ea18c61f21afe9ace8f8bfd8e7e00ea",
+    "topology_sha256": "cd3ce3481b24c5f70fd321af432006520af108b707b8f85e7d93473aa90e56fa",
+    "node_count": 22533,
+    "edge_count": 65412,
+    "triangle_count": 42880,
+    "boundary_element_counts": {
+      "Anode": 20,
+      "Cathode": 20,
+      "Junction": 20,
+      "Sidewalls": 2144
+    }
+  },
+  "numerical_floor_decision": {
+    "metric": "maximum within-clustered-x node potential range",
+    "old_bound_v": 1e-12,
+    "characterized_worst_floor_v": 5.286771020962533e-12,
+    "accepted_bound_v": 1e-11,
+    "bound_over_floor_factor": 1.8915137350093432,
+    "cross_dimensional_potential_budget_v": 0.001,
+    "cross_dimensional_budget_over_bound_factor": 100000000.0,
+    "rationale": "The round 1e-11 V bound is one decade above the rejected v1 bound, 1.8915 times the deterministic worst floor characterized across refinement, repeat, tighter-tolerance, and precision controls, and remains 1e8 below the unchanged 1 mV cross-dimensional potential budget.",
+    "decision_timing": "frozen-before-v2-solve"
+  },
+  "observable_revision": {
+    "replaces": "v1 pointwise edge-ownership-phase electric-field probes",
+    "replacement": "exact overlap integration over the union of piecewise-constant 2D and 1D centreline edge partitions, plus exact voltage-drop integrals",
+    "overlap_relative_l2_threshold": 0.01,
+    "voltage_drop_relative_threshold": 0.01,
+    "voltage_drop_intervals": [
+      {"id": "off-contact-device", "x_min_m": 2.5e-7, "x_max_m": 3.75e-6},
+      {"id": "junction-window", "x_min_m": 1.5e-6, "x_max_m": 2.5e-6}
+    ],
+    "all_other_thresholds_and_associations": "inherit-exactly-from-v1"
+  },
+  "fresh_solve": {
+    "required": true,
+    "mesh_level": "fine",
+    "state_count": 11,
+    "state_ids": ["reverse-0p5V", "reverse-0p4V", "reverse-0p3V", "reverse-0p2V", "reverse-0p1V", "equilibrium", "forward-0p1V", "forward-0p2V", "forward-0p3V", "forward-0p4V", "forward-0p5V"],
+    "precision": "extended",
+    "solver_tolerance": "v1-baseline-unchanged",
+    "reuse_refinement_solution_forbidden": true
+  },
+  "execution": {
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_2d_v2 generate --benchmark benchmarks/pn-junction-2d-symmetry-v2.json --output-dir runs/2026-07-16-pn-junction-2d-symmetry-v2",
+    "validation_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_2d_v2 validate --benchmark benchmarks/pn-junction-2d-symmetry-v2.json --input runs/2026-07-16-pn-junction-2d-symmetry-v2/field-bundle.json",
+    "output_dir": "runs/2026-07-16-pn-junction-2d-symmetry-v2",
+    "thread_count": 1,
+    "solver_process_timeout_s": 900
+  },
+  "validity_claim": "Mesh-refined acceptance only for the full-face-contact, insulating-sidewall, numerically one-dimensional 2D silicon p-n junction over -0.5 V through +0.5 V under the inherited model and solver contract.",
+  "limitations": [
+    "This acceptance covers a deliberately transverse-uniform full-face-contact symmetry case; it does not validate finite-contact edge effects or a general two-dimensional device.",
+    "The cross-dimensional reference uses DEVSIM and is an adapter/dimension oracle, not an independent semiconductor-solver oracle.",
+    "DEVSIM element_from_edge_model vectors are post-processing reconstructions on element edges, not a project-owned conservative vector discretisation.",
+    "The accepted transverse-potential tolerance is an explicit extended-precision numerical-floor budget, not a claim of exact bitwise transverse equality.",
+    "No magnetic result is permitted because this cropped diode does not include a closed current return path."
+  ]
+}

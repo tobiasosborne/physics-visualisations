@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+# Read-only straight-conductor v1 observer. The parent image is independently
+# pinned before this build. The resulting binary can only reopen an MFEM mesh
+# and H/B GridFunctions; it contains no mesh generator or magnetostatic solve.
+ARG MFEM_BASE_IMAGE=physics-visualisations-mfem:4.9
+FROM ${MFEM_BASE_IMAGE}
+
+USER root
+
+ARG MFEM_BASE_IMAGE_ID=sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5
+ARG MFEM_COMMIT=d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec
+ARG OBSERVER_SOURCE_SHA256
+
+COPY magnetics/straight_conductor_v1_observer.cpp /tmp/observer.cpp
+
+RUN test -n "${OBSERVER_SOURCE_SHA256}" \
+    && echo "${OBSERVER_SOURCE_SHA256}  /tmp/observer.cpp" \
+      | sha256sum --check --strict \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      /tmp/observer.cpp \
+      -L/opt/mfem-v4.9/lib \
+      -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem \
+      -L/usr/local/lib \
+      -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-straight-v1-observer \
+    && cp /tmp/observer.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/straight_conductor_v1_observer.cpp
+
+LABEL org.opencontainers.image.source="https://github.com/mfem/mfem" \
+      org.opencontainers.image.version="4.9" \
+      org.physics-visualisations.mfem.commit="${MFEM_COMMIT}" \
+      org.physics-visualisations.mfem.base-image-id="${MFEM_BASE_IMAGE_ID}" \
+      org.physics-visualisations.straight-conductor-v1.observer-source-sha256="${OBSERVER_SOURCE_SHA256}" \
+      org.physics-visualisations.straight-conductor-v1.capability="read-only-no-magnetostatic-solve"

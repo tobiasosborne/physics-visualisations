@@ -1,0 +1,895 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/report-3d-topology-discriminator-v3.schema.json",
+  "benchmark": {
+    "id": "pn-junction-3d-topology-discriminator-v3",
+    "schema_version": "pn-junction-3d-topology-discriminator/v3",
+    "sha256": "972e5d6833f23470808f77e3b7be91ef4c41a1aeb07a97c70e17bcf4e38a6872"
+  },
+  "candidates": [
+    {
+      "algorithm_3d": 1,
+      "audit": {
+        "circumcentres": {
+          "boundary_count": 78,
+          "delaunay_violation_count": 0,
+          "minimum_barycentric_coordinate": -0.5000000000000001,
+          "outside_count": 18,
+          "strictly_inside_count": 0
+        },
+        "dual": {
+          "dual_to_physical_volume_ratio": 1.1874999999999976,
+          "edge_couple_builtin_replay_max_global_scaled_error": 5.048709793414475e-16,
+          "edge_couple_builtin_replay_max_pointwise_scaled_error": 1.0,
+          "edge_node_volume_builtin_replay_max_global_scaled_error": 8.666684749742557e-16,
+          "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 1.0,
+          "minimum_edge_couple_m2": 0.0,
+          "negative_edge_couple_count": 0,
+          "node_volume_builtin_replay_max_global_scaled_error": 3.2500067811534605e-16,
+          "node_volume_builtin_replay_max_pointwise_scaled_error": 9.629649721936175e-16,
+          "nonfinite_edge_couple_count": 0
+        },
+        "quality": {
+          "maximum_tet_edge_to_min_altitude": 3.6742346141747677,
+          "minimum_mean_ratio_quality": 0.5217391304347834
+        },
+        "row_invariance": {
+          "maximum_normalized_coefficient_deviation": 0.5224574750046647,
+          "maximum_quadratic_row_relative_spread": 3.466840559094079,
+          "maximum_x_flux_weight_imbalance": 0.3076923076923077
+        },
+        "topology": {
+          "coverage_mismatch_count": 0,
+          "ownership_mismatch_count": 0
+        },
+        "volume_automorphisms": {
+          "exchange_yz": 0.5,
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0
+        }
+      },
+      "devsim_import_performed": true,
+      "failure": null,
+      "family": "reflection-symmetric-yz-extrusion",
+      "gates": [
+        {
+          "name": "deterministic-topology",
+          "observed": 1,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1,
+          "unit": "boolean"
+        },
+        {
+          "name": "physical-volume",
+          "observed": 2.220446049250313e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "positive-tetrahedron-orientation",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-normalized-six-volume",
+          "observed": 0.13608276348795428,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "normalized"
+        },
+        {
+          "name": "surface-reflect_y",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-reflect_z",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-rotate_yz_180",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-exchange_yz",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "edge-couple-built-in-replay",
+          "observed": 5.048709793414475e-16,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "edge-node-volume-built-in-replay",
+          "observed": 8.666684749742557e-16,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "node-volume-built-in-replay",
+          "observed": 3.2500067811534605e-16,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "total-dual-volume",
+          "observed": 0.18749999999999756,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "finite-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "nonnegative-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-edge-couple",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.0,
+          "unit": "m^2"
+        },
+        {
+          "name": "physical-triangle-ownership",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "physical-face-coverage",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "x-flux-row-invariance",
+          "observed": 0.3076923076923077,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "normalized-coefficient-invariance",
+          "observed": 0.5224574750046647,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "quadratic-patch-row-invariance",
+          "observed": 3.466840559094079,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "tetrahedron-aspect",
+          "observed": 3.6742346141747677,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 5.0,
+          "unit": "edge/min-altitude"
+        },
+        {
+          "name": "tetrahedron-mean-ratio-quality",
+          "observed": 0.5217391304347834,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.5,
+          "unit": "normalized"
+        },
+        {
+          "name": "local-delaunay",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "volume-reflect_y",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-reflect_z",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-rotate_yz_180",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-exchange_yz",
+          "observed": 0.5,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        }
+      ],
+      "generation_coordinates": "si-m",
+      "id": "symmetric-yz-extrusion",
+      "mesh_preflight": {
+        "minimum_normalized_six_volume": 0.13608276348795428,
+        "node_count": 45,
+        "nonpositive_orientation_count": 0,
+        "physical_volume_m3": 4.000000000000008e-18,
+        "physical_volume_relative_error": 2.220446049250313e-15,
+        "positive_orientation_count": 96,
+        "primary_mesh_sha256": "0da927d7efb6ca26c80d601792040fe76883bcb4e511c98753e045eb0093e892",
+        "raw_mesh_bytes_repeat_match": true,
+        "repeat_mesh_sha256": "0da927d7efb6ca26c80d601792040fe76883bcb4e511c98753e045eb0093e892",
+        "repeat_topology_sha256": "f99753e26303e76c811a6ca9626ac4ab820406dd879d3f2474887dbbf3f90a2a",
+        "tetrahedron_count": 96,
+        "topology_repeat_matches": true,
+        "topology_sha256": "f99753e26303e76c811a6ca9626ac4ab820406dd879d3f2474887dbbf3f90a2a",
+        "triangle_count": 88
+      },
+      "not_evaluated_gates": [],
+      "pde_solve_performed": false,
+      "status": "rejected",
+      "surface_automorphisms": {
+        "exchange_yz": 1.0,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      }
+    },
+    {
+      "algorithm_3d": 1,
+      "audit": {
+        "circumcentres": {
+          "boundary_count": 57,
+          "delaunay_violation_count": 0,
+          "minimum_barycentric_coordinate": -1.0000000000000056,
+          "outside_count": 10,
+          "strictly_inside_count": 24
+        },
+        "dual": {
+          "dual_to_physical_volume_ratio": 1.2083333333333335,
+          "edge_couple_builtin_replay_max_global_scaled_error": 1.1780923872848807e-15,
+          "edge_couple_builtin_replay_max_pointwise_scaled_error": 0.3623469146976348,
+          "edge_node_volume_builtin_replay_max_global_scaled_error": 1.2909749158470659e-15,
+          "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 0.3623469146976349,
+          "minimum_edge_couple_m2": 0.0,
+          "negative_edge_couple_count": 0,
+          "node_volume_builtin_replay_max_global_scaled_error": 1.7061929708665391e-15,
+          "node_volume_builtin_replay_max_pointwise_scaled_error": 2.0151803564441953e-15,
+          "nonfinite_edge_couple_count": 0
+        },
+        "quality": {
+          "maximum_tet_edge_to_min_altitude": 4.062019202317989,
+          "minimum_mean_ratio_quality": 0.5454545454545453
+        },
+        "row_invariance": {
+          "maximum_normalized_coefficient_deviation": 0.344427244582043,
+          "maximum_quadratic_row_relative_spread": 3.0071702420322515,
+          "maximum_x_flux_weight_imbalance": 0.48837209302325574
+        },
+        "topology": {
+          "coverage_mismatch_count": 0,
+          "ownership_mismatch_count": 0
+        },
+        "volume_automorphisms": {
+          "exchange_yz": 0.7802197802197802,
+          "reflect_y": 0.0,
+          "reflect_z": 0.0,
+          "rotate_yz_180": 0.0
+        }
+      },
+      "devsim_import_performed": true,
+      "failure": null,
+      "family": "native-3d-delaunay",
+      "gates": [
+        {
+          "name": "deterministic-topology",
+          "observed": 1,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1,
+          "unit": "boolean"
+        },
+        {
+          "name": "physical-volume",
+          "observed": 1.5543122344752192e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "positive-tetrahedron-orientation",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-normalized-six-volume",
+          "observed": 0.13608276348795378,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "normalized"
+        },
+        {
+          "name": "surface-reflect_y",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-reflect_z",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-rotate_yz_180",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-exchange_yz",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "edge-couple-built-in-replay",
+          "observed": 1.1780923872848807e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "edge-node-volume-built-in-replay",
+          "observed": 1.2909749158470659e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "node-volume-built-in-replay",
+          "observed": 1.7061929708665391e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-10,
+          "unit": "global-scaled-error"
+        },
+        {
+          "name": "total-dual-volume",
+          "observed": 0.20833333333333348,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "finite-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "nonnegative-edge-couples",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-edge-couple",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.0,
+          "unit": "m^2"
+        },
+        {
+          "name": "physical-triangle-ownership",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "physical-face-coverage",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "x-flux-row-invariance",
+          "observed": 0.48837209302325574,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "normalized-coefficient-invariance",
+          "observed": 0.344427244582043,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "quadratic-patch-row-invariance",
+          "observed": 3.0071702420322515,
+          "operator": "<=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "tetrahedron-aspect",
+          "observed": 4.062019202317989,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 5.0,
+          "unit": "edge/min-altitude"
+        },
+        {
+          "name": "tetrahedron-mean-ratio-quality",
+          "observed": 0.5454545454545453,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.5,
+          "unit": "normalized"
+        },
+        {
+          "name": "local-delaunay",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "volume-reflect_y",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-reflect_z",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-rotate_yz_180",
+          "observed": 0.0,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "volume-exchange_yz",
+          "observed": 0.7802197802197802,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        }
+      ],
+      "generation_coordinates": "devsim-native-cm",
+      "id": "native-delaunay-coarse",
+      "mesh_preflight": {
+        "minimum_normalized_six_volume": 0.13608276348795378,
+        "node_count": 40,
+        "nonpositive_orientation_count": 0,
+        "physical_volume_m3": 4.000000000000006e-18,
+        "physical_volume_relative_error": 1.5543122344752192e-15,
+        "positive_orientation_count": 91,
+        "primary_mesh_sha256": "6294d6ba6f4f94c5bf4c60c07ea6a069c2b1cf0c8d2d14f0e8af4a1bb4722cb1",
+        "raw_mesh_bytes_repeat_match": true,
+        "repeat_mesh_sha256": "6294d6ba6f4f94c5bf4c60c07ea6a069c2b1cf0c8d2d14f0e8af4a1bb4722cb1",
+        "repeat_topology_sha256": "30c0bb4eb1c299891ac6ba2b9297b972171012a270b15d97c0536648453c37f1",
+        "tetrahedron_count": 91,
+        "topology_repeat_matches": true,
+        "topology_sha256": "30c0bb4eb1c299891ac6ba2b9297b972171012a270b15d97c0536648453c37f1",
+        "triangle_count": 76
+      },
+      "not_evaluated_gates": [],
+      "pde_solve_performed": false,
+      "status": "rejected",
+      "surface_automorphisms": {
+        "exchange_yz": 1.0,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      }
+    },
+    {
+      "algorithm_3d": 10,
+      "audit": null,
+      "devsim_import_performed": false,
+      "failure": {
+        "reason": "minimum-normalized-six-volume observed 2.2129869511204734e-16 >= 1e-12 failed",
+        "stage": "mesh-preflight"
+      },
+      "family": "native-3d-hxt",
+      "gates": [
+        {
+          "name": "deterministic-topology",
+          "observed": 1,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 1,
+          "unit": "boolean"
+        },
+        {
+          "name": "physical-volume",
+          "observed": 1.1102230246251565e-15,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 1e-12,
+          "unit": "relative"
+        },
+        {
+          "name": "positive-tetrahedron-orientation",
+          "observed": 0,
+          "operator": "<=",
+          "passed": true,
+          "threshold": 0,
+          "unit": "count"
+        },
+        {
+          "name": "minimum-normalized-six-volume",
+          "observed": 2.2129869511204734e-16,
+          "operator": ">=",
+          "passed": false,
+          "threshold": 1e-12,
+          "unit": "normalized"
+        },
+        {
+          "name": "surface-reflect_y",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-reflect_z",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-rotate_yz_180",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        },
+        {
+          "name": "surface-exchange_yz",
+          "observed": 1.0,
+          "operator": ">=",
+          "passed": true,
+          "threshold": 0.999999999999,
+          "unit": "fraction"
+        }
+      ],
+      "generation_coordinates": "devsim-native-cm",
+      "id": "native-hxt-coarse",
+      "mesh_preflight": {
+        "minimum_normalized_six_volume": 2.2129869511204734e-16,
+        "node_count": 39,
+        "nonpositive_orientation_count": 0,
+        "physical_volume_m3": 4.000000000000004e-18,
+        "physical_volume_relative_error": 1.1102230246251565e-15,
+        "positive_orientation_count": 87,
+        "primary_mesh_sha256": "b80c715b531a9a108c5ad4b3e2a163617e9f6a9ce28ca9eba40e1b702fe68edc",
+        "raw_mesh_bytes_repeat_match": true,
+        "repeat_mesh_sha256": "b80c715b531a9a108c5ad4b3e2a163617e9f6a9ce28ca9eba40e1b702fe68edc",
+        "repeat_topology_sha256": "c6626e8fcecbba329298a99c8f7ad42c80ad85f4dfeaf38e027d98684d4eb098",
+        "tetrahedron_count": 87,
+        "topology_repeat_matches": true,
+        "topology_sha256": "c6626e8fcecbba329298a99c8f7ad42c80ad85f4dfeaf38e027d98684d4eb098",
+        "triangle_count": 76
+      },
+      "not_evaluated_gates": [
+        "edge-couple-built-in-replay",
+        "edge-node-volume-built-in-replay",
+        "node-volume-built-in-replay",
+        "total-dual-volume",
+        "finite-edge-couples",
+        "nonnegative-edge-couples",
+        "minimum-edge-couple",
+        "physical-triangle-ownership",
+        "physical-face-coverage",
+        "x-flux-row-invariance",
+        "normalized-coefficient-invariance",
+        "quadratic-patch-row-invariance",
+        "local-delaunay",
+        "tetrahedron-aspect",
+        "tetrahedron-mean-ratio-quality",
+        "volume-reflect_y",
+        "volume-reflect_z",
+        "volume-rotate_yz_180",
+        "volume-exchange_yz"
+      ],
+      "pde_solve_performed": false,
+      "status": "rejected-pre-import",
+      "surface_automorphisms": {
+        "exchange_yz": 1.0,
+        "reflect_y": 1.0,
+        "reflect_z": 1.0,
+        "rotate_yz_180": 1.0
+      }
+    }
+  ],
+  "claim_level": "topology-and-dual-only-no-pde",
+  "decision": "rejected",
+  "dependencies": {
+    "benchmark_schema_sha256": "901e05307099bcf001e534f06438c74302638e1af267b63897490ae0695d9e6b",
+    "devsim_extended_precision": true,
+    "devsim_mesh_adapter_source_sha256": "525f2e5be2b80c743bf207a8adc9c38cd4fdedefcb91b8ab0af2382ed99131be",
+    "devsim_version": "2.10.0",
+    "discriminator_source_sha256": "12b4ebbd2a381b13026e9bf3871f777a608cfb1f26f7f9712b81cd728c1e3f17",
+    "gmsh_parser_source_sha256": "678c83a7aeec7ceedf913214b204b6b0cde98c1a065e4b3edb8c644999343ba0",
+    "gmsh_version": "4.15.2",
+    "report_schema_sha256": "0ddc89ffd334c934cdc7c2fbcbe1c3fd05a8cd00e662edda77b5da1ee505b6b4",
+    "v2_audit_source_sha256": "16ef5331b22ff0e54b7fa58c5001687a7c91da3c7b3c112363ad75f4657a1f57"
+  },
+  "eligible_candidate_ids": [],
+  "files": [
+    {
+      "path": "audits/native-delaunay-coarse.raw.json",
+      "role": "raw-audit",
+      "sha256": "b89cea27bcfc41703d5ca2db34d8bdae3ad6fb3f5b2cd0b48a5364bc1fe61328"
+    },
+    {
+      "path": "audits/symmetric-yz-extrusion.raw.json",
+      "role": "raw-audit",
+      "sha256": "8ed0acc5099e8e5ffd8fe720df49b699cc20b93fa3edfce531e323a974b17366"
+    },
+    {
+      "path": "benchmark.json",
+      "role": "benchmark",
+      "sha256": "972e5d6833f23470808f77e3b7be91ef4c41a1aeb07a97c70e17bcf4e38a6872"
+    },
+    {
+      "path": "logs/native-delaunay-coarse.conversion.log",
+      "role": "log",
+      "sha256": "ae4de5bf3609b0f24426802d440286d5bd58915e4561a48f2e5f9c7b9a79d3eb"
+    },
+    {
+      "path": "logs/native-delaunay-coarse.devsim.log",
+      "role": "log",
+      "sha256": "71511987c169f96fc314c3fa1e0a2b736ad6ef1597b7b1520c3b8562ca966f5a"
+    },
+    {
+      "path": "logs/native-delaunay-coarse.primary.gmsh.log",
+      "role": "log",
+      "sha256": "05fe465a393f877582c7866aeb446a8a1772bc93fbafbaeb2026702f47251449"
+    },
+    {
+      "path": "logs/native-delaunay-coarse.repeat.gmsh.log",
+      "role": "log",
+      "sha256": "1ee2232ae5b27536b3df5efbba44c901cd5e34dc52a6acb18416e8817db17053"
+    },
+    {
+      "path": "logs/native-hxt-coarse.conversion.log",
+      "role": "log",
+      "sha256": "661d33589283ab1e67fff3c09ad24b71fc2b512bc338e32f517ba90e2c2bffe6"
+    },
+    {
+      "path": "logs/native-hxt-coarse.devsim.log",
+      "role": "log",
+      "sha256": "a4bb65c6b7470eca30d5b300cbcffeb2da6b40c53ca68ebf951b5be4283a41b6"
+    },
+    {
+      "path": "logs/native-hxt-coarse.primary.gmsh.log",
+      "role": "log",
+      "sha256": "1557c293513a3fb6292a4911de926fdd5812e238a92d63119c4fc5b1ae092328"
+    },
+    {
+      "path": "logs/native-hxt-coarse.repeat.gmsh.log",
+      "role": "log",
+      "sha256": "ef5cd5ac17ce457c572b95f4cf4be9f6e0f38386fab0c67208939ff5af5a42bc"
+    },
+    {
+      "path": "logs/symmetric-yz-extrusion.conversion.log",
+      "role": "log",
+      "sha256": "9ceaea25f203dfd070ccde1cfac6ab490910cb81d12fa786c8a4029741853dd4"
+    },
+    {
+      "path": "logs/symmetric-yz-extrusion.devsim.log",
+      "role": "log",
+      "sha256": "763697306b9d7b56241337d0fcee5e9ccea1725156dcb5254d43869b69489c73"
+    },
+    {
+      "path": "logs/symmetric-yz-extrusion.primary.gmsh.log",
+      "role": "log",
+      "sha256": "b4576c70426208672706a790fc1206226e60462cad1d8dc9d309394c85c468a3"
+    },
+    {
+      "path": "logs/symmetric-yz-extrusion.repeat.gmsh.log",
+      "role": "log",
+      "sha256": "9bf52593ee819371ff10efe19aa92be39043131373401a19de9b838685df6f22"
+    },
+    {
+      "path": "meshes/native-delaunay-coarse.primary.native-cm.msh",
+      "role": "mesh",
+      "sha256": "fb148d3ad884ac52a3a31f98b9ac4a70293bbd68fe914b26ce563528e7c575e8"
+    },
+    {
+      "path": "meshes/native-delaunay-coarse.primary.si.msh",
+      "role": "mesh",
+      "sha256": "6294d6ba6f4f94c5bf4c60c07ea6a069c2b1cf0c8d2d14f0e8af4a1bb4722cb1"
+    },
+    {
+      "path": "meshes/native-delaunay-coarse.repeat.native-cm.msh",
+      "role": "mesh",
+      "sha256": "fb148d3ad884ac52a3a31f98b9ac4a70293bbd68fe914b26ce563528e7c575e8"
+    },
+    {
+      "path": "meshes/native-delaunay-coarse.repeat.si.msh",
+      "role": "mesh",
+      "sha256": "6294d6ba6f4f94c5bf4c60c07ea6a069c2b1cf0c8d2d14f0e8af4a1bb4722cb1"
+    },
+    {
+      "path": "meshes/native-hxt-coarse.primary.native-cm.msh",
+      "role": "mesh",
+      "sha256": "740d8bb6c0065e68aa0394815f55d954ba2038568583c7a28b361e947d6340ea"
+    },
+    {
+      "path": "meshes/native-hxt-coarse.primary.si.msh",
+      "role": "mesh",
+      "sha256": "b80c715b531a9a108c5ad4b3e2a163617e9f6a9ce28ca9eba40e1b702fe68edc"
+    },
+    {
+      "path": "meshes/native-hxt-coarse.repeat.native-cm.msh",
+      "role": "mesh",
+      "sha256": "740d8bb6c0065e68aa0394815f55d954ba2038568583c7a28b361e947d6340ea"
+    },
+    {
+      "path": "meshes/native-hxt-coarse.repeat.si.msh",
+      "role": "mesh",
+      "sha256": "b80c715b531a9a108c5ad4b3e2a163617e9f6a9ce28ca9eba40e1b702fe68edc"
+    },
+    {
+      "path": "meshes/symmetric-yz-extrusion.primary.native-cm.msh",
+      "role": "mesh",
+      "sha256": "143f5ce218fcf8afcb9e704ad8bd4e0f1414e09302b0c5f35bc341aa3c8b5a0a"
+    },
+    {
+      "path": "meshes/symmetric-yz-extrusion.primary.si.msh",
+      "role": "mesh",
+      "sha256": "0da927d7efb6ca26c80d601792040fe76883bcb4e511c98753e045eb0093e892"
+    },
+    {
+      "path": "meshes/symmetric-yz-extrusion.repeat.native-cm.msh",
+      "role": "mesh",
+      "sha256": "143f5ce218fcf8afcb9e704ad8bd4e0f1414e09302b0c5f35bc341aa3c8b5a0a"
+    },
+    {
+      "path": "meshes/symmetric-yz-extrusion.repeat.si.msh",
+      "role": "mesh",
+      "sha256": "0da927d7efb6ca26c80d601792040fe76883bcb4e511c98753e045eb0093e892"
+    }
+  ],
+  "limitations": [
+    "This discriminator proves only geometry, topology, dual-measure, and x-only coefficient eligibility; it does not validate semiconductor physics.",
+    "The HXT branch is rejected before DEVSIM import when its tetrahedra violate the frozen normalized-volume floor; downstream dual gates are then explicitly not evaluated.",
+    "A locally Delaunay or visually symmetric surface mesh is not sufficient: exact three-dimensional automorphisms, dual volume, and coefficient rows are separate gates.",
+    "No candidate may be refined, scaled up, or passed to an equilibrium screen unless every no-solve admission gate passes."
+  ],
+  "pde_solve_performed": false,
+  "predecessor_v2": {
+    "hashes_verified": true,
+    "pde_solve_performed": false,
+    "report_status": "rejected"
+  },
+  "schema_version": "direct3d-topology-discriminator-report/v3",
+  "upstream_source_evidence": {
+    "commit": "58a9a87083db00c6cadc0b4011c801db2cec5844",
+    "diagnosis": "DEVSIM forms each tetrahedral ElementEdgeCouple from the sum of magnitudes of two circumcentric cross products and then forms TetrahedronNodeVolume as EdgeLength times ElementEdgeCouple divided by six. Signed-Delaunay cancellation therefore cannot repair a locally folded dual; candidate geometry must make the unsigned local construction dual-exact.",
+    "files": [
+      {
+        "path": "src/GeomModels/TetrahedronEdgeCouple.cc",
+        "sha256": "36cdaec6f8de5ff99a7b9ba1186ebc22b547bad9106f54d5fecc0ecd8fd4e4f0"
+      },
+      {
+        "path": "src/GeomModels/TetrahedronNodeVolume.cc",
+        "sha256": "c7981105a7fa2b24fa2a3062a5289b81c8eea464f1f8a3f9dc37a5a76d2f4ae6"
+      }
+    ],
+    "repository": "https://github.com/devsim/devsim.git",
+    "tag": "v2.10.0rc1"
+  }
+}

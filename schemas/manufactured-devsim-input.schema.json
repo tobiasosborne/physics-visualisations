@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/manufactured-devsim-input.schema.json",
+  "title": "Manufactured DEVSIM level input and assembly audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "benchmark", "adapter", "solver",
+    "solve_performed", "level", "native_unit_boundary", "mesh",
+    "parameters", "models", "equations", "contacts", "solver_options",
+    "canonical_command", "assembly_audit"
+  ],
+  "properties": {
+    "$schema": {"const": "../../schemas/manufactured-devsim-input.schema.json"},
+    "schema_version": {"const": "manufactured-devsim-input/v0"},
+    "benchmark": {"$ref": "#/$defs/identity"},
+    "adapter": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "source_sha256"],
+      "properties": {
+        "module": {"const": "physics_visualisations.manufactured_devsim_adapter"},
+        "source_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "solver": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "extended_precision_available", "extended_flags"],
+      "properties": {
+        "name": {"const": "DEVSIM"},
+        "version": {"const": "2.10.0"},
+        "extended_precision_available": {"const": true},
+        "extended_flags": {
+          "type": "object", "additionalProperties": false,
+          "required": ["extended_model", "extended_equation", "extended_solver"],
+          "properties": {
+            "extended_model": {"const": true},
+            "extended_equation": {"const": true},
+            "extended_solver": {"const": true}
+          }
+        }
+      }
+    },
+    "solve_performed": {"const": false},
+    "level": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "maximum_spacing_m"],
+      "properties": {
+        "id": {"enum": ["coarse", "medium", "fine"]},
+        "maximum_spacing_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "native_unit_boundary": {"$ref": "#/$defs/unitBoundary"},
+    "mesh": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "generator", "coordinate_unit", "x_min_cm", "x_max_cm",
+        "requested_maximum_spacing_cm", "node_count", "coordinates_cm",
+        "edges", "edge_couple", "node_volume_cm", "contact_node_ids"
+      ],
+      "properties": {
+        "generator": {"const": "DEVSIM native 1D mesh"},
+        "coordinate_unit": {"const": "cm"},
+        "x_min_cm": {"type": "number"},
+        "x_max_cm": {"type": "number"},
+        "requested_maximum_spacing_cm": {"type": "number", "exclusiveMinimum": 0},
+        "node_count": {"type": "integer", "minimum": 3},
+        "coordinates_cm": {"type": "array", "minItems": 3, "items": {"type": "number"}},
+        "edges": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/edge"}},
+        "edge_couple": {"type": "array", "minItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "node_volume_cm": {"type": "array", "minItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "contact_node_ids": {
+          "type": "object", "additionalProperties": false,
+          "required": ["x_min", "x_max"],
+          "properties": {"x_min": {"type": "integer", "minimum": 0}, "x_max": {"type": "integer", "minimum": 1}}
+        }
+      }
+    },
+    "parameters": {
+      "type": "object", "minProperties": 7,
+      "additionalProperties": {"type": "number"}
+    },
+    "models": {
+      "type": "array", "minItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "association", "native_unit", "equation", "derivatives", "values"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "association": {"enum": ["node", "edge"]},
+          "native_unit": {"type": "string", "minLength": 1},
+          "equation": {"type": "string", "minLength": 1},
+          "derivatives": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "values": {"type": ["array", "null"], "items": {"type": "number"}}
+        }
+      }
+    },
+    "equations": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"$ref": "#/$defs/equationCommand"}
+    },
+    "contacts": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "node_id", "row_semantics", "boundary_values_native", "equations"],
+        "properties": {
+          "name": {"enum": ["x_min", "x_max"]},
+          "node_id": {"type": "integer", "minimum": 0},
+          "row_semantics": {"const": "dirichlet-node-model-replaces-bulk-pde-row-and-is-weighted-by-NodeVolume"},
+          "boundary_values_native": {
+            "type": "object", "additionalProperties": false,
+            "required": ["Potential", "Electrons", "Holes"],
+            "properties": {"Potential": {"type": "number"}, "Electrons": {"type": "number", "exclusiveMinimum": 0}, "Holes": {"type": "number", "exclusiveMinimum": 0}}
+          },
+          "equations": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/contactEquation"}}
+        }
+      }
+    },
+    "solver_options": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "solver_type", "absolute_error", "relative_error", "maximum_iterations", "info"],
+      "properties": {
+        "type": {"const": "dc"}, "solver_type": {"const": "direct"},
+        "absolute_error": {"type": "number", "exclusiveMinimum": 0},
+        "relative_error": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_iterations": {"type": "integer", "minimum": 1},
+        "info": {"const": true}
+      }
+    },
+    "canonical_command": {"type": "array", "minItems": 8, "items": {"type": "string"}},
+    "assembly_audit": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "get_matrix_and_rhs_called", "nonlinear_solve_called", "rhs_sign",
+        "edge_flux_weight", "node_source_weight", "contact_row_weight",
+        "maximum_relative_difference", "equation_rows"
+      ],
+      "properties": {
+        "get_matrix_and_rhs_called": {"const": true},
+        "nonlinear_solve_called": {"const": false},
+        "rhs_sign": {"const": "assembled-rhs-equals-negative-equation-residual"},
+        "edge_flux_weight": {"const": "edge_model*EdgeCouple"},
+        "node_source_weight": {"const": "node_model*NodeVolume-on-bulk-pde-rows"},
+        "contact_row_weight": {"const": "contact_node_model*NodeVolume-replaces-bulk-row"},
+        "maximum_relative_difference": {"type": "number", "minimum": 0},
+        "equation_rows": {
+          "type": "object", "additionalProperties": false,
+          "required": ["PotentialEquation", "ElectronContinuityEquation", "HoleContinuityEquation"],
+          "properties": {
+            "PotentialEquation": {"$ref": "#/$defs/rowAudit"},
+            "ElectronContinuityEquation": {"$ref": "#/$defs/rowAudit"},
+            "HoleContinuityEquation": {"$ref": "#/$defs/rowAudit"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "identity": {
+      "type": "object", "additionalProperties": false, "required": ["id", "sha256"],
+      "properties": {
+        "id": {"enum": ["semiconductor-manufactured-operators-v0", "semiconductor-manufactured-operators-v1", "semiconductor-manufactured-operators-v2"]},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "oneOf": [
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v0"}, "sha256": {"const": "53361508258886423bccc754c76cda1127135b61e817c3befabc74269faa778c"}}},
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v1"}, "sha256": {"const": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"}}},
+        {"properties": {"id": {"const": "semiconductor-manufactured-operators-v2"}, "sha256": {"const": "1b16b8a9086880098f9c11ed7cc07850beee2b793a9f7ad04f703e9d2b725066"}}}
+      ]
+    },
+    "edge": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}], "items": false},
+    "unitBoundary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["coordinate_cm_per_m", "density_per_cm3_per_per_m3", "mobility_cm2_per_v_s_per_m2_per_v_s", "permittivity_f_per_cm_per_f_per_m", "electric_field_v_per_cm_per_v_per_m", "current_density_a_per_cm2_per_a_per_m2", "charge_density_c_per_cm3_per_c_per_m3", "charge_source_a_per_cm3_per_a_per_m3"],
+      "properties": {
+        "coordinate_cm_per_m": {"const": 100.0}, "density_per_cm3_per_per_m3": {"const": 0.000001},
+        "mobility_cm2_per_v_s_per_m2_per_v_s": {"const": 10000.0}, "permittivity_f_per_cm_per_f_per_m": {"const": 0.01},
+        "electric_field_v_per_cm_per_v_per_m": {"const": 0.01}, "current_density_a_per_cm2_per_a_per_m2": {"const": 0.0001},
+        "charge_density_c_per_cm3_per_c_per_m3": {"const": 0.000001},
+        "charge_source_a_per_cm3_per_a_per_m3": {"const": 0.000001}
+      }
+    },
+    "equationCommand": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "variable_name", "edge_model", "node_model", "variable_update"],
+      "properties": {
+        "name": {"enum": ["PotentialEquation", "ElectronContinuityEquation", "HoleContinuityEquation"]},
+        "variable_name": {"enum": ["Potential", "Electrons", "Holes"]},
+        "edge_model": {"enum": ["PotentialEdgeFlux", "ElectronCurrent", "HoleCurrent"]},
+        "node_model": {"enum": ["PoissonNodeSource", "ElectronNodeSource", "HoleNodeSource"]},
+        "variable_update": {"enum": ["default", "positive"]}
+      }
+    },
+    "contactEquation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "node_model", "edge_flux_model", "edge_flux_role"],
+      "properties": {
+        "name": {"enum": ["PotentialEquation", "ElectronContinuityEquation", "HoleContinuityEquation"]},
+        "node_model": {"type": "string", "minLength": 1},
+        "edge_flux_model": {"enum": ["PotentialEdgeFlux", "ElectronCurrent", "HoleCurrent"]},
+        "edge_flux_role": {"enum": ["charge", "current"]}
+      }
+    },
+    "rowAudit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["equation_numbers", "row_kinds", "computed_residual_native", "assembled_rhs_native", "maximum_relative_difference"],
+      "properties": {
+        "equation_numbers": {"type": "array", "minItems": 3, "items": {"type": "integer", "minimum": 0}},
+        "row_kinds": {"type": "array", "minItems": 3, "items": {"enum": ["dirichlet-contact", "bulk-pde"]}},
+        "computed_residual_native": {"type": "array", "minItems": 3, "items": {"type": "number"}},
+        "assembled_rhs_native": {"type": "array", "minItems": 3, "items": {"type": "number"}},
+        "maximum_relative_difference": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "process_timeout_s": 60,
+  "schema_version": "dc-sweep-solver-input/v0",
+  "spec_path": "benchmarks/pn-junction-1d-dc-sweep-v0.json",
+  "thread_count": 1
+}

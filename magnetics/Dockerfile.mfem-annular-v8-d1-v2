@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+ARG D1_V1_IMAGE=physics-visualisations-mfem-annular-v8-d1:dev
+FROM ${D1_V1_IMAGE}
+USER root
+ARG D1_V1_IMAGE_ID=sha256:ceb2c68fc6e690f1a913bcf7795e87c8d60f82555cee39b977fd9dfaf6106212
+ARG PREFLIGHT_V1_SOURCE_SHA256=a4d0f00fe68a6501e8501a0240a06f6fc12e3864555f06e3ff895c147ea59213
+ARG PREFLIGHT_V2_PATCH_SHA256
+COPY magnetics/annular_loop_v8_d1_preflight_v2.patch /tmp/preflight-v2.patch
+RUN test -n "${PREFLIGHT_V2_PATCH_SHA256}" \
+    && echo "${PREFLIGHT_V1_SOURCE_SHA256}  /tmp/preflight.cpp" | sha256sum --check --strict \
+    && echo "${PREFLIGHT_V2_PATCH_SHA256}  /tmp/preflight-v2.patch" | sha256sum --check --strict \
+    && patch --fuzz=1 /tmp/preflight.cpp < /tmp/preflight-v2.patch \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      -I/opt/mfem-v4.9/share/mfem/common /tmp/preflight.cpp \
+      -L/opt/mfem-v4.9/lib -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common -lmfem -L/usr/local/lib -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight-v2
+LABEL org.physics-visualisations.mfem-annular-v8-d1-v2.predecessor-image-id="${D1_V1_IMAGE_ID}" \
+      org.physics-visualisations.mfem-annular-v8-d1-v2.correction="retained-D0-tetrahedral-source-volume"

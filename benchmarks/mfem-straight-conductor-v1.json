@@ -1,0 +1,190 @@
+{
+  "$schema": "../schemas/mfem-straight-conductor-v1.schema.json",
+  "schema_version": "mfem-straight-conductor/v1",
+  "id": "mfem-straight-conductor-v1",
+  "purpose": "Hash-distinct successor to the diagnostic-only v0 straight-conductor seam. It admits only conformal de Rham-compatible flux and element-volume observables; it is not a diode self-field result.",
+  "inherited_v0": {
+    "benchmark": "benchmarks/mfem-straight-conductor-v0.json",
+    "benchmark_sha256": "391bd7f8db66ad4effd575bfd6a29498e82de34c00ea77a24be9db4dbe83f5dd",
+    "adapter": "magnetics/straight_conductor_adapter.cpp",
+    "adapter_sha256": "957612fe4c714d9a33163a3339ab89c42b176f365c54e7aaea98a2c30d3070d7",
+    "status": "diagnostic-only-invalid-acceptance-observables",
+    "reason": "v0 point-samples the normal component of an H(curl) current GridFunction and point-samples recovered H on off-mesh Ampere circles. Those values may be retained for root-cause diagnosis but cannot be acceptance gates.",
+    "immutable": true
+  },
+  "dependency": {
+    "solver": {
+      "name": "MFEM TeslaSolver",
+      "version": "4.9",
+      "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "license": "BSD-3-Clause",
+      "archive_sha256": "5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539"
+    },
+    "mesh_generator": {
+      "name": "Gmsh",
+      "version": "4.15.2",
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "format": "MSH-2.2"
+    },
+    "oracle": {
+      "name": "mpmath",
+      "version": "1.4.0",
+      "license": "BSD-3-Clause",
+      "decimal_digits": 80
+    },
+    "observer": {
+      "source": "magnetics/straight_conductor_v1_observer.cpp",
+      "source_sha256": "b34cf115f5e7fef896c8c4ecd62b3b608f4c3fc0352c7bf76087b53f10162df8",
+      "byte_length": 18703,
+      "build_status": "pinned-read-only-image-built-and-described",
+      "dockerfile": "magnetics/Dockerfile.mfem-straight-v1-observer",
+      "image_tag": "physics-visualisations-mfem-straight-v1-observer:contract-v0",
+      "image_id": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8",
+      "executable": "/opt/mfem-v4.9/bin/mfem-straight-v1-observer",
+      "executable_sha256": "4a42dd957591238684c15156c990bd3cdf9074d4112544d693e42560250a0a2f",
+      "capability": "read-only-no-magnetostatic-solve"
+    }
+  },
+  "geometry": {
+    "coordinate_system": "right-handed Cartesian SI",
+    "axis": "+z",
+    "origin_m": [0.0, 0.0, 0.0],
+    "cross_section": "square",
+    "periodic_length_m": 0.4,
+    "axial_boundary": "MFEM topological periodic identification of node-matched Gmsh z-min/z-max faces",
+    "outer_boundary_condition": "zero tangential A on four transverse faces",
+    "end_effect_disposition": "There are no physical wire ends. The z faces are node matched by Gmsh and identified by MFEM before Tesla assembly."
+  },
+  "source": {
+    "type": "periodic-coaxial-volume-current",
+    "profile": "smooth-radial-polynomial",
+    "inner_conductor_radius_m": 0.1,
+    "return_inner_radius_m": 0.2,
+    "return_outer_radius_m": 0.3,
+    "current_a": 1.0,
+    "inner_direction": "+z",
+    "return_direction": "-z",
+    "enclosed_current_definition": "For r<a: I_enclosed/I=1-(1-r^2/a^2)^3; for a<=r<=b: 1; for b<r<c with u=(r^2-b^2)/(c^2-b^2): 1-3u^2+2u^3; for r>=c: 0.",
+    "closure_claim": "The +I inner source and -I coaxial return are z-independent on one topologically periodic cell, giving no endpoints and zero exterior enclosed current."
+  },
+  "physics": {
+    "coordinate_unit": "m",
+    "current_unit": "A",
+    "magnetic_flux_unit": "Wb",
+    "magnetic_flux_density_unit": "T",
+    "permeability_h_per_m": 1.2566370614359173e-6,
+    "formulation": "curl(mu^-1 curl(A))=J, B=curl(A)",
+    "finite_radius_oracle": "B_phi(r)=mu0 I_enclosed(r)/(2 pi r), B(0)=0. Surface-flux and volume-L2 references integrate this smooth finite-radius field at 80 decimal digits with breakpoints at a,b,c; no singular line-current approximation is used."
+  },
+  "mesh_contract": {
+    "element": "tetrahedron",
+    "construction": "Gmsh OCC fragments the air box, coaxial radial regions, the r=0.12 m and r=0.18 m shell cylinders, four non-overlapping current disks, and four non-overlapping meridional B-flux rectangles before three-dimensional meshing.",
+    "periodic_operation": "Gmsh creates node-matched translated z faces; MFEM CreatePeriodicVertexMapping and MakePeriodic identify them before the solve.",
+    "volume_attributes": {
+      "air": 1,
+      "inner_conductor": 2,
+      "return_conductor": 3
+    },
+    "surface_ownership": "every selected observation face has exactly two volume owners with the same radial-region attribute",
+    "internal_surfaces_are_boundary": false,
+    "duplicate_face_use": false,
+    "orientation_rule": "geometric-normal-dotted-with-declared-positive-normal",
+    "source_regions_are_material_interfaces": false
+  },
+  "discretization": {
+    "fe_order": 1,
+    "a_space": "Nedelec H(curl)",
+    "b_space": "Raviart-Thomas H(div), MFEM discrete curl of A",
+    "h_space": "Nedelec H(curl), mass recovery from mu^-1 B",
+    "ampere_field": "Raviart-Thomas H(div), MFEM discrete curl of recovered H",
+    "source_rhs": "v0 callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual; unchanged pending a separately activated RHS discriminator",
+    "linear_relative_tolerance": 1e-12,
+    "linear_max_iterations": 50,
+    "h_recovery_relative_tolerance": 1e-12,
+    "h_recovery_max_iterations": 500,
+    "face_flux_quadrature_order": 4,
+    "face_flux_repeat_quadrature_order": 8,
+    "volume_quadrature_order": 8,
+    "forbidden_acceptance_operations": [
+      "point-sample normal J from H(curl)",
+      "off-mesh line integral of H",
+      "field rescaling",
+      "pointwise A oracle"
+    ]
+  },
+  "observations": {
+    "current_disks": [
+      {"id": "current-inner-profile", "radius_m": 0.075, "z_m": -0.12, "positive_normal": [0.0, 0.0, 1.0]},
+      {"id": "current-source-free-gap", "radius_m": 0.15, "z_m": -0.04, "positive_normal": [0.0, 0.0, 1.0]},
+      {"id": "current-return-profile", "radius_m": 0.25, "z_m": 0.04, "positive_normal": [0.0, 0.0, 1.0]},
+      {"id": "current-outside-return", "radius_m": 0.35, "z_m": 0.12, "positive_normal": [0.0, 0.0, 1.0]}
+    ],
+    "b_flux_patches": [
+      {"id": "b-flux-inner-profile", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.04, 0.08], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0]},
+      {"id": "b-flux-source-free-gap", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.12, 0.18], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0]},
+      {"id": "b-flux-return-profile", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.22, 0.28], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0]},
+      {"id": "b-flux-outside-return", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.32, 0.38], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0]}
+    ],
+    "b_volume": {
+      "full_periodic_cell": "element-volume L2 error and norms over the complete square periodic cell",
+      "gap_shell": {"radial_interval_m": [0.12, 0.18], "z_extent": "complete periodic cell"}
+    },
+    "h_recovery": "algebraic residual of M_H H = F_H(mu^-1 B), including iteration count, exhaustion, and reported convergence"
+  },
+  "studies": {
+    "mesh": [
+      {"id": "mesh-coarse", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.04, "air_mesh_size_m": 0.08, "observation_mesh_size_m": 0.02},
+      {"id": "mesh-medium", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.03, "air_mesh_size_m": 0.06, "observation_mesh_size_m": 0.015},
+      {"id": "mesh-fine", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.04, "observation_mesh_size_m": 0.01}
+    ],
+    "air_mesh": [
+      {"id": "air-mesh-coarse", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.08, "observation_mesh_size_m": 0.01},
+      {"id": "air-mesh-medium", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.06, "observation_mesh_size_m": 0.01},
+      {"id": "mesh-fine", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.04, "observation_mesh_size_m": 0.01}
+    ],
+    "air_domain": [
+      {"id": "air-domain-compact", "outer_half_width_m": 0.4, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.04, "observation_mesh_size_m": 0.01},
+      {"id": "air-domain-nominal", "outer_half_width_m": 0.5, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.04, "observation_mesh_size_m": 0.01},
+      {"id": "mesh-fine", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.02, "air_mesh_size_m": 0.04, "observation_mesh_size_m": 0.01}
+    ],
+    "shared_anchor": "mesh-fine is one content-addressed run reused as the fine air-mesh and large air-domain endpoint; it is never rerun or silently duplicated."
+  },
+  "conditional_rhs_discriminator": {
+    "status": "contract-only-not-executed",
+    "activation": "A conformal discrete-curl(H) current error exceeds 0.02 while mesh ownership/orientation, H recovery, primary linear residual, div(B), B flux, and B volume gates pass.",
+    "baseline": "v0 callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual",
+    "alternative": "analytic H(curl) source potential, MFEM discrete curl to Raviart-Thomas H(div), then MFEM mixed mass-dual RHS",
+    "same_mesh_required": true,
+    "rescaling": false,
+    "threshold_relaxation": false,
+    "outcome": "root-cause discrimination only; either path must still pass the unchanged v1 compatible-observable and convergence gates"
+  },
+  "acceptance": {
+    "linear_relative_residual": 1e-10,
+    "h_recovery_relative_residual": 1e-10,
+    "div_b_relative_l2": 1e-10,
+    "current_flux_relative_error": 0.02,
+    "current_flux_quadrature_relative_change": 0.01,
+    "b_flux_relative_error": 0.01,
+    "b_flux_quadrature_relative_change": 0.01,
+    "b_full_volume_relative_l2_error": 0.01,
+    "b_gap_shell_relative_l2_error": 0.01,
+    "analytic_reference_quadrature_relative_error": 0.001,
+    "current_disk_area_relative_error": 0.005,
+    "b_patch_area_relative_error": 1e-12,
+    "surface_orientation_defect": 1e-12,
+    "mesh_observable_relative_change": 0.01,
+    "air_mesh_observable_relative_change": 0.01,
+    "air_domain_observable_relative_change": 0.01
+  },
+  "execution": {
+    "status": "contract-only-no-build-no-mesh-no-solve",
+    "mpi_ranks": 1,
+    "threads": 1,
+    "run_timeout_s": 600,
+    "preflight_command": "uv run --frozen python -m physics_visualisations.mfem_straight_conductor_v1 preflight --benchmark benchmarks/mfem-straight-conductor-v1.json",
+    "production_command": "blocked until the observer compiles against pinned MFEM, the Gmsh-to-periodic-MFEM topology preflight passes, and the exact producer image is hash-pinned",
+    "preflight_operations": {"docker_build": false, "docker_inspect": false, "mesh_generation": false, "solve": false, "projection": false, "rescaling": false}
+  },
+  "validity_claim": "Contract-only analytic straight-conductor successor. It accepts no existing v0 result, contains no compiled v1 observer or conformal mesh, and makes no magnetic or diode-self-field claim until every compatible-flux and convergence gate is executed."
+}

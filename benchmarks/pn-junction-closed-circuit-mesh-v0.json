@@ -1,0 +1,118 @@
+{
+  "$schema": "../schemas/closed-circuit-mesh-spec.schema.json",
+  "schema_version": "closed-circuit-mesh-spec/v0",
+  "id": "pn-junction-closed-circuit-mesh-v0",
+  "title": "Conformal Gmsh topology mesh for the closed diode circuit",
+  "purpose": "Exercise only the deterministic OpenCASCADE fragmentation, physical-tag, shared-face, orientation, SI-coordinate, and MFEM-reader export seams for the frozen closed conductor and air. No current field, semiconductor solve, transfer solve, or magnetic solve is permitted.",
+  "geometry_contract": {
+    "id": "pn-junction-closed-circuit-transfer-v0",
+    "path": "benchmarks/pn-junction-closed-circuit-transfer-v0.json",
+    "sha256": "bfe1e6f072e31174edfba6161aea8923a31f3e470aaf92767bc38a66c1272c3e",
+    "schema_version": "closed-circuit-current-transfer/v0"
+  },
+  "domain_policy": {
+    "default_domain_id": "nominal",
+    "allowed_domain_ids": ["nominal", "large"],
+    "run_bundle_domain_id": "nominal"
+  },
+  "generator": {
+    "name": "Gmsh",
+    "required_version": "4.15.2",
+    "api": "python",
+    "kernel": "OpenCASCADE",
+    "license": "GPL-2.0-or-later with Gmsh linking exception",
+    "threads": 1,
+    "random_factor": 1e-12,
+    "random_seed": 1,
+    "algorithm_3d": 1,
+    "geometry_tolerance_m": 1e-12,
+    "boolean_tolerance_m": 1e-12
+  },
+  "mesh_policy": {
+    "dimension": 3,
+    "element": "tetrahedron",
+    "order": 1,
+    "conductor_boundary_size_m": 5e-7,
+    "air_size_m": 5e-6,
+    "size_from_points": true,
+    "extend_from_boundary": true,
+    "curvature_sizing": false
+  },
+  "physical_groups": {
+    "air_volume": {"name": "cc_air", "dimension": 3, "tag": 100, "meaning": "selected surrounding air box minus all conductor volumes"},
+    "conductor_volumes": [
+      {"owner_id": "semiconductor", "name": "cc_region_semiconductor", "dimension": 3, "tag": 1, "meaning": "direct-3D full-face semiconductor volume; topology only"},
+      {"owner_id": "cathode-contact", "name": "cc_region_cathode_contact", "dimension": 3, "tag": 2, "meaning": "cathode contact volume"},
+      {"owner_id": "right-lead", "name": "cc_region_right_lead", "dimension": 3, "tag": 3, "meaning": "right straight lead volume"},
+      {"owner_id": "right-top-elbow", "name": "cc_region_right_top_elbow", "dimension": 3, "tag": 4, "meaning": "right top elbow volume"},
+      {"owner_id": "right-riser", "name": "cc_region_right_riser", "dimension": 3, "tag": 5, "meaning": "right vertical lead volume"},
+      {"owner_id": "right-bottom-elbow", "name": "cc_region_right_bottom_elbow", "dimension": 3, "tag": 6, "meaning": "right bottom elbow volume"},
+      {"owner_id": "return", "name": "cc_region_return", "dimension": 3, "tag": 7, "meaning": "straight return-conductor volume"},
+      {"owner_id": "left-bottom-elbow", "name": "cc_region_left_bottom_elbow", "dimension": 3, "tag": 8, "meaning": "left bottom elbow volume"},
+      {"owner_id": "left-riser", "name": "cc_region_left_riser", "dimension": 3, "tag": 9, "meaning": "left vertical lead volume"},
+      {"owner_id": "left-top-elbow", "name": "cc_region_left_top_elbow", "dimension": 3, "tag": 10, "meaning": "left top elbow volume"},
+      {"owner_id": "left-lead", "name": "cc_region_left_lead", "dimension": 3, "tag": 11, "meaning": "left straight lead volume"},
+      {"owner_id": "anode-contact", "name": "cc_region_anode_contact", "dimension": 3, "tag": 12, "meaning": "anode contact volume"}
+    ],
+    "interfaces": [
+      {"owner_id": "semiconductor-to-cathode-contact", "name": "cc_interface_semiconductor_to_cathode_contact", "dimension": 2, "tag": 201, "meaning": "full-face semiconductor/cathode-contact interface"},
+      {"owner_id": "cathode-contact-to-right-lead", "name": "cc_interface_cathode_contact_to_right_lead", "dimension": 2, "tag": 202, "meaning": "full-face cathode-contact/right-lead interface"},
+      {"owner_id": "right-lead-to-right-top-elbow", "name": "cc_interface_right_lead_to_right_top_elbow", "dimension": 2, "tag": 203, "meaning": "full-face right-lead/top-elbow interface"},
+      {"owner_id": "right-top-elbow-to-right-riser", "name": "cc_interface_right_top_elbow_to_right_riser", "dimension": 2, "tag": 204, "meaning": "full-face right-top-elbow/riser interface"},
+      {"owner_id": "right-riser-to-right-bottom-elbow", "name": "cc_interface_right_riser_to_right_bottom_elbow", "dimension": 2, "tag": 205, "meaning": "full-face right-riser/bottom-elbow interface"},
+      {"owner_id": "right-bottom-elbow-to-return", "name": "cc_interface_right_bottom_elbow_to_return", "dimension": 2, "tag": 206, "meaning": "full-face right-bottom-elbow/return interface"},
+      {"owner_id": "return-to-left-bottom-elbow", "name": "cc_interface_return_to_left_bottom_elbow", "dimension": 2, "tag": 207, "meaning": "full-face return/left-bottom-elbow interface"},
+      {"owner_id": "left-bottom-elbow-to-left-riser", "name": "cc_interface_left_bottom_elbow_to_left_riser", "dimension": 2, "tag": 208, "meaning": "full-face left-bottom-elbow/riser interface"},
+      {"owner_id": "left-riser-to-left-top-elbow", "name": "cc_interface_left_riser_to_left_top_elbow", "dimension": 2, "tag": 209, "meaning": "full-face left-riser/top-elbow interface"},
+      {"owner_id": "left-top-elbow-to-left-lead", "name": "cc_interface_left_top_elbow_to_left_lead", "dimension": 2, "tag": 210, "meaning": "full-face left-top-elbow/lead interface"},
+      {"owner_id": "left-lead-to-anode-contact", "name": "cc_interface_left_lead_to_anode_contact", "dimension": 2, "tag": 211, "meaning": "full-face left-lead/anode-contact interface"},
+      {"owner_id": "anode-contact-to-semiconductor", "name": "cc_interface_anode_contact_to_semiconductor", "dimension": 2, "tag": 212, "meaning": "full-face anode-contact/semiconductor interface"}
+    ],
+    "conductor_exterior": {"name": "cc_conductor_exterior", "dimension": 2, "tag": 301, "meaning": "all conformal conductor/air faces; future zero-normal-current boundary"},
+    "air_outer_boundary": {"name": "cc_air_outer_boundary", "dimension": 2, "tag": 302, "meaning": "six faces of the selected outer air box"}
+  },
+  "export_boundary": {
+    "consumer": "MFEM Gmsh mesh reader",
+    "consumer_version": "4.9",
+    "format": "MSH",
+    "version": "2.2",
+    "encoding": "ascii",
+    "save_all": false,
+    "coordinate_unit": "m",
+    "native_coordinate_interpretation": "numeric coordinates are metres",
+    "project_m_to_native_factor": 1.0,
+    "internal_interface_triangles": "retained as named physical surfaces for topology audit",
+    "solver_import_probe_performed": false
+  },
+  "acceptance": {
+    "expected_conductor_volume_count": 12,
+    "expected_air_volume_count": 1,
+    "expected_interface_count": 12,
+    "expected_air_outer_surface_count": 6,
+    "expected_conductor_exterior_surface_count": 48,
+    "coordinate_tolerance_m": 1e-14,
+    "volume_relative_tolerance": 1e-10,
+    "interface_area_relative_tolerance": 1e-10,
+    "minimum_signed_six_volume_m3": 0.0,
+    "interface_tetrahedron_owners": 2,
+    "conductor_exterior_tetrahedron_owners": 2,
+    "air_outer_tetrahedron_owners": 1,
+    "deterministic_raw_msh_required": true
+  },
+  "execution": {
+    "serial": true,
+    "thread_count": 1,
+    "network_after_bootstrap": false,
+    "heavy_solve": false,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.current_transfer_mesh build --spec benchmarks/pn-junction-closed-circuit-mesh-v0.json --output-dir runs/2026-07-16-closed-circuit-mesh-seam-v1 --domain nominal"
+  },
+  "limitations": [
+    "This mesh is topology-only and contains no semiconductor, current-transfer, or magnetic solve.",
+    "No Raviart-Thomas, H(div), current-density, vector-potential, or magnetic-flux field is generated.",
+    "Internal interface triangles prove shared topology only; they are not flux degrees of freedom.",
+    "The MSH 2.2 ASCII choice is the frozen MFEM 4.9 reader boundary, but this increment does not execute an MFEM import or solver.",
+    "The modest mesh sizes are for integration smoke evidence and are not current-transfer or magnetic refinement levels.",
+    "The nominal run does not establish air-domain convergence; the same adapter accepts the frozen large air box for a later paired study.",
+    "OCC fragmentation warnings are retained in the log and do not override the explicit face-owner, volume, and orientation audits."
+  ]
+}

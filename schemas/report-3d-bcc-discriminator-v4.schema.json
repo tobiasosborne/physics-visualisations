@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-3d-bcc-discriminator-v4.schema.json",
+  "title": "Direct-3D BCC discriminator v4 report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "benchmark",
+    "claim_level",
+    "pde_solve_performed",
+    "dependencies",
+    "predecessor_v3",
+    "upstream_source_evidence",
+    "analytic_discriminator",
+    "production_candidates",
+    "eligible_candidate_ids",
+    "decision",
+    "integration_gap",
+    "files",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://physics-visualisations.local/schemas/report-3d-bcc-discriminator-v4.schema.json"
+    },
+    "schema_version": {"const": "direct3d-bcc-discriminator-report/v4"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-3d-bcc-discriminator-v4"},
+        "schema_version": {"const": "pn-junction-3d-bcc-discriminator/v4"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "claim_level": {"const": "analytic-local-and-gmsh-topology-only-no-pde"},
+    "pde_solve_performed": {"const": false},
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gmsh_version",
+        "devsim_version",
+        "devsim_extended_precision",
+        "discriminator_source_sha256",
+        "v3_audit_source_sha256",
+        "v2_geometry_source_sha256",
+        "gmsh_parser_source_sha256",
+        "devsim_mesh_adapter_source_sha256",
+        "benchmark_schema_sha256",
+        "report_schema_sha256"
+      ],
+      "properties": {
+        "gmsh_version": {"const": "4.15.2"},
+        "devsim_version": {"const": "2.10.0"},
+        "devsim_extended_precision": {"type": "boolean"},
+        "discriminator_source_sha256": {"$ref": "#/$defs/sha256"},
+        "v3_audit_source_sha256": {"$ref": "#/$defs/sha256"},
+        "v2_geometry_source_sha256": {"$ref": "#/$defs/sha256"},
+        "gmsh_parser_source_sha256": {"$ref": "#/$defs/sha256"},
+        "devsim_mesh_adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "benchmark_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "report_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "predecessor_v3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hashes_verified", "decision", "pde_solve_performed"],
+      "properties": {
+        "hashes_verified": {"const": true},
+        "decision": {"const": "rejected"},
+        "pde_solve_performed": {"const": false}
+      }
+    },
+    "upstream_source_evidence": {"$ref": "#/$defs/sourceEvidence"},
+    "analytic_discriminator": {"$ref": "#/$defs/analytic"},
+    "production_candidates": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/candidate"}
+    },
+    "eligible_candidate_ids": {
+      "type": "array",
+      "items": {"enum": ["embedded-bcc-delaunay", "embedded-bcc-hxt"]},
+      "uniqueItems": true
+    },
+    "decision": {"enum": ["eligible-for-screen", "rejected"]},
+    "integration_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["demonstrated", "summary", "architecture_review_required"],
+      "properties": {
+        "demonstrated": {"type": "boolean"},
+        "summary": {"type": "string", "minLength": 1},
+        "architecture_review_required": {"type": "boolean"}
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "role"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "role": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "commit", "files", "diagnosis"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"const": "v2.10.0rc1"},
+        "commit": {"const": "58a9a87083db00c6cadc0b4011c801db2cec5844"},
+        "files": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        },
+        "diagnosis": {"type": "string", "minLength": 1}
+      }
+    },
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number"},
+        {"type": "number"},
+        {"type": "number"}
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "automorphisms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reflect_y", "reflect_z", "rotate_yz_180", "exchange_yz"],
+      "properties": {
+        "reflect_y": {"type": "number", "minimum": 0, "maximum": 1},
+        "reflect_z": {"type": "number", "minimum": 0, "maximum": 1},
+        "rotate_yz_180": {"type": "number", "minimum": 0, "maximum": 1},
+        "exchange_yz": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "circumcentre",
+        "barycentric_coordinates",
+        "minimum_barycentric_coordinate",
+        "physical_volume",
+        "dual_to_physical_volume_ratio",
+        "edge_lengths"
+      ],
+      "properties": {
+        "circumcentre": {"$ref": "#/$defs/point"},
+        "barycentric_coordinates": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "minimum_barycentric_coordinate": {"type": "number"},
+        "physical_volume": {"type": "number", "exclusiveMinimum": 0},
+        "dual_to_physical_volume_ratio": {"type": "number", "minimum": 0},
+        "edge_lengths": {
+          "type": "array",
+          "items": {"type": "number", "exclusiveMinimum": 0},
+          "minItems": 6,
+          "maxItems": 6
+        }
+      }
+    },
+    "nodeStencil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate",
+        "incident_tetrahedron_count",
+        "incident_edge_count",
+        "node_volume",
+        "linear_x_row_per_length",
+        "quadratic_x_row",
+        "x_flux_imbalance",
+        "left_right_coefficient_deviation",
+        "automorphisms"
+      ],
+      "properties": {
+        "coordinate": {"$ref": "#/$defs/point"},
+        "incident_tetrahedron_count": {"type": "integer", "minimum": 1},
+        "incident_edge_count": {"type": "integer", "minimum": 1},
+        "node_volume": {"type": "number", "exclusiveMinimum": 0},
+        "linear_x_row_per_length": {"type": "number"},
+        "quadratic_x_row": {"type": "number"},
+        "x_flux_imbalance": {"type": "number", "minimum": 0},
+        "left_right_coefficient_deviation": {"type": "number", "minimum": 0},
+        "automorphisms": {"$ref": "#/$defs/automorphisms"}
+      }
+    },
+    "analytic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "production_connectivity_permitted",
+        "interior_disphenoid",
+        "boundary_orthoscheme",
+        "central_corner_stencil",
+        "central_body_stencil",
+        "status"
+      ],
+      "properties": {
+        "role": {"const": "diagnostic-only"},
+        "production_connectivity_permitted": {"const": false},
+        "interior_disphenoid": {"$ref": "#/$defs/cell"},
+        "boundary_orthoscheme": {"$ref": "#/$defs/cell"},
+        "central_corner_stencil": {"$ref": "#/$defs/nodeStencil"},
+        "central_body_stencil": {"$ref": "#/$defs/nodeStencil"},
+        "status": {"const": "locally-viable-diagnostic"}
+      }
+    },
+    "metricGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "observed", "threshold", "operator", "unit", "passed"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "observed": {"type": ["number", "integer"]},
+        "threshold": {"type": ["number", "integer"]},
+        "operator": {"enum": ["<=", ">="]},
+        "unit": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "algorithm_3d",
+        "generation_coordinates",
+        "requested_site_count",
+        "gmsh_output_node_count",
+        "mesh_preflight",
+        "surface_automorphisms",
+        "devsim_import_performed",
+        "pde_solve_performed",
+        "audit",
+        "gates",
+        "not_evaluated_gates",
+        "status",
+        "failure"
+      ],
+      "properties": {
+        "id": {"enum": ["embedded-bcc-delaunay", "embedded-bcc-hxt"]},
+        "family": {
+          "enum": ["gmsh-embedded-bcc-delaunay", "gmsh-embedded-bcc-hxt"]
+        },
+        "algorithm_3d": {"enum": [1, 10]},
+        "generation_coordinates": {"const": "devsim-native-cm"},
+        "requested_site_count": {"type": "integer", "minimum": 1},
+        "gmsh_output_node_count": {"type": "integer", "minimum": 1},
+        "mesh_preflight": {"type": "object"},
+        "surface_automorphisms": {"$ref": "#/$defs/automorphisms"},
+        "devsim_import_performed": {"type": "boolean"},
+        "pde_solve_performed": {"const": false},
+        "audit": {"type": ["object", "null"]},
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/metricGate"}
+        },
+        "not_evaluated_gates": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": ["eligible-for-screen", "rejected", "rejected-pre-import"]
+        },
+        "failure": {"type": ["object", "null"]}
+      }
+    }
+  }
+}

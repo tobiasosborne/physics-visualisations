@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+viewer/node_modules/
+viewer/dist/
+viewer/playwright-report/
+viewer/test-results/
+
+artifacts/
+
+# Pre-scaffold exploratory DEVSIM output; not a canonical fixture.
+/diode_1d.dat
+
+# Generated 2D field bundles are 103-815 MB each. Keep the local immutable
+# evidence, reports, and checksums, but do not publish the giant payloads in Git.
+/runs/2026-07-16-pn-junction-2d-symmetry-v1/field-bundle.json
+/runs/2026-07-16-pn-junction-2d-symmetry-v1/raw-field-bundle.json
+/runs/2026-07-16-pn-junction-2d-symmetry-v2/field-bundle.json
+/runs/2026-07-16-pn-junction-2d-symmetry-v2/raw-field-bundle.json

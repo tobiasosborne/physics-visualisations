@@ -1,0 +1,191 @@
+{
+    "custom_connectivity": false,
+    "mesh_owner": "ExtendableGrids.simplexgrid",
+    "status": "passed-no-solve-preflight",
+    "equation_created": false,
+    "claim_level": "mesh-api-boundary-and-version-preflight-only",
+    "pde_solve_performed": false,
+    "schema_version": "charge-transport-direct3d-preflight/v2",
+    "environment": {
+        "julia": "1.12.5",
+        "source_evidence": {
+            "charge_transport_official_3d_example": {
+                "sha256": "6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c"
+            },
+            "extendable_grids_simplexgrid": {
+                "sha256": "bfaf39dd1ecef279f48ed7ed5c1b66fe5be8cf36e77d20515eaef29dddc1bf0d"
+            },
+            "charge_transport_system": {
+                "sha256": "bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333"
+            }
+        },
+        "packages": {
+            "ExtendableGrids": "1.14.2",
+            "VoronoiFVM": "3.5.0",
+            "JSON3": "1.14.3",
+            "ChargeTransport": "1.8.0"
+        },
+        "threads": 1
+    },
+    "audits": [
+        {
+            "passed": true,
+            "node_count": 17,
+            "unexpected_positive_boundary_regions": [
+            ],
+            "sidewall_region": 0,
+            "expected_sidewall_face_count": 0,
+            "dimension": 1,
+            "contacts": {
+                "cathode": {
+                    "passed": true,
+                    "face_count": 1,
+                    "node_count": 1,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                    ],
+                    "region": 2,
+                    "expected_face_count": 1,
+                    "expected_transverse_extents_m": [
+                    ]
+                },
+                "anode": {
+                    "passed": true,
+                    "face_count": 1,
+                    "node_count": 1,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                    ],
+                    "region": 1,
+                    "expected_face_count": 1,
+                    "expected_transverse_extents_m": [
+                    ]
+                }
+            },
+            "cell_count": 16,
+            "sidewall_face_count": 0
+        },
+        {
+            "passed": true,
+            "node_count": 34,
+            "unexpected_positive_boundary_regions": [
+            ],
+            "sidewall_region": 0,
+            "expected_sidewall_face_count": 32,
+            "dimension": 2,
+            "contacts": {
+                "cathode": {
+                    "passed": true,
+                    "face_count": 1,
+                    "node_count": 2,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 2,
+                    "expected_face_count": 1,
+                    "expected_transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ]
+                },
+                "anode": {
+                    "passed": true,
+                    "face_count": 1,
+                    "node_count": 2,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 1,
+                    "expected_face_count": 1,
+                    "expected_transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ]
+                }
+            },
+            "cell_count": 32,
+            "sidewall_face_count": 32
+        },
+        {
+            "passed": true,
+            "node_count": 68,
+            "unexpected_positive_boundary_regions": [
+            ],
+            "sidewall_region": 0,
+            "expected_sidewall_face_count": 128,
+            "dimension": 3,
+            "contacts": {
+                "cathode": {
+                    "passed": true,
+                    "face_count": 2,
+                    "node_count": 4,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 2,
+                    "expected_face_count": 2,
+                    "expected_transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ]
+                },
+                "anode": {
+                    "passed": true,
+                    "face_count": 2,
+                    "node_count": 4,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 1,
+                    "expected_face_count": 2,
+                    "expected_transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ]
+                }
+            },
+            "cell_count": 96,
+            "sidewall_face_count": 128
+        }
+    ]
+}

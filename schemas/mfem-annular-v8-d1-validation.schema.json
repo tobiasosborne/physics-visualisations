@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-validation.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "status", "benchmark_semantic_sha256", "producer_seal_sha256", "report_sha256", "mesh_sha256", "independently_recomputed_from_native_json_and_solver_stdout", "independently_recomputed_complete_dual_route_oracle", "serialized_fields_reopened_for_acceptance", "gates", "release_acceptance"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-validation/v1"},
+    "status": {"enum": ["d1-pass-proceed-to-convergence", "d1-rejected"]},
+    "benchmark_semantic_sha256": {"$ref": "#/$defs/sha256"}, "producer_seal_sha256": {"$ref": "#/$defs/sha256"}, "report_sha256": {"$ref": "#/$defs/sha256"}, "mesh_sha256": {"$ref": "#/$defs/sha256"},
+    "independently_recomputed_from_native_json_and_solver_stdout": {"const": true},
+    "independently_recomputed_complete_dual_route_oracle": {"const": true},
+    "serialized_fields_reopened_for_acceptance": {"const": false},
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}}, "release_acceptance": {"const": false}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gate": {"type": "object", "additionalProperties": false, "required": ["id", "observed", "comparison", "threshold", "unit", "passed"], "properties": {"id": {"type": "string"}, "observed": {"type": "number"}, "comparison": {"enum": ["<=", "=="]}, "threshold": {"type": "number"}, "unit": {"type": "string"}, "passed": {"type": "boolean"}}}
+  }
+}

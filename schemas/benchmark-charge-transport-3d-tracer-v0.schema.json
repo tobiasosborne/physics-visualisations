@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v0.schema.json",
+  "type": "object",
+  "required": ["$schema", "schema_version", "id", "environment", "geometry", "mesh", "states", "gates", "execution"],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v0.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer/v0"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v0"},
+    "environment": {"type": "object"},
+    "geometry": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "properties": {
+        "x_node_count": {"const": 33},
+        "transverse_node_count": {"const": 3},
+        "custom_connectivity": {"const": false}
+      },
+      "required": ["x_node_count", "transverse_node_count", "custom_connectivity"]
+    },
+    "states": {"type": "array", "minItems": 2, "maxItems": 2},
+    "gates": {"type": "object"},
+    "execution": {
+      "type": "object",
+      "properties": {"process_timeout_s": {"const": 180}},
+      "required": ["process_timeout_s"]
+    }
+  }
+}

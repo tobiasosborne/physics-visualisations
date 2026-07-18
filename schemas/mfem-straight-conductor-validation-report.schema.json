@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-validation-report.schema.json",
+  "title": "MFEM periodic straight-conductor validation report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "claim_level", "benchmark", "gates", "limitations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-straight-conductor-validation-report.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-validation-report/v0"},
+    "status": {"enum": ["accepted", "rejected"]},
+    "claim_level": {"enum": ["analytic-integration-accepted", "diagnostic-only"]},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "mfem-straight-conductor-v0"},
+        "sha256": {"pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "passed": {"type": "boolean"},
+          "observed": {"type": "number", "minimum": 0.0},
+          "threshold": {"type": "number", "minimum": 0.0},
+          "comparison": {"enum": ["<=", "=="]},
+          "unit": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "accepted"}}},
+      "then": {
+        "properties": {
+          "claim_level": {"const": "analytic-integration-accepted"},
+          "gates": {"items": {"properties": {"passed": {"const": true}}}}
+        }
+      },
+      "else": {"properties": {"claim_level": {"const": "diagnostic-only"}}}
+    }
+  ]
+}

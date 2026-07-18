@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-3d-geometry-discriminator-v2.schema.json",
+  "title": "Direct-3D geometry discriminator v2 benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "purpose",
+    "dependencies",
+    "geometry",
+    "mesh",
+    "physical_groups",
+    "unit_boundary",
+    "admission",
+    "diagnostics",
+    "retained_v1_evidence",
+    "precision_successor_policy",
+    "execution",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/benchmark-3d-geometry-discriminator-v2.schema.json"
+    },
+    "schema_version": {
+      "const": "pn-junction-3d-geometry-discriminator/v2"
+    },
+    "id": {
+      "const": "pn-junction-3d-geometry-discriminator-v2"
+    },
+    "purpose": {"type": "string", "minLength": 1},
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gmsh", "devsim"],
+      "properties": {
+        "gmsh": {"$ref": "#/$defs/dependency"},
+        "devsim": {"$ref": "#/$defs/dependency"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "junction_x_m", "width_m", "depth_m"],
+      "properties": {
+        "length_m": {"type": "number", "exclusiveMinimum": 0},
+        "junction_x_m": {"type": "number", "exclusiveMinimum": 0},
+        "width_m": {"type": "number", "exclusiveMinimum": 0},
+        "depth_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_arrangements",
+        "x_nodes_per_half",
+        "y_nodes",
+        "z_nodes",
+        "horizontal_progression_toward_junction",
+        "recombine",
+        "coordinate_identity_tolerance_m"
+      ],
+      "properties": {
+        "surface_arrangements": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "Left"},
+            {"const": "Right"},
+            {"const": "AlternateLeft"},
+            {"const": "AlternateRight"}
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "x_nodes_per_half": {"type": "integer", "minimum": 3},
+        "y_nodes": {"type": "integer", "minimum": 3},
+        "z_nodes": {"type": "integer", "minimum": 3},
+        "horizontal_progression_toward_junction": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recombine": {"const": false},
+        "coordinate_identity_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bulk", "Anode", "Cathode", "Junction", "Sidewalls"],
+      "properties": {
+        "Bulk": {"$ref": "#/$defs/group"},
+        "Anode": {"$ref": "#/$defs/group"},
+        "Cathode": {"$ref": "#/$defs/group"},
+        "Junction": {"$ref": "#/$defs/group"},
+        "Sidewalls": {"$ref": "#/$defs/group"}
+      }
+    },
+    "unit_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_m_to_cm_factor",
+        "edge_couple_cm2_to_m2_factor",
+        "node_volume_cm3_to_m3_factor"
+      ],
+      "properties": {
+        "coordinate_m_to_cm_factor": {"const": 100.0},
+        "edge_couple_cm2_to_m2_factor": {"const": 0.0001},
+        "node_volume_cm3_to_m3_factor": {"const": 0.000001}
+      }
+    },
+    "admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "builtin_replay_max_scaled_error",
+        "edge_couple_comparison_floor_m2",
+        "node_volume_comparison_floor_m3",
+        "dual_to_physical_volume_relative_error",
+        "minimum_edge_couple_m2",
+        "ownership_mismatch_count",
+        "coverage_mismatch_count",
+        "maximum_x_flux_weight_imbalance",
+        "maximum_normalized_coefficient_deviation",
+        "maximum_quadratic_row_relative_spread",
+        "maximum_tet_edge_to_min_altitude",
+        "minimum_mean_ratio_quality"
+      ],
+      "properties": {
+        "builtin_replay_max_scaled_error": {"type": "number", "minimum": 0},
+        "edge_couple_comparison_floor_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "node_volume_comparison_floor_m3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dual_to_physical_volume_relative_error": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_edge_couple_m2": {"type": "number", "minimum": 0},
+        "ownership_mismatch_count": {"const": 0},
+        "coverage_mismatch_count": {"const": 0},
+        "maximum_x_flux_weight_imbalance": {"type": "number", "minimum": 0},
+        "maximum_normalized_coefficient_deviation": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_quadratic_row_relative_spread": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_tet_edge_to_min_altitude": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimum_mean_ratio_quality": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["barycentric_tolerance", "delaunay_clearance_tolerance"],
+      "properties": {
+        "barycentric_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "delaunay_clearance_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "retained_v1_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_path",
+        "benchmark_sha256",
+        "decision_path",
+        "decision_sha256",
+        "required_decision",
+        "levels"
+      ],
+      "properties": {
+        "benchmark_path": {"type": "string", "minLength": 1},
+        "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+        "decision_path": {"type": "string", "minLength": 1},
+        "decision_sha256": {"$ref": "#/$defs/sha256"},
+        "required_decision": {"const": "stop"},
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/retainedLevel"}
+        }
+      }
+    },
+    "precision_successor_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executed", "double", "extended", "physical_acceptance"],
+      "properties": {
+        "executed": {"const": false},
+        "double": {"$ref": "#/$defs/precisionPolicy"},
+        "extended": {"$ref": "#/$defs/precisionPolicy"},
+        "physical_acceptance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_command", "validation_command", "pde_solve"],
+      "properties": {
+        "canonical_command": {"type": "string", "minLength": 1},
+        "validation_command": {"type": "string", "minLength": 1},
+        "pde_solve": {"const": false}
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "license", "role"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "required_version": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag"],
+      "properties": {
+        "dimension": {"type": "integer", "minimum": 2, "maximum": 3},
+        "tag": {"type": "integer", "minimum": 1}
+      }
+    },
+    "retainedLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mesh_path",
+        "mesh_sha256",
+        "node_count",
+        "tetrahedron_count",
+        "outside_circumcenter_count",
+        "boundary_circumcenter_count",
+        "strictly_inside_circumcenter_count",
+        "dual_to_physical_volume_ratio",
+        "maximum_x_flux_weight_imbalance",
+        "junction_quadratic_row_relative_spread",
+        "automorphism_preserved_fractions"
+      ],
+      "properties": {
+        "id": {"enum": ["coarse", "medium", "fine"]},
+        "mesh_path": {"type": "string", "minLength": 1},
+        "mesh_sha256": {"$ref": "#/$defs/sha256"},
+        "node_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "outside_circumcenter_count": {"type": "integer", "minimum": 0},
+        "boundary_circumcenter_count": {"type": "integer", "minimum": 0},
+        "strictly_inside_circumcenter_count": {"type": "integer", "minimum": 0},
+        "dual_to_physical_volume_ratio": {"type": "number", "minimum": 0},
+        "maximum_x_flux_weight_imbalance": {"type": "number", "minimum": 0},
+        "junction_quadratic_row_relative_spread": {
+          "type": "number",
+          "minimum": 0
+        },
+        "automorphism_preserved_fractions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reflect_y", "reflect_z", "rotate_yz_180", "exchange_yz"],
+          "properties": {
+            "reflect_y": {"type": "number", "minimum": 0, "maximum": 1},
+            "reflect_z": {"type": "number", "minimum": 0, "maximum": 1},
+            "rotate_yz_180": {"type": "number", "minimum": 0, "maximum": 1},
+            "exchange_yz": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "precisionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["potential", "drift_diffusion", "rationale"],
+      "properties": {
+        "potential": {"$ref": "#/$defs/solvePolicy"},
+        "drift_diffusion": {"$ref": "#/$defs/solvePolicy"},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "solvePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["absolute_error", "relative_error", "maximum_iterations"],
+      "properties": {
+        "absolute_error": {"type": "number", "exclusiveMinimum": 0},
+        "relative_error": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_iterations": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

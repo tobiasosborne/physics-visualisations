@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-discriminator.schema.json",
+  "title": "MFEM annular-loop v7 D0/D1 discriminator contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "purpose",
+    "dependency",
+    "inherited_v6_contract",
+    "d0_existing_artifact_audit",
+    "d1_conformal_flux_discriminator",
+    "d2_conditional_rhs_discriminator",
+    "acceptance",
+    "execution",
+    "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-annular-v7-discriminator/v1"},
+    "id": {"const": "mfem-annular-loop-v7-discriminator"},
+    "purpose": {"type": "string", "minLength": 1},
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver", "mesh_generator", "oracle"],
+      "properties": {
+        "solver": {"$ref": "#/$defs/dependency"},
+        "mesh_generator": {"$ref": "#/$defs/dependency"},
+        "oracle": {"$ref": "#/$defs/dependency"}
+      }
+    },
+    "inherited_v6_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "benchmark_sha256", "result", "result_status"],
+      "properties": {
+        "benchmark": {"const": "benchmarks/mfem-annular-loop-v6.json"},
+        "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+        "result": {"const": "runs/2026-07-16-mfem-annular-loop-v6/study-result.json"},
+        "result_status": {"const": "rejected"}
+      }
+    },
+    "d0_existing_artifact_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "claim",
+        "artifacts",
+        "paths",
+        "offset_magnitudes_m",
+        "offset_directions",
+        "required_diagnostics",
+        "operations"
+      ],
+      "properties": {
+        "status": {"const": "specified-not-executed"},
+        "claim": {"type": "string", "minLength": 1},
+        "artifacts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/d0Artifact"}
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/d0Path"}
+        },
+        "offset_magnitudes_m": {
+          "const": [1e-8, 1e-6, 1e-4]
+        },
+        "offset_directions": {
+          "const": [[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0], [0.0, -1.0]]
+        },
+        "required_diagnostics": {
+          "const": [
+            "containing-element-id-per-sample",
+            "containing-element-diameter-m-per-sample",
+            "unique-element-count-per-path",
+            "transverse-offset-functional-sensitivity",
+            "H-recovery-algebraic-relative-residual",
+            "fine-air-large-byte-identity"
+          ]
+        },
+        "operations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["solve", "mesh_generation", "projection", "rescaling", "acceptance"],
+          "properties": {
+            "solve": {"const": false},
+            "mesh_generation": {"const": false},
+            "projection": {"const": false},
+            "rescaling": {"const": false},
+            "acceptance": {"const": false}
+          }
+        }
+      }
+    },
+    "d1_conformal_flux_discriminator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "configuration",
+        "source_cross_section",
+        "observation_disks",
+        "topology_contract",
+        "discrete_observables",
+        "oracle",
+        "h_recovery",
+        "solver_path",
+        "outcome_semantics"
+      ],
+      "properties": {
+        "status": {"const": "specified-not-executed"},
+        "configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["air_radius_m", "source_mesh_size_m", "air_mesh_size_m", "observation_mesh_size_m", "fe_order"],
+          "properties": {
+            "air_radius_m": {"const": 1.6},
+            "source_mesh_size_m": {"const": 0.01},
+            "air_mesh_size_m": {"const": 0.10},
+            "observation_mesh_size_m": {"const": 0.0025},
+            "fe_order": {"const": 1}
+          }
+        },
+        "source_cross_section": {"$ref": "#/$defs/sourceSection"},
+        "observation_disks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/observationDisk"}
+        },
+        "topology_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mesh_operation",
+            "surface_ownership",
+            "source_adjacent_region",
+            "disk_adjacent_region",
+            "internal_surfaces_are_boundary",
+            "orientation_rule",
+            "duplicate_face_use"
+          ],
+          "properties": {
+            "mesh_operation": {"const": "Gmsh OCC fragment before three-dimensional meshing"},
+            "surface_ownership": {"const": "exactly-two-volume-elements"},
+            "source_adjacent_region": {"const": "source-on-both-sides"},
+            "disk_adjacent_region": {"const": "air-on-both-sides"},
+            "internal_surfaces_are_boundary": {"const": false},
+            "orientation_rule": {"const": "geometric-normal-dotted-with-declared-positive-normal"},
+            "duplicate_face_use": {"const": false}
+          }
+        },
+        "discrete_observables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ampere", "magnetic_flux_density"],
+          "properties": {
+            "ampere": {
+              "const": "flux of MFEM discrete curl(H) Raviart-Thomas H(div) field through conformal source cross-section"
+            },
+            "magnetic_flux_density": {
+              "const": "flux of Tesla discrete-curl B Raviart-Thomas H(div) field through each conformal observation disk divided by exact disk area"
+            }
+          }
+        },
+        "oracle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["definition", "decimal_digits", "zero_radius_limit"],
+          "properties": {
+            "definition": {
+              "const": "independent mpmath disk-area average of the annular volume-current Biot-Savart field using complete elliptic integrals"
+            },
+            "decimal_digits": {"const": 80},
+            "zero_radius_limit": {"const": "v6 on-axis Biot-Savart oracle"}
+          }
+        },
+        "h_recovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["definition", "record_iterations", "record_exhaustion", "record_residual"],
+          "properties": {
+            "definition": {"const": "algebraic residual of Tesla H recovery mass system M_H H = F_H(mu^-1 B), where F_H(v)_i is the H(curl) test-space integral of v dot w_i"},
+            "record_iterations": {"const": true},
+            "record_exhaustion": {"const": true},
+            "record_residual": {"const": true}
+          }
+        },
+        "solver_path": {
+          "const": "v6 callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual, unchanged curl-curl AMS/PCG"
+        },
+        "outcome_semantics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "fail", "no_release_acceptance"],
+          "properties": {
+            "pass": {"const": "proceed-to-separate-convergence-study"},
+            "fail": {"const": "retain-rejected-discriminator-evidence"},
+            "no_release_acceptance": {"const": true}
+          }
+        }
+      }
+    },
+    "d2_conditional_rhs_discriminator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "activation", "comparison", "same_mesh_required", "rescaling", "deferred_studies"],
+      "properties": {
+        "status": {"const": "conditional-contract-only-not-executed"},
+        "activation": {
+          "const": "D1 conformal Ampere error exceeds 0.02 while H recovery, mesh ownership/orientation, source, linear, divergence, and disk-oracle gates pass"
+        },
+        "comparison": {
+          "const": "v6 callback-Riesz/projector/mass-dual source RHS versus analytic H(curl) source potential, MFEM discrete curl to H(div), then mixed-mass-dual RHS"
+        },
+        "same_mesh_required": {"const": true},
+        "rescaling": {"const": false},
+        "deferred_studies": {
+          "const": ["source-refinement", "near-field-refinement", "air-domain-refinement"]
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inherited_v6", "h_recovery_relative_residual"],
+      "properties": {
+        "inherited_v6": {"$ref": "#/$defs/v6Acceptance"},
+        "h_recovery_relative_residual": {"const": 1e-10}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mpi_ranks", "threads", "run_timeout_s", "image_tag", "image_id", "d0_image_tag", "d0_image_id", "d0_container_executable", "adapter_source", "adapter_dockerfile", "preflight_command", "d0_command", "d1_command"],
+      "properties": {
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "run_timeout_s": {"const": 600},
+        "image_tag": {"const": "physics-visualisations-mfem:4.9"},
+        "image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+        "d0_image_tag": {"const": "physics-visualisations-mfem-annular-v7-discriminator:contract-v0"},
+        "d0_image_id": {"const": "sha256:2a903046af621bcbd41535e38119271d24869151f5f374223eaabf9f56453a82"},
+        "d0_container_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v7-discriminator"},
+        "adapter_source": {"$ref": "#/$defs/artifactReference"},
+        "adapter_dockerfile": {"$ref": "#/$defs/artifactReference"},
+        "preflight_command": {"type": "string", "minLength": 1},
+        "d0_command": {"type": "string", "minLength": 1},
+        "d1_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifactReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "license", "installation"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "commit": {"type": ["string", "null"]},
+        "license": {"type": "string", "minLength": 1},
+        "installation": {"type": "string", "minLength": 1},
+        "archive_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "d0Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mesh", "h_grid_function", "b_grid_function", "metrics"],
+      "properties": {
+        "id": {"enum": ["fine", "air-large"]},
+        "mesh": {"$ref": "#/$defs/artifactReference"},
+        "h_grid_function": {"$ref": "#/$defs/artifactReference"},
+        "b_grid_function": {"$ref": "#/$defs/artifactReference"},
+        "metrics": {"$ref": "#/$defs/artifactReference"}
+      }
+    },
+    "d0Path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "sample_count", "geometry"],
+      "properties": {
+        "id": {"enum": ["axis-z-0", "axis-z-0p1", "axis-z-0p2", "ampere-xz"]},
+        "kind": {"enum": ["legacy-axis-segment-diagnostic", "legacy-ampere-contour-diagnostic"]},
+        "sample_count": {"type": "integer", "minimum": 8},
+        "geometry": {"type": "object", "minProperties": 1}
+      }
+    },
+    "sourceSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "plane", "x_interval_m", "z_interval_m", "positive_normal", "physical_group"],
+      "properties": {
+        "id": {"const": "source-cross-section"},
+        "plane": {"const": {"axis": "y", "value_m": 0.0}},
+        "x_interval_m": {"const": [0.2, 0.3]},
+        "z_interval_m": {"const": [-0.05, 0.05]},
+        "positive_normal": {"const": [0.0, 1.0, 0.0]},
+        "physical_group": {"const": "SourceCrossSection"}
+      }
+    },
+    "observationDisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "center_m", "radius_m", "positive_normal", "physical_group"],
+      "properties": {
+        "id": {"enum": ["disk-axis-z-0", "disk-axis-z-0p1", "disk-axis-z-0p2"]},
+        "center_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [{"const": 0.0}, {"const": 0.0}, {"enum": [0.0, 0.1, 0.2]}],
+          "items": false
+        },
+        "radius_m": {"const": 0.01},
+        "positive_normal": {"const": [0.0, 0.0, 1.0]},
+        "physical_group": {"type": "string", "pattern": "^ObservationDisk"}
+      }
+    },
+    "v6Acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_integral_relative_error",
+        "source_callback_relative_error",
+        "mesh_source_volume_relative_error",
+        "mesh_interface_surface_count",
+        "mesh_outer_boundary_surface_count",
+        "ampere_current_relative_error",
+        "ampere_quadrature_relative_change",
+        "source_rhs_gradient_compatibility",
+        "mass_riesz_relative_residual",
+        "clean_weak_divergence_relative_residual",
+        "div_b_relative_l2",
+        "linear_relative_residual",
+        "analytic_bz_relative_error",
+        "mesh_bz_relative_change",
+        "air_domain_bz_relative_change",
+        "analytic_segment_bz_relative_error",
+        "mesh_segment_bz_relative_change",
+        "air_domain_segment_bz_relative_change",
+        "require_decreasing_source_riesz_l2_error",
+        "require_decreasing_mesh_change",
+        "require_decreasing_air_domain_change"
+      ],
+      "properties": {
+        "source_integral_relative_error": {"const": 1e-14},
+        "source_callback_relative_error": {"const": 1e-14},
+        "mesh_source_volume_relative_error": {"const": 1e-12},
+        "mesh_interface_surface_count": {"const": 4},
+        "mesh_outer_boundary_surface_count": {"const": 1},
+        "ampere_current_relative_error": {"const": 0.02},
+        "ampere_quadrature_relative_change": {"const": 0.01},
+        "source_rhs_gradient_compatibility": {"const": 1e-10},
+        "mass_riesz_relative_residual": {"const": 1e-10},
+        "clean_weak_divergence_relative_residual": {"const": 1e-10},
+        "div_b_relative_l2": {"const": 1e-10},
+        "linear_relative_residual": {"const": 1e-10},
+        "analytic_bz_relative_error": {"const": 0.01},
+        "mesh_bz_relative_change": {"const": 0.01},
+        "air_domain_bz_relative_change": {"const": 0.01},
+        "analytic_segment_bz_relative_error": {"const": 0.01},
+        "mesh_segment_bz_relative_change": {"const": 0.01},
+        "air_domain_segment_bz_relative_change": {"const": 0.01},
+        "require_decreasing_source_riesz_l2_error": {"const": true},
+        "require_decreasing_mesh_change": {"const": true},
+        "require_decreasing_air_domain_change": {"const": true}
+      }
+    }
+  }
+}

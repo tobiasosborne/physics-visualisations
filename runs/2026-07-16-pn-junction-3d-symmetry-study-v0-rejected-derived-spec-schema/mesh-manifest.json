@@ -1,0 +1,29 @@
+{
+  "coarse": {
+    "audit_sha256": "767de30daaf62c66dec0084a530744905363a8882a41ca78957d04fdbff5ee68",
+    "messages_sha256": "9d14f36c2253b7b80e6445812b2b9463f60e8c44d5837fcb9bef39601b4d7d56",
+    "native_msh_sha256": "de284483bf1b1735093ee4d359d2be513e1aa4e29666bc5e3b5a187c7607f674",
+    "node_count": 6725,
+    "si_msh_sha256": "854c5ef8f8e5a96632147e65253469839977f5b89673bbe573e4b40b712ab380",
+    "spec_sha256": "67f50bfa7fa45417281c534d8d52d23bff4573471630456a05ce9f7407dada79",
+    "tetrahedron_count": 25728
+  },
+  "fine": {
+    "audit_sha256": "0865cd06eb29bb1ea5370e4526f1c0e686a55b9da4516268377887ad1b9ceee6",
+    "messages_sha256": "3ec8810e46da400f5eb62dbed60caff8f9f332b505453a8d72ce199306c5b133",
+    "native_msh_sha256": "91bae3f5842c5d5129033f0e5fc3a30a7db9e4cff60861f4b29cf71371dc7661",
+    "node_count": 86913,
+    "si_msh_sha256": "ac9529e7fcfa3a5f487dace00b68b0598b4c001965c27039e0833bfee5a5ce01",
+    "spec_sha256": "2c79f9f0db498cdd9a46687dc25f09c09aa77a099d9c171f0e666c90d7250830",
+    "tetrahedron_count": 411648
+  },
+  "medium": {
+    "audit_sha256": "047b5b50ccfb20ed9283ced4fb27e9969caa18539d40fc3716de6699ac761665",
+    "messages_sha256": "5d78b62325a072043a27034277043f390781bd2fb120ac91d2aaee92bdfdbc5d",
+    "native_msh_sha256": "c2b67f0b78940d27ab86981230e0cda796af06b825f7a23f3e969d2c72338af9",
+    "node_count": 26313,
+    "si_msh_sha256": "a2b1c2bfb58f1906ffebb98e4512dc18883bf35f19fa1e1fd7efc43b50c32653",
+    "spec_sha256": "0fee3fa81916bac4e587f940d7a1ac145afe2f82f1109164cff10f526ff35d6d",
+    "tetrahedron_count": 115776
+  }
+}

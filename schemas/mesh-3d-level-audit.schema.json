@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mesh-3d-level-audit.schema.json",
+  "title": "Persisted direct-3D refinement-level mesh audit v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "mesh_level", "spec_sha256", "source_msh_sha256", "physical_groups", "metrics", "topology_sha256"],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/mesh-3d-level-audit.schema.json"},
+    "schema_version": {"const": "mesh-3d-level-audit/v0"},
+    "mesh_level": {"enum": ["coarse", "medium", "fine"]},
+    "spec_sha256": {"$ref": "#/$defs/sha256"},
+    "source_msh_sha256": {"$ref": "#/$defs/sha256"},
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bulk", "Anode", "Cathode", "Junction", "Sidewalls"],
+      "properties": {
+        "Bulk": {"$ref": "#/$defs/group"},
+        "Anode": {"$ref": "#/$defs/group"},
+        "Cathode": {"$ref": "#/$defs/group"},
+        "Junction": {"$ref": "#/$defs/group"},
+        "Sidewalls": {"$ref": "#/$defs/group"}
+      }
+    },
+    "metrics": {"$ref": "#/$defs/metrics"},
+    "topology_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "range": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "items": false},
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "entity_tags", "element_count", "meaning"],
+      "properties": {
+        "dimension": {"enum": [2, 3]},
+        "tag": {"type": "integer", "minimum": 1},
+        "entity_tags": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "element_count": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string", "minLength": 1}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_count", "triangle_count", "tetrahedron_count", "unique_x_count", "unique_y_count", "unique_z_count", "bounding_box_m", "junction_left_spacing_m", "junction_right_spacing_m", "junction_mean_spacing_m", "junction_spacing_asymmetry_relative", "minimum_signed_six_volume_m3", "maximum_signed_six_volume_m3"],
+      "properties": {
+        "node_count": {"type": "integer", "minimum": 1},
+        "triangle_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "unique_x_count": {"type": "integer", "minimum": 3},
+        "unique_y_count": {"type": "integer", "minimum": 3},
+        "unique_z_count": {"type": "integer", "minimum": 3},
+        "bounding_box_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "z"],
+          "properties": {"x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}, "z": {"$ref": "#/$defs/range"}}
+        },
+        "junction_left_spacing_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "junction_right_spacing_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "junction_mean_spacing_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "junction_spacing_asymmetry_relative": {"type": "number", "minimum": 0.0},
+        "minimum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "maximum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0.0}
+      }
+    }
+  }
+}

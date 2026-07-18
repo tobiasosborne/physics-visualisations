@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/mfem-annular-v7-d0-v3-producer-validation.schema.json",
+  "checks": [
+    {
+      "id": "canonical-benchmark-snapshot",
+      "passed": true
+    },
+    {
+      "id": "frozen-input-hashes",
+      "passed": true
+    },
+    {
+      "id": "native-schema-and-hashes",
+      "passed": true
+    },
+    {
+      "id": "pre-serialization-boundary",
+      "passed": true
+    },
+    {
+      "id": "no-additional-H-recovery-solve",
+      "passed": true
+    },
+    {
+      "id": "fine:producer-stored-H-residual",
+      "observed": 6.639897756975484e-13,
+      "passed": true,
+      "threshold": 1e-10
+    },
+    {
+      "id": "air-large:producer-stored-H-residual",
+      "observed": 6.639897756975484e-13,
+      "passed": true,
+      "threshold": 1e-10
+    },
+    {
+      "id": "byte-identical-input-repeat",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0
+    }
+  ],
+  "d1_permitted": true,
+  "d1_run": false,
+  "manifest_verified": true,
+  "report_sha256": "a3e7a9ea525e3067640145fb58013c2b0062b766be4ed5f18f5bddce9a6d33de",
+  "schema_version": "mfem-annular-v7-d0-v3-producer-validation/v0",
+  "status": "independent-reopen-accepted"
+}

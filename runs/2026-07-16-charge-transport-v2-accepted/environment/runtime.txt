@@ -1,0 +1,2 @@
+Julia 1.12.5
+JULIA_NUM_THREADS=1

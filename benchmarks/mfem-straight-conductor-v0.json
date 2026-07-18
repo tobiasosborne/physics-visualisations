@@ -1,0 +1,129 @@
+{
+  "$schema": "../schemas/mfem-straight-conductor-benchmark.schema.json",
+  "schema_version": "mfem-straight-conductor-benchmark/v0",
+  "id": "mfem-straight-conductor-v0",
+  "purpose": "A bounded analytic integration gate for MFEM compatible magnetostatics using a finite topologically periodic straight conductor and coaxial return; it is not a diode self-field result.",
+  "dependency": {
+    "solver": {
+      "name": "MFEM TeslaSolver",
+      "version": "4.9",
+      "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "license": "BSD-3-Clause",
+      "archive_sha256": "5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539"
+    },
+    "base_image": {
+      "tag": "physics-visualisations-mfem:4.9",
+      "id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+      "upstream_digest": "sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f",
+      "dockerfile": "magnetics/Dockerfile.mfem"
+    },
+    "adapter": {
+      "source": "magnetics/straight_conductor_adapter.cpp",
+      "source_sha256": "957612fe4c714d9a33163a3339ab89c42b176f365c54e7aaea98a2c30d3070d7",
+      "dockerfile": "magnetics/Dockerfile.mfem-straight-conductor",
+      "dockerfile_sha256": "bceb6a2102c9f3ad5b3add4fc43b8cacec497df672d3d66dbbc5427c989cce74",
+      "image_tag": "physics-visualisations-mfem-straight-conductor:4.9-v0",
+      "image_id": "sha256:478beb5a4a5661c9cf5c9226b19908666f94d167829e93ce438f693cbc3554a0"
+    }
+  },
+  "geometry": {
+    "coordinate_system": "right-handed Cartesian SI",
+    "axis": "+z",
+    "origin_m": [0.0, 0.0, 0.0],
+    "cross_section": "square",
+    "axial_boundary": "MFEM topological periodic identification in z",
+    "periodic_length_m": 0.4,
+    "outer_boundary_condition": "zero tangential A on four transverse faces",
+    "end_effect_disposition": "The finite z-min and z-max meshes are identified by MFEM's periodic topology and their duplicate boundary elements are removed; there are no physical wire ends in this analytic cell and no finite-wire end correction is fitted."
+  },
+  "source": {
+    "type": "periodic-coaxial-volume-current",
+    "profile": "smooth-radial-polynomial",
+    "inner_conductor_radius_m": 0.1,
+    "return_inner_radius_m": 0.2,
+    "return_outer_radius_m": 0.3,
+    "current_a": 1.0,
+    "inner_direction": "+z",
+    "return_direction": "-z",
+    "inner_current_density_definition": "For u=r^2/a^2 and r<a, J_z=3 I (1-u)^2/(pi a^2); otherwise this contribution is zero. Its exact cross-section integral is +I and it is finite and differentiable at r=0.",
+    "return_current_density_definition": "For u=(r^2-b^2)/(c^2-b^2) and b<r<c, J_z=-6 I u(1-u)/(pi(c^2-b^2)); otherwise this contribution is zero. Its exact cross-section integral is -I.",
+    "closure_claim": "The +I inner source and -I coaxial return are independent of z and live on a topologically periodic axial cell, so the complete source has zero net cross-section current and no endpoints; this is an analytic integration geometry, not the release diode circuit."
+  },
+  "physics": {
+    "coordinate_unit": "m",
+    "current_density_unit": "A/m^2",
+    "vector_potential_unit": "T*m",
+    "magnetic_flux_density_unit": "T",
+    "permeability_h_per_m": 1.2566370614359173e-6,
+    "formulation": "curl(mu^-1 curl(A))=J, B=curl(A)",
+    "gauge_handling": "MFEM TeslaSolver uses Hypre AMS SetSingularProblem. PCG starts from zero; the retained A representative is required to be algebraically orthogonal to the discrete H1-gradient nullspace after essential transverse-boundary H1 dofs are removed. A itself is not an analytic oracle.",
+    "analytic_oracle": "Ampere's law gives B_phi(r)=mu0 I_enclosed(r)/(2 pi r), with I_enclosed/I=1-(1-r^2/a^2)^3 inside the inner conductor, 1 in a<r<b, 1-3u^2+2u^3 in b<r<c, and 0 outside c. B(0)=0 by the regular limiting solution."
+  },
+  "discretization": {
+    "element": "MFEM Cartesian hexahedron",
+    "fe_order": 1,
+    "a_space": "Nedelec H(curl)",
+    "b_space": "Raviart-Thomas H(div), discrete curl of A",
+    "j_space": "Nedelec H(curl)",
+    "source_cleaning": "MFEM common::DivergenceFreeProjector",
+    "source_rhs_representation": "callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual",
+    "primary_linear_solver": "MFEM HyprePCG",
+    "preconditioner": "MFEM HypreAMS SetSingularProblem",
+    "linear_relative_tolerance": 1e-12,
+    "linear_max_iterations": 50,
+    "mass_pcg_relative_tolerance": 1e-12,
+    "mass_pcg_max_iterations": 500,
+    "projector_pcg_relative_tolerance": 1e-14,
+    "projector_pcg_max_iterations": 200,
+    "callback_current_quadrature_points_per_axis": 384,
+    "field_current_quadrature_points_per_axis": 128,
+    "ampere_points": 256,
+    "analytic_shell_quadrature_order": 6
+  },
+  "studies": {
+    "mesh": [
+      {"id": "mesh-coarse", "outer_half_width_m": 0.6, "cells_x": 24, "cells_y": 24, "cells_z": 8},
+      {"id": "mesh-medium", "outer_half_width_m": 0.6, "cells_x": 36, "cells_y": 36, "cells_z": 12},
+      {"id": "mesh-fine", "outer_half_width_m": 0.6, "cells_x": 48, "cells_y": 48, "cells_z": 16}
+    ],
+    "domain": [
+      {"id": "domain-compact", "outer_half_width_m": 0.4, "cells_x": 32, "cells_y": 32, "cells_z": 16},
+      {"id": "domain-nominal", "outer_half_width_m": 0.5, "cells_x": 40, "cells_y": 40, "cells_z": 16},
+      {"id": "domain-large", "outer_half_width_m": 0.6, "cells_x": 48, "cells_y": 48, "cells_z": 16}
+    ]
+  },
+  "analytic_comparison": {
+    "shell_radial_min_m": 0.12,
+    "shell_radial_max_m": 0.18,
+    "z_extent": "complete periodic cell",
+    "ampere_loops": [
+      {"id": "inner-profile", "radius_m": 0.075, "z_m": 0.0},
+      {"id": "source-free-gap", "radius_m": 0.15, "z_m": 0.0},
+      {"id": "return-profile", "radius_m": 0.25, "z_m": 0.0},
+      {"id": "outside-return", "radius_m": 0.35, "z_m": 0.0}
+    ]
+  },
+  "acceptance": {
+    "callback_current_relative_error": 1e-5,
+    "projected_current_relative_error": 0.02,
+    "net_current_relative_error": 0.02,
+    "source_rhs_gradient_compatibility": 1e-10,
+    "mass_riesz_relative_residual": 1e-10,
+    "clean_weak_divergence_relative_residual": 1e-10,
+    "div_b_relative_l2": 1e-10,
+    "gauge_gradient_orthogonality_relative": 1e-10,
+    "linear_relative_residual": 1e-10,
+    "analytic_shell_b_relative_l2_error": 0.01,
+    "ampere_current_relative_error": 0.02,
+    "ampere_quadrature_relative_change": 0.01,
+    "mesh_observable_relative_change": 0.01,
+    "domain_observable_relative_change": 0.01
+  },
+  "execution": {
+    "mpi_ranks": 1,
+    "threads": 1,
+    "run_timeout_s": 600,
+    "canonical_command": "uv run --frozen python -m physics_visualisations.mfem_straight_conductor generate --benchmark benchmarks/mfem-straight-conductor-v0.json --output-dir runs/2026-07-16-mfem-straight-conductor-v0"
+  },
+  "validity_claim": "Analytic MFEM integration benchmark only. The periodic coaxial return is a finite computational construction for a translationally invariant straight-conductor oracle; it is neither a finite open wire, the physical closed diode circuit, nor evidence of semiconductor-current transfer."
+}

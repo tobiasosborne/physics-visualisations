@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/magnetics-benchmark.schema.json",
+  "title": "MFEM analytic magnetostatics benchmark v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "purpose",
+    "dependency",
+    "geometry",
+    "source",
+    "physics",
+    "discretization",
+    "studies",
+    "probes",
+    "acceptance",
+    "execution",
+    "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "magnetics-benchmark/v0"},
+    "id": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solver",
+        "version",
+        "commit",
+        "license",
+        "container_image",
+        "container_digest"
+      ],
+      "properties": {
+        "solver": {"const": "MFEM TeslaSolver"},
+        "version": {"const": "4.9"},
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "license": {"const": "BSD-3-Clause"},
+        "container_image": {"type": "string"},
+        "container_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_system", "axis", "origin_m", "air_shape", "mesh_source"],
+      "properties": {
+        "coordinate_system": {"const": "right-handed Cartesian SI"},
+        "axis": {"const": "+z"},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "air_shape": {"const": "sphere"},
+        "mesh_source": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "inner_radius_m",
+        "outer_radius_m",
+        "axial_min_m",
+        "axial_max_m",
+        "current_a",
+        "direction",
+        "current_density_definition",
+        "normalization_definition"
+      ],
+      "properties": {
+        "type": {"const": "closed-azimuthal-volume-current"},
+        "inner_radius_m": {"type": "number", "exclusiveMinimum": 0},
+        "outer_radius_m": {"type": "number", "exclusiveMinimum": 0},
+        "axial_min_m": {"type": "number"},
+        "axial_max_m": {"type": "number"},
+        "current_a": {"type": "number"},
+        "direction": {"const": "+phi"},
+        "current_density_definition": {"type": "string", "minLength": 1},
+        "normalization_definition": {"type": "string", "minLength": 1}
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_unit",
+        "current_density_unit",
+        "vector_potential_unit",
+        "magnetic_flux_density_unit",
+        "permeability_h_per_m",
+        "boundary_condition",
+        "gauge_handling",
+        "analytic_oracle"
+      ],
+      "properties": {
+        "coordinate_unit": {"const": "m"},
+        "current_density_unit": {"const": "A/m^2"},
+        "vector_potential_unit": {"const": "T*m"},
+        "magnetic_flux_density_unit": {"const": "T"},
+        "permeability_h_per_m": {"type": "number", "exclusiveMinimum": 0},
+        "boundary_condition": {"type": "string", "minLength": 1},
+        "gauge_handling": {"type": "string", "minLength": 1},
+        "analytic_oracle": {"type": "string", "minLength": 1}
+      }
+    },
+    "discretization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fe_order",
+        "a_space",
+        "b_space",
+        "j_space",
+        "source_cleaning",
+        "nurbs_conversion_refinements",
+        "pcg_relative_tolerance",
+        "pcg_max_iterations",
+        "mass_pcg_relative_tolerance",
+        "mass_pcg_max_iterations",
+        "projector_pcg_relative_tolerance",
+        "projector_pcg_max_iterations",
+        "cross_section_quadrature_points_per_axis"
+      ],
+      "properties": {
+        "fe_order": {"type": "integer", "minimum": 1},
+        "a_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div), discrete curl of A"},
+        "j_space": {"const": "Nedelec H(curl)"},
+        "source_cleaning": {"const": "MFEM common::DivergenceFreeProjector"},
+        "nurbs_conversion_refinements": {"type": "integer", "minimum": 0},
+        "pcg_relative_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "pcg_max_iterations": {"type": "integer", "minimum": 1},
+        "mass_pcg_relative_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "mass_pcg_max_iterations": {"type": "integer", "minimum": 1},
+        "projector_pcg_relative_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "projector_pcg_max_iterations": {"type": "integer", "minimum": 1},
+        "cross_section_quadrature_points_per_axis": {"type": "integer", "minimum": 8}
+      }
+    },
+    "studies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh", "air_domain"],
+      "properties": {
+        "mesh": {"$ref": "#/$defs/runList"},
+        "air_domain": {"$ref": "#/$defs/runList"}
+      }
+    },
+    "probes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "position_m", "analytic_bz_oracle"],
+        "properties": {
+          "id": {"type": "string"},
+          "position_m": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {"type": "number"}
+          },
+          "analytic_bz_oracle": {"type": "boolean"}
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_integral_relative_error",
+        "source_callback_relative_error",
+        "clean_current_relative_error",
+        "clean_weak_divergence_relative_residual",
+        "div_b_relative_l2",
+        "linear_relative_residual",
+        "analytic_bz_relative_error",
+        "mesh_bz_relative_change",
+        "air_domain_bz_relative_change",
+        "require_decreasing_mesh_change",
+        "require_decreasing_air_domain_change"
+      ],
+      "properties": {
+        "source_integral_relative_error": {"type": "number", "minimum": 0},
+        "source_callback_relative_error": {"type": "number", "minimum": 0},
+        "clean_current_relative_error": {"type": "number", "minimum": 0},
+        "clean_weak_divergence_relative_residual": {"type": "number", "minimum": 0},
+        "div_b_relative_l2": {"type": "number", "minimum": 0},
+        "linear_relative_residual": {"type": "number", "minimum": 0},
+        "analytic_bz_relative_error": {"type": "number", "minimum": 0},
+        "mesh_bz_relative_change": {"type": "number", "minimum": 0},
+        "air_domain_bz_relative_change": {"type": "number", "minimum": 0},
+        "require_decreasing_mesh_change": {"const": true},
+        "require_decreasing_air_domain_change": {"const": true}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mpi_ranks", "threads", "run_timeout_s", "image_tag", "canonical_command"],
+      "properties": {
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "run_timeout_s": {"type": "integer", "minimum": 1},
+        "image_tag": {"type": "string", "minLength": 1},
+        "canonical_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "runList": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "air_radius_m", "uniform_refinements"],
+        "properties": {
+          "id": {"type": "string"},
+          "air_radius_m": {"type": "number", "exclusiveMinimum": 0},
+          "uniform_refinements": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/dc-sweep-field-bundle.schema.json",
+  "title": "Accepted one-dimensional DC sweep field bundle v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "provenance", "model", "mesh", "states", "validation", "display", "hashes"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "field-bundle-sweep/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-1d-dc-sweep-v0"},
+        "schema_version": {"const": "dc-sweep-spec/v0"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "solver", "accepted_study", "source_solver_output_sha256"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string"},
+        "solver": {"type": "object"},
+        "accepted_study": {"type": "object"},
+        "source_solver_output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "model": {"type": "object"},
+    "mesh": {"$ref": "field-bundle.schema.json#/properties/mesh"},
+    "states": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {"$ref": "field-bundle.schema.json#/$defs/state"}
+    },
+    "validation": {"$ref": "field-bundle.schema.json#/properties/validation"},
+    "display": {"$ref": "field-bundle.schema.json#/properties/display"},
+    "hashes": {"$ref": "field-bundle.schema.json#/properties/hashes"}
+  }
+}

@@ -1,0 +1,68 @@
+  ___________            __            
+  \__    ___/___   _____|  | _____     
+    |    |_/ __ \ /  ___/  | \__  \    
+    |    |\  ___/ \___ \|  |__/ __ \_  
+    |____| \___  >____  >____(____  /  
+               \/     \/          \/   
+Options used:
+   --mesh /opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh
+   --order 1
+   --serial-ref-levels 0
+   --parallel-ref-levels 0
+   --uniform-b-bc ''
+   --piecewise-mu ''
+   --magnetic-shell-params ''
+   --current-ring-params '0 0 -0.2 0 0 0.2 0.2 0.4 1'
+   --bar-magnet-params ''
+   --halbach-array-params ''
+   --surface-current-bc ''
+   --voltage-bc-surf ''
+   --voltage-bc-vals ''
+   --max-amr-iterations 1
+   --no-visualization
+   --no-visit
+   --send-port 19916
+Starting initialization.
+Initialization done.
+
+AMR Iteration 1
+Number of H1      unknowns: 79
+Number of H(Curl) unknowns: 202
+Number of H(Div)  unknowns: 180
+Assembling ... done.
+Running solver ... 
+=============================================
+Setup phase times:
+=============================================
+PCG Setup:
+  wall clock time = 0.003357 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 0.003359 seconds
+  cpu MFLOPS      = 0.000000
+
+<C*b,b>: 3.362427e-08
+
+
+Iters       ||r||_C     conv.rate  ||r||_C/||b||_C
+-----    ------------    ---------  ------------ 
+    1    1.781119e-06    0.009713    9.713295e-03
+    2    9.235749e-09    0.005185    5.036695e-05
+    3    2.426674e-11    0.002627    1.323381e-07
+    4    8.645912e-14    0.003563    4.715029e-10
+    5    3.222075e-16    0.003727    1.757152e-12
+    6    8.227233e-19    0.002553    4.486704e-15
+
+
+=============================================
+Solve phase times:
+=============================================
+PCG Solve:
+  wall clock time = 0.002389 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 0.002391 seconds
+  cpu MFLOPS      = 0.000000
+
+PCG Iterations = 6
+Final PCG Relative Residual Norm = 4.4867e-15
+Computing H ... done. Solver done. 
+AMR iteration 1 complete.

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/closed-circuit-current-transfer.schema.json",
+  "title": "Closed-circuit full-face diode current-transfer contract v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "source_policy",
+    "geometry",
+    "topology",
+    "mapping",
+    "compatibility",
+    "integrations",
+    "acceptance",
+    "result_contract",
+    "control_fixture",
+    "execution",
+    "validity_claim",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "closed-circuit-current-transfer/v0"},
+    "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "source_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_required_for_activation",
+        "runtime_content_hash_required",
+        "schema_version",
+        "benchmark_id",
+        "validation_status",
+        "claim_level",
+        "dimension",
+        "coordinate_unit",
+        "allowed_state_ids",
+        "equilibrium_allowed",
+        "required_field",
+        "required_terminals",
+        "required_diagnostics"
+      ],
+      "properties": {
+        "artifact_required_for_activation": {"const": true},
+        "runtime_content_hash_required": {"const": true},
+        "schema_version": {"const": "field-bundle-index/v0"},
+        "benchmark_id": {"const": "pn-junction-3d-symmetry-study-v1"},
+        "validation_status": {"const": "accepted"},
+        "claim_level": {"const": "mesh-refined-3d-symmetry"},
+        "dimension": {"const": 3},
+        "coordinate_unit": {"const": "m"},
+        "allowed_state_ids": {
+          "type": "array",
+          "minItems": 10,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "equilibrium_allowed": {"const": false},
+        "required_field": {"$ref": "#/$defs/field_contract"},
+        "required_terminals": {"type": "object"},
+        "required_diagnostics": {"type": "object"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_system",
+        "device",
+        "conductor_cross_section",
+        "regions",
+        "air_domains"
+      ],
+      "properties": {
+        "coordinate_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["handedness", "axes", "unit"],
+          "properties": {
+            "handedness": {"const": "right-handed"},
+            "axes": {"const": ["x", "y", "z"]},
+            "unit": {"const": "m"}
+          }
+        },
+        "device": {"type": "object"},
+        "conductor_cross_section": {"type": "object"},
+        "regions": {
+          "type": "array",
+          "minItems": 12,
+          "items": {"$ref": "#/$defs/region"}
+        },
+        "air_domains": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/box"}
+        }
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_type", "ordered_region_cycle", "interfaces"],
+      "properties": {
+        "path_type": {"const": "single-closed-oriented-cycle"},
+        "ordered_region_cycle": {
+          "type": "array",
+          "minItems": 12,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "interfaces": {
+          "type": "array",
+          "minItems": 12,
+          "items": {"$ref": "#/$defs/interface"}
+        }
+      }
+    },
+    "mapping": {"type": "object"},
+    "compatibility": {"type": "object"},
+    "integrations": {"type": "object"},
+    "acceptance": {"type": "object"},
+    "result_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_path", "schema_version", "accepted_status", "accepted_claim_level", "source_kind"],
+      "properties": {
+        "schema_path": {"const": "schemas/current-transfer-report.schema.json"},
+        "schema_version": {"const": "current-transfer-report/v0"},
+        "accepted_status": {"const": "accepted"},
+        "accepted_claim_level": {"const": "closed-circuit-current-transfer"},
+        "source_kind": {"const": "accepted-direct-3d-semiconductor"}
+      }
+    },
+    "control_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "required_status", "permitted_claim"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "required_status": {"const": "contract-control-only"},
+        "permitted_claim": {"const": "schema-and-conservation-wiring-only"}
+      }
+    },
+    "execution": {"type": "object"},
+    "validity_claim": {"type": "string"},
+    "limitations": {"type": "array", "minItems": 5, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "min_m", "max_m"],
+      "properties": {
+        "id": {"type": "string"},
+        "min_m": {"$ref": "#/$defs/vector3"},
+        "max_m": {"$ref": "#/$defs/vector3"}
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "material", "min_m", "max_m", "current_direction"],
+      "properties": {
+        "id": {"type": "string"},
+        "role": {"enum": ["semiconductor", "contact", "lead", "elbow", "return"]},
+        "material": {"type": "string"},
+        "min_m": {"$ref": "#/$defs/vector3"},
+        "max_m": {"$ref": "#/$defs/vector3"},
+        "current_direction": {"$ref": "#/$defs/vector3"}
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from_region",
+        "to_region",
+        "forward_normal",
+        "area_m2",
+        "current_rule"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "from_region": {"type": "string"},
+        "to_region": {"type": "string"},
+        "forward_normal": {"$ref": "#/$defs/vector3"},
+        "area_m2": {"type": "number", "exclusiveMinimum": 0.0},
+        "current_rule": {"const": "integral(J dot forward_normal dA)=I_cycle"}
+      }
+    },
+    "field_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "meaning",
+        "association",
+        "topology_reference",
+        "component_names",
+        "unit",
+        "basis_order",
+        "analysis_dtype",
+        "source"
+      ],
+      "properties": {
+        "key": {"const": "total_current_density"},
+        "meaning": {"const": "total conventional current density Jn+Jp"},
+        "association": {"const": "element-edge"},
+        "topology_reference": {"const": "mesh.arrays.element_edges"},
+        "component_names": {"const": ["x", "y", "z"]},
+        "unit": {"const": "A/m^2"},
+        "basis_order": {"const": 0},
+        "analysis_dtype": {"const": "float64-le"},
+        "source": {"const": "authoritative-analysis-chunk"}
+      }
+    }
+  }
+}

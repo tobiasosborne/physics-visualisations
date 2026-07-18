@@ -1,0 +1,15 @@
+{
+  "devsim": "2.10.0",
+  "gmsh": "4.15.2",
+  "pde_solve_performed": false,
+  "project_source_sha256": {
+    "benchmark_schema_sha256": "a3b79b1d222acfedbcc2c041d6fb7da1e0aad4d8c02d1ef4e889edbab7e7483f",
+    "devsim_mesh_adapter_source_sha256": "525f2e5be2b80c743bf207a8adc9c38cd4fdedefcb91b8ab0af2382ed99131be",
+    "discriminator_source_sha256": "992d858f9ebd09ab524e569ca36c9dd762bf4131b0ded9878ecfb4ac664ffa6c",
+    "gmsh_parser_source_sha256": "678c83a7aeec7ceedf913214b204b6b0cde98c1a065e4b3edb8c644999343ba0",
+    "report_schema_sha256": "725d835e7acb07398e5415fe29fea60be66514fb58d2ba004970c9c987d641ae",
+    "v2_geometry_source_sha256": "16ef5331b22ff0e54b7fa58c5001687a7c91da3c7b3c112363ad75f4657a1f57",
+    "v3_audit_source_sha256": "12b4ebbd2a381b13026e9bf3871f777a608cfb1f26f7f9712b81cd728c1e3f17"
+  },
+  "python": "3.12.3"
+}

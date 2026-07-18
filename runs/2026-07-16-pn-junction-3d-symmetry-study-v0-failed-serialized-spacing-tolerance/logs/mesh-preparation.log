@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/symmetry_3d.py", line 2221, in build_study
+    _prepare_meshes(study, output_dir)
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/symmetry_3d.py", line 1914, in _prepare_meshes
+    spec, audit, messages = generate_level_mesh(study, level, paths["si"])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/devsim_3d_adapter.py", line 238, in generate_level_mesh
+    return level_spec, audit_mesh(output_path, level_spec), messages
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/gmsh_mesh_3d.py", line 292, in audit_mesh
+    raise Mesh3DContractError(
+physics_visualisations.gmsh_mesh_3d.Mesh3DContractError: left junction spacing mismatch: observed 9.8056128212568056e-10, expected 9.8056143217207861e-10

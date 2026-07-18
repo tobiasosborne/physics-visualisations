@@ -1,0 +1,24 @@
+{
+  "canonical_command": "uv run python -m physics_visualisations.dc_study generate --study benchmarks/pn-junction-1d-dc-study-v0.json --output-dir runs/2026-07-16-pn-junction-dc-study-v0-rejected",
+  "devsim": {
+    "direct_solver": [
+      "mkl_pardiso"
+    ],
+    "math_libraries": [
+      "liblapack.so",
+      "libblas.so"
+    ],
+    "name": "DEVSIM",
+    "numeric_precision": "extended",
+    "version": "2.10.0"
+  },
+  "lockfiles": {
+    "uv.lock": "0159bdefd5f476df1a6a6290738891acd6180ad717c98e42c99b067ba8147c0d"
+  },
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "python_implementation": "CPython",
+  "python_version": "3.12.3",
+  "schema_version": "study-environment/v0",
+  "solver_process_timeout_s": 60,
+  "thread_count": 1
+}

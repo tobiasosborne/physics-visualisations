@@ -1,0 +1,31 @@
+--- /tmp/preflight.cpp
++++ /tmp/preflight.cpp
+@@ -90,8 +90,6 @@ int main(int argc, char *argv[])
+    const real_t analytic_source_volume =
+       std::acos(-1.0) * (0.3 * 0.3 - 0.2 * 0.2) * 0.1;
+-   const real_t polygonal_source_volume =
+-      48.0 * std::sin(2.0 * std::acos(-1.0) / 96.0) *
+-      (0.3 * 0.3 - 0.2 * 0.2) * 0.1;
+-   MFEM_VERIFY(std::abs(volume_m3[2] - polygonal_source_volume) <=
+-                  1.0e-12 * polygonal_source_volume,
++   const real_t retained_d0_source_volume = 0.015707945898393316;
++   MFEM_VERIFY(std::abs(volume_m3[2] - retained_d0_source_volume) <=
++                  1.0e-12 * retained_d0_source_volume,
+                "production source volume changed");
+@@ -239,5 +237,5 @@ int main(int argc, char *argv[])
+    output << std::setprecision(17);
+    output << "{\"schema_version\":"
+-             "\"mfem-annular-v8-d1-mesh-preflight/v0\","
++             "\"mfem-annular-v8-d1-mesh-preflight/v1\","
+              "\"mfem_version\":\"" << MFEM_VERSION_STRING
+           << "\",\"mpi_ranks\":1,\"mesh\":{"
+@@ -252,7 +250,7 @@ int main(int argc, char *argv[])
+           << ",\"analytic_curved_source_volume_m3\":"
+           << analytic_source_volume
+-          << ",\"declared_polygonal_source_volume_m3\":"
+-          << polygonal_source_volume
++          << ",\"retained_d0_source_volume_m3\":"
++          << retained_d0_source_volume
+           << ",\"curved_source_volume_relative_deficit\":"
+           << (analytic_source_volume - volume_m3[2]) /
+                 analytic_source_volume

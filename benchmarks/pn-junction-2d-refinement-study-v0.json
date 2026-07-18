@@ -1,0 +1,69 @@
+{
+  "$schema": "../schemas/benchmark-2d-refinement-study.schema.json",
+  "schema_version": "benchmark-2d-refinement-study/v0",
+  "id": "pn-junction-2d-refinement-study-v0",
+  "title": "Association-corrected three-level Gmsh/DEVSIM 2D symmetry study",
+  "purpose": "Refine x toward the accepted fine 1D spacing, refine y enough to characterize transverse behavior, replace v1's rejected pointwise edge-ownership-phase E metric with exact overlap integration, and measure the deterministic potential-symmetry floor before any v2 error-budget decision.",
+  "inherits": {
+    "id": "pn-junction-2d-symmetry-v1",
+    "path": "benchmarks/pn-junction-2d-symmetry-v1.json",
+    "sha256": "f6f0658d652723f54d983030145d4d0be73235f9a7a33ef2f171ea7c48a24c0e"
+  },
+  "mesh_levels": [
+    {"id": "coarse", "x_nodes_per_half": 135, "y_nodes": 11, "horizontal_progression_toward_junction": 0.976},
+    {"id": "medium", "x_nodes_per_half": 269, "y_nodes": 15, "horizontal_progression_toward_junction": 0.9879271228182775},
+    {"id": "fine", "x_nodes_per_half": 537, "y_nodes": 21, "horizontal_progression_toward_junction": 0.9939452312971161}
+  ],
+  "state_policy": {
+    "coarse_and_medium_state_ids": ["equilibrium", "forward-0p1V"],
+    "fine_state_ids": ["reverse-0p5V", "reverse-0p4V", "reverse-0p3V", "reverse-0p2V", "reverse-0p1V", "equilibrium", "forward-0p1V", "forward-0p2V", "forward-0p3V", "forward-0p4V", "forward-0p5V"],
+    "fine_continuation_path_inherits": "pn-junction-2d-symmetry-v1.bias_sweep.solve_order_v"
+  },
+  "controls": [
+    {"id": "fine-extended-repeat", "mesh_level": "fine", "state_ids": ["equilibrium", "forward-0p1V"], "precision": "extended", "solver_tolerance": "baseline", "role": "determinism-floor"},
+    {"id": "fine-extended-tight", "mesh_level": "fine", "state_ids": ["equilibrium", "forward-0p1V"], "precision": "extended", "solver_tolerance": "tight", "role": "nonlinear-tolerance-floor"},
+    {"id": "fine-double-control", "mesh_level": "fine", "state_ids": ["equilibrium", "forward-0p1V"], "precision": "double", "solver_tolerance": "baseline", "role": "extended-precision-control"}
+  ],
+  "observable_definitions": {
+    "coordinate_identity_tolerance_m": 1e-17,
+    "centreline_y_m": 5e-7,
+    "comparison_probe_positions_m": [2.5e-7, 1e-6, 1.75e-6, 2.25e-6, 3e-6, 3.75e-6],
+    "horizontal_edge_selector": "abs(y_node1_m-y_node0_m)<=coordinate_identity_tolerance_m",
+    "electric_field_overlap_relative_l2": {
+      "formula": "sqrt(integral((E_2d-E_1d)^2 dx))/max(sqrt(integral(E_2d^2 dx)),sqrt(integral(E_1d^2 dx)),floor)",
+      "integration": "exact-over-union-of-centreline-2d-and-accepted-1d-edge-partitions",
+      "floor_v_per_sqrt_m": 1e-30
+    },
+    "electric_field_voltage_drop": {
+      "formula": "abs(drop_2d-drop_1d)/max(abs(drop_2d),abs(drop_1d),floor)",
+      "drop_definition": "integral(E_x dx) exactly over each piecewise-constant edge partition",
+      "floor_v": 1e-12,
+      "intervals": [
+        {"id": "off-contact-device", "x_min_m": 2.5e-7, "x_max_m": 3.75e-6},
+        {"id": "junction-window", "x_min_m": 1.5e-6, "x_max_m": 2.5e-6}
+      ]
+    },
+    "potential_transverse_floor": "maximum within-clustered-x row range over all nodes; report by state, mesh, repeat, tolerance, and precision without judging a new bound in this v0 study"
+  },
+  "acceptance": {
+    "terminal_balance_relative_error": 1e-6,
+    "current_uniformity_relative_error": 1e-6,
+    "mesh_terminal_current_relative_change": 0.005,
+    "mesh_potential_probe_max_abs_v": 0.001,
+    "mesh_carrier_probe_max_abs_decades": 0.02,
+    "mesh_electric_field_overlap_relative_l2": 0.01,
+    "mesh_electric_field_voltage_drop_relative_change": 0.01,
+    "one_dimensional_potential_probe_max_abs_error_v": 0.001,
+    "one_dimensional_carrier_probe_max_abs_error_decades": 0.02,
+    "one_dimensional_electric_field_overlap_relative_l2": 0.01,
+    "one_dimensional_electric_field_voltage_drop_relative_error": 0.01,
+    "one_dimensional_nonzero_current_relative_error": 0.01
+  },
+  "execution": {
+    "solver_process_timeout_s": 600,
+    "serial": true,
+    "thread_count": 1,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_2d_study generate --study benchmarks/pn-junction-2d-refinement-study-v0.json --output-dir runs/2026-07-16-pn-junction-2d-refinement-study-v0"
+  },
+  "validity_claim": "This study may characterize convergence and derive a future error budget. It cannot by itself change v1's rejected status or declare a v2 result valid before the metric version and any new bound are frozen."
+}

@@ -1,0 +1,59 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+
+# Build only after the benchmark preflight has verified that this local tag
+# resolves to the exact frozen MFEM 4.9 base image ID. Docker cannot address a
+# local image by image ID in FROM, so the post-build adapter image is also
+# inspected and pinned before any solve is admissible.
+ARG MFEM_BASE_IMAGE=physics-visualisations-mfem:4.9
+FROM ${MFEM_BASE_IMAGE}
+
+USER root
+
+ARG MFEM_BASE_IMAGE_ID=sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5
+ARG ADAPTER_SOURCE_SHA256
+ARG MFEM_COMMIT=d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec
+ARG MFEM_ARCHIVE_SHA256=5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539
+
+COPY magnetics/tesla-accessors.patch /tmp/tesla-accessors.patch
+COPY magnetics/tesla-direct-source-rhs.patch /tmp/tesla-direct-source-rhs.patch
+COPY magnetics/straight_conductor_adapter.cpp /tmp/straight_conductor_adapter.cpp
+
+RUN test -n "${ADAPTER_SOURCE_SHA256}" \
+    && echo "${ADAPTER_SOURCE_SHA256}  /tmp/straight_conductor_adapter.cpp" \
+      | sha256sum --check --strict \
+    && curl --fail --location --silent --show-error \
+      "https://github.com/mfem/mfem/archive/${MFEM_COMMIT}.tar.gz" \
+      --output /tmp/mfem.tar.gz \
+    && echo "${MFEM_ARCHIVE_SHA256}  /tmp/mfem.tar.gz" \
+      | sha256sum --check --strict \
+    && tar --extract --gzip --file /tmp/mfem.tar.gz \
+      --directory=/opt/mfem-v4.9/share/mfem/electromagnetics \
+      --strip-components=3 \
+      --wildcards '*/miniapps/electromagnetics/electromagnetics.hpp' \
+    && patch --directory=/opt/mfem-v4.9/share/mfem --strip=2 \
+      < /tmp/tesla-accessors.patch \
+    && patch --directory=/opt/mfem-v4.9/share/mfem --strip=2 \
+      < /tmp/tesla-direct-source-rhs.patch \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      -I/opt/mfem-v4.9/share/mfem \
+      -I/opt/mfem-v4.9/share/mfem/common \
+      -I/opt/mfem-v4.9/share/mfem/electromagnetics \
+      /tmp/straight_conductor_adapter.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/tesla_solver.cpp \
+      -L/opt/mfem-v4.9/lib \
+      -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common \
+      -lmfem \
+      -L/usr/local/lib \
+      -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-straight-conductor \
+    && cp /tmp/straight_conductor_adapter.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/straight_conductor_adapter.cpp
+
+LABEL org.opencontainers.image.source="https://github.com/mfem/mfem" \
+      org.opencontainers.image.version="4.9" \
+      org.physics-visualisations.mfem.commit="d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec" \
+      org.physics-visualisations.mfem.base-image-id="${MFEM_BASE_IMAGE_ID}" \
+      org.physics-visualisations.straight-conductor.adapter-source-sha256="${ADAPTER_SOURCE_SHA256}" \
+      org.physics-visualisations.straight-conductor.periodic-mesh="mfem-make-periodic-z"

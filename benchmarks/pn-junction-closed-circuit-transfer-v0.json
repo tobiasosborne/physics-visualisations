@@ -1,0 +1,217 @@
+{
+  "$schema": "../schemas/closed-circuit-current-transfer.schema.json",
+  "schema_version": "closed-circuit-current-transfer/v0",
+  "id": "pn-junction-closed-circuit-transfer-v0",
+  "title": "Closed-circuit current transfer for the direct 3D full-face diode",
+  "purpose": "Freeze a conformal semiconductor/contact/lead/return geometry and the acceptance boundary for a conservative MFEM-owned current extension. This is a pre-solve contract and cannot produce a diode magnetic claim without an accepted direct 3D semiconductor artifact and fresh H(div) transfer evidence.",
+  "source_policy": {
+    "artifact_required_for_activation": true,
+    "runtime_content_hash_required": true,
+    "schema_version": "field-bundle-index/v0",
+    "benchmark_id": "pn-junction-3d-symmetry-study-v1",
+    "validation_status": "accepted",
+    "claim_level": "mesh-refined-3d-symmetry",
+    "dimension": 3,
+    "coordinate_unit": "m",
+    "allowed_state_ids": [
+      "reverse-0p5V",
+      "reverse-0p4V",
+      "reverse-0p3V",
+      "reverse-0p2V",
+      "reverse-0p1V",
+      "forward-0p1V",
+      "forward-0p2V",
+      "forward-0p3V",
+      "forward-0p4V",
+      "forward-0p5V"
+    ],
+    "equilibrium_allowed": false,
+    "required_field": {
+      "key": "total_current_density",
+      "meaning": "total conventional current density Jn+Jp",
+      "association": "element-edge",
+      "topology_reference": "mesh.arrays.element_edges",
+      "component_names": ["x", "y", "z"],
+      "unit": "A/m^2",
+      "basis_order": 0,
+      "analysis_dtype": "float64-le",
+      "source": "authoritative-analysis-chunk"
+    },
+    "required_terminals": {
+      "ids": ["anode", "cathode"],
+      "field": "total_current_density_a_per_m2",
+      "component_sum": "electron_current_density_a_per_m2+hole_current_density_a_per_m2",
+      "anode_outward_normal_sign": -1,
+      "cathode_outward_normal_sign": 1,
+      "axis_conversion_signs": {"anode": 1, "cathode": -1},
+      "meaning": "DEVSIM contact-current convention converted to an oriented +x through-current density; the two terminal values are equal and opposite"
+    },
+    "required_diagnostics": {
+      "terminal_balance_key": "terminal_balance_relative",
+      "current_uniformity_key": "current_uniformity",
+      "transverse_component_key": "transverse_vector_component_relative"
+    }
+  },
+  "geometry": {
+    "coordinate_system": {
+      "handedness": "right-handed",
+      "axes": ["x", "y", "z"],
+      "unit": "m"
+    },
+    "device": {
+      "region_id": "semiconductor",
+      "anode_face_x_m": 0.0,
+      "cathode_face_x_m": 4e-6,
+      "junction_x_m": 2e-6,
+      "y_bounds_m": [-5e-7, 5e-7],
+      "z_bounds_m": [-5e-7, 5e-7],
+      "contacts": "full-x-min-and-x-max-faces",
+      "source_geometry": "benchmarks/pn-junction-3d-symmetry-study-v1.json"
+    },
+    "conductor_cross_section": {
+      "width_m": 1e-6,
+      "depth_m": 1e-6,
+      "area_m2": 1e-12,
+      "constant_outside_elbows": true
+    },
+    "regions": [
+      {"id": "semiconductor", "role": "semiconductor", "material": "silicon-numerical-benchmark", "min_m": [0.0, -5e-7, -5e-7], "max_m": [4e-6, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]},
+      {"id": "cathode-contact", "role": "contact", "material": "idealized-nonmagnetic-conductor", "min_m": [4e-6, -5e-7, -5e-7], "max_m": [4.5e-6, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]},
+      {"id": "right-lead", "role": "lead", "material": "idealized-nonmagnetic-conductor", "min_m": [4.5e-6, -5e-7, -5e-7], "max_m": [8e-6, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]},
+      {"id": "right-top-elbow", "role": "elbow", "material": "idealized-nonmagnetic-conductor", "min_m": [8e-6, -5e-7, -5e-7], "max_m": [9e-6, 5e-7, 5e-7], "current_direction": [0.0, -1.0, 0.0]},
+      {"id": "right-riser", "role": "lead", "material": "idealized-nonmagnetic-conductor", "min_m": [8e-6, -6e-6, -5e-7], "max_m": [9e-6, -5e-7, 5e-7], "current_direction": [0.0, -1.0, 0.0]},
+      {"id": "right-bottom-elbow", "role": "elbow", "material": "idealized-nonmagnetic-conductor", "min_m": [8e-6, -7e-6, -5e-7], "max_m": [9e-6, -6e-6, 5e-7], "current_direction": [-1.0, 0.0, 0.0]},
+      {"id": "return", "role": "return", "material": "idealized-nonmagnetic-conductor", "min_m": [-4e-6, -7e-6, -5e-7], "max_m": [8e-6, -6e-6, 5e-7], "current_direction": [-1.0, 0.0, 0.0]},
+      {"id": "left-bottom-elbow", "role": "elbow", "material": "idealized-nonmagnetic-conductor", "min_m": [-5e-6, -7e-6, -5e-7], "max_m": [-4e-6, -6e-6, 5e-7], "current_direction": [0.0, 1.0, 0.0]},
+      {"id": "left-riser", "role": "lead", "material": "idealized-nonmagnetic-conductor", "min_m": [-5e-6, -6e-6, -5e-7], "max_m": [-4e-6, -5e-7, 5e-7], "current_direction": [0.0, 1.0, 0.0]},
+      {"id": "left-top-elbow", "role": "elbow", "material": "idealized-nonmagnetic-conductor", "min_m": [-5e-6, -5e-7, -5e-7], "max_m": [-4e-6, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]},
+      {"id": "left-lead", "role": "lead", "material": "idealized-nonmagnetic-conductor", "min_m": [-4e-6, -5e-7, -5e-7], "max_m": [-5e-7, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]},
+      {"id": "anode-contact", "role": "contact", "material": "idealized-nonmagnetic-conductor", "min_m": [-5e-7, -5e-7, -5e-7], "max_m": [0.0, 5e-7, 5e-7], "current_direction": [1.0, 0.0, 0.0]}
+    ],
+    "air_domains": [
+      {"id": "nominal", "min_m": [-25e-6, -27e-6, -21e-6], "max_m": [29e-6, 21e-6, 21e-6]},
+      {"id": "large", "min_m": [-40e-6, -42e-6, -36e-6], "max_m": [44e-6, 36e-6, 36e-6]}
+    ]
+  },
+  "topology": {
+    "path_type": "single-closed-oriented-cycle",
+    "ordered_region_cycle": [
+      "semiconductor",
+      "cathode-contact",
+      "right-lead",
+      "right-top-elbow",
+      "right-riser",
+      "right-bottom-elbow",
+      "return",
+      "left-bottom-elbow",
+      "left-riser",
+      "left-top-elbow",
+      "left-lead",
+      "anode-contact"
+    ],
+    "interfaces": [
+      {"id": "semiconductor-to-cathode-contact", "from_region": "semiconductor", "to_region": "cathode-contact", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "cathode-contact-to-right-lead", "from_region": "cathode-contact", "to_region": "right-lead", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "right-lead-to-right-top-elbow", "from_region": "right-lead", "to_region": "right-top-elbow", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "right-top-elbow-to-right-riser", "from_region": "right-top-elbow", "to_region": "right-riser", "forward_normal": [0.0, -1.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "right-riser-to-right-bottom-elbow", "from_region": "right-riser", "to_region": "right-bottom-elbow", "forward_normal": [0.0, -1.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "right-bottom-elbow-to-return", "from_region": "right-bottom-elbow", "to_region": "return", "forward_normal": [-1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "return-to-left-bottom-elbow", "from_region": "return", "to_region": "left-bottom-elbow", "forward_normal": [-1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "left-bottom-elbow-to-left-riser", "from_region": "left-bottom-elbow", "to_region": "left-riser", "forward_normal": [0.0, 1.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "left-riser-to-left-top-elbow", "from_region": "left-riser", "to_region": "left-top-elbow", "forward_normal": [0.0, 1.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "left-top-elbow-to-left-lead", "from_region": "left-top-elbow", "to_region": "left-lead", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "left-lead-to-anode-contact", "from_region": "left-lead", "to_region": "anode-contact", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"},
+      {"id": "anode-contact-to-semiconductor", "from_region": "anode-contact", "to_region": "semiconductor", "forward_normal": [1.0, 0.0, 0.0], "area_m2": 1e-12, "current_rule": "integral(J dot forward_normal dA)=I_cycle"}
+    ]
+  },
+  "mapping": {
+    "scope": "accepted-full-face-3d-symmetry-only",
+    "selected_state_source": "runtime state id in the accepted content-addressed field-bundle index",
+    "axis_current_density_formula": "J_axis=(J_anode_contact-J_cathode_contact)/2",
+    "cycle_current_formula": "I_cycle=J_axis*1e-12 m^2",
+    "terminal_balance_formula": "abs(J_anode_contact+J_cathode_contact)/max(abs(J_anode_contact),abs(J_cathode_contact),1e-30 A/m^2)",
+    "semiconductor_coefficient": "J_semiconductor=(I_cycle/1e-12 m^2)*(1,0,0) A/m^2 only after the accepted direct-3D current-uniformity and transverse-component gates pass",
+    "metal_extension": "MFEM-owned Raviart-Thomas H(div) field with the same oriented flux I_cycle at every conformal interface, zero exterior normal flux, and a mixed divergence constraint",
+    "elbows": "No project vector formula is prescribed in elbow volumes; MFEM owns the compatible extension.",
+    "spatial_nonuniformity_policy": "This scalar symmetry mapping is forbidden for partial contacts or any accepted artifact whose current-uniformity or transverse-component gates exceed the frozen bounds.",
+    "rescaling_policy": "No field or interface flux may be rescaled after the MFEM transfer solve."
+  },
+  "compatibility": {
+    "continuous_requirement": "div(J)=0 distributionally over the complete conductor; total conventional semiconductor current includes Jn+Jp so stationary recombination does not create net charge current",
+    "external_boundary_condition": "J dot n=0 on every conductor-air exterior face",
+    "internal_interface_condition": "A single conformal Raviart-Thomas normal degree of freedom is shared across each material interface",
+    "mixed_solve_compatibility": "The prescribed exterior flux and integrated volume divergence both sum to zero before the MFEM mixed extension is assembled.",
+    "required_report_inputs": [
+      "source index path and sha256",
+      "selected state analysis-chunk path and sha256",
+      "Gmsh mesh path and sha256",
+      "region and interface physical tags",
+      "signed terminal current densities in A/m^2",
+      "derived signed cycle current in A",
+      "MFEM version, FE family/order, linear solver, residual definition, and convergence status"
+    ]
+  },
+  "integrations": {
+    "geometry_mesh": {
+      "owner": "Gmsh",
+      "required_version": "4.15.2",
+      "operation": "OpenCASCADE fragment of semiconductor, contacts, leads, elbows, return, and air into one conformal first-order tetrahedral mesh; MSH 2.2 conversion at the project boundary"
+    },
+    "current_transfer": {
+      "owner": "MFEM",
+      "required_version": "4.9",
+      "space": "Raviart-Thomas H(div)",
+      "minimum_order": 1,
+      "operation": "MFEM mixed finite-element divergence-constrained current extension on the conformal conductor subdomain",
+      "algebra": "MFEM/Hypre",
+      "project_owned_pde_or_linear_solver": false
+    },
+    "downstream_magnetics": {
+      "owner": "MFEM Tesla integration after current-transfer acceptance",
+      "coupling": "MFEM-supported finite-element projection/coupling from the accepted H(div) current field; a separate gate must preserve interface current and source divergence",
+      "magnetic_solve_in_this_contract": false
+    }
+  },
+  "acceptance": {
+    "source_terminal_balance_relative": 1e-6,
+    "source_current_uniformity_relative": 1e-6,
+    "source_transverse_component_relative": 1e-8,
+    "interface_current_relative_error": 1e-6,
+    "exterior_flux_relative_error": 1e-10,
+    "weak_divergence_relative_error": 1e-10,
+    "mixed_linear_relative_residual": 1e-12,
+    "minimum_nonzero_current_a": 1e-30,
+    "all_interface_rule": "Every oriented interface integral is compared independently with I_cycle; averaging interfaces cannot hide a local failure.",
+    "activation_rule": "No accepted transfer manifest may be written unless source admission, topology, mesh identity, interface current, exterior flux, weak divergence, solver convergence, hash, unit, and schema gates all pass."
+  },
+  "result_contract": {
+    "schema_path": "schemas/current-transfer-report.schema.json",
+    "schema_version": "current-transfer-report/v0",
+    "accepted_status": "accepted",
+    "accepted_claim_level": "closed-circuit-current-transfer",
+    "source_kind": "accepted-direct-3d-semiconductor"
+  },
+  "control_fixture": {
+    "path": "tests/fixtures/closed-circuit-synthetic-1a.json",
+    "sha256": "167c7182636189b52bf07561589c052bcded26cb98643b5ad956b9b525bf21a8",
+    "required_status": "contract-control-only",
+    "permitted_claim": "schema-and-conservation-wiring-only"
+  },
+  "execution": {
+    "serial": true,
+    "network_after_bootstrap": false,
+    "heavy_solve_in_this_increment": false,
+    "activation_api": "physics_visualisations.current_transfer.admit_direct_3d_source",
+    "next_producing_command": "not enabled until an accepted direct-3D field-bundle index and its runtime sha256 are supplied"
+  },
+  "validity_claim": "This contract applies only to the numerically one-dimensional, full-face-contact direct 3D symmetry benchmark. It freezes a closed conductor and conservative-transfer acceptance seam; it is not a solved current field and not a diode magnetic result.",
+  "limitations": [
+    "No accepted direct 3D semiconductor field bundle existed when this contract was frozen, so production activation is intentionally blocked.",
+    "The synthetic 1 A fixture tests topology, units, hashes, equal interface flux, and compatibility wiring only; it is not semiconductor evidence and cannot claim a diode current or magnetic field.",
+    "The uniform semiconductor coefficient is justified only by the accepted full-face symmetry gates and is forbidden for partial-contact or spatially nonuniform current fields.",
+    "The idealized metal volumes prescribe a current extension but do not claim conductivity, contact resistance, Joule heating, or a circuit voltage drop.",
+    "No MFEM current-transfer solve, magnetic solve, field bundle, or viewer artifact is produced by this pre-solve contract.",
+    "Air-domain bounds are frozen inputs for later mesh/domain refinement; no open-boundary convergence claim is made here.",
+    "A downstream magnetics adapter must consume the accepted MFEM-owned field without post-solve source normalization."
+  ]
+}

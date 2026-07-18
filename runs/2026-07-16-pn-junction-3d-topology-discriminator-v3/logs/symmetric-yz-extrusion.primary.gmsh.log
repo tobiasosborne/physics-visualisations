@@ -1,0 +1,242 @@
+Info: Meshing 1D...
+Info: Meshing curve 1 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 2 (Line)
+Info: Meshing curve 3 (Line)
+Info: Meshing curve 4 (Line)
+Info: Meshing curve 5 (Line)
+Info: Meshing curve 6 (Line)
+Info: Meshing curve 7 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 8 (Line)
+Info: Meshing curve 9 (Line)
+Info: Meshing curve 10 (Line)
+Info: Meshing curve 11 (Line)
+Info: Meshing curve 12 (Line)
+Info: Meshing curve 13 (Line)
+Info: Meshing curve 14 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 15 (Line)
+Info: Meshing curve 16 (Line)
+Info: Meshing curve 18 (Extruded)
+Info: Meshing curve 19 (Extruded)
+Info: Meshing curve 20 (Extruded)
+Info: Meshing curve 22 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 23 (Extruded)
+Info: Meshing curve 27 (Extruded)
+Info: Meshing curve 36 (Extruded)
+Info: Meshing curve 37 (Extruded)
+Info: Meshing curve 44 (Extruded)
+Info: Meshing curve 53 (Extruded)
+Info: Meshing curve 54 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 61 (Extruded)
+Info: Meshing curve 70 (Extruded)
+Info: Meshing curve 71 (Extruded)
+Info: Meshing curve 78 (Extruded)
+Info: Meshing curve 87 (Extruded)
+Info: Meshing curve 88 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 95 (Extruded)
+Info: Meshing curve 104 (Extruded)
+Info: Meshing curve 105 (Extruded)
+Info: Meshing curve 112 (Extruded)
+Info: Meshing curve 121 (Extruded)
+Info: Meshing curve 122 (Extruded)
+Info: Meshing curve 129 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 138 (Extruded)
+Info: Meshing curve 154 (Extruded)
+Info: Meshing curve 155 (Extruded)
+Info: Meshing curve 156 (Extruded)
+Info: Meshing curve 158 (Extruded)
+Info: Meshing curve 159 (Extruded)
+Info: Meshing curve 163 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 172 (Extruded)
+Info: Meshing curve 173 (Extruded)
+Info: Meshing curve 180 (Extruded)
+Info: Meshing curve 189 (Extruded)
+Info: Meshing curve 190 (Extruded)
+Info: Meshing curve 197 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 206 (Extruded)
+Info: Meshing curve 207 (Extruded)
+Info: Meshing curve 214 (Extruded)
+Info: Meshing curve 223 (Extruded)
+Info: Meshing curve 224 (Extruded)
+Info: Meshing curve 231 (Extruded)
+Info: Meshing curve 240 (Extruded)
+Progress: Meshing 1D...
+Info: Meshing curve 241 (Extruded)
+Info: Meshing curve 248 (Extruded)
+Info: Meshing curve 257 (Extruded)
+Info: Meshing curve 258 (Extruded)
+Info: Meshing curve 265 (Extruded)
+Info: Meshing curve 274 (Extruded)
+Progress: Meshing 1D...
+Info: Done meshing 1D (Wall 0.00147849s, CPU 0.00784s)
+Info: Meshing 2D...
+Info: Meshing surface 1 (Transfinite)
+Progress: Meshing 2D...
+Info: Meshing surface 2 (Transfinite)
+Info: Meshing surface 3 (Transfinite)
+Info: Meshing surface 4 (Transfinite)
+Info: Meshing surface 5 (Transfinite)
+Info: Meshing surface 6 (Transfinite)
+Progress: Meshing 2D...
+Info: Meshing surface 7 (Transfinite)
+Info: Meshing surface 8 (Transfinite)
+Info: Meshing surface 24 (Extruded)
+Info: Meshing surface 28 (Extruded)
+Info: Meshing surface 32 (Extruded)
+Info: Meshing surface 33 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 45 (Extruded)
+Info: Meshing surface 49 (Extruded)
+Info: Meshing surface 50 (Extruded)
+Info: Meshing surface 62 (Extruded)
+Info: Meshing surface 66 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 67 (Extruded)
+Info: Meshing surface 79 (Extruded)
+Info: Meshing surface 83 (Extruded)
+Info: Meshing surface 84 (Extruded)
+Info: Meshing surface 96 (Extruded)
+Info: Meshing surface 100 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 101 (Extruded)
+Info: Meshing surface 113 (Extruded)
+Info: Meshing surface 117 (Extruded)
+Info: Meshing surface 118 (Extruded)
+Info: Meshing surface 130 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 134 (Extruded)
+Info: Meshing surface 135 (Extruded)
+Info: Meshing surface 147 (Extruded)
+Info: Meshing surface 152 (Extruded)
+Info: Meshing surface 160 (Extruded)
+Info: Meshing surface 164 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 168 (Extruded)
+Info: Meshing surface 169 (Extruded)
+Info: Meshing surface 181 (Extruded)
+Info: Meshing surface 185 (Extruded)
+Info: Meshing surface 186 (Extruded)
+Info: Meshing surface 198 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 202 (Extruded)
+Info: Meshing surface 203 (Extruded)
+Info: Meshing surface 215 (Extruded)
+Info: Meshing surface 219 (Extruded)
+Info: Meshing surface 220 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 232 (Extruded)
+Info: Meshing surface 236 (Extruded)
+Info: Meshing surface 237 (Extruded)
+Info: Meshing surface 249 (Extruded)
+Info: Meshing surface 253 (Extruded)
+Info: Meshing surface 254 (Extruded)
+Progress: Meshing 2D...
+Info: Meshing surface 266 (Extruded)
+Info: Meshing surface 270 (Extruded)
+Info: Meshing surface 271 (Extruded)
+Info: Meshing surface 283 (Extruded)
+Info: Meshing surface 288 (Extruded)
+Progress: Meshing 2D...
+Info: Done meshing 2D (Wall 0.000824243s, CPU 0.000684s)
+Info: Meshing 3D...
+Progress: Meshing 3D...
+Info: Meshing volume 1 (Extruded)
+Info: Meshing volume 2 (Extruded)
+Info: Meshing volume 3 (Extruded)
+Info: Meshing volume 4 (Extruded)
+Info: Meshing volume 5 (Extruded)
+Info: Meshing volume 6 (Extruded)
+Info: Meshing volume 7 (Extruded)
+Info: Meshing volume 8 (Extruded)
+Info: Meshing volume 9 (Extruded)
+Info: Meshing volume 10 (Extruded)
+Info: Meshing volume 11 (Extruded)
+Info: Meshing volume 12 (Extruded)
+Info: Meshing volume 13 (Extruded)
+Info: Meshing volume 14 (Extruded)
+Info: Meshing volume 15 (Extruded)
+Info: Meshing volume 16 (Extruded)
+Info: Subdividing extruded mesh
+Info: Swapping 4
+Info: Swapping 4
+Info: Subdivision failed, trying alternative split
+Info: Swapping 0
+Info: Remeshing surface 160
+Info: Meshing surface 160 (Extruded)
+Info: Remeshing surface 164
+Info: Meshing surface 164 (Extruded)
+Info: Remeshing surface 168
+Info: Meshing surface 168 (Extruded)
+Info: Remeshing surface 181
+Info: Meshing surface 181 (Extruded)
+Info: Remeshing surface 185
+Info: Meshing surface 185 (Extruded)
+Info: Remeshing surface 198
+Info: Meshing surface 198 (Extruded)
+Info: Remeshing surface 202
+Info: Meshing surface 202 (Extruded)
+Info: Remeshing surface 215
+Info: Meshing surface 215 (Extruded)
+Info: Remeshing surface 219
+Info: Meshing surface 219 (Extruded)
+Info: Remeshing surface 232
+Info: Meshing surface 232 (Extruded)
+Info: Remeshing surface 236
+Info: Meshing surface 236 (Extruded)
+Info: Remeshing surface 249
+Info: Meshing surface 249 (Extruded)
+Info: Remeshing surface 253
+Info: Meshing surface 253 (Extruded)
+Info: Remeshing surface 266
+Info: Meshing surface 266 (Extruded)
+Info: Remeshing surface 270
+Info: Meshing surface 270 (Extruded)
+Info: Remeshing surface 283
+Info: Meshing surface 283 (Extruded)
+Info: Remeshing surface 24
+Info: Meshing surface 24 (Extruded)
+Info: Remeshing surface 28
+Info: Meshing surface 28 (Extruded)
+Info: Remeshing surface 32
+Info: Meshing surface 32 (Extruded)
+Info: Remeshing surface 45
+Info: Meshing surface 45 (Extruded)
+Info: Remeshing surface 49
+Info: Meshing surface 49 (Extruded)
+Info: Remeshing surface 62
+Info: Meshing surface 62 (Extruded)
+Info: Remeshing surface 66
+Info: Meshing surface 66 (Extruded)
+Info: Remeshing surface 79
+Info: Meshing surface 79 (Extruded)
+Info: Remeshing surface 83
+Info: Meshing surface 83 (Extruded)
+Info: Remeshing surface 96
+Info: Meshing surface 96 (Extruded)
+Info: Remeshing surface 100
+Info: Meshing surface 100 (Extruded)
+Info: Remeshing surface 113
+Info: Meshing surface 113 (Extruded)
+Info: Remeshing surface 117
+Info: Meshing surface 117 (Extruded)
+Info: Remeshing surface 130
+Info: Meshing surface 130 (Extruded)
+Info: Remeshing surface 134
+Info: Meshing surface 134 (Extruded)
+Info: Remeshing surface 147
+Info: Meshing surface 147 (Extruded)
+Progress: Meshing 3D...
+Info: Done meshing 3D (Wall 0.00153006s, CPU 0.003312s)
+Info: Optimizing mesh...
+Info: Done optimizing mesh (Wall 1.3072e-05s, CPU 8.6e-05s)
+Info: 45 nodes 359 elements
+Info: Writing 'runs/2026-07-16-pn-junction-3d-topology-discriminator-v3/meshes/symmetric-yz-extrusion.primary.si.msh'...
+Info: Done writing 'runs/2026-07-16-pn-junction-3d-topology-discriminator-v3/meshes/symmetric-yz-extrusion.primary.si.msh'

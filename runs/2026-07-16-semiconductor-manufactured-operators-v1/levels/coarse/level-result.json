@@ -1,0 +1,514 @@
+{
+  "$schema": "../../schemas/manufactured-devsim-level-result.schema.json",
+  "assembly_audit": {
+    "maximum_relative_difference": 9.437387672706128e-17,
+    "passed": true
+  },
+  "benchmark": {
+    "id": "semiconductor-manufactured-operators-v1",
+    "sha256": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"
+  },
+  "contact_rows": {
+    "electron_maximum_relative": 0.0,
+    "hole_maximum_relative": 0.0,
+    "potential_maximum_abs_v": 0.0,
+    "semantics": "dirichlet-constraint-rows-not-continuity-pde-rows",
+    "terminal_current_mapping_maximum_relative": 2.0
+  },
+  "continuity_residuals": {
+    "electron_map": {
+      "global_relative": 8.206797427435502e-18,
+      "maximum_local_relative": 1.178784678404749e-16,
+      "path": "levels/coarse/electron-residual-map.json",
+      "sha256": "8030c191305f46a1eb89e1d2c6e5e9e9e02718b1d27c3057af567b3dc6578090"
+    },
+    "hole_map": {
+      "global_relative": 7.62740267467424e-17,
+      "maximum_local_relative": 1.214981254732826e-16,
+      "path": "levels/coarse/hole-residual-map.json",
+      "sha256": "86cbfddd002709beaefcc710b00cad6df09d4256ef2493f893fe4a81eb74132b"
+    },
+    "source_rows": "bulk-pde-nodes-only-contact-node-source-omitted-because-contact-row-replaces-bulk-row"
+  },
+  "fields": {
+    "electron_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "unit": "A/m^2",
+      "value_type": "float64",
+      "values": [
+        -411064.21295855194,
+        -397923.12137472176,
+        -334086.05099741323,
+        -223029.32077457555,
+        -78396.43551776343,
+        78396.43551776343,
+        223029.32077457555,
+        334086.05099741323,
+        397923.12137472176,
+        411064.212958552,
+        379481.478875066,
+        315238.45008650573,
+        231882.1765879532,
+        140344.64948635956,
+        46813.70143427748,
+        -46813.70143427747,
+        -140344.6494863596,
+        -231882.17658795323,
+        -315238.4500865058,
+        -379481.478875066
+      ]
+    },
+    "electron_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64",
+      "values": [
+        1e+21,
+        1.0615840447489838e+21,
+        1.1167043493850684e+21,
+        1.1601207662543587e+21,
+        1.1878274611968937e+21,
+        1.1973418739827186e+21,
+        1.1878274611968934e+21,
+        1.1601207662543587e+21,
+        1.1167043493850682e+21,
+        1.0615840447489838e+21,
+        9.999999999999999e+20,
+        9.379561027005126e+20,
+        8.81620681697681e+20,
+        8.366794377085094e+20,
+        8.077201830137228e+20,
+        7.977227737655172e+20,
+        8.077201830137228e+20,
+        8.366794377085094e+20,
+        8.81620681697681e+20,
+        9.379561027005126e+20,
+        1e+21
+      ]
+    },
+    "hole_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "unit": "A/m^2",
+      "value_type": "float64",
+      "values": [
+        -56039.74902416649,
+        -47434.94019914427,
+        -33915.906583310905,
+        -17445.950803029005,
+        -277.23230640111433,
+        15514.134735341859,
+        28382.381291230322,
+        37463.394113313436,
+        42508.225818827945,
+        43663.01855442778,
+        41210.25354452361,
+        35390.02451770358,
+        26376.535659747668,
+        14412.124637343224,
+        27.985938917511668,
+        -15763.38110282546,
+        -31416.2074569161,
+        -45002.76503687667,
+        -54553.14150026863,
+        -58492.51403407065
+      ]
+    },
+    "hole_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64",
+      "values": [
+        2.3e+20,
+        2.286558978754158e+20,
+        2.2444810455254326e+20,
+        2.177839387032853e+20,
+        2.0932196278846836e+20,
+        1.9990713573952114e+20,
+        1.9048324316404672e+20,
+        1.8199237419059167e+20,
+        1.752744390126457e+20,
+        1.7098012044031302e+20,
+        1.695082371027086e+20,
+        1.7097421459927656e+20,
+        1.752109775223372e+20,
+        1.8179741958561576e+20,
+        1.9010445019424997e+20,
+        1.9934896712172857e+20,
+        2.0865408092990502e+20,
+        2.171214687162454e+20,
+        2.2391742349198026e+20,
+        2.283613817848199e+20,
+        2.3e+20
+      ]
+    },
+    "potential": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "V",
+      "value_type": "float64",
+      "values": [
+        0.1,
+        0.10778927871707768,
+        0.11481608856223176,
+        0.12039259642915554,
+        0.12397293487401954,
+        0.12520663542415572,
+        0.12397293487401954,
+        0.12039259642915554,
+        0.11481608856223176,
+        0.10778927871707768,
+        0.1,
+        0.09221072128292232,
+        0.08518391143776824,
+        0.07960740357084448,
+        0.07602706512598045,
+        0.07479336457584429,
+        0.07602706512598045,
+        0.07960740357084448,
+        0.08518391143776825,
+        0.09221072128292233,
+        0.1
+      ]
+    }
+  },
+  "input_sha256": "443be68a438ed01598f9af92de1bf1054f8edea401a6d90a2e5fa23c2389b6e2",
+  "level": {
+    "id": "coarse",
+    "maximum_spacing_m": 1e-07
+  },
+  "mesh": {
+    "coordinates_m": [
+      0.0,
+      1e-07,
+      2e-07,
+      3e-07,
+      4e-07,
+      5e-07,
+      6e-07,
+      7e-07,
+      8e-07,
+      9e-07,
+      1e-06,
+      1.0999999999999998e-06,
+      1.2e-06,
+      1.2999999999999998e-06,
+      1.4e-06,
+      1.4999999999999998e-06,
+      1.6e-06,
+      1.6999999999999998e-06,
+      1.8e-06,
+      1.8999999999999998e-06,
+      2e-06
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "node_count": 21
+  },
+  "relative_l2_errors": {
+    "electron_current_density": 0.09306678085159178,
+    "electron_density": 0.001991901724386554,
+    "hole_current_density": 0.09117434713094952,
+    "hole_density": 0.0018963390899319615,
+    "potential": 0.0006479457854839677
+  },
+  "schema_version": "manufactured-devsim-level-result/v0",
+  "solver": {
+    "converged": true,
+    "final_relative_error": 6.419820270393633e-34,
+    "iteration_count": 5,
+    "name": "DEVSIM",
+    "raw_info": {
+      "converged": true,
+      "iterations": [
+        {
+          "devices": [
+            {
+              "absolute_error": 3294171105476.461,
+              "name": "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5",
+              "regions": [
+                {
+                  "absolute_error": 3294171105476.461,
+                  "equations": [
+                    {
+                      "absolute_error": 2649005974878.7144,
+                      "absolute_error_node": 5,
+                      "name": "ElectronContinuityEquation",
+                      "relative_error": 0.002861129830853895,
+                      "relative_error_node": 5
+                    },
+                    {
+                      "absolute_error": 645165130597.7465,
+                      "absolute_error_node": 15,
+                      "name": "HoleContinuityEquation",
+                      "relative_error": 0.00325789746170831,
+                      "relative_error_node": 15
+                    },
+                    {
+                      "absolute_error": 0.00020663542415572128,
+                      "absolute_error_node": 15,
+                      "name": "PotentialEquation",
+                      "relative_error": 0.002762750747359511,
+                      "relative_error_node": 15
+                    }
+                  ],
+                  "name": "manufactured_semiconductor",
+                  "relative_error": 0.008881778039921717
+                }
+              ],
+              "relative_error": 0.008881778039921717
+            }
+          ],
+          "iteration": 0
+        },
+        {
+          "devices": [
+            {
+              "absolute_error": 14987790076.509432,
+              "name": "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5",
+              "regions": [
+                {
+                  "absolute_error": 14987790076.509432,
+                  "equations": [
+                    {
+                      "absolute_error": 9120042402.825743,
+                      "absolute_error_node": 5,
+                      "name": "ElectronContinuityEquation",
+                      "relative_error": 7.616907585875823e-06,
+                      "relative_error_node": 5
+                    },
+                    {
+                      "absolute_error": 5867747673.683689,
+                      "absolute_error_node": 15,
+                      "name": "HoleContinuityEquation",
+                      "relative_error": 2.9881792535899972e-05,
+                      "relative_error_node": 15
+                    },
+                    {
+                      "absolute_error": 5.0997078228415934e-20,
+                      "absolute_error_node": 3,
+                      "name": "PotentialEquation",
+                      "relative_error": 4.72423798659693e-19,
+                      "relative_error_node": 3
+                    }
+                  ],
+                  "name": "manufactured_semiconductor",
+                  "relative_error": 3.749870012177627e-05
+                }
+              ],
+              "relative_error": 3.749870012177627e-05
+            }
+          ],
+          "iteration": 1
+        },
+        {
+          "devices": [
+            {
+              "absolute_error": 1.663390931594896e-05,
+              "name": "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5",
+              "regions": [
+                {
+                  "absolute_error": 1.663390931594896e-05,
+                  "equations": [
+                    {
+                      "absolute_error": 2.012422995616653e-06,
+                      "absolute_error_node": 15,
+                      "name": "ElectronContinuityEquation",
+                      "relative_error": 2.5227097204676084e-21,
+                      "relative_error_node": 15
+                    },
+                    {
+                      "absolute_error": 1.4621486320332306e-05,
+                      "absolute_error_node": 15,
+                      "name": "HoleContinuityEquation",
+                      "relative_error": 7.380512332679455e-20,
+                      "relative_error_node": 15
+                    },
+                    {
+                      "absolute_error": 6.116542446133059e-35,
+                      "absolute_error_node": 5,
+                      "name": "PotentialEquation",
+                      "relative_error": 4.885158378808936e-34,
+                      "relative_error_node": 5
+                    }
+                  ],
+                  "name": "manufactured_semiconductor",
+                  "relative_error": 7.632783304726264e-20
+                }
+              ],
+              "relative_error": 7.632783304726264e-20
+            }
+          ],
+          "iteration": 2
+        },
+        {
+          "devices": [
+            {
+              "absolute_error": 1.019537341640447e-18,
+              "name": "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5",
+              "regions": [
+                {
+                  "absolute_error": 1.019537341640447e-18,
+                  "equations": [
+                    {
+                      "absolute_error": 9.863502668784046e-19,
+                      "absolute_error_node": 4,
+                      "name": "ElectronContinuityEquation",
+                      "relative_error": 8.303817676386484e-34,
+                      "relative_error_node": 4
+                    },
+                    {
+                      "absolute_error": 3.318707476204229e-20,
+                      "absolute_error_node": 8,
+                      "name": "HoleContinuityEquation",
+                      "relative_error": 1.9156078994725825e-34,
+                      "relative_error_node": 8
+                    },
+                    {
+                      "absolute_error": 1.0614835858132744e-35,
+                      "absolute_error_node": 5,
+                      "name": "PotentialEquation",
+                      "relative_error": 8.477854079934012e-35,
+                      "relative_error_node": 5
+                    }
+                  ],
+                  "name": "manufactured_semiconductor",
+                  "relative_error": 1.1067210983852468e-33
+                }
+              ],
+              "relative_error": 1.1067210983852468e-33
+            }
+          ],
+          "iteration": 3
+        },
+        {
+          "devices": [
+            {
+              "absolute_error": 5.42503243628638e-19,
+              "name": "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5",
+              "regions": [
+                {
+                  "absolute_error": 5.42503243628638e-19,
+                  "equations": [
+                    {
+                      "absolute_error": 5.20282530234239e-19,
+                      "absolute_error_node": 4,
+                      "name": "ElectronContinuityEquation",
+                      "relative_error": 4.380118722882407e-34,
+                      "relative_error_node": 4
+                    },
+                    {
+                      "absolute_error": 2.2220713394399005e-20,
+                      "absolute_error_node": 16,
+                      "name": "HoleContinuityEquation",
+                      "relative_error": 1.1919161395178247e-34,
+                      "relative_error_node": 16
+                    },
+                    {
+                      "absolute_error": 1.0614835858132744e-35,
+                      "absolute_error_node": 5,
+                      "name": "PotentialEquation",
+                      "relative_error": 8.477854079934012e-35,
+                      "relative_error_node": 5
+                    }
+                  ],
+                  "name": "manufactured_semiconductor",
+                  "relative_error": 6.419820270393633e-34
+                }
+              ],
+              "relative_error": 6.419820270393633e-34
+            }
+          ],
+          "iteration": 4
+        }
+      ],
+      "number_of_equations": 63
+    },
+    "solve_performed": true,
+    "version": "2.10.0"
+  },
+  "status": "converged"
+}

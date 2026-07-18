@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-native.schema.json",
+  "title": "Native output of the read-only MFEM annular v7 adapter",
+  "oneOf": [
+    {"$ref": "#/$defs/d0"},
+    {"$ref": "#/$defs/d1"}
+  ],
+  "$defs": {
+    "hRecovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "iterations", "iteration_limit", "exhausted", "reported_converged", "relative_residual"],
+      "properties": {
+        "system": {"const": "M_H H = F_H(mu^-1 B)"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "iteration_limit": {"type": "integer", "minimum": 1},
+        "exhausted": {"type": "boolean"},
+        "reported_converged": {"type": "boolean"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_id", "unit", "functional_value_si", "samples", "unique_element_count", "offset_sensitivity"],
+      "properties": {
+        "path_id": {"enum": ["axis-z-0", "axis-z-0p1", "axis-z-0p2", "ampere-xz"]},
+        "unit": {"enum": ["T", "A"]},
+        "functional_value_si": {"type": "number"},
+        "samples": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sample_index", "containing_element_id", "containing_element_diameter_m"],
+            "properties": {
+              "sample_index": {"type": "integer", "minimum": 0},
+              "containing_element_id": {"type": "integer", "minimum": 0},
+              "containing_element_diameter_m": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        },
+        "unique_element_count": {"type": "integer", "minimum": 1},
+        "offset_sensitivity": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["offset_m", "direction", "functional_value_si", "relative_change"],
+            "properties": {
+              "offset_m": {"enum": [1e-8, 1e-6, 1e-4]},
+              "direction": {"enum": ["+x", "-x", "+y", "-y"]},
+              "functional_value_si": {"type": "number"},
+              "relative_change": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "face_count", "unique_face_count", "all_faces_have_two_owners", "internal_faces_in_boundary", "adjacent_region", "orientation_dot_min"],
+      "properties": {
+        "id": {"enum": ["source-cross-section", "disk-axis-z-0", "disk-axis-z-0p1", "disk-axis-z-0p2"]},
+        "face_count": {"type": "integer", "minimum": 1},
+        "unique_face_count": {"type": "integer", "minimum": 1},
+        "all_faces_have_two_owners": {"const": true},
+        "internal_faces_in_boundary": {"const": false},
+        "adjacent_region": {"enum": ["source-on-both-sides", "air-on-both-sides"]},
+        "orientation_dot_min": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "d0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "mode", "artifact_id", "path_diagnostics", "h_recovery", "operations"],
+      "properties": {
+        "schema_version": {"const": "mfem-annular-v7-native/v0"},
+        "mode": {"const": "d0-read-only"},
+        "artifact_id": {"enum": ["fine", "air-large"]},
+        "path_diagnostics": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/path"}
+        },
+        "h_recovery": {"$ref": "#/$defs/hRecovery"},
+        "operations": {"const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false}}
+      }
+    },
+    "d1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "mode", "mesh", "h_recovery", "source_section", "observation_disks", "operations"],
+      "properties": {
+        "schema_version": {"const": "mfem-annular-v7-native/v0"},
+        "mode": {"const": "d1-conformal-flux"},
+        "mesh": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tetrahedra", "conformal_surfaces"],
+          "properties": {
+            "tetrahedra": {"type": "integer", "minimum": 1},
+            "conformal_surfaces": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {"$ref": "#/$defs/surface"}
+            }
+          }
+        },
+        "h_recovery": {"$ref": "#/$defs/hRecovery"},
+        "source_section": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flux_a", "flux_unit", "quadrature_repeat_flux_a", "quadrature_repeat_relative_change", "face_area_m2", "area_unit", "rescaled"],
+          "properties": {
+            "flux_a": {"type": "number"},
+            "flux_unit": {"const": "A"},
+            "quadrature_repeat_flux_a": {"type": "number"},
+            "quadrature_repeat_relative_change": {"type": "number", "minimum": 0},
+            "face_area_m2": {"type": "number", "exclusiveMinimum": 0},
+            "area_unit": {"const": "m^2"},
+            "rescaled": {"const": false}
+          }
+        },
+        "observation_disks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "flux_wb", "flux_unit", "face_area_m2", "area_unit", "average_bz_t", "average_unit", "rescaled"],
+            "properties": {
+              "id": {"enum": ["disk-axis-z-0", "disk-axis-z-0p1", "disk-axis-z-0p2"]},
+              "flux_wb": {"type": "number"},
+              "flux_unit": {"const": "Wb"},
+              "face_area_m2": {"type": "number", "exclusiveMinimum": 0},
+              "area_unit": {"const": "m^2"},
+              "average_bz_t": {"type": "number"},
+              "average_unit": {"const": "T"},
+              "rescaled": {"const": false}
+            }
+          }
+        },
+        "operations": {"const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false}}
+      }
+    }
+  }
+}

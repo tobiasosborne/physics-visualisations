@@ -1,0 +1,207 @@
+{
+  "$schema": "../schemas/benchmark-3d-symmetry-study.schema.json",
+  "schema_version": "benchmark-3d-symmetry-study/v0",
+  "id": "pn-junction-3d-symmetry-study-v0",
+  "title": "Three-level direct DEVSIM 3D full-face p-n junction symmetry study",
+  "purpose": "Freeze a result-independent Gmsh/DEVSIM tetrahedral refinement and scalable-delivery contract above the rejected 3D import tracer resolution. This study can accept the bounded full-face 3D symmetry case only when its fresh solve passes every frozen gate and the content-addressed independent ChargeTransport/VoronoiFVM evidence remains accepted.",
+  "inputs": {
+    "base_benchmark": {
+      "id": "pn-junction-1d-v0",
+      "path": "benchmarks/pn-junction-1d-v0.json",
+      "sha256": "9f59fffe3b3731882cbd7ba1e67360bf41810db543af908ad232c0911b52587e"
+    },
+    "mesh_seam": {
+      "id": "pn-junction-3d-symmetry-mesh-v0",
+      "spec_path": "benchmarks/pn-junction-3d-symmetry-mesh-v0.json",
+      "spec_sha256": "f6f991bef8b82c1ee787b2b02a50d9b5d99b1807ce90aae5398ec9e0c7f7be33",
+      "manifest_path": "runs/2026-07-16-pn-junction-3d-mesh-seam/mesh-manifest.json",
+      "manifest_sha256": "c516adc09d2bbb6ce689847197658726c65d106ea4ed51752133f58d0c7739ac",
+      "msh_path": "runs/2026-07-16-pn-junction-3d-mesh-seam/pn-junction-3d-symmetry.msh",
+      "msh_sha256": "857086ff4800d4fb5b9e786e70b6cae9b678e5618bc8596beefea47ec8d171bc",
+      "topology_sha256": "d27343cd509f1c421ac9c1f1c510c9809d2abc7677780c1429a35931410a6386",
+      "status": "import-compatible",
+      "pde_solve_performed": false
+    },
+    "one_dimensional_reference": {
+      "id": "pn-junction-1d-dc-sweep-v0",
+      "spec_path": "benchmarks/pn-junction-1d-dc-sweep-v0.json",
+      "spec_sha256": "f2f037409e7f6f77bb9201e0d26b7c773c64ee74e5bcb9c073f265a0a79279cb",
+      "bundle_path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+      "bundle_sha256": "13aca65e54b4e412ef58ab54b854014fc1439ee7af12b398f7031f40350d0757",
+      "mesh_sha256": "e8374d4291d5a6babe4f38a6e1c077d52d978a22129f1e583653bf836f76a785",
+      "required_status": "accepted"
+    },
+    "two_dimensional_reference": {
+      "id": "pn-junction-2d-symmetry-v2",
+      "benchmark_path": "benchmarks/pn-junction-2d-symmetry-v2.json",
+      "benchmark_sha256": "b1338579582528bd800cbc03b99db05de463025b033324b2bfd9b116447caa14",
+      "report_path": "runs/2026-07-16-pn-junction-2d-symmetry-v2/validation-report.json",
+      "report_sha256": "3cd9c2843e286cbb8bae202f42d064979876919fe15d6129b438119717006111",
+      "bundle_path": "runs/2026-07-16-pn-junction-2d-symmetry-v2/field-bundle.json",
+      "bundle_sha256": "48ec1890143b0e14ace9cc9bb72b71593b04c8a600f1be70d9cdfe3d9fee3356",
+      "profile_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/result-primary-fine.json",
+      "profile_sha256": "73390beaaa06711d0958114bdbc3d12a8f59aad49ecb7337c37e706a38b36b92",
+      "profile_role": "Content-addressed fine 2D centreline/refinement profile used for direct numeric comparison; the accepted v2 fresh solve separately re-ran the same fine mesh and passed every inherited refinement and fresh dimensional gate.",
+      "required_status": "accepted",
+      "required_claim_level": "mesh-refined-2d-symmetry"
+    },
+    "independent_reference": {
+      "solver": "ChargeTransport.jl-1.8.0/VoronoiFVM.jl-3.5.0",
+      "adapter": "independent-julia-reference-v2",
+      "report_path": "runs/2026-07-16-charge-transport-v2-accepted/artifacts/comparison-report.json",
+      "report_sha256": "b5c56f9d2e02d30270c4bf19b6522ab8a831c29efc2c2530e7ecb02ccb5ff853",
+      "report_schema_version": "charge-transport-cross-solver-comparison-v2/0",
+      "reference_sweep_path": "runs/2026-07-16-charge-transport-v2-accepted/artifacts/reference-sweep.json",
+      "reference_sweep_sha256": "37f8624a1164f1ec7878458d47846d17601bbfb13b22ac5beefa4e4b8b6aa7b9",
+      "required_status": "accepted",
+      "required_gate_count": 149,
+      "required_passed_gate_count": 149
+    }
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "width_m": 1e-6,
+    "depth_m": 1e-6,
+    "junction_x_m": 2e-6,
+    "contacts": "full-x-min-and-x-max-faces",
+    "sidewalls": "electrically-insulating-y-and-z-faces",
+    "expected_solution_symmetry": "one-dimensional-in-x"
+  },
+  "model_contract": {
+    "inherit_exactly_from": "inputs.base_benchmark",
+    "permitted_overrides": ["dimension", "mesh", "sidewall-boundary-identity"],
+    "forbidden_changes": ["material", "doping", "statistics", "mobility", "recombination", "contact-model", "temperature", "solver-tolerances"],
+    "mesh_owner": "Gmsh 4.15.2 OpenCASCADE and transfinite tetrahedral generation",
+    "pde_flux_and_nonlinear_owner": "DEVSIM 2.10.0 simple_physics Scharfetter-Gummel models and nonlinear/direct solvers",
+    "project_owned_numerical_core": false,
+    "independent_solver_gate": "content-addressed ChargeTransport.jl/VoronoiFVM.jl v2 report must remain accepted at 149/149 before this study may accept"
+  },
+  "mesh_levels": [
+    {"id": "coarse", "x_nodes_per_half": 135, "y_nodes": 5, "z_nodes": 5, "horizontal_progression_toward_junction": 0.976, "expected_node_count": 6725, "expected_tetrahedron_count": 25728},
+    {"id": "medium", "x_nodes_per_half": 269, "y_nodes": 7, "z_nodes": 7, "horizontal_progression_toward_junction": 0.9879271228182775, "expected_node_count": 26313, "expected_tetrahedron_count": 115776},
+    {"id": "fine", "x_nodes_per_half": 537, "y_nodes": 9, "z_nodes": 9, "horizontal_progression_toward_junction": 0.9939452312971161, "expected_node_count": 86913, "expected_tetrahedron_count": 411648}
+  ],
+  "state_policy": {
+    "screen_state_ids": ["equilibrium", "forward-0p1V"],
+    "accepted_state_ids": ["reverse-0p5V", "reverse-0p4V", "reverse-0p3V", "reverse-0p2V", "reverse-0p1V", "equilibrium", "forward-0p1V", "forward-0p2V", "forward-0p3V", "forward-0p4V", "forward-0p5V"],
+    "fine_full_sweep_condition": "all-three-level-screening-and-refinement-gates-pass",
+    "continuation_path_v": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "maximum_continuation_step_v": 0.1
+  },
+  "controls": [
+    {"id": "fine-extended-tight", "mesh_level": "fine", "state_ids": ["equilibrium", "forward-0p1V"], "precision": "extended", "solver_tolerance": "tight", "role": "nonlinear-tolerance"},
+    {"id": "fine-double-control", "mesh_level": "fine", "state_ids": ["equilibrium", "forward-0p1V"], "precision": "double", "solver_tolerance": "baseline", "role": "extended-precision-control"}
+  ],
+  "solver": {
+    "name": "DEVSIM",
+    "required_version": "2.10.0",
+    "extended_precision_required": true,
+    "potential_solve": {"absolute_error": 1e-20, "relative_error": 1e-20, "maximum_iterations": 100},
+    "drift_diffusion_solve": {"absolute_error": 1e-6, "relative_error": 1e-20, "maximum_iterations": 100},
+    "tight_drift_diffusion_solve": {"absolute_error": 1e-8, "relative_error": 1e-24, "maximum_iterations": 100},
+    "vector_reconstruction": "devsim.element_from_edge_model",
+    "linear_solver_policy": "DEVSIM direct solver; no project-owned sparse or nonlinear solver"
+  },
+  "unit_boundary": {
+    "project_coordinate_unit": "m",
+    "devsim_coordinate_unit": "cm",
+    "coordinate_m_to_cm_factor": 100.0,
+    "node_density_per_cm3_to_per_m3_factor": 1000000.0,
+    "electric_field_v_per_cm_to_v_per_m_factor": 100.0,
+    "current_density_a_per_cm2_to_a_per_m2_factor": 10000.0,
+    "contact_current_native_unit": "A",
+    "contact_area_cm2": 1e-8,
+    "contact_mean_current_density_formula": "J_SI=(I_native/contact_area_cm2)*10000"
+  },
+  "observable_definitions": {
+    "coordinate_identity_tolerance_m": 1e-17,
+    "centreline_y_m": 5e-7,
+    "centreline_z_m": 5e-7,
+    "comparison_probe_positions_m": [2.5e-7, 1e-6, 1.75e-6, 2.25e-6, 3e-6, 3.75e-6],
+    "centreline_node_probe": "piecewise-linear-in-x-on-nodes-with-y=centreline_y-and-z=centreline_z-within-coordinate-tolerance",
+    "centreline_edge_selector": "both-edge-endpoints-have-y=centreline_y-and-z=centreline_z-within-coordinate-tolerance",
+    "transverse_node_grouping": "nodes-clustered-by-x; report full y-z range at each x",
+    "transverse_vector_metric": "max(sqrt(y_component^2+z_component^2))/max(max(abs(x_component)),field-floor)",
+    "electric_field_overlap_relative_l2": {
+      "formula": "sqrt(integral((E_3d-E_reference)^2 dx))/max(sqrt(integral(E_3d^2 dx)),sqrt(integral(E_reference^2 dx)),floor)",
+      "integration": "exact-over-union-of-piecewise-constant-centreline-edge-partitions",
+      "references": ["accepted-1d", "accepted-2d-centreline"],
+      "floor_v_per_sqrt_m": 1e-30
+    },
+    "electric_field_voltage_drop": {
+      "formula": "abs(drop_3d-drop_reference)/max(abs(drop_3d),abs(drop_reference),floor)",
+      "drop_definition": "integral(E_x dx) exactly over each piecewise-constant centreline edge partition",
+      "floor_v": 1e-12,
+      "intervals": [
+        {"id": "off-contact-device", "x_min_m": 2.5e-7, "x_max_m": 3.75e-6},
+        {"id": "junction-window", "x_min_m": 1.5e-6, "x_max_m": 2.5e-6}
+      ]
+    },
+    "terminal_balance": "abs(J_anode_outward+J_cathode_outward)/max(abs(J_anode_outward),abs(J_cathode_outward),1e-30-A-per-m2)",
+    "current_uniformity": "maximum centreline and transverse horizontal-edge difference from mean anode through-current using oriented +x projections",
+    "mesh_comparison": "coarse-to-medium and medium-to-fine comparisons use the same physical probes and exact overlap/integral definitions",
+    "tolerance_comparison": "baseline fine versus tight fine on identical mesh and selected states"
+    ,
+    "independent_comparison": "fine 3D centreline potential and log-carriers plus terminal/current-profile values are compared directly with the native ChargeTransport/VoronoiFVM reference samples on their declared common grids"
+  },
+  "acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "positive_carrier_minimum_per_m3": 0.0,
+    "equilibrium_current_density_abs_a_per_m2": 1e-10,
+    "terminal_balance_relative_error": 1e-6,
+    "current_uniformity_relative_error": 1e-6,
+    "mesh_terminal_current_relative_change": 0.005,
+    "mesh_potential_probe_max_abs_error_v": 0.001,
+    "mesh_carrier_probe_max_abs_error_decades": 0.02,
+    "mesh_electric_field_overlap_relative_l2": 0.01,
+    "mesh_electric_field_voltage_drop_relative_change": 0.01,
+    "cross_dimensional_potential_probe_max_abs_error_v": 0.001,
+    "cross_dimensional_carrier_probe_max_abs_error_decades": 0.02,
+    "cross_dimensional_electric_field_overlap_relative_l2": 0.01,
+    "cross_dimensional_electric_field_voltage_drop_relative_error": 0.01,
+    "cross_dimensional_nonzero_current_relative_error": 0.01,
+    "independent_potential_max_abs_error_v": 0.001,
+    "independent_carrier_max_abs_error_decades": 0.02,
+    "independent_current_relative_error": 0.01,
+    "transverse_potential_range_v": 1e-10,
+    "transverse_carrier_range_decades": 1e-9,
+    "transverse_vector_component_relative": 1e-8,
+    "tolerance_current_relative_change": 0.0005,
+    "tolerance_potential_probe_max_abs_error_v": 0.0001,
+    "tolerance_carrier_probe_max_abs_error_decades": 0.002,
+    "tolerance_electric_field_overlap_relative_l2": 0.001
+  },
+  "field_delivery": {
+    "schema_version": "field-bundle-index/v0",
+    "analysis_value_type": "float64-little-endian",
+    "index": "JSON metadata only; no raw scientific arrays",
+    "static_mesh_chunk": "one content-addressed binary chunk shared by every state",
+    "state_chunks": "one independently content-addressed, range-readable binary chunk per solved state",
+    "accepted_bundle_condition": "all fresh 3D, refinement, tolerance, dimensional, independent-evidence-identity, schema, chunk-hash, and float32-error gates pass",
+    "render_artifacts": "derived content-addressed float32 surface and cut-plane chunks that never replace analysis chunks",
+    "surface": "oriented exterior triangles retaining boundary and owning-tetrahedron identity",
+    "cut_plane": {"axis": "y", "position_m": 5e-7, "field_support": "first-order-node-fields-only-until-a-separately-validated-vector-slice-exists"},
+    "gpu_coordinate_encoding": "(coordinate-origin_m)/scale_m encoded as IEEE-754 float32",
+    "gpu_value_encoding": "direct IEEE-754 float32 conversion with per-field absolute and floor-relative reconstruction errors",
+    "gpu_coordinate_max_abs_error_m": 1e-12,
+    "gpu_value_max_relative_error": 2e-7
+  },
+  "execution": {
+    "serial": true,
+    "thread_count": 1,
+    "solver_process_timeout_s": 1800,
+    "screen_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_3d screen --study benchmarks/pn-junction-3d-symmetry-study-v0.json --output-dir runs/2026-07-16-pn-junction-3d-symmetry-study-v0",
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_3d generate --study benchmarks/pn-junction-3d-symmetry-study-v0.json --output-dir runs/2026-07-16-pn-junction-3d-symmetry-study-v0"
+  },
+  "validity_claim": "Acceptance-capable only for the full-face-contact, insulating-sidewall, numerically one-dimensional direct 3D silicon p-n junction over -0.5 V through +0.5 V. Acceptance requires every frozen fresh/refinement/tolerance/dimensional/delivery gate plus the content-addressed 149/149 ChargeTransport/VoronoiFVM independent evidence; otherwise the result remains characterized or rejected and cannot render.",
+  "limitations": [
+    "This pre-solve contract is capable of accepting the bounded direct 3D symmetry case, but it is not an accepted result before fresh producing evidence passes every gate.",
+    "The previously generated 3,225-node mesh is a topology tracer and is deliberately below this study's coarse level.",
+    "The 1D and 2D dimensional references use DEVSIM and remain adapter/dimensional oracles; independent semiconductor evidence is supplied separately by the content-addressed ChargeTransport.jl/VoronoiFVM.jl v2 run.",
+    "The study must stop after the three-level equilibrium/+0.1 V screen if any frozen screen gate fails; a full fine-mesh sweep is conditional, not automatic.",
+    "DEVSIM element_from_edge_model data retains element-edge association and is not relabelled as a cell-centred vector field.",
+    "Float32 data is a derived rendering artifact with recorded reconstruction error; float64 analysis chunks remain authoritative for probes and validation.",
+    "The full-face case establishes only one-dimensional symmetry in a tetrahedral solve; no partial-contact edge effect is claimed.",
+    "No magnetic result is permitted because this cropped diode does not contain a closed current return path."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-solver-metrics.schema.json",
+  "title": "Raw MFEM periodic straight-conductor metrics v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "configuration",
+    "mesh",
+    "spaces",
+    "source",
+    "norms",
+    "analytic_shell",
+    "ampere_loops"
+  ],
+  "properties": {
+    "schema_version": {"const": "mfem-straight-conductor-solver-metrics/v0"},
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outer_half_width_m", "periodic_length_m", "cells_x", "cells_y", "cells_z"],
+      "properties": {
+        "outer_half_width_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "periodic_length_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "cells_x": {"type": "integer", "minimum": 4},
+        "cells_y": {"type": "integer", "minimum": 4},
+        "cells_z": {"type": "integer", "minimum": 3}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elements", "vertices", "boundary_elements", "periodic_axis", "periodic_faces_removed", "element"],
+      "properties": {
+        "elements": {"type": "integer", "minimum": 1},
+        "vertices": {"type": "integer", "minimum": 1},
+        "boundary_elements": {"type": "integer", "minimum": 1},
+        "periodic_axis": {"const": "z"},
+        "periodic_faces_removed": {"const": true},
+        "element": {"const": "hexahedron"}
+      }
+    },
+    "spaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "B", "J"],
+      "properties": {
+        "A": {"$ref": "#/$defs/spaceA"},
+        "B": {"$ref": "#/$defs/spaceB"},
+        "J": {"$ref": "#/$defs/spaceA"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_current_a",
+        "callback_inner_current_a",
+        "callback_return_current_a",
+        "callback_net_current_a",
+        "raw_inner_current_a",
+        "raw_return_current_a",
+        "raw_net_current_a",
+        "clean_inner_current_a",
+        "clean_return_current_a",
+        "clean_net_current_a",
+        "rhs_assembly",
+        "riesz_mass_solve"
+      ],
+      "properties": {
+        "requested_current_a": {"type": "number"},
+        "callback_inner_current_a": {"type": "number"},
+        "callback_return_current_a": {"type": "number"},
+        "callback_net_current_a": {"type": "number"},
+        "raw_inner_current_a": {"type": "number"},
+        "raw_return_current_a": {"type": "number"},
+        "raw_net_current_a": {"type": "number"},
+        "clean_inner_current_a": {"type": "number"},
+        "clean_return_current_a": {"type": "number"},
+        "clean_net_current_a": {"type": "number"},
+        "rhs_assembly": {"const": "callback H(curl) mass Riesz, upstream divergence cleaning, upstream mass dual"},
+        "riesz_mass_solve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "iterations", "final_relative_residual", "relative_tolerance", "maximum_iterations"],
+          "properties": {
+            "enabled": {"const": true},
+            "iterations": {"type": "integer", "minimum": 0},
+            "final_relative_residual": {"type": "number", "minimum": 0.0},
+            "relative_tolerance": {"type": "number", "exclusiveMinimum": 0.0},
+            "maximum_iterations": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    },
+    "norms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A_l2_t_m_sqrt_m3",
+        "B_l2_t_sqrt_m3",
+        "J_l2_a_per_m2_sqrt_m3",
+        "source_rhs_gradient_compatibility_relative_algebraic",
+        "J_clean_weak_divergence_relative_algebraic",
+        "div_B_l2_t_per_m_sqrt_m3",
+        "div_B_relative_l2",
+        "gauge_gradient_orthogonality_relative_algebraic"
+      ],
+      "properties": {
+        "A_l2_t_m_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "B_l2_t_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "J_l2_a_per_m2_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "source_rhs_gradient_compatibility_relative_algebraic": {"type": "number", "minimum": 0.0},
+        "J_clean_weak_divergence_relative_algebraic": {"type": "number", "minimum": 0.0},
+        "div_B_l2_t_per_m_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "div_B_relative_l2": {"type": "number", "minimum": 0.0},
+        "gauge_gradient_orthogonality_relative_algebraic": {"type": "number", "minimum": 0.0}
+      }
+    },
+    "analytic_shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "radial_min_m",
+        "radial_max_m",
+        "error_l2_t_sqrt_m3",
+        "reference_l2_t_sqrt_m3",
+        "numeric_l2_t_sqrt_m3",
+        "relative_l2_error",
+        "quadrature_order"
+      ],
+      "properties": {
+        "radial_min_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "radial_max_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "error_l2_t_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "reference_l2_t_sqrt_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "numeric_l2_t_sqrt_m3": {"type": "number", "minimum": 0.0},
+        "relative_l2_error": {"type": "number", "minimum": 0.0},
+        "quadrature_order": {"type": "integer", "minimum": 2}
+      }
+    },
+    "ampere_loops": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["radius_m", "z_m", "observed_current_a", "observed_current_2x_quadrature_a"],
+        "properties": {
+          "radius_m": {"type": "number", "exclusiveMinimum": 0.0},
+          "z_m": {"type": "number"},
+          "observed_current_a": {"type": "number"},
+          "observed_current_2x_quadrature_a": {"type": "number"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "spaceA": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "order", "global_true_dofs"],
+      "properties": {
+        "family": {"enum": ["Nedelec H(curl)"]},
+        "order": {"type": "integer", "minimum": 1},
+        "global_true_dofs": {"type": "integer", "minimum": 1}
+      }
+    },
+    "spaceB": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "order", "global_true_dofs"],
+      "properties": {
+        "family": {"const": "Raviart-Thomas H(div)"},
+        "order": {"type": "integer", "minimum": 1},
+        "global_true_dofs": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

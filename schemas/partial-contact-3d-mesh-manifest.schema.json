@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/partial-contact-3d-mesh-manifest.schema.json",
+  "title": "Paired finite-contact production mesh manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study", "levels"],
+  "properties": {
+    "$schema": {"const": "../../schemas/partial-contact-3d-mesh-manifest.schema.json"},
+    "schema_version": {"const": "partial-contact-3d-mesh-manifest/v0"},
+    "study": {"type": "object", "additionalProperties": false, "required": ["id", "sha256"], "properties": {"id": {"const": "pn-junction-3d-partial-contact-study-v0"}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coarse", "medium", "fine"],
+      "properties": {"coarse": {"$ref": "#/$defs/pair"}, "medium": {"$ref": "#/$defs/pair"}, "fine": {"$ref": "#/$defs/pair"}}
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boundary_mode", "si_path", "si_sha256", "native_path", "native_sha256", "audit_path", "audit_sha256", "volume_topology_sha256", "node_count", "tetrahedron_count"],
+      "properties": {
+        "boundary_mode": {"enum": ["partial-contact", "full-face-control"]},
+        "si_path": {"type": "string", "pattern": "^meshes/"},
+        "si_sha256": {"$ref": "#/$defs/hash"},
+        "native_path": {"type": "string", "pattern": "^meshes/"},
+        "native_sha256": {"$ref": "#/$defs/hash"},
+        "audit_path": {"type": "string", "pattern": "^meshes/"},
+        "audit_sha256": {"$ref": "#/$defs/hash"},
+        "volume_topology_sha256": {"$ref": "#/$defs/hash"},
+        "node_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partial", "control", "topology_match"],
+      "properties": {
+        "partial": {"$ref": "#/$defs/artifact"},
+        "control": {"$ref": "#/$defs/artifact"},
+        "topology_match": {"const": true}
+      }
+    }
+  }
+}

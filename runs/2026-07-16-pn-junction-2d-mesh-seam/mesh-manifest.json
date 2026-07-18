@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/mesh-manifest.schema.json",
+  "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.gmsh_mesh build --spec benchmarks/pn-junction-2d-symmetry-mesh-v0.json --output-dir runs/2026-07-16-pn-junction-2d-mesh-seam",
+  "devsim_import_probe": {
+    "contacts": [
+      "anode",
+      "cathode"
+    ],
+    "mesh_format": "MSH 2.2 ASCII",
+    "pde_solve_performed": false,
+    "region_node_count": 2959,
+    "regions": [
+      "bulk"
+    ],
+    "status": "imported",
+    "version": "2.10.0"
+  },
+  "generator": {
+    "api": "python",
+    "kernel": "built-in-geo",
+    "license": "GPL-2.0-or-later",
+    "license_exception": "Gmsh linking exception",
+    "name": "Gmsh",
+    "num_threads": 1,
+    "version": "4.15.2"
+  },
+  "hashes": {
+    "mesh_spec_sha256": "bc4178ca396fc86f2da18e8564dbbe5d6f160bb157cd5bc745f43c38757d73e2",
+    "msh_sha256": "5f25f800bf645619951fd2479ded5e3f0cb329a7cf6d0a3974aee68bb2fbf98e",
+    "topology_sha256": "5899d2b6c02eb30053bb6c9e511d788e35548df35628cdaa7d2196617f925f3d",
+    "uv_lock_sha256": "0159bdefd5f476df1a6a6290738891acd6180ad717c98e42c99b067ba8147c0d"
+  },
+  "limitations": [
+    "This is a geometry and import contract, not a converged or accepted 2D semiconductor result.",
+    "MSH 2.2 ASCII is required solely because DEVSIM 2.10.0 rejects Gmsh's default MSH 4.1 format.",
+    "The single Bulk region preserves a junction curve as mesh provenance; later doping remains a solver-model concern.",
+    "The structured transfinite mesh is specific to the full-face-contact symmetry benchmark and is not a finite-contact mesh policy."
+  ],
+  "mesh_format": {
+    "encoding": "ascii",
+    "floating_point_size_bytes": 8,
+    "name": "MSH",
+    "version": "2.2"
+  },
+  "mesh_spec": {
+    "id": "pn-junction-2d-symmetry-mesh-v0",
+    "schema_version": "mesh-spec/v0",
+    "sha256": "bc4178ca396fc86f2da18e8564dbbe5d6f160bb157cd5bc745f43c38757d73e2"
+  },
+  "metrics": {
+    "bounding_box_m": {
+      "x": [
+        0.0,
+        4e-06
+      ],
+      "y": [
+        0.0,
+        1e-06
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    },
+    "junction_left_spacing_m": 1.973105886716756e-09,
+    "junction_right_spacing_m": 1.973105886715909e-09,
+    "line_element_count": 566,
+    "maximum_signed_double_area_m2": 4.9925751036514135e-15,
+    "minimum_signed_double_area_m2": 1.973105886710164e-16,
+    "node_count": 2959,
+    "triangle_count": 5360,
+    "unique_x_count": 269,
+    "unique_y_count": 11
+  },
+  "physical_groups": {
+    "Anode": {
+      "dimension": 1,
+      "element_count": 10,
+      "entity_tags": [
+        4
+      ],
+      "meaning": "full x-min contact",
+      "tag": 2
+    },
+    "Bulk": {
+      "dimension": 2,
+      "element_count": 5360,
+      "entity_tags": [
+        1,
+        2
+      ],
+      "meaning": "entire semiconductor rectangle, represented by both conformal surfaces",
+      "tag": 1
+    },
+    "Cathode": {
+      "dimension": 1,
+      "element_count": 10,
+      "entity_tags": [
+        7
+      ],
+      "meaning": "full x-max contact",
+      "tag": 3
+    },
+    "Junction": {
+      "dimension": 1,
+      "element_count": 10,
+      "entity_tags": [
+        2
+      ],
+      "meaning": "internal conformal line at x=2 micrometres; geometry identity only",
+      "tag": 4
+    },
+    "Sidewalls": {
+      "dimension": 1,
+      "element_count": 536,
+      "entity_tags": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "meaning": "combined y-min and y-max boundaries",
+      "tag": 5
+    }
+  },
+  "schema_version": "mesh-manifest/v0",
+  "status": "import-compatible",
+  "warnings": []
+}

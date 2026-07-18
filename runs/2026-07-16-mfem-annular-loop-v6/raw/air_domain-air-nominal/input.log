@@ -1,0 +1,167 @@
+Progress: Difference  
+Progress: Difference  
+Progress: Difference  
+Progress: Difference  
+Progress: Difference  
+Progress: Difference  
+Progress: Difference  
+Progress: Difference - Filling splits of edges
+Progress: Difference - Making faces
+Progress: Difference - Classify solids
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments - Splitting faces
+Progress: Fragments  
+Progress: Fragments - Post treatment of result shape
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments - Splitting faces
+Progress: Fragments - Splitting solids
+Progress: Fragments - Post treatment of result shape
+Info: Meshing 1D...
+Info: Meshing curve 7 (Circle)
+Progress: Meshing 1D...
+Info: Meshing curve 8 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 9 (Circle)
+Progress: Meshing 1D...
+Info: Meshing curve 10 (Circle)
+Progress: Meshing 1D...
+Info: Meshing curve 11 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 12 (Circle)
+Progress: Meshing 1D...
+Progress: Meshing 1D...
+Info: Meshing curve 14 (Circle)
+Progress: Meshing 1D...
+Progress: Meshing 1D...
+Info: Done meshing 1D (Wall 0.00206178s, CPU 0.002066s)
+Info: Meshing 2D...
+Info: Meshing surface 5 (Cylinder, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 6 (Cylinder, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 7 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 8 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 9 (Sphere, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Done meshing 2D (Wall 1.85472s, CPU 1.84844s)
+Info: Meshing 3D...
+Progress: Meshing 3D...
+Info: 3D Meshing 2 volumes with 1 connected component
+Info: Tetrahedrizing 9697 nodes...
+Info: Done tetrahedrizing 9705 nodes (Wall 0.725853s, CPU 0.723167s)
+Info: Reconstructing mesh...
+Info:  - Creating surface mesh
+Info:  - Identifying boundary edges
+Info:  - Recovering boundary
+Info: Done reconstructing mesh (Wall 2.00211s, CPU 1.99885s)
+Info: Found volume 3
+Info: Found volume 2
+Info: It. 0 - 0 nodes created - worst tet radius 38.9395 (nodes removed 0 0)
+Info: It. 500 - 500 nodes created - worst tet radius 2.69646 (nodes removed 0 0)
+Info: It. 1000 - 1000 nodes created - worst tet radius 2.18117 (nodes removed 0 0)
+Info: It. 1500 - 1499 nodes created - worst tet radius 1.93549 (nodes removed 0 1)
+Info: It. 2000 - 1999 nodes created - worst tet radius 1.7798 (nodes removed 0 1)
+Info: It. 2500 - 2499 nodes created - worst tet radius 1.68056 (nodes removed 0 1)
+Info: It. 3000 - 2999 nodes created - worst tet radius 1.58238 (nodes removed 0 1)
+Info: It. 3500 - 3499 nodes created - worst tet radius 1.50272 (nodes removed 0 1)
+Info: It. 4000 - 3999 nodes created - worst tet radius 1.43648 (nodes removed 0 1)
+Info: It. 4500 - 4499 nodes created - worst tet radius 1.38623 (nodes removed 0 1)
+Info: It. 5000 - 4999 nodes created - worst tet radius 1.34323 (nodes removed 0 1)
+Info: It. 5500 - 5499 nodes created - worst tet radius 1.30418 (nodes removed 0 1)
+Info: It. 6000 - 5999 nodes created - worst tet radius 1.27381 (nodes removed 0 1)
+Info: It. 6500 - 6499 nodes created - worst tet radius 1.24647 (nodes removed 0 1)
+Info: It. 7000 - 6999 nodes created - worst tet radius 1.22038 (nodes removed 0 1)
+Info: It. 7500 - 7499 nodes created - worst tet radius 1.196 (nodes removed 0 1)
+Info: It. 8000 - 7999 nodes created - worst tet radius 1.17365 (nodes removed 0 1)
+Info: It. 8500 - 8499 nodes created - worst tet radius 1.15092 (nodes removed 0 1)
+Info: It. 9000 - 8999 nodes created - worst tet radius 1.13102 (nodes removed 0 1)
+Info: It. 9500 - 9499 nodes created - worst tet radius 1.11116 (nodes removed 0 1)
+Info: It. 10000 - 9999 nodes created - worst tet radius 1.09454 (nodes removed 0 1)
+Info: It. 10500 - 10499 nodes created - worst tet radius 1.07785 (nodes removed 0 1)
+Info: It. 11000 - 10999 nodes created - worst tet radius 1.06134 (nodes removed 0 1)
+Info: It. 11500 - 11499 nodes created - worst tet radius 1.04495 (nodes removed 0 1)
+Info: It. 12000 - 11999 nodes created - worst tet radius 1.03069 (nodes removed 0 1)
+Info: It. 12500 - 12499 nodes created - worst tet radius 1.0175 (nodes removed 0 1)
+Info: It. 13000 - 12999 nodes created - worst tet radius 1.00523 (nodes removed 0 1)
+Info: 3D refinement terminated (22918 nodes total):
+Info:  - 2 Delaunay cavities modified for star shapeness
+Info:  - 1 nodes could not be inserted
+Info:  - 132690 tetrahedra created in 7.69192 sec. (17250 tets/s)
+Info: 72 node relocations
+Progress: Meshing 3D...
+Info: Done meshing 3D (Wall 13.2656s, CPU 13.2418s)
+Info: Optimizing mesh...
+Info: Optimizing volume 2
+Info: Optimization starts (volume = 0.015708) with worst = 0.00622948 / average = 0.775707:
+Info: 0.00 < quality < 0.10 :       169 elements
+Info: 0.10 < quality < 0.20 :       540 elements
+Info: 0.20 < quality < 0.30 :       871 elements
+Info: 0.30 < quality < 0.40 :      1297 elements
+Info: 0.40 < quality < 0.50 :      2048 elements
+Info: 0.50 < quality < 0.60 :      3276 elements
+Info: 0.60 < quality < 0.70 :      8354 elements
+Info: 0.70 < quality < 0.80 :     18077 elements
+Info: 0.80 < quality < 0.90 :     27646 elements
+Info: 0.90 < quality < 1.00 :     13386 elements
+Info: 1563 edge swaps, 47 node relocations (volume = 0.015708): worst = 0.158014 / average = 0.789032 (Wall 0.189975s, CPU 0.188288s)
+Info: 1581 edge swaps, 47 node relocations (volume = 0.015708): worst = 0.278499 / average = 0.78918 (Wall 0.238561s, CPU 0.23592s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         2 elements
+Info: 0.30 < quality < 0.40 :      1270 elements
+Info: 0.40 < quality < 0.50 :      1919 elements
+Info: 0.50 < quality < 0.60 :      3190 elements
+Info: 0.60 < quality < 0.70 :      8324 elements
+Info: 0.70 < quality < 0.80 :     18177 elements
+Info: 0.80 < quality < 0.90 :     27977 elements
+Info: 0.90 < quality < 1.00 :     13362 elements
+Info: Optimizing volume 3
+Info: Optimization starts (volume = 7.20426) with worst = 0.00253105 / average = 0.613921:
+Info: 0.00 < quality < 0.10 :       260 elements
+Info: 0.10 < quality < 0.20 :       752 elements
+Info: 0.20 < quality < 0.30 :      7470 elements
+Info: 0.30 < quality < 0.40 :     10600 elements
+Info: 0.40 < quality < 0.50 :      3372 elements
+Info: 0.50 < quality < 0.60 :      2028 elements
+Info: 0.60 < quality < 0.70 :      4029 elements
+Info: 0.70 < quality < 0.80 :      8408 elements
+Info: 0.80 < quality < 0.90 :     13474 elements
+Info: 0.90 < quality < 1.00 :      6633 elements
+Info: 1917 edge swaps, 450 node relocations (volume = 7.20426): worst = 0.122319 / average = 0.626993 (Wall 1.14579s, CPU 1.1456s)
+Info: 2202 edge swaps, 685 node relocations (volume = 7.20426): worst = 0.155538 / average = 0.627591 (Wall 2.15211s, CPU 2.15185s)
+Info: 2289 edge swaps, 805 node relocations (volume = 7.20426): worst = 0.155716 / average = 0.627733 (Wall 3.26043s, CPU 3.25993s)
+Info: 2309 edge swaps, 896 node relocations (volume = 7.20426): worst = 0.156052 / average = 0.627777 (Wall 4.43439s, CPU 4.4317s)
+Info: 2317 edge swaps, 946 node relocations (volume = 7.20426): worst = 0.156389 / average = 0.627782 (Wall 5.55175s, CPU 5.53064s)
+Info: 2318 edge swaps, 968 node relocations (volume = 7.20426): worst = 0.156389 / average = 0.627782 (Wall 6.7572s, CPU 6.72523s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :        28 elements
+Info: 0.20 < quality < 0.30 :      6508 elements
+Info: 0.30 < quality < 0.40 :     10654 elements
+Info: 0.40 < quality < 0.50 :      3853 elements
+Info: 0.50 < quality < 0.60 :      2050 elements
+Info: 0.60 < quality < 0.70 :      3998 elements
+Info: 0.70 < quality < 0.80 :      8478 elements
+Info: 0.80 < quality < 0.90 :     13649 elements
+Info: 0.90 < quality < 1.00 :      6571 elements
+Info: Done optimizing mesh (Wall 7.93361s, CPU 7.89325s)
+Info: 22918 nodes 150098 elements
+Info: Writing 'runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-nominal/input.msh'...
+Info: Done writing 'runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-nominal/input.msh'

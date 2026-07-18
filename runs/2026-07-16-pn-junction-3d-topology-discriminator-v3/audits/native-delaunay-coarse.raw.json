@@ -1,0 +1,65 @@
+{
+  "automorphisms": {
+    "exchange_yz": 0.7802197802197802,
+    "reflect_y": 0.0,
+    "reflect_z": 0.0,
+    "rotate_yz_180": 0.0
+  },
+  "circumcentres": {
+    "boundary_count": 57,
+    "cospherical_face_count": 38,
+    "delaunay_violation_count": 0,
+    "interior_face_count": 146,
+    "minimum_barycentric_coordinate": -1.0000000000000056,
+    "outside_count": 10,
+    "strict_delaunay_face_count": 108,
+    "strictly_inside_count": 24
+  },
+  "dual": {
+    "builtin_edge_couple_sum_m2": 1.989913920401489e-11,
+    "builtin_edge_node_volume_sum_m3": 2.4166666666666704e-18,
+    "builtin_node_volume_sum_m3": 4.833333333333341e-18,
+    "dual_to_physical_volume_ratio": 1.2083333333333335,
+    "edge_couple_builtin_replay_max_global_scaled_error": 1.1780923872848807e-15,
+    "edge_couple_builtin_replay_max_pointwise_scaled_error": 0.3623469146976348,
+    "edge_node_volume_builtin_replay_max_global_scaled_error": 1.2909749158470659e-15,
+    "edge_node_volume_builtin_replay_max_pointwise_scaled_error": 0.3623469146976349,
+    "minimum_edge_couple_m2": 0.0,
+    "negative_edge_couple_count": 0,
+    "node_volume_builtin_replay_max_global_scaled_error": 1.7061929708665391e-15,
+    "node_volume_builtin_replay_max_pointwise_scaled_error": 2.0151803564441953e-15,
+    "nonfinite_edge_couple_count": 0,
+    "replay_edge_couple_sum_m2": 1.98991392040149e-11,
+    "replay_edge_node_volume_sum_m3": 2.4166666666666723e-18,
+    "replay_node_volume_sum_m3": 4.8333333333333446e-18
+  },
+  "mesh": {
+    "edge_count": 166,
+    "node_count": 40,
+    "physical_volume_m3": 4.000000000000006e-18,
+    "tetrahedron_count": 91,
+    "triangle_count": 76
+  },
+  "quality": {
+    "maximum_tet_edge_to_min_altitude": 4.062019202317989,
+    "minimum_mean_ratio_quality": 0.5454545454545453
+  },
+  "row_invariance": {
+    "maximum_linear_row_abs_per_m": 1691275.1677852347,
+    "maximum_normalized_coefficient_deviation": 0.344427244582043,
+    "maximum_quadratic_row_relative_spread": 3.0071702420322515,
+    "maximum_x_flux_weight_imbalance": 0.48837209302325574,
+    "worst_node_coordinate_m": [
+      2.500000000000001e-06,
+      5.000000000000001e-07,
+      -6.776263578034403e-23
+    ],
+    "worst_plane_x_m": 2.500000000000001e-06
+  },
+  "topology": {
+    "coverage_mismatch_count": 0,
+    "nonpositive_orientation_count": 0,
+    "ownership_mismatch_count": 0,
+    "positive_orientation_count": 91
+  }
+}

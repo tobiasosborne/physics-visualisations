@@ -1,0 +1,128 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v4.schema.json",
+  "benchmark": {
+    "path": "benchmark.json",
+    "sha256": "ead9440276a6c7acb277c0d3d8d64ac28bd8d0351b26d6294850235ac7314fef"
+  },
+  "claim_level": "bounded-backend-equilibrium-discriminator-not-physics-acceptance",
+  "decision": "eligible-for-scientific-gate-successor-not-physics-accepted",
+  "environment": {
+    "julia": "1.12.5",
+    "manifest": {
+      "path": "environment/Manifest.toml",
+      "sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1"
+    },
+    "packages": {
+      "ChargeTransport": "1.8.0",
+      "ExtendableGrids": "1.14.2",
+      "JSON3": "1.14.3",
+      "VoronoiFVM": "3.5.0"
+    },
+    "project": {
+      "path": "environment/Project.toml",
+      "sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b"
+    }
+  },
+  "execution": {
+    "compilation_policy": "normal",
+    "elapsed_wall_s": 107.28,
+    "exit_code": 0,
+    "julia_threads": 1,
+    "network_used": false,
+    "process_cap_s": 180,
+    "stderr_path": "logs/solver.stderr.log",
+    "stderr_sha256": "01c06f06161457ce1b5f03b6d79e617286b0a8da387ee85096a4d580fb4a6a90",
+    "stdout_path": "logs/solver.stdout.log",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gates": [
+    {
+      "name": "system_checkpoint_written",
+      "status": "passed"
+    },
+    {
+      "name": "boundary_audit_passed",
+      "status": "passed"
+    },
+    {
+      "name": "finite_active_unknown_count",
+      "status": "passed"
+    },
+    {
+      "name": "total_active_unknown_count",
+      "status": "passed"
+    },
+    {
+      "name": "finite_potential_extrema",
+      "status": "passed"
+    },
+    {
+      "name": "vacancy_energy_calculation",
+      "status": "passed"
+    },
+    {
+      "name": "biased_state_solved",
+      "status": "passed"
+    },
+    {
+      "name": "current_evaluated",
+      "status": "passed"
+    },
+    {
+      "name": "residual_recomputed",
+      "status": "passed"
+    },
+    {
+      "name": "process_elapsed_s_max",
+      "status": "passed"
+    }
+  ],
+  "limitations": [
+    "Success proves only that the pinned backend can return finite unknowns for one tiny 3D equilibrium case inside the cap after the reviewed adapter correction.",
+    "This discriminator evaluates no carrier positivity, mass action, residual, conservation, current, bias, dimensional agreement, mesh refinement, tolerance refinement, or independent-solver gate.",
+    "The physical model, mesh coordinates and connectivity, Float64 value type, solver tolerances, homotopy steps, package versions, thread count, normal compilation, and process cap are unchanged from v3.",
+    "No screen may run until the hash-bound no-solve System/API preflight passes and unrelated heavy host load clears.",
+    "There is no automatic retry and no result from this lane is directly renderable."
+  ],
+  "preflight": {
+    "path": "preflight.json",
+    "sha256": "0d5681841aa4f6888fb627fd0cbe7f4bf439b27a378aed0b1cd234497b97c163"
+  },
+  "progress": {
+    "classification_reason": "zero-exit-valid-checkpoints-and-finite-result",
+    "completed_markers": [
+      "package-config-load",
+      "grid-construction-3d",
+      "boundary-audit-3d",
+      "parameter-construction-3d",
+      "system-construction-3d",
+      "build-system-3d",
+      "equilibrium-3d"
+    ],
+    "equilibrium_checkpoint_present": true,
+    "result_present": true,
+    "result_valid": true,
+    "started_markers": [
+      "build-system-3d",
+      "equilibrium-3d"
+    ],
+    "system_checkpoint_present": true,
+    "system_checkpoint_valid": true
+  },
+  "result": {
+    "path": "raw/result.json",
+    "sha256": "86c231f6c0214b2a862f516276e1dd4b0621e56cd5799f9b9fef34d53c937836"
+  },
+  "runner": {
+    "byte_length": 3364,
+    "path": "source/run_equilibrium_v4.jl",
+    "sha256": "bade1d790e27fce92898e9af4cd800208803a909f355985ac0eaa53b29da08fb"
+  },
+  "schema_version": "charge-transport-direct3d-equilibrium-report/v4",
+  "status": "backend-finite-equilibrium",
+  "support": {
+    "byte_length": 9643,
+    "path": "source/v4_support.jl",
+    "sha256": "755095e7cb4dd05af0e22876406f0072143e0091140989c76c96da745e258411"
+  }
+}

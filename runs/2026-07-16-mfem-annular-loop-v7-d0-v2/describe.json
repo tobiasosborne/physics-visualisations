@@ -1,0 +1,9 @@
+{
+  "adapter_contract": "mfem-annular-v7-d0-v2-exact-replay/v0",
+  "mesh_generation_capability": false,
+  "mfem_version": "4.9.0",
+  "projection_capability": false,
+  "rescaling_capability": false,
+  "scalar": "float64",
+  "solve_capability": false
+}

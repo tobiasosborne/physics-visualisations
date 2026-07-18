@@ -1,0 +1,27 @@
+Number of H1      unknowns: 79
+Number of H(Curl) unknowns: 202
+Number of H(Div)  unknowns: 180
+Assembling ... done.
+Running solver ... 
+=============================================
+Setup phase times:
+=============================================
+PCG Setup:
+  wall clock time = 0.002013 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 0.002014 seconds
+  cpu MFLOPS      = 0.000000
+
+<C*b,b>: 0.000000e+00
+=============================================
+Solve phase times:
+=============================================
+PCG Solve:
+  wall clock time = 0.000281 seconds
+  wall MFLOPS     = 0.000000
+  cpu clock time  = 0.000282 seconds
+  cpu MFLOPS      = 0.000000
+
+PCG Iterations = 0
+Final PCG Relative Residual Norm = 0
+Computing H ... done. Solver done. 

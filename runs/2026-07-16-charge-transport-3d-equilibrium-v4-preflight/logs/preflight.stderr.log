@@ -1,0 +1,32 @@
+stage=package-config-load complete
+stage=build-system-3d start
+stage=grid-construction-3d complete
+stage=boundary-audit-3d complete
+stage=parameter-construction-3d complete
+stage=system-construction-3d complete
+stage=build-system-3d complete
+stage=interface-none-api-probe complete
+stage=preflight-output complete
+	Command being timed: "timeout --signal=TERM --kill-after=5s 180s env JULIA_NUM_THREADS=1 julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/preflight_v4.jl benchmarks/pn-junction-charge-transport-3d-equilibrium-v4.json benchmarks/pn-junction-1d-v0.json runs/2026-07-16-charge-transport-3d-equilibrium-v4-preflight/preflight.json"
+	User time (seconds): 61.80
+	System time (seconds): 1.67
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1060588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 214023
+	Voluntary context switches: 13
+	Involuntary context switches: 296
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,13 @@
+{
+  "schema_version": "direct-3d-screen-interruption/v0",
+  "status": "rejected",
+  "phase": "primary-fine-in-progress",
+  "reason": "derived mesh specs falsely declared the fixed seam schema and were not schema-validated before meshing",
+  "coarse_result_complete": true,
+  "medium_result_complete": true,
+  "fine_result_complete": false,
+  "control_results_complete": false,
+  "full_sweep_permitted": false,
+  "claim_level": "characterization-only",
+  "disposition": "retained-rejected-evidence"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "mfem-current-transfer-reader-preflight/v0",
+  "status": "reader-api-compatible",
+  "input_manifest_sha256": "548e49fe77fda5f5bd52a657b2408633d0624e8475553da46ffe98e38ee131fe",
+  "mesh_sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2",
+  "topology_sha256": "1aeed7f1b1591818a0cd395b7b21131a30d00f58364717e107c66de35d029a82",
+  "mfem": {"version": "4.9", "mpi_ranks": 1},
+  "mesh": {"dimension": 3, "coordinate_unit": "m", "element_count": 25086},
+  "finite_element_api": {"current_family": "Raviart-Thomas", "current_true_dofs": 227958, "multiplier_family": "discontinuous-L2", "multiplier_true_dofs": 100344},
+  "claims": {"hdiv_field_generated": false, "current_transfer_accepted": false, "magnetic_solve_performed": false, "accepted_physics": false}
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mesh-3d-study-manifest.schema.json",
+  "level_schema": {
+    "sha256": "2d8b46eefe44b238c7c619b439a41671ffe38f0fb0408d77a3dc0ab45ff22fde",
+    "uri": "https://physics-visualisations.local/schemas/mesh-3d-symmetry-level.schema.json"
+  },
+  "levels": {
+    "coarse": {
+      "audit_sha256": "582fe19ceb198b41fe3a4699aaefbec994e04e51e5737ca862cef1ee835268d8",
+      "messages_sha256": "2cf02f9bff62db9b17c8f4f05eb8a7ad07a8f13c93b8239fdca97d6ab6e330f4",
+      "native_msh_sha256": "de284483bf1b1735093ee4d359d2be513e1aa4e29666bc5e3b5a187c7607f674",
+      "node_count": 6725,
+      "si_msh_sha256": "854c5ef8f8e5a96632147e65253469839977f5b89673bbe573e4b40b712ab380",
+      "spec_sha256": "fdd9a08b722d33e0dbf954c8779aa1e8a11c6021e3a01ddec064cf8eb1f8e12d",
+      "tetrahedron_count": 25728,
+      "topology_sha256": "6765c76eb151d1719e37be0a65bc2389f60f3a3a63d612dfbbdcc305f3c87768"
+    },
+    "fine": {
+      "audit_sha256": "22adcff5fed94f20ada1fec4c7ce0ebe578da84cd95a18e03b206d32795460cb",
+      "messages_sha256": "ac088b98d058c10faf006f81c51d91599c6f3a58ff990500e108396b23bb6da3",
+      "native_msh_sha256": "91bae3f5842c5d5129033f0e5fc3a30a7db9e4cff60861f4b29cf71371dc7661",
+      "node_count": 86913,
+      "si_msh_sha256": "ac9529e7fcfa3a5f487dace00b68b0598b4c001965c27039e0833bfee5a5ce01",
+      "spec_sha256": "2c6fece8761efb72983bd0be0aac19e08f04738736c8122002678a0d247ab284",
+      "tetrahedron_count": 411648,
+      "topology_sha256": "4597e63494ffacc681901cdf6c8c558c7b87747ae455514b58ceb2d1a97d07a2"
+    },
+    "medium": {
+      "audit_sha256": "ebe9cd95f7df6645bf6a95362397205d497be1e3a0d2d531c71263550c39163d",
+      "messages_sha256": "66dbebe19c4c30d26067d9b39c3a42ba36ffe5811071875d9dfafff62ff9c91c",
+      "native_msh_sha256": "c2b67f0b78940d27ab86981230e0cda796af06b825f7a23f3e969d2c72338af9",
+      "node_count": 26313,
+      "si_msh_sha256": "a2b1c2bfb58f1906ffebb98e4512dc18883bf35f19fa1e1fd7efc43b50c32653",
+      "spec_sha256": "67a9b5ab36e329c9c647ee42d8ce8d2ddfccf9e53ecf21af25f9313d64b8b869",
+      "tetrahedron_count": 115776,
+      "topology_sha256": "e6513134a728338f45b487d8b704a4ca2b5205f84787aa4bd87916db19edacbd"
+    }
+  },
+  "schema_version": "mesh-3d-study-manifest/v0",
+  "study": {
+    "id": "pn-junction-3d-symmetry-study-v0",
+    "schema_version": "benchmark-3d-symmetry-study/v0",
+    "sha256": "466e1be3a66519ba79fe6a90c2ad639a14c77c1a643e91dd6c88135735718722"
+  }
+}

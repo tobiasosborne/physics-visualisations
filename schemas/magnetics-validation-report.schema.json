@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/magnetics-validation-report.schema.json",
+  "title": "Closed-circuit diode self-field validation report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "claim_level",
+    "benchmark",
+    "source",
+    "solver",
+    "state",
+    "gates",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "magnetics-validation-report/v0"},
+    "status": {"enum": ["accepted", "rejected"]},
+    "claim_level": {
+      "enum": ["characterization-only", "closed-circuit-diode-self-field"]
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-magnetics-v0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_transfer_report_sha256",
+        "current_field_sha256",
+        "current_mesh_sha256",
+        "selected_semiconductor_state_id",
+        "cycle_current_a"
+      ],
+      "properties": {
+        "current_transfer_report_sha256": {"$ref": "#/$defs/sha256"},
+        "current_field_sha256": {"$ref": "#/$defs/sha256"},
+        "current_mesh_sha256": {"$ref": "#/$defs/sha256"},
+        "selected_semiconductor_state_id": {"type": "string", "minLength": 1},
+        "cycle_current_a": {"type": "number"}
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "source_revision", "finite_element_library"],
+      "properties": {
+        "name": {"const": "MFEM"},
+        "version": {"const": "4.9"},
+        "source_revision": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "finite_element_library": {"const": "MFEM/Hypre"}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "bias": {"$ref": "#/$defs/bias"}
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {"$ref": "#/$defs/gate"}
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "accepted"}}},
+      "then": {
+        "properties": {
+          "claim_level": {"const": "closed-circuit-diode-self-field"},
+          "gates": {"items": {"properties": {"passed": {"const": true}}}}
+        }
+      },
+      "else": {"properties": {"claim_level": {"const": "characterization-only"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+      "properties": {
+        "anode_v": {"type": "number"},
+        "cathode_v": {"type": "number"},
+        "anode_minus_cathode_v": {"type": "number"}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number", "minimum": 0.0},
+        "threshold": {"type": "number", "minimum": 0.0},
+        "comparison": {"const": "<="},
+        "unit": {"const": "relative"}
+      }
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "$schema": "../schemas/mfem-annular-v8-d1-topology-d0-v2.schema.json",
+  "acceptance": {
+    "area_note": "source rectangle is exact and uses the tight gate; a first-order 96-segment circular polygon is not an exact disk and uses the declared discretization gate",
+    "coordinate_absolute_tolerance_m": 1e-12,
+    "disk_area_relative_tolerance": 0.001,
+    "geometric_identity": "SourceCrossSection nodes must lie on y=0 inside the exact x/z rectangle; disk attributes 102/103/104 must respectively lie on z=0/0.1/0.2 inside the centred radius-0.01 disk; coordinate errors are bounded independently of area.",
+    "orientation": "every retained observer triangle has strictly positive area-vector dot declared positive normal; every Outer triangle has strictly positive area-vector dot radial centroid",
+    "outcome": "all topology, resource, API, and oracle gates pass; this accepts only no-solve D0 evidence and cannot accept a magnetic field or authorize D1",
+    "outer_identity": "Outer is all and only one-owner exterior tetrahedron faces, every face has one Air owner, every node lies on the radius-1.6 sphere, and every triangle normal is outward.",
+    "publication": "The canonical output directory must not exist. The parent writes a fixed sibling staging directory, seals the exact producer inventory with SHA256SUMS, then atomically renames it. Existing output or stale staging evidence is a hard error. Validation is one-time append-only and receives a separate validation seal.",
+    "resource_caps": {
+      "hcurl_true_dofs": 750000,
+      "hdiv_true_dofs": 1250000,
+      "memory_bytes": 12884901888,
+      "mpi_ranks": 1,
+      "tetrahedra": 600000,
+      "threads": 1,
+      "wall_timeout_s": 600
+    },
+    "resource_enforcement": "A parent process launches the complete Gmsh/audit/oracle/API worker in a new process group, applies hard+soft RLIMIT_AS=12 GiB, terminates the group at 600 s, records parent-monotonic elapsed time and Linux RUSAGE_CHILDREN peak RSS, and gates both measurements. Every daemon-owned API-probe container also receives Docker --memory=12g, --memory-swap=12g, --cpus=1, and --pids-limit=64 cgroup limits; Make adds independent timeout/prlimit containment.",
+    "source_area_relative_tolerance": 1e-12,
+    "surface_ownership": "SourceCrossSection: exactly two Source tetrahedra; every disk: exactly two Air tetrahedra",
+    "tetrahedron_mean_ratio_minimum": 0.1
+  },
+  "api_compile_probe": {
+    "build_script": {
+      "byte_length": 1395,
+      "path": "magnetics/build_mfem_annular_v8_d1_api_probe_v2.sh",
+      "sha256": "74a650ee30be600897e89047bdc6e1bc68963fb6158b14cbac07577ae95e1732"
+    },
+    "container_executable": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-api-probe",
+    "dockerfile": {
+      "byte_length": 1404,
+      "path": "magnetics/Dockerfile.mfem-annular-v8-d1-api-probe-v2",
+      "sha256": "efed00289e772761955e5235120314e4f8d2c3feaa62f4ec210f9b3235674d75"
+    },
+    "executable_sha256": "70895d400ac311ec16a537d43f717a93a531574601154ee6619b20be68d5ec9b",
+    "image_id": "sha256:78e0e4cf1eaed4094b04e130103803a35ad97e5cf2a4a43db954d3f4746024c7",
+    "image_tag": "physics-visualisations-mfem-annular-v8-d1-api-probe:d0-v2",
+    "scope": "compile and link the exact future linear-functional signatures, but deliberately never call that function; runtime describe constructs nothing numerical",
+    "source": {
+      "byte_length": 3286,
+      "path": "magnetics/annular_loop_v8_d1_api_probe.cpp",
+      "sha256": "989c10e8918d446d03df8a549ea04f844ec88f6b35f077b15365b15215fcba6e"
+    }
+  },
+  "claim": "topology-resource-and-api-only-no-pde",
+  "dependency": {
+    "future_solver": {
+      "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+      "license": "BSD-3-Clause",
+      "name": "MFEM TeslaSolver",
+      "use_in_d0": "headers/linker only in compile probe; production mesh is never loaded",
+      "version": "4.9.0"
+    },
+    "mesh_generator": {
+      "installation": "uv.lock geometry group",
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "name": "Gmsh",
+      "version": "4.15.2"
+    },
+    "oracle": {
+      "installation": "uv.lock",
+      "license": "BSD-3-Clause",
+      "name": "mpmath",
+      "version": "1.4.0"
+    }
+  },
+  "execution": {
+    "api_schema": {
+      "byte_length": 1694,
+      "path": "schemas/mfem-annular-v8-d1-api-native.schema.json",
+      "sha256": "62afc4121d049cb25b69ec752cce4e5971a085892372fd89c237e16f8c79ac87"
+    },
+    "bounded_d0_command": "timeout --signal=TERM --kill-after=10s 610s prlimit --as=12884901888 -- uv run --group geometry --frozen python -m physics_visualisations.mfem_annular_v8_d1_topology_d0_v2 build --output-dir runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2",
+    "contract_schema": {
+      "byte_length": 2914,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v2.schema.json",
+      "sha256": "99b2d95f6d750dea273dc80a997f8dba006497e23d43b9304b9bc67a1b72e1db"
+    },
+    "independent_validation_command": "timeout --signal=TERM --kill-after=10s 610s prlimit --as=12884901888 -- uv run --group geometry --frozen python -m physics_visualisations.mfem_annular_v8_d1_topology_d0_v2 validate --output-dir runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2",
+    "preflight_command": "uv run --group geometry --frozen python -m physics_visualisations.mfem_annular_v8_d1_topology_d0_v2 preflight",
+    "production_d1_command": "intentionally absent and unauthorized",
+    "report_schema": {
+      "byte_length": 5289,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v2-report.schema.json",
+      "sha256": "7ccabcbbd4ac6f512186d33569ae229b1fa8ede2852d39fab14fb9a6135d468b"
+    },
+    "runner": {
+      "byte_length": 61145,
+      "path": "src/physics_visualisations/mfem_annular_v8_d1_topology_d0_v2.py",
+      "sha256": "f216419f7cc8883f47c7a636f8645703a173e61b0a87136a6433782688991e4e"
+    },
+    "validation_schema": {
+      "byte_length": 2686,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v2-validation.schema.json",
+      "sha256": "beb82ce930c75934f38fe413ee66f8fda4e1a016b9b1445c755c32194d1ba553"
+    }
+  },
+  "future_refinement": {
+    "air_radius_m": [
+      0.8,
+      1.2,
+      1.6
+    ],
+    "minimum_circle_points": [
+      48,
+      96,
+      192
+    ],
+    "observation_size_m": [
+      0.005,
+      0.0025,
+      0.00125
+    ],
+    "part_of_d0": false,
+    "rule": "change one declared axis at a time around the frozen D1 baseline; record independent mesh, quadrature, and air-domain changes; no acceptance threshold may be tuned from observed results",
+    "source_size_m": [
+      0.02,
+      0.01,
+      0.005
+    ],
+    "status": "pre-registered-separate-future-contract",
+    "trigger": "only after explicit root/user approval and one bounded D1 discriminator under a new hash-distinct benchmark"
+  },
+  "geometry": {
+    "air_radius_m": 1.6,
+    "axial_max_m": 0.05,
+    "axial_min_m": -0.05,
+    "disk_positive_normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "disk_radius_m": 0.01,
+    "disk_z_m": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "inner_radius_m": 0.2,
+    "outer_radius_m": 0.3,
+    "source_cross_section": {
+      "plane": "y=0",
+      "positive_normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "x_interval_m": [
+        0.2,
+        0.3
+      ],
+      "z_interval_m": [
+        -0.05,
+        0.05
+      ]
+    }
+  },
+  "id": "mfem-annular-loop-v8-d1-topology-d0-v2",
+  "mesh_policy": {
+    "air_size_m": 0.1,
+    "algorithm_3d": 1,
+    "element_order": 1,
+    "format": "MSH 2.2 ASCII",
+    "minimum_circle_points": 96,
+    "observation_size_m": 0.0025,
+    "operation": "single Gmsh OCC fragment of sphere, annular source, source cross-section, and three observation disks before 3D meshing",
+    "random_factor": 1e-12,
+    "random_seed": 1,
+    "retention": "Mesh.SaveAll=0 with every observer assigned an exact positive physical surface attribute",
+    "source_size_m": 0.01,
+    "threads": 1
+  },
+  "operations": {
+    "assembly_performed": false,
+    "field_created": false,
+    "form_created": false,
+    "operator_created": false,
+    "production_mesh_loaded_in_mfem": false,
+    "solve_performed": false
+  },
+  "oracle": {
+    "comparison": "abs(direct_high-elliptic_high) <= max(1e-18 T, 1e-12*abs(elliptic_high))",
+    "fixed_order_policy": "tensor-product Gauss-Legendre with frozen ordinary/high radial, axial, and disk-radius orders and twice those orders for the direct azimuth coordinate; no adaptive stopping or result-driven order selection",
+    "pre_registration_reference_t": [
+      {
+        "value_t": 2.5042594606041494e-06,
+        "z_m": 0.0
+      },
+      {
+        "value_t": 2.0074008843117203e-06,
+        "z_m": 0.1
+      },
+      {
+        "value_t": 1.1971688250805927e-06,
+        "z_m": 0.2
+      }
+    ],
+    "quantity": "area-average B_z over each radius-0.01 m disk for the frozen compact annular source",
+    "reference_absolute_tolerance_t": 1e-18,
+    "reference_relative_tolerance": 1e-12,
+    "reference_semantics": "design-time independent calculation only; D0 must recompute and retain both fixed routes, and future D1 may not use these numbers to alter its solve",
+    "repeat_absolute_tolerance_t": 1e-18,
+    "repeat_relative_tolerance": 1e-12,
+    "route_absolute_tolerance_t": 1e-18,
+    "route_relative_tolerance": 1e-12,
+    "routes": [
+      "direct azimuthal Biot-Savart kernel",
+      "analytically azimuth-integrated complete-elliptic-integral kernel"
+    ],
+    "tensor_orders": [
+      24,
+      32
+    ],
+    "working_decimal_digits": 50
+  },
+  "physical_attributes": {
+    "surfaces": {
+      "ObservationDiskZ0": 102,
+      "ObservationDiskZ0p1": 103,
+      "ObservationDiskZ0p2": 104,
+      "Outer": 1,
+      "SourceCrossSection": 101
+    },
+    "volumes": {
+      "Air": 1,
+      "Source": 2
+    }
+  },
+  "physics": {
+    "d0_physics": "analytic oracle only; no PDE",
+    "future_model": "magnetostatic curl-curl vector potential with the unchanged compact azimuthal volume-current source",
+    "permeability_h_per_m": 1.2566370614359173e-06
+  },
+  "predecessor_identities": [
+    {
+      "byte_length": 15955,
+      "id": "v8-d0-v1-contract",
+      "path": "benchmarks/mfem-annular-loop-v8-d1-topology-d0-v1.json",
+      "role": "immutable unexecuted v1 pre-registration rejected by independent code audit",
+      "sha256": "f4b7983a134bb2a24c17a3fe95f542cd59c6792df4d3be76bbc31392580a3fc8"
+    },
+    {
+      "byte_length": 2914,
+      "id": "v8-d0-v1-contract-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v1.schema.json",
+      "role": "immutable v1 contract schema",
+      "sha256": "9a9e70f1c9b53d8cab1ec02398132c3b5d961cd1989f7469b7a7823adb1ea89a"
+    },
+    {
+      "byte_length": 1648,
+      "id": "v8-d0-v1-report-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v1-report.schema.json",
+      "role": "immutable v1 report schema",
+      "sha256": "4e78897c3d6565780250804ffeb9a7ea22c4544c6f4b92781bc258e04e6acfd2"
+    },
+    {
+      "byte_length": 1294,
+      "id": "v8-d0-v1-validation-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v1-validation.schema.json",
+      "role": "immutable v1 validation schema",
+      "sha256": "84356d1d1afa5e414823734374cdbf8e9cd7d5351c0ef7edc282af4dac32348e"
+    },
+    {
+      "byte_length": 40442,
+      "id": "v8-d0-v1-runner",
+      "path": "src/physics_visualisations/mfem_annular_v8_d1_topology_d0_v1.py",
+      "role": "immutable unexecuted v1 runner; rejected for missing resource, geometry, quality, publication, and validation gates",
+      "sha256": "1bc4b8c6feac5bffa39df70280f9e8552a1716aefeaacf944226da74de1dfb85"
+    },
+    {
+      "byte_length": 3772,
+      "id": "v8-d0-v1-tests",
+      "path": "tests/test_mfem_annular_v8_d1_topology_d0_v1.py",
+      "role": "immutable v1 focused test evidence",
+      "sha256": "dbd09dc0122fa7575ce196ab0c2ab1c3d8af9ec1b185649e552d91ce4fb3dd66"
+    },
+    {
+      "byte_length": 13792,
+      "id": "v8-d0-v0-contract",
+      "path": "benchmarks/mfem-annular-loop-v8-d1-topology-d0.json",
+      "role": "immutable v0 pre-registration superseded only because its runner failed repository lint",
+      "sha256": "8b854fd51666dd6ae5fada8f734552c656cc93f3ee54b4949a9d99c6ea2c8514"
+    },
+    {
+      "byte_length": 2902,
+      "id": "v8-d0-v0-contract-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0.schema.json",
+      "role": "immutable v0 contract schema",
+      "sha256": "9489d703a1ae7c95cdd789df44a68cc6a67f606d03bde4f0ed88b9bf05cb1f42"
+    },
+    {
+      "byte_length": 1642,
+      "id": "v8-d0-v0-report-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-report.schema.json",
+      "role": "immutable v0 report schema",
+      "sha256": "9e60124bc78c1c5d0403bc34751e89ef0e5ffc36079ff94af0b81946038b47b7"
+    },
+    {
+      "byte_length": 1288,
+      "id": "v8-d0-v0-validation-schema",
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-validation.schema.json",
+      "role": "immutable v0 validation schema",
+      "sha256": "aa284878de54c48109a1dce9f81c89319e0a179de7e82db2c0ce7ae7169a4b1a"
+    },
+    {
+      "byte_length": 37057,
+      "id": "v8-d0-v0-runner",
+      "path": "src/physics_visualisations/mfem_annular_v8_d1_topology_d0.py",
+      "role": "immutable unexecuted v0 runner retained as pre-registration evidence and never used by v1 targets",
+      "sha256": "f2c87389112abc20398bf055a84ecec941fdef32dd271f5dbc1b9635d9bac0bf"
+    },
+    {
+      "byte_length": 7329,
+      "id": "v6-benchmark-current-bytes",
+      "path": "benchmarks/mfem-annular-loop-v6.json",
+      "role": "current repository v6 contract bytes; distinct from the producing identity below",
+      "sha256": "736b505f29410655ba6d69b4e9f70209e86a17afac6e1044d32b4b8d08f98ce2"
+    },
+    {
+      "byte_length": 11729,
+      "id": "v7-discriminator-contract",
+      "path": "benchmarks/mfem-annular-loop-v7-discriminator.json",
+      "role": "rejected predecessor D1 design and evidence index",
+      "sha256": "cd165bf9879904f9503cac7c198f64df2d602688a912a9ff56f3b66dc58e7675"
+    },
+    {
+      "byte_length": 23187,
+      "id": "v7-discriminator-adapter",
+      "path": "magnetics/annular_loop_v7_discriminator_adapter.cpp",
+      "role": "frozen predecessor observer bytes; never modified by v8",
+      "sha256": "8e9c2ccb6858c4ec297fc0088fc4f5e39a61dd9fe6a2fbdb4f59b09d9a9150a7"
+    },
+    {
+      "byte_length": 1667,
+      "id": "v7-discriminator-dockerfile",
+      "path": "magnetics/Dockerfile.mfem-v7-discriminator",
+      "role": "frozen predecessor build bytes",
+      "sha256": "422cae4e4dae323752122d946bcdc2d9322048d75b3f0174683015d39e6d501f"
+    },
+    {
+      "byte_length": 515,
+      "id": "v6-producing-environment",
+      "path": "runs/2026-07-16-mfem-annular-loop-v6/environment.json",
+      "role": "binds actual v6 producing benchmark SHA-256 ccd9f8a3c824b009d24a271a3e53248696daa0a386fd852363dd322699455f9c",
+      "sha256": "03b172418c0ea4bad2bc553cf76cef8fc87449d2504a9062bbf8bcf5526ad6a9"
+    },
+    {
+      "byte_length": 111309,
+      "id": "v6-study-result",
+      "path": "runs/2026-07-16-mfem-annular-loop-v6/study-result.json",
+      "role": "rejected v6 result evidence",
+      "sha256": "7dd6aa2039e90528c572da0cf36c682d9d7b961ab7af204e1e46566cb3f0658b"
+    },
+    {
+      "byte_length": 26907,
+      "id": "v6-validation",
+      "path": "runs/2026-07-16-mfem-annular-loop-v6/validation-report.json",
+      "role": "rejected v6 validation evidence",
+      "sha256": "42ce90f9309abdd6ad3223482980db5d46e010810e1c3ed1136e5bdff8f1e788"
+    },
+    {
+      "byte_length": 5676,
+      "id": "d0-v3-producer-contract",
+      "path": "benchmarks/mfem-annular-loop-v7-d0-v3-producer-audit.json",
+      "role": "accepted producer-side H-recovery audit contract",
+      "sha256": "e20019499c1843b7d92fa9b1ea10e1545c4e619bbfdfcccd6cfc4e9986bbdc8b"
+    },
+    {
+      "byte_length": 11989,
+      "id": "d0-v3-producer-report",
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v3-producer-audit/producer-report.json",
+      "role": "accepted pre-serialization H-recovery evidence",
+      "sha256": "a3e7a9ea525e3067640145fb58013c2b0062b766be4ed5f18f5bddce9a6d33de"
+    },
+    {
+      "byte_length": 1177,
+      "id": "d0-v3-producer-validation",
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v3-producer-audit/validation-report.json",
+      "role": "independent producer-audit validation",
+      "sha256": "165016470d89e0b71e5b43ede5f392e8a6345a3bdaeacdba72cf04af0bd230f4"
+    },
+    {
+      "byte_length": 1987,
+      "id": "d0-v3-producer-checksums",
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v3-producer-audit/SHA256SUMS",
+      "role": "accepted producer-audit run seal",
+      "sha256": "e5262c339ab72edb9559a153083c3cd979ca26aba2c126283b58e78bd644f506"
+    },
+    {
+      "byte_length": 4504,
+      "id": "d0-v2-r1-serial-reopen-report",
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/d0-v2-report.json",
+      "role": "diagnostic serial/reopen evidence with non-acceptable H residual",
+      "sha256": "181c96c4a2f5d62fc49dc26b1a3367e138d6f00576c9a12f555fa3c5251e47d7"
+    },
+    {
+      "byte_length": 1069,
+      "id": "d0-v2-r1-validation",
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/validation-report.json",
+      "role": "independent diagnostic reopen validation",
+      "sha256": "b69d74b6d6a41f3e2e969a1d28441a3e88f58af0592d596cd9202bc7cb6f5d16"
+    },
+    {
+      "byte_length": 27115,
+      "id": "v6-primary-adapter",
+      "path": "magnetics/annular_loop_adapter.cpp",
+      "role": "frozen production predecessor source",
+      "sha256": "eb80b5ca9b9831a1f96a921b6251ccabc0d556ebad879e577fa566d522d85dd3"
+    },
+    {
+      "byte_length": 1153,
+      "id": "v6-tesla-accessors-patch",
+      "path": "magnetics/tesla-accessors.patch",
+      "role": "frozen predecessor Tesla access seam",
+      "sha256": "25e814037bc2908973cdbb5378e0baba52b5e3edb5727c3e9d31a6fd9d9fdf18"
+    },
+    {
+      "byte_length": 1004,
+      "id": "d0-v3-producer-accessors-patch",
+      "path": "magnetics/tesla-producer-audit-accessors.patch",
+      "role": "accepted producer-side pre-serialization access seam",
+      "sha256": "2d7532a6b31b41cb93380599196ed0b7fec32ab1685bb94704284d8d5c026028"
+    }
+  ],
+  "production_d1": {
+    "authorization": "root/user approval required after independently accepted D0; this contract does not authorize a PDE run",
+    "curl_h": "apply MFEM miniapps/common ParDiscreteCurlOperator from the solved H(curl) space/GridFunction to the matching RT H(div) space before serialization",
+    "disk_observables": "integral of B dot +z through each disk attribute 102-104, divided only by the written polygonal disk area retained in the topology report",
+    "failure_semantics": "missing attribute, non-two-owner embedded face, incorrect adjacent region, sign mismatch, non-finite functional, failed H recovery, quadrature gate failure, nonconvergence, or resource cap breach is a hard failure; no clipping/rescaling/fallback",
+    "flux_functionals": "for each exact observer attribute, assemble an MFEM ParLinearForm on the RT H(div) space using ConstantCoefficient(1), VectorFEBoundaryFluxLFIntegrator, and an exact single-attribute boundary marker; contract the assembled linear form with B or discrete curl(H)",
+    "mesh_import_contract": "positive Gmsh physical surface attributes 1 and 101-104 remain MFEM boundary elements; attributes 101-104 each reference one conforming face with exactly two adjacent volume elements; no duplicate face use",
+    "observer_lifecycle": "inside the unchanged pinned Tesla producer, after TeslaSolver::Solve and before any serial mesh/GridFunction serialization",
+    "quadrature_repeat": "assemble distinct ordinary and high-rule ParLinearForms by SetIntRule before AddBoundaryIntegrator; record both values and their declared relative change",
+    "required_mfem_apis": [
+      "mfem::common::ParDiscreteCurlOperator",
+      "mfem::ParLinearForm",
+      "mfem::VectorFEBoundaryFluxLFIntegrator",
+      "mfem::LinearForm::AddBoundaryIntegrator(marker)",
+      "mfem::LinearForm::operator()(GridFunction)"
+    ],
+    "serialization": "field and functional evidence is serialized only after producer-side observations; no serial reopen is an acceptance route",
+    "source_observable": "integral of discrete curl(H) dot +y through SourceCrossSection attribute 101",
+    "status": "pre-registered-not-authorized",
+    "tesla_essential_boundary_attributes": [
+      1
+    ],
+    "tesla_marker_rule": "allocate to pmesh.bdr_attributes.Max(), initialize zero, then set marker[Outer-1]=1 only; internal observer attributes are never essential"
+  },
+  "purpose": "Hash-distinct v2 successor to the immutable unexecuted v1 pre-registration. It preserves the physical model and topology sizes while adding fail-closed geometric identity, tetrahedron-quality, oracle-repeat, whole-worker resource, fresh-output, atomic-publication, and complete-validation gates. It authorizes only bounded Gmsh topology generation and a compile-only MFEM API probe: no production-mesh MFEM load, field/form/operator construction, assembly, Tesla execution, or PDE solve.",
+  "schema_version": "mfem-annular-v8-d1-topology-d0/v2",
+  "source": {
+    "axial_max_m": 0.05,
+    "axial_min_m": -0.05,
+    "current_a": 1.0,
+    "direction": "+phi",
+    "inner_radius_m": 0.2,
+    "normalization_coefficient": 36.0,
+    "outer_radius_m": 0.3,
+    "profile": "smooth-compact-polynomial-cross-section",
+    "type": "closed-azimuthal-volume-current"
+  }
+}

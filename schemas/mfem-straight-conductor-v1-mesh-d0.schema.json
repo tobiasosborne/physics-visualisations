@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-d0.schema.json",
+  "title": "Straight-conductor v1 conformal mesh/API D0 contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "purpose", "claim_level", "immutable_v1", "dependencies", "geometry", "physical_groups", "configurations", "observations", "gmsh_options", "acceptance", "execution", "successor_policy", "limitations"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-straight-conductor-v1-mesh-d0.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-mesh-d0/v0"},
+    "id": {"const": "mfem-straight-conductor-v1-mesh-d0"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "conformal-mesh-api-only-no-field-no-solve"},
+    "immutable_v1": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark", "observer_source", "observer_dockerfile", "observer_run_readme", "observer_run_checksums", "observer_build_report", "interpretation"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/reference"},
+        "observer_source": {"$ref": "#/$defs/reference"},
+        "observer_dockerfile": {"$ref": "#/$defs/reference"},
+        "observer_run_readme": {"$ref": "#/$defs/reference"},
+        "observer_run_checksums": {"$ref": "#/$defs/reference"},
+        "observer_build_report": {"$ref": "#/$defs/reference"},
+        "interpretation": {"const": "frozen inexact observer/build evidence; reopened by hash only and not executed"}
+      }
+    },
+    "dependencies": {
+      "type": "object", "additionalProperties": false, "required": ["gmsh", "mfem"],
+      "properties": {
+        "gmsh": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "version", "license", "format", "linux_x86_64_wheel_sha256", "upstream"],
+          "properties": {
+            "name": {"const": "Gmsh"}, "version": {"const": "4.15.2"},
+            "license": {"const": "GPL-2.0-or-later with Gmsh linking exception"},
+            "format": {"const": "MSH-2.2 ASCII"},
+            "linux_x86_64_wheel_sha256": {"const": "4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c"},
+            "upstream": {"const": "https://gmsh.info/doc/texinfo/gmsh.html"}
+          }
+        },
+        "mfem": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "version", "commit", "license", "base_image_id", "upstream_periodic_api"],
+          "properties": {
+            "name": {"const": "MFEM"}, "version": {"const": "4.9.0"},
+            "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+            "license": {"const": "BSD-3-Clause"},
+            "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+            "upstream_periodic_api": {"const": "https://mfem.org/howto/periodic-boundaries/"}
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["coordinate_system", "coordinate_unit", "axis", "periodic_length_m", "radial_interfaces_m", "construction", "observation_imprint"],
+      "properties": {
+        "coordinate_system": {"const": "right-handed Cartesian"}, "coordinate_unit": {"const": "m"}, "axis": {"const": "+z"},
+        "periodic_length_m": {"const": 0.4}, "radial_interfaces_m": {"const": [0.1, 0.2, 0.3]},
+        "construction": {"const": "Gmsh OpenCASCADE nested-volume and observation-surface Boolean fragments"},
+        "observation_imprint": {"const": "four z-normal disks and four y=0 rectangles are conformal interior faces and are not physical boundary groups"}
+      }
+    },
+    "physical_groups": {
+      "type": "object", "additionalProperties": false, "required": ["volumes", "boundaries"],
+      "properties": {
+        "volumes": {
+          "type": "object", "additionalProperties": false, "required": ["Air", "InnerConductor", "ReturnConductor"],
+          "properties": {
+            "Air": {"const": {"dimension": 3, "tag": 1, "meaning": "source-free air including radial gap and exterior"}},
+            "InnerConductor": {"const": {"dimension": 3, "tag": 2, "meaning": "inner current-source volume"}},
+            "ReturnConductor": {"const": {"dimension": 3, "tag": 3, "meaning": "coaxial return-current volume"}}
+          }
+        },
+        "boundaries": {
+          "type": "object", "additionalProperties": false, "required": ["OuterBoundary", "AxialPeriodic"],
+          "properties": {
+            "OuterBoundary": {"const": {"dimension": 2, "tag": 1, "meaning": "four transverse square-cell faces retained after periodic identification"}},
+            "AxialPeriodic": {"const": {"dimension": 2, "tag": 2, "meaning": "z-min/z-max faces removed as internal after MFEM periodic identification"}}
+          }
+        }
+      }
+    },
+    "configurations": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/configuration"}},
+    "observations": {
+      "type": "object", "additionalProperties": false, "required": ["current_disks", "b_flux_patches"],
+      "properties": {
+        "current_disks": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/disk"}},
+        "b_flux_patches": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/patch"}}
+      }
+    },
+    "gmsh_options": {
+      "const": {"General.NumThreads": 1, "Mesh.Algorithm3D": 1, "Mesh.Binary": 0, "Mesh.ElementOrder": 1, "Mesh.MaxNumThreads1D": 1, "Mesh.MaxNumThreads2D": 1, "Mesh.MaxNumThreads3D": 1, "Mesh.MinimumCirclePoints": 48, "Mesh.MshFileVersion": 2.2, "Mesh.RandomFactor": 1e-9, "Mesh.RandomSeed": 1, "Mesh.SaveAll": 0}
+    },
+    "acceptance": {
+      "const": {"minimum_signed_six_volume_m3": 1e-18, "minimum_tetrahedron_quality": 0.1, "material_volume_relative_error": 0.01, "periodic_translation_tolerance_m": 1e-12, "current_disk_area_relative_error": 0.005, "b_patch_area_relative_error": 1e-12, "surface_orientation_defect": 1e-12}
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false, "required": ["generator_source", "timeout_s", "mfem_probe", "canonical_command"],
+      "properties": {
+        "generator_source": {"$ref": "#/$defs/reference"}, "timeout_s": {"const": 120},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "mfem_probe": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source", "dockerfile", "image_tag", "image_id", "executable", "executable_sha256", "labels", "capability"],
+          "properties": {
+            "source": {"$ref": "#/$defs/reference"}, "dockerfile": {"$ref": "#/$defs/reference"},
+            "image_tag": {"const": "physics-visualisations-mfem-straight-v1-mesh-api-probe:d0"},
+            "image_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "executable": {"const": "/opt/mfem-v4.9/bin/mfem-straight-v1-mesh-api-probe"},
+            "executable_sha256": {"$ref": "#/$defs/sha256"},
+            "labels": {"type": "object", "minProperties": 4, "additionalProperties": {"type": "string"}},
+            "capability": {"const": "read-only-mesh-topology-no-form-no-field-no-solve"}
+          }
+        }
+      }
+    },
+    "successor_policy": {"const": {"eligible_only_if_all_gates_pass": true, "eligible_successor": "separately reviewed exact-observer successor", "tesla_execution_permitted": false, "inexact_v1_observer_execution_permitted": false}},
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256", "byte_length"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "byte_length": {"type": "integer", "minimum": 0}, "semantic_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "configuration": {
+      "type": "object", "additionalProperties": false, "required": ["id", "classification", "outer_half_width_m", "source_mesh_size_m", "air_mesh_size_m", "observation_mesh_size_m"],
+      "properties": {"id": {"const": "coarse-d0"}, "classification": {"const": "deliberately-coarse-single-discriminator"}, "outer_half_width_m": {"const": 0.6}, "source_mesh_size_m": {"const": 0.04}, "air_mesh_size_m": {"const": 0.08}, "observation_mesh_size_m": {"const": 0.02}}
+    },
+    "ownerAttributes": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"enum": [1, 2, 3]}, "uniqueItems": true},
+    "disk": {
+      "type": "object", "additionalProperties": false, "required": ["id", "radius_m", "z_m", "positive_normal", "expected_owner_attributes"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "radius_m": {"type": "number", "exclusiveMinimum": 0}, "z_m": {"type": "number"}, "positive_normal": {"const": [0.0, 0.0, 1.0]}, "expected_owner_attributes": {"$ref": "#/$defs/ownerAttributes"}}
+    },
+    "patch": {
+      "type": "object", "additionalProperties": false, "required": ["id", "plane", "x_interval_m", "z_interval_m", "positive_normal", "expected_owner_attributes"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "plane": {"const": {"axis": "y", "value_m": 0.0}}, "x_interval_m": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "z_interval_m": {"const": [-0.05, 0.05]}, "positive_normal": {"const": [0.0, 1.0, 0.0]}, "expected_owner_attributes": {"$ref": "#/$defs/ownerAttributes"}}
+    }
+  }
+}

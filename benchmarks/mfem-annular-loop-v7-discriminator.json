@@ -1,0 +1,261 @@
+{
+  "$schema": "../schemas/mfem-annular-v7-discriminator.schema.json",
+  "schema_version": "mfem-annular-v7-discriminator/v1",
+  "id": "mfem-annular-loop-v7-discriminator",
+  "purpose": "Two-stage discriminator for the rejected v6 air-path observables: D0 reopens the existing fine artifact without acceptance, and D1 replaces element-dependent point/line sampling with conformal compatible flux functionals on one frozen fine-source, large-air case.",
+  "dependency": {
+    "solver": {
+      "name": "MFEM TeslaSolver",
+      "version": "4.9",
+      "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "license": "BSD-3-Clause",
+      "installation": "magnetics/Dockerfile.mfem from the pinned official CPU image",
+      "archive_sha256": "5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539"
+    },
+    "mesh_generator": {
+      "name": "Gmsh",
+      "version": "4.15.2",
+      "commit": null,
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "installation": "uv.lock geometry dependency"
+    },
+    "oracle": {
+      "name": "mpmath",
+      "version": "1.4.0",
+      "commit": null,
+      "license": "BSD-3-Clause",
+      "installation": "uv.lock direct project dependency",
+      "archive_sha256": "d272b40c031ba0ee385e7e5fc735b48560d9838a0d7fbca109919efd23580a22"
+    }
+  },
+  "inherited_v6_contract": {
+    "benchmark": "benchmarks/mfem-annular-loop-v6.json",
+    "benchmark_sha256": "ccd9f8a3c824b009d24a271a3e53248696daa0a386fd852363dd322699455f9c",
+    "result": "runs/2026-07-16-mfem-annular-loop-v6/study-result.json",
+    "result_status": "rejected"
+  },
+  "d0_existing_artifact_audit": {
+    "status": "specified-not-executed",
+    "claim": "Read-only association/root-cause evidence only. D0 cannot accept v6, v7, or any magnetic field.",
+    "artifacts": [
+      {
+        "id": "fine",
+        "mesh": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/mesh.mesh",
+          "sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262",
+          "byte_length": 6779945
+        },
+        "h_grid_function": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/H.gf",
+          "sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+          "byte_length": 4674763
+        },
+        "b_grid_function": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/B.gf",
+          "sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+          "byte_length": 8106613
+        },
+        "metrics": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/metrics.json",
+          "sha256": "17ce0dbe00a94e26b391655a54238578f99ac916b6d402278f9d203a1231fd48",
+          "byte_length": 4409
+        }
+      },
+      {
+        "id": "air-large",
+        "mesh": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/mesh.mesh",
+          "sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262",
+          "byte_length": 6779945
+        },
+        "h_grid_function": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/H.gf",
+          "sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+          "byte_length": 4674763
+        },
+        "b_grid_function": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/B.gf",
+          "sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+          "byte_length": 8106613
+        },
+        "metrics": {
+          "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/metrics.json",
+          "sha256": "17ce0dbe00a94e26b391655a54238578f99ac916b6d402278f9d203a1231fd48",
+          "byte_length": 4409
+        }
+      }
+    ],
+    "paths": [
+      {
+        "id": "axis-z-0",
+        "kind": "legacy-axis-segment-diagnostic",
+        "sample_count": 128,
+        "geometry": {"center_m": [0.0, 0.0, 0.0], "length_m": 0.01, "direction": "+z"}
+      },
+      {
+        "id": "axis-z-0p1",
+        "kind": "legacy-axis-segment-diagnostic",
+        "sample_count": 128,
+        "geometry": {"center_m": [0.0, 0.0, 0.1], "length_m": 0.01, "direction": "+z"}
+      },
+      {
+        "id": "axis-z-0p2",
+        "kind": "legacy-axis-segment-diagnostic",
+        "sample_count": 128,
+        "geometry": {"center_m": [0.0, 0.0, 0.2], "length_m": 0.01, "direction": "+z"}
+      },
+      {
+        "id": "ampere-xz",
+        "kind": "legacy-ampere-contour-diagnostic",
+        "sample_count": 128,
+        "geometry": {"x_interval_m": [0.15, 0.35], "z_interval_m": [-0.1, 0.1], "positive_normal": "+y"}
+      }
+    ],
+    "offset_magnitudes_m": [1e-8, 1e-6, 1e-4],
+    "offset_directions": [[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0], [0.0, -1.0]],
+    "required_diagnostics": [
+      "containing-element-id-per-sample",
+      "containing-element-diameter-m-per-sample",
+      "unique-element-count-per-path",
+      "transverse-offset-functional-sensitivity",
+      "H-recovery-algebraic-relative-residual",
+      "fine-air-large-byte-identity"
+    ],
+    "operations": {
+      "solve": false,
+      "mesh_generation": false,
+      "projection": false,
+      "rescaling": false,
+      "acceptance": false
+    }
+  },
+  "d1_conformal_flux_discriminator": {
+    "status": "specified-not-executed",
+    "configuration": {
+      "air_radius_m": 1.6,
+      "source_mesh_size_m": 0.01,
+      "air_mesh_size_m": 0.10,
+      "observation_mesh_size_m": 0.0025,
+      "fe_order": 1
+    },
+    "source_cross_section": {
+      "id": "source-cross-section",
+      "plane": {"axis": "y", "value_m": 0.0},
+      "x_interval_m": [0.2, 0.3],
+      "z_interval_m": [-0.05, 0.05],
+      "positive_normal": [0.0, 1.0, 0.0],
+      "physical_group": "SourceCrossSection"
+    },
+    "observation_disks": [
+      {
+        "id": "disk-axis-z-0",
+        "center_m": [0.0, 0.0, 0.0],
+        "radius_m": 0.01,
+        "positive_normal": [0.0, 0.0, 1.0],
+        "physical_group": "ObservationDiskZ0"
+      },
+      {
+        "id": "disk-axis-z-0p1",
+        "center_m": [0.0, 0.0, 0.1],
+        "radius_m": 0.01,
+        "positive_normal": [0.0, 0.0, 1.0],
+        "physical_group": "ObservationDiskZ0p1"
+      },
+      {
+        "id": "disk-axis-z-0p2",
+        "center_m": [0.0, 0.0, 0.2],
+        "radius_m": 0.01,
+        "positive_normal": [0.0, 0.0, 1.0],
+        "physical_group": "ObservationDiskZ0p2"
+      }
+    ],
+    "topology_contract": {
+      "mesh_operation": "Gmsh OCC fragment before three-dimensional meshing",
+      "surface_ownership": "exactly-two-volume-elements",
+      "source_adjacent_region": "source-on-both-sides",
+      "disk_adjacent_region": "air-on-both-sides",
+      "internal_surfaces_are_boundary": false,
+      "orientation_rule": "geometric-normal-dotted-with-declared-positive-normal",
+      "duplicate_face_use": false
+    },
+    "discrete_observables": {
+      "ampere": "flux of MFEM discrete curl(H) Raviart-Thomas H(div) field through conformal source cross-section",
+      "magnetic_flux_density": "flux of Tesla discrete-curl B Raviart-Thomas H(div) field through each conformal observation disk divided by exact disk area"
+    },
+    "oracle": {
+      "definition": "independent mpmath disk-area average of the annular volume-current Biot-Savart field using complete elliptic integrals",
+      "decimal_digits": 80,
+      "zero_radius_limit": "v6 on-axis Biot-Savart oracle"
+    },
+    "h_recovery": {
+      "definition": "algebraic residual of Tesla H recovery mass system M_H H = F_H(mu^-1 B), where F_H(v)_i is the H(curl) test-space integral of v dot w_i",
+      "record_iterations": true,
+      "record_exhaustion": true,
+      "record_residual": true
+    },
+    "solver_path": "v6 callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual, unchanged curl-curl AMS/PCG",
+    "outcome_semantics": {
+      "pass": "proceed-to-separate-convergence-study",
+      "fail": "retain-rejected-discriminator-evidence",
+      "no_release_acceptance": true
+    }
+  },
+  "d2_conditional_rhs_discriminator": {
+    "status": "conditional-contract-only-not-executed",
+    "activation": "D1 conformal Ampere error exceeds 0.02 while H recovery, mesh ownership/orientation, source, linear, divergence, and disk-oracle gates pass",
+    "comparison": "v6 callback-Riesz/projector/mass-dual source RHS versus analytic H(curl) source potential, MFEM discrete curl to H(div), then mixed-mass-dual RHS",
+    "same_mesh_required": true,
+    "rescaling": false,
+    "deferred_studies": ["source-refinement", "near-field-refinement", "air-domain-refinement"]
+  },
+  "acceptance": {
+    "inherited_v6": {
+      "source_integral_relative_error": 1e-14,
+      "source_callback_relative_error": 1e-14,
+      "mesh_source_volume_relative_error": 1e-12,
+      "mesh_interface_surface_count": 4,
+      "mesh_outer_boundary_surface_count": 1,
+      "ampere_current_relative_error": 0.02,
+      "ampere_quadrature_relative_change": 0.01,
+      "source_rhs_gradient_compatibility": 1e-10,
+      "mass_riesz_relative_residual": 1e-10,
+      "clean_weak_divergence_relative_residual": 1e-10,
+      "div_b_relative_l2": 1e-10,
+      "linear_relative_residual": 1e-10,
+      "analytic_bz_relative_error": 0.01,
+      "mesh_bz_relative_change": 0.01,
+      "air_domain_bz_relative_change": 0.01,
+      "analytic_segment_bz_relative_error": 0.01,
+      "mesh_segment_bz_relative_change": 0.01,
+      "air_domain_segment_bz_relative_change": 0.01,
+      "require_decreasing_source_riesz_l2_error": true,
+      "require_decreasing_mesh_change": true,
+      "require_decreasing_air_domain_change": true
+    },
+    "h_recovery_relative_residual": 1e-10
+  },
+  "execution": {
+    "mpi_ranks": 1,
+    "threads": 1,
+    "run_timeout_s": 600,
+    "image_tag": "physics-visualisations-mfem:4.9",
+    "image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "d0_image_tag": "physics-visualisations-mfem-annular-v7-discriminator:contract-v0",
+    "d0_image_id": "sha256:2a903046af621bcbd41535e38119271d24869151f5f374223eaabf9f56453a82",
+    "d0_container_executable": "/opt/mfem-v4.9/bin/mfem-annular-v7-discriminator",
+    "adapter_source": {
+      "path": "magnetics/annular_loop_v7_discriminator_adapter.cpp",
+      "sha256": "8e9c2ccb6858c4ec297fc0088fc4f5e39a61dd9fe6a2fbdb4f59b09d9a9150a7",
+      "byte_length": 23187
+    },
+    "adapter_dockerfile": {
+      "path": "magnetics/Dockerfile.mfem-v7-discriminator",
+      "sha256": "422cae4e4dae323752122d946bcdc2d9322048d75b3f0174683015d39e6d501f",
+      "byte_length": 1667
+    },
+    "preflight_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_discriminator preflight --benchmark benchmarks/mfem-annular-loop-v7-discriminator.json",
+    "d0_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_discriminator run-d0-container --benchmark benchmarks/mfem-annular-loop-v7-discriminator.json --image-tag physics-visualisations-mfem-annular-v7-discriminator:contract-v0 --expected-image-id sha256:2a903046af621bcbd41535e38119271d24869151f5f374223eaabf9f56453a82 --container-executable /opt/mfem-v4.9/bin/mfem-annular-v7-discriminator --output-dir runs/<date>-mfem-annular-loop-v7-d0",
+    "d1_command": "Blocked until D0 review; then generate the frozen conformal Gmsh mesh, run the unchanged pinned v6 Tesla producer once, and invoke mfem-annular-v7-discriminator --mode d1 on its mesh/H/B artifacts."
+  },
+  "validity_claim": "Contract-only analytic discriminator. No D0 or D1 execution exists here, no magnetic result is accepted, and no semiconductor-current or diode-self-field claim is made."
+}

@@ -1,0 +1,49 @@
+diff --git a/producer.cpp b/producer.cpp
+index eed7b3e..7820055 100644
+--- a/producer.cpp
++++ b/producer.cpp
+@@ -253,15 +253,21 @@ public:
+ 
+       const Array<int> &essential = GetEssentialBoundaryMarker();
+       const Array<int> &zero_tangential = GetZeroTangentialBoundaryMarker();
++      const Array<int> &source_projector =
++         GetSourceProjectorBoundaryMarker();
+       MFEM_VERIFY(essential.Size() >= 104 &&
+                   zero_tangential.Size() == essential.Size() &&
++                  source_projector.Size() == essential.Size() &&
+                   essential[0] == 1 && zero_tangential[0] == 1,
+                   "outer essential marker changed");
+       for (int i = 1; i < essential.Size(); ++i)
+       {
+-         MFEM_VERIFY(essential[i] == 0 && zero_tangential[i] == 0,
+-                     "internal observer became a zero-A boundary");
++         MFEM_VERIFY(essential[i] == 0 && zero_tangential[i] == 0 &&
++                     source_projector[i] == 0,
++                     "internal observer became a physical boundary");
+       }
++      MFEM_VERIFY(source_projector[0] == 1,
++                  "outer source-projector boundary changed");
+       ParMesh &mesh = *h_space.GetParMesh();
+       const real_t clean_weak_divergence =
+          WeakDivergenceOuterOnly(mesh, clean_source, 1);
+@@ -282,6 +286,6 @@ public:
+       output << std::setprecision(17);
+       output << "{\"schema_version\":"
+-                "\"mfem-annular-v8-d1-producer/v0\","
++                "\"mfem-annular-v8-d1-producer/v1\","
+                 "\"measurement_boundary\":"
+                 "\"immediately-after-TeslaSolver-Solve-before-serialization\","
+                 "\"mpi_ranks\":1,\"spaces\":{";
+@@ -310,6 +314,12 @@ public:
+          if (i > 0) { output << ','; }
+          output << zero_tangential[i];
+       }
++      output << "],\"source_projector_boundary_marker\":[";
++      for (int i = 0; i < source_projector.Size(); ++i)
++      {
++         if (i > 0) { output << ','; }
++         output << source_projector[i];
++      }
+       output << "],\"outer_essential_true_dofs\":"
+              << GetEssentialTrueDofs().Size()
+              << ",\"h_recovery\":{"

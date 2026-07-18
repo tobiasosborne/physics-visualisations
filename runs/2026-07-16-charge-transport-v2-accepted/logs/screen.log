@@ -1,0 +1,12 @@
+accepted: wrote /home/tobias/Projects/physics-visualisations/references/charge_transport/v2/output/reverse-screen.json
+PASS fine:potential:no-floor-exclusions: 0 <= 0 sample-count
+PASS fine:electron_density:no-floor-exclusions: 0 <= 0 sample-count
+PASS fine:hole_density:no-floor-exclusions: 0 <= 0 sample-count
+PASS ultrafine:potential:no-floor-exclusions: 0 <= 0 sample-count
+PASS ultrafine:electron_density:no-floor-exclusions: 0 <= 0 sample-count
+PASS ultrafine:hole_density:no-floor-exclusions: 0 <= 0 sample-count
+PASS ultrafine:potential:cross-solver-screen: 0.000213855249 <= 0.001 V
+PASS ultrafine:electron_density:cross-solver-screen: 0.0123502028 <= 0.02 decades
+PASS electron_density:strict-downward-mesh-trend: 0.0123502028 < 0.0267254323 decades
+PASS ultrafine:hole_density:cross-solver-screen: 0.00625467922 <= 0.02 decades
+PASS hole_density:strict-downward-mesh-trend: 0.00625467922 < 0.0217402353 decades

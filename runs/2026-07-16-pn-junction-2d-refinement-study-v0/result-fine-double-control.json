@@ -1,0 +1,14 @@
+{
+  "id": "fine-double-control",
+  "log_sha256": "ae2d7a8f2bf4c96dfd5465a83f17c359e7dc7a32a6c977cf9ba3516a6a8870ae",
+  "mesh": {
+    "native_msh_sha256": "9c793fcda682e991622dd32520d96e3264da0eb4a0d49e50f1e27f82daee7875",
+    "si_msh_sha256": "c8cef0310d6417de8cb69845e2f30ec49ea18c61f21afe9ace8f8bfd8e7e00ea"
+  },
+  "mesh_level": "fine",
+  "precision": "double",
+  "return_code": 1,
+  "solver_tolerance": "baseline",
+  "states": [],
+  "status": "nonconverged-control"
+}

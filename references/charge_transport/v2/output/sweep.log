@@ -1,0 +1,11 @@
+solve value_type=Double64 nodes=1341 continuation_bias_v=0.1 target_bias_v=0.1
+solve value_type=Double64 nodes=1341 continuation_bias_v=0.2 target_bias_v=0.2
+solve value_type=Double64 nodes=1341 continuation_bias_v=0.3 target_bias_v=0.3
+solve value_type=Double64 nodes=1341 continuation_bias_v=0.4 target_bias_v=0.4
+solve value_type=Double64 nodes=1341 continuation_bias_v=0.5 target_bias_v=0.5
+solve value_type=Double64 nodes=1341 continuation_bias_v=-0.1 target_bias_v=-0.1
+solve value_type=Double64 nodes=1341 continuation_bias_v=-0.2 target_bias_v=-0.2
+solve value_type=Double64 nodes=1341 continuation_bias_v=-0.3 target_bias_v=-0.3
+solve value_type=Double64 nodes=1341 continuation_bias_v=-0.4 target_bias_v=-0.4
+solve value_type=Double64 nodes=1341 continuation_bias_v=-0.5 target_bias_v=-0.5
+wrote /home/tobias/Projects/physics-visualisations/references/charge_transport/v2/output/reference-sweep.json

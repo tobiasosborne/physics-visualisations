@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark.schema.json",
+  "title": "Physics visualisations benchmark specification v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "geometry",
+    "mesh",
+    "material",
+    "doping",
+    "physics",
+    "contacts",
+    "states",
+    "solver",
+    "acceptance",
+    "validity_envelope",
+    "provenance"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "benchmark/v0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis", "length_m", "junction_position_m", "symmetry_extrusion"],
+      "properties": {
+        "axis": {"const": "x"},
+        "length_m": {"type": "number", "exclusiveMinimum": 0},
+        "junction_position_m": {"type": "number", "exclusiveMinimum": 0},
+        "symmetry_extrusion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width_m", "height_m"],
+          "properties": {
+            "width_m": {"type": "number", "exclusiveMinimum": 0},
+            "height_m": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "mesh": {"$ref": "#/$defs/stringNumberBooleanObject"},
+    "material": {"$ref": "#/$defs/stringNumberBooleanObject"},
+    "doping": {"$ref": "#/$defs/stringNumberBooleanObject"},
+    "physics": {"$ref": "#/$defs/stringNumberBooleanObject"},
+    "contacts": {"type": "object"},
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "anode_bias_v", "cathode_bias_v"],
+        "properties": {
+          "id": {"type": "string"},
+          "anode_bias_v": {"type": "number"},
+          "cathode_bias_v": {"type": "number"}
+        }
+      }
+    },
+    "solver": {"type": "object"},
+    "acceptance": {"$ref": "#/$defs/numericObject"},
+    "validity_envelope": {"type": "object"},
+    "provenance": {"type": "object"}
+  },
+  "$defs": {
+    "numericObject": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0},
+      "minProperties": 1
+    },
+    "stringNumberBooleanObject": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      },
+      "minProperties": 1
+    }
+  }
+}
+

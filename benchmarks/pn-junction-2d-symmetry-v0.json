@@ -1,0 +1,161 @@
+{
+  "$schema": "../schemas/benchmark-2d-symmetry.schema.json",
+  "schema_version": "benchmark-2d-symmetry/v0",
+  "id": "pn-junction-2d-symmetry-v0",
+  "title": "DEVSIM 2D full-face p-n junction symmetry tracer",
+  "purpose": "Exercise the accepted Gmsh-to-DEVSIM seam with the exact 1D numerical model, then test conservation, transverse symmetry, and cross-dimensional agreement without claiming 2D mesh convergence.",
+  "base_benchmark": {
+    "id": "pn-junction-1d-v0",
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "9f59fffe3b3731882cbd7ba1e67360bf41810db543af908ad232c0911b52587e"
+  },
+  "mesh_input": {
+    "id": "pn-junction-2d-symmetry-mesh-v0",
+    "spec_path": "benchmarks/pn-junction-2d-symmetry-mesh-v0.json",
+    "spec_sha256": "bc4178ca396fc86f2da18e8564dbbe5d6f160bb157cd5bc745f43c38757d73e2",
+    "manifest_path": "runs/2026-07-16-pn-junction-2d-mesh-seam/mesh-manifest.json",
+    "manifest_sha256": "38486a21de6fbbc9265c48a6515eeafb5a55cbbf55ec8521b301a2044dbd4b4d",
+    "msh_path": "runs/2026-07-16-pn-junction-2d-mesh-seam/pn-junction-2d-symmetry.msh",
+    "msh_sha256": "5f25f800bf645619951fd2479ded5e3f0cb329a7cf6d0a3974aee68bb2fbf98e",
+    "topology_sha256": "5899d2b6c02eb30053bb6c9e511d788e35548df35628cdaa7d2196617f925f3d"
+  },
+  "one_dimensional_reference": {
+    "id": "pn-junction-1d-dc-sweep-v0",
+    "spec_path": "benchmarks/pn-junction-1d-dc-sweep-v0.json",
+    "spec_sha256": "f2f037409e7f6f77bb9201e0d26b7c773c64ee74e5bcb9c073f265a0a79279cb",
+    "bundle_path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+    "bundle_sha256": "13aca65e54b4e412ef58ab54b854014fc1439ee7af12b398f7031f40350d0757",
+    "mesh_sha256": "e8374d4291d5a6babe4f38a6e1c077d52d978a22129f1e583653bf836f76a785",
+    "validation_status": "accepted"
+  },
+  "geometry": {
+    "plane": "x-y",
+    "length_m": 4e-6,
+    "height_m": 1e-6,
+    "junction_position_m": 2e-6,
+    "anode": "full-x-min-face",
+    "cathode": "full-x-max-face",
+    "sidewalls": "electrically-insulating-y-min-and-y-max",
+    "expected_solution_symmetry": "one-dimensional-in-x"
+  },
+  "model_contract": {
+    "inherit_exactly_from": "base_benchmark",
+    "permitted_overrides": ["dimension", "mesh", "sidewall-boundary-identity"],
+    "forbidden_changes": ["material", "doping", "statistics", "mobility", "recombination", "contact-model", "temperature", "solver-tolerances"],
+    "flux_discretisation_owner": "DEVSIM 2.10.0 simple_physics Scharfetter-Gummel edge models"
+  },
+  "bias_sweep": {
+    "cathode_bias_v": 0.0,
+    "states": [
+      {"id": "reverse-0p5V", "anode_bias_v": -0.5, "cathode_bias_v": 0.0},
+      {"id": "reverse-0p4V", "anode_bias_v": -0.4, "cathode_bias_v": 0.0},
+      {"id": "reverse-0p3V", "anode_bias_v": -0.3, "cathode_bias_v": 0.0},
+      {"id": "reverse-0p2V", "anode_bias_v": -0.2, "cathode_bias_v": 0.0},
+      {"id": "reverse-0p1V", "anode_bias_v": -0.1, "cathode_bias_v": 0.0},
+      {"id": "equilibrium", "anode_bias_v": 0.0, "cathode_bias_v": 0.0},
+      {"id": "forward-0p1V", "anode_bias_v": 0.1, "cathode_bias_v": 0.0},
+      {"id": "forward-0p2V", "anode_bias_v": 0.2, "cathode_bias_v": 0.0},
+      {"id": "forward-0p3V", "anode_bias_v": 0.3, "cathode_bias_v": 0.0},
+      {"id": "forward-0p4V", "anode_bias_v": 0.4, "cathode_bias_v": 0.0},
+      {"id": "forward-0p5V", "anode_bias_v": 0.5, "cathode_bias_v": 0.0}
+    ],
+    "solve_order_v": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "maximum_continuation_step_v": 0.1
+  },
+  "solver": {
+    "name": "DEVSIM",
+    "required_version": "2.10.0",
+    "extended_precision_required": true,
+    "potential_solve": {"absolute_error": 1e-20, "relative_error": 1e-20, "maximum_iterations": 100},
+    "drift_diffusion_solve": {"absolute_error": 1e-6, "relative_error": 1e-20, "maximum_iterations": 100},
+    "vector_reconstruction": "devsim.element_from_edge_model",
+    "linear_solver_policy": "DEVSIM direct solver; no project-owned sparse or nonlinear solver"
+  },
+  "unit_boundary": {
+    "project_coordinate_unit": "m",
+    "devsim_coordinate_unit": "cm",
+    "coordinate_m_to_cm_factor": 100.0,
+    "derived_solver_mesh": "Gmsh 4.15.2 affine transform of the immutable SI MSH; topology and physical groups must remain identical",
+    "node_density_per_cm3_to_per_m3_factor": 1000000.0,
+    "electric_field_v_per_cm_to_v_per_m_factor": 100.0,
+    "current_density_a_per_cm2_to_a_per_m2_factor": 10000.0,
+    "contact_current_native_unit": "A-per-cm-out-of-plane-depth",
+    "contact_height_cm": 0.0001,
+    "contact_mean_current_density_formula": "J_SI=(I_native/contact_height_cm)*10000"
+  },
+  "observable_definitions": {
+    "coordinate_identity_tolerance_m": 1e-17,
+    "centreline_y_m": 5e-7,
+    "comparison_probe_positions_m": [2.5e-7, 1e-6, 1.75e-6, 2.25e-6, 3e-6, 3.75e-6],
+    "node_probe": "piecewise-linear-in-physical-x-on-the-exact-centreline-row",
+    "edge_probe": "raw-DEVSIM-horizontal-edge-projection-containing-the-x-position-on-the-centreline-row",
+    "edge_orientation": "DEVSIM-node-0-to-node-1; multiply by solver unitx only when comparing the +x component",
+    "element_edge_vector": "DEVSIM element_from_edge_model output, three local edge samples per triangle, in triangle-major local-edge order",
+    "terminal_balance": {
+      "formula": "abs(J_anode_outward+J_cathode_outward)/max(abs(J_anode_outward),abs(J_cathode_outward),floor)",
+      "floor_a_per_m2": 1e-30
+    },
+    "nonzero_current_uniformity": {
+      "formula": "max(abs(Jx_horizontal-through_current))/max(abs(through_current),max(abs(Jx_horizontal)),floor)",
+      "floor_a_per_m2": 1e-30
+    },
+    "equilibrium_current_uniformity": {
+      "formula": "max(abs(Jx_horizontal))",
+      "unit": "A/m^2"
+    },
+    "node_transverse_symmetry": {
+      "grouping": "nodes-clustered-by-x-with-coordinate_identity_tolerance_m",
+      "potential_metric": "maximum-within-x-row-range-in-volts",
+      "carrier_metric": "maximum-within-x-row-range-of-log10-positive-density",
+      "signed_relative_metric": "maximum-within-x-row-range/max(global-absolute-maximum,field-floor)",
+      "field_floors": {"net_doping_per_m3": 1.0, "charge_density_c_per_m3": 1e-12, "srh_rate_per_m3_s": 1.0}
+    },
+    "horizontal_edge_transverse_symmetry": {
+      "horizontal_definition": "abs(unity)<=1e-14",
+      "grouping": "horizontal-edges-clustered-by-midpoint-x-with-coordinate_identity_tolerance_m",
+      "metric": "maximum-within-x-group-range-of-plus-x-projection/max(global-absolute-maximum,field-floor)",
+      "field_floors": {"electric_field_v_per_m": 1.0, "current_density_a_per_m2": 1e-10}
+    },
+    "element_edge_y_component": {
+      "metric": "max(abs(y-component))/max(max(abs(x-component)),field-floor)",
+      "field_floors": {"electric_field_v_per_m": 1.0, "current_density_a_per_m2": 1e-10}
+    },
+    "one_dimensional_comparison": {
+      "potential_metric": "maximum-absolute-centreline-probe-difference",
+      "carrier_metric": "maximum-absolute-log10-centreline-probe-difference-with-positive-floor-1-per-m3",
+      "electric_field_metric": "relative-rms-difference-at-declared-edge-probes-with-denominator-max(reference-rms,2d-rms,1e-30-V-per-m)",
+      "current_metric": "abs(J_2d-J_1d)/max(abs(J_2d),abs(J_1d),1e-30-A-per-m2); equilibrium uses absolute difference"
+    }
+  },
+  "acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "positive_carrier_minimum_per_m3": 0.0,
+    "equilibrium_current_density_abs_a_per_m2": 1e-10,
+    "terminal_balance_relative_error": 1e-6,
+    "current_uniformity_relative_error": 1e-6,
+    "node_potential_transverse_range_v": 1e-12,
+    "node_carrier_transverse_range_decades": 1e-10,
+    "node_signed_field_transverse_relative_range": 1e-10,
+    "horizontal_edge_transverse_relative_range": 1e-10,
+    "element_edge_y_component_relative": 1e-10,
+    "one_dimensional_potential_probe_max_abs_error_v": 0.001,
+    "one_dimensional_carrier_probe_max_abs_error_decades": 0.02,
+    "one_dimensional_electric_field_probe_relative_rms_error": 0.01,
+    "one_dimensional_nonzero_current_relative_error": 0.01,
+    "one_dimensional_equilibrium_current_abs_error_a_per_m2": 1e-10
+  },
+  "execution": {
+    "solver_process_timeout_s": 180,
+    "serial": true,
+    "thread_count": 1,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_2d generate --benchmark benchmarks/pn-junction-2d-symmetry-v0.json --output-dir runs/2026-07-16-pn-junction-2d-symmetry-v0"
+  },
+  "validity_claim": "Valid only as a single-mesh, full-face-contact, numerically one-dimensional 2D integration tracer over -0.5 V through +0.5 V. It is not the Milestone 3 mesh-refined 2D acceptance artifact.",
+  "limitations": [
+    "A single 2D mesh cannot establish mesh convergence; this run remains tracer-only even when every declared gate passes.",
+    "The 1D cross-dimensional reference also uses DEVSIM, so this is an adapter/dimension check, not independent-solver evidence.",
+    "DEVSIM element_from_edge_model vectors are visualization/post-processing reconstructions on element edges, not a new conservative project-owned vector discretisation.",
+    "Only full-face contacts and insulating sidewalls are in scope; no finite-contact edge effect is claimed.",
+    "No magnetic result is permitted because this cropped diode does not include a closed current return path."
+  ]
+}

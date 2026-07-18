@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/magnetics-study-result.schema.json",
+  "title": "MFEM analytic magnetostatics study result v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark",
+    "provenance",
+    "source_audit",
+    "runs",
+    "mesh_comparisons",
+    "air_domain_comparisons",
+    "hashes",
+    "validation"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "magnetics-study-result/v0"},
+    "benchmark": {"$ref": "#/$defs/identity"},
+    "provenance": {"type": "object", "minProperties": 1},
+    "source_audit": {"type": "object", "minProperties": 1},
+    "runs": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "studies",
+          "metrics",
+          "solver",
+          "raw_output_path",
+          "hashes"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "studies": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "metrics": {"type": "object"},
+          "solver": {
+            "type": "object",
+            "required": ["iterations", "final_relative_residual", "reported_converged"],
+            "properties": {
+              "iterations": {"type": "integer", "minimum": 0},
+              "final_relative_residual": {"type": "number", "minimum": 0},
+              "reported_converged": {"type": "boolean"}
+            }
+          },
+          "raw_output_path": {"type": "string"},
+          "hashes": {"type": "object", "minProperties": 5}
+        }
+      }
+    },
+    "mesh_comparisons": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/comparison"}},
+    "air_domain_comparisons": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/comparison"}},
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_data_sha256", "comparison_data_sha256"],
+      "properties": {
+        "scientific_data_sha256": {"$ref": "#/$defs/sha256"},
+        "comparison_data_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "report_sha256", "gates", "warnings"],
+      "properties": {
+        "status": {"enum": ["pending", "accepted", "rejected"]},
+        "report_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "gates": {"type": "array", "items": {"$ref": "#/$defs/gate"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "benchmark": {
+            "properties": {"id": {"pattern": "-v6$"}},
+            "required": ["id"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runs": {
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "required": ["mesh_audit", "command", "configuration"],
+              "properties": {
+                "metrics": {"$ref": "#/$defs/v6Metrics"},
+                "configuration": {"$ref": "#/$defs/v6Configuration"}
+              }
+            }
+          },
+          "mesh_comparisons": {
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"$ref": "#/$defs/v6Comparison"}
+          },
+          "air_domain_comparisons": {
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"$ref": "#/$defs/v6Comparison"}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coarser_id", "finer_id", "probe_relative_changes"],
+      "properties": {
+        "coarser_id": {"type": "string"},
+        "finer_id": {"type": "string"},
+        "probe_relative_changes": {"type": "object", "minProperties": 1},
+        "max_bz_relative_change": {"type": "number", "minimum": 0},
+        "observable": {"type": "string", "minLength": 1},
+        "max_observable_relative_change": {"type": "number", "minimum": 0}
+      },
+      "anyOf": [
+        {"required": ["max_bz_relative_change"]},
+        {"required": ["max_observable_relative_change"]}
+      ]
+    },
+    "v6Comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coarser_id",
+        "finer_id",
+        "probe_relative_changes",
+        "observable",
+        "max_observable_relative_change"
+      ],
+      "properties": {
+        "coarser_id": {"type": "string"},
+        "finer_id": {"type": "string"},
+        "probe_relative_changes": {"type": "object", "minProperties": 1},
+        "observable": {"const": "axial_segment_average_Bz_t"},
+        "max_observable_relative_change": {"type": "number", "minimum": 0}
+      }
+    },
+    "v6Configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "air_radius_m", "source_mesh_size_m", "air_mesh_size_m"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "air_radius_m": {"type": "number", "exclusiveMinimum": 0},
+        "source_mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+        "air_mesh_size_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "v6Metrics": {
+      "type": "object",
+      "required": ["mesh", "spaces", "norms", "source", "probes"],
+      "properties": {
+        "norms": {
+          "type": "object",
+          "required": [
+            "J_raw_callback_relative_l2_error",
+            "J_projector_difference_relative_l2",
+            "J_projector_norm_loss_relative",
+            "J_clean_weak_divergence_relative_algebraic",
+            "div_B_relative_l2",
+            "source_rhs_gradient_compatibility_relative_algebraic"
+          ],
+          "properties": {
+            "J_raw_callback_relative_l2_error": {"type": "number", "minimum": 0},
+            "J_projector_difference_relative_l2": {"type": "number", "minimum": 0},
+            "J_projector_norm_loss_relative": {"type": "number"},
+            "J_clean_weak_divergence_relative_algebraic": {"type": "number", "minimum": 0},
+            "div_B_relative_l2": {"type": "number", "minimum": 0},
+            "source_rhs_gradient_compatibility_relative_algebraic": {"type": "number", "minimum": 0}
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "rhs_assembly",
+            "riesz_mass_solve",
+            "ampere_field",
+            "ampere_contour_current_a",
+            "ampere_contour_current_2x_quadrature_a",
+            "ampere_contour_current_4x_quadrature_a",
+            "callback_midpoint_a_per_m2"
+          ],
+          "properties": {
+            "rhs_assembly": {"const": "callback H(curl) mass Riesz, upstream divergence cleaning, upstream mass dual"},
+            "ampere_field": {"const": "Tesla H in Nedelec H(curl)"},
+            "ampere_contour_current_a": {"type": "number"},
+            "ampere_contour_current_2x_quadrature_a": {"type": "number"},
+            "ampere_contour_current_4x_quadrature_a": {"type": "number"},
+            "riesz_mass_solve": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "relative_tolerance",
+                "maximum_iterations",
+                "iterations",
+                "final_relative_residual",
+                "reported_converged"
+              ],
+              "properties": {
+                "enabled": {"const": true},
+                "relative_tolerance": {"const": 1e-12},
+                "maximum_iterations": {"const": 500},
+                "iterations": {"type": "integer", "minimum": 0},
+                "final_relative_residual": {"type": "number", "minimum": 0},
+                "reported_converged": {"type": "boolean"}
+              }
+            },
+            "callback_midpoint_a_per_m2": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {"type": "number"}
+            }
+          }
+        },
+        "probes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "position_m",
+              "analytic_bz_oracle",
+              "axial_segment_length_m",
+              "axial_segment_average_Bz_t"
+            ],
+            "properties": {
+              "id": {"type": "string"},
+              "position_m": {"type": "array", "minItems": 3, "maxItems": 3},
+              "analytic_bz_oracle": {"type": "boolean"},
+              "axial_segment_length_m": {"const": 0.01},
+              "axial_segment_average_Bz_t": {"type": "number"},
+              "analytic_axial_segment_average_bz_t": {"type": "number"},
+              "axial_segment_bz_relative_error": {"type": "number", "minimum": 0}
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {"analytic_bz_oracle": {"const": true}},
+                  "required": ["analytic_bz_oracle"]
+                },
+                "then": {
+                  "required": [
+                    "analytic_axial_segment_average_bz_t",
+                    "axial_segment_bz_relative_error"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

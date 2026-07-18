@@ -1,0 +1,11 @@
+{
+  "base_image_digest": "sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f",
+  "benchmark_sha256": "ccd9f8a3c824b009d24a271a3e53248696daa0a386fd852363dd322699455f9c",
+  "host_platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+  "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+  "mpi_ranks": 1,
+  "run_timeout_s": 600,
+  "schema_version": "magnetics-environment/v0",
+  "threads": 1
+}

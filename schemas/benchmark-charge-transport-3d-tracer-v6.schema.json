@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-tracer-v6.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "claim_level",
+    "base_benchmark", "predecessor_v5", "environment", "schemas",
+    "integration_mechanics", "geometry", "mesh", "states", "solver_control",
+    "oracles", "gates", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-tracer-v6.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer/v6"},
+    "id": {"const": "pn-junction-charge-transport-3d-tracer-v6"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "bounded-single-mesh-biased-direct3d-tracer"},
+    "base_benchmark": {"$ref": "#/$defs/pathHash"},
+    "predecessor_v5": {"type": "object"},
+    "environment": {"type": "object"},
+    "schemas": {"type": "object"},
+    "integration_mechanics": {"type": "object"},
+    "geometry": {"type": "object"},
+    "mesh": {"type": "object"},
+    "states": {"type": "array", "minItems": 2, "maxItems": 2},
+    "solver_control": {
+      "type": "object",
+      "required": ["value_type"],
+      "properties": {"value_type": {"const": "Double64"}}
+    },
+    "oracles": {"type": "object"},
+    "gates": {"type": "object", "minProperties": 1},
+    "execution": {
+      "type": "object",
+      "required": ["julia_threads", "preflight_timeout_s", "process_timeout_s", "address_space_cap_bytes", "julia_compile_policy", "network_permitted", "preflight_command", "canonical_command", "seal_command", "validation_command", "run_once_no_retry"],
+      "properties": {
+        "julia_threads": {"const": 1},
+        "preflight_timeout_s": {"const": 180},
+        "process_timeout_s": {"const": 600},
+        "address_space_cap_bytes": {"const": 12884901888},
+        "julia_compile_policy": {"const": "normal"},
+        "network_permitted": {"const": false},
+        "run_once_no_retry": {"const": true}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

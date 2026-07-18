@@ -1,0 +1,119 @@
+{
+  "$schema": "../schemas/mfem-annular-v8-d1-v1.schema.json",
+  "schema_version": "mfem-annular-v8-d1/v1",
+  "id": "mfem-annular-loop-v8-d1-v1",
+  "claim": "single-mesh-analytic-discriminator-not-field-acceptance",
+  "purpose": "One hash-distinct, bounded v8 D1 tracer that consumes the byte-exact accepted D0 v3 Gmsh mesh, proves its internal observers survive MFEM import without constructing a field or form, then permits exactly one MFEM-owned Tesla solve. Producer-side conformal compatible flux functionals replace point/line acceptance. A pass permits only a separate convergence successor and cannot enter a magnetic-field or combined release bundle.",
+  "dependency": {
+    "solver": "MFEM TeslaSolver",
+    "version": "4.9.0",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"
+  },
+  "accepted_d0": {
+    "benchmark": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/benchmark.json", "sha256": "94ad2d2ff303c6509decfd6496809e6c148d9b73ca8d9d09aab21f4995dec95a", "byte_length": 4475},
+    "report": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/topology-report.json", "sha256": "3973d39a1073f7a32b2aee472f605e8c831b746580bb5f20eac02c8960f466ae", "byte_length": 18192},
+    "validation": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/validation-report.json", "sha256": "2cf9211fa55469cfd93adad0c96a047386eed06265f8f69e824cd4d3e2ed57d5", "byte_length": 2193},
+    "producer_seal": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/SHA256SUMS", "sha256": "77a66a2cd31e930cfc007b473ec8e6c28e935c6ed9ab3b6ad17b92ae292ade0c", "byte_length": 414},
+    "validation_seal": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/VALIDATION_SHA256SUMS", "sha256": "3681c82bf1ebec200dc43ec46ab5c02850e2881554fa703f947edce7d2bcc12e", "byte_length": 166},
+    "mesh": {"path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v3/annular-v8-d1-topology.msh", "sha256": "9e9c91cb18caf72131c309e94bf6a537f5ed0b9ad248e175841f347bc2116527", "byte_length": 10263258},
+    "required_status": "accepted-no-solve-evidence"
+  },
+  "model": {
+    "source": {
+      "profile": "smooth-compact-polynomial-cross-section",
+      "current_a": 1.0,
+      "inner_radius_m": 0.2,
+      "outer_radius_m": 0.3,
+      "axial_min_m": -0.05,
+      "axial_max_m": 0.05,
+      "compact_normalization_coefficient": 36.0,
+      "closure": "axisymmetric azimuthal J_phi with compact radial/axial support; analytically and distributionally divergence-free and closed",
+      "source_representation": "MFEM H(curl) callback linear functional, H(curl) mass Riesz representative, upstream DivergenceFreeProjector, upstream H(curl) mass dual"
+    },
+    "domain": {"air_radius_m": 1.6, "permeability_h_per_m": 1.2566370614359173e-6, "volume_attributes": {"Air": 1, "Source": 2}},
+    "boundary_condition": "zero tangential magnetic vector potential on Outer attribute 1 only; internal observation attributes 101-104 are neither essential nor zero-projection boundaries"
+  },
+  "discretization": {
+    "tesla_order": 1,
+    "h1_fec": "H1_3D_P1",
+    "hcurl_fec": "ND_3D_P1",
+    "hdiv_fec": "RT_3D_P0",
+    "global_true_dofs": {"H1": 35727, "Hcurl": 242382, "Hdiv": 409435},
+    "outer_essential_true_dofs": 11631,
+    "source_rhs": "callback H(curl) mass Riesz followed by unmodified MFEM divergence-free projector and mass dual",
+    "primary_solver": "unmodified MFEM curl-curl FormLinearSystem, HypreAMS singular handling, HyprePCG relative tolerance 1e-12 and maximum 50 iterations",
+    "h_recovery": "unmodified Tesla mixed mass dual and H(curl) mass solve; producer independently audits M_H H against both stored and recomputed duals without an additional solve",
+    "discrete_curl": "mfem::common::ParDiscreteCurlOperator assembled and finalized on solved H(curl) to RT H(div)",
+    "quadrature_orders": {"ordinary_triangle": 4, "high_triangle": 8}
+  },
+  "observables": {
+    "measurement_boundary": "inside the producer immediately after TeslaSolver::Solve and before mesh or GridFunction serialization",
+    "source_section": {"attribute": 101, "positive_normal": [0, 1, 0], "field": "MFEM discrete curl(H) in RT H(div)", "functional": "VectorFEBoundaryFluxLFIntegrator", "unit": "A"},
+    "observation_disks": [
+      {"attribute": 102, "z_m": 0.0, "positive_normal": [0, 0, 1], "polygonal_area_m2": 0.0003139350203046867, "analytic_reference_t": 2.5042594606041494e-6},
+      {"attribute": 103, "z_m": 0.1, "positive_normal": [0, 0, 1], "polygonal_area_m2": 0.0003139350203046867, "analytic_reference_t": 2.0074008843117203e-6},
+      {"attribute": 104, "z_m": 0.2, "positive_normal": [0, 0, 1], "polygonal_area_m2": 0.0003139350203046867, "analytic_reference_t": 1.1971688250805927e-6}
+    ],
+    "legacy_diagnostics": "The frozen adapter still writes point/line diagnostics to metrics.json. None is an acceptance input. The all-positive-boundary legacy weak-divergence and compatibility values are explicitly non-gating; only producer-observables.json outer-only replacements are gated.",
+    "oracle": "accepted D0 v3 fixed-order direct-azimuth Biot-Savart and complete-elliptic-integral disk averages; independent validation recomputes both routes"
+  },
+  "acceptance": {
+    "source_integral_relative_error": 1e-14,
+    "source_callback_relative_error": 1e-14,
+    "source_volume_relative_error": 1e-12,
+    "source_riesz_relative_residual": 1e-10,
+    "source_riesz_maximum_iterations": 500,
+    "primary_relative_residual": 1e-10,
+    "primary_maximum_iterations": 50,
+    "source_gradient_compatibility": 1e-10,
+    "clean_source_weak_divergence": 1e-10,
+    "h_recovery_relative_residual": 1e-10,
+    "h_dual_relative_difference": 1e-12,
+    "div_b_relative_l2": 1e-10,
+    "ampere_current_relative_error": 0.02,
+    "functional_quadrature_relative_change": 0.01,
+    "disk_average_bz_relative_error": 0.01
+  },
+  "execution": {
+    "image_tag": "physics-visualisations-mfem-annular-v8-d1:dev",
+    "image_id": "sha256:ceb2c68fc6e690f1a913bcf7795e87c8d60f82555cee39b977fd9dfaf6106212",
+    "producer_executable": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1",
+    "producer_executable_sha256": "c5d41f0550c49495bdc9372f3e762e3ea2efa75ed107053f16ee472a867e9e8b",
+    "preflight_executable": "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight",
+    "preflight_executable_sha256": "df0f4ed8495cfa49ecb02166aff8a17fe6cc155c38f4bfde49bd855b99a166b9",
+    "mpi_ranks": 1,
+    "threads": 1,
+    "memory_bytes": 12884901888,
+    "wall_timeout_s": 600,
+    "preflight_timeout_s": 300,
+    "pids_limit": 64,
+    "network": "none",
+    "retry_count": 0
+  },
+  "publication": {
+    "canonical_output": "runs/2026-07-18-mfem-annular-loop-v8-d1-v1",
+    "fresh_staging": "runs/.2026-07-18-mfem-annular-loop-v8-d1-v1.in-progress",
+    "failure_evidence": "Once the production-mesh preflight starts, timeout, nonzero exit, missing/invalid native output, or failed gates are terminal one-shot evidence. Available artifacts, commands, reason, and producer seal are atomically published; no retry is allowed under this contract/run ID.",
+    "producer_seal": "SHA256SUMS covers the exact successful producer inventory before atomic publication",
+    "validation_seal": "independent validation appends only validation-report.json and VALIDATION_SHA256SUMS; it never rewrites producer evidence"
+  },
+  "implementation": {
+    "frozen_adapter": {"path": "magnetics/annular_loop_adapter.cpp", "sha256": "eb80b5ca9b9831a1f96a921b6251ccabc0d556ebad879e577fa566d522d85dd3", "byte_length": 27115},
+    "producer_source": {"path": "magnetics/annular_loop_v8_d1_producer.cpp", "sha256": "eed7b3eec919afccbc771bc09a4605f4e3c42890aa9e8ed504e1cbddf5f644b7", "byte_length": 14112},
+    "mesh_preflight_source": {"path": "magnetics/annular_loop_v8_d1_mesh_preflight.cpp", "sha256": "a4d0f00fe68a6501e8501a0240a06f6fc12e3864555f06e3ff895c147ea59213", "byte_length": 13560},
+    "accessors_patch": {"path": "magnetics/tesla-accessors.patch", "sha256": "25e814037bc2908973cdbb5378e0baba52b5e3edb5727c3e9d31a6fd9d9fdf18", "byte_length": 1153},
+    "source_patch": {"path": "magnetics/tesla-direct-source-rhs.patch", "sha256": "0bdb2fd82d666097e2d3e7cfa5563dd204ecd2623ff5dea23282187717511460", "byte_length": 4253},
+    "producer_accessors_patch": {"path": "magnetics/tesla-producer-audit-accessors.patch", "sha256": "2d7532a6b31b41cb93380599196ed0b7fec32ab1685bb94704284d8d5c026028", "byte_length": 1004},
+    "outer_only_patch": {"path": "magnetics/tesla-outer-only-essential.patch", "sha256": "579eea5a40f9ef62943d20497262280236b8e6df8e23810863e1e36d8f1e4ddd", "byte_length": 1330},
+    "dockerfile": {"path": "magnetics/Dockerfile.mfem-annular-v8-d1", "sha256": "d060e840b57fe7f3bb2bd2c398132afdb0b0cf0d888fd121a414ac3b4f6656f5", "byte_length": 3885},
+    "runner": {"path": "src/physics_visualisations/mfem_annular_v8_d1.py", "sha256": "cf9ee99af1ea3d803896fb4738b4ebf6a1bc1eb8fec854c4c2e759e09f869ae6", "byte_length": 46095},
+    "contract_schema": {"path": "schemas/mfem-annular-v8-d1-v1.schema.json", "sha256": "ac7ac1606770fffc5816955a543b344797f48b33bcb0ea80fa2f55b2604b2a5a", "byte_length": 6049},
+    "preflight_schema": {"path": "schemas/mfem-annular-v8-d1-preflight.schema.json", "sha256": "823f93f0dfe19dc6abd17af9843b5fda8e4b64cd42999bfad7dd3cbc8779d5be", "byte_length": 2859},
+    "producer_schema": {"path": "schemas/mfem-annular-v8-d1-producer.schema.json", "sha256": "5263818456680442e1508a9c2e9dc9867e3d6708563075d4cabfe80c3358a0a4", "byte_length": 4425},
+    "report_schema": {"path": "schemas/mfem-annular-v8-d1-report.schema.json", "sha256": "cc4b1e92e4a6c84c96dbb21154da70bf30fdda91cb89b696c9f3d932716c248d", "byte_length": 1814},
+    "validation_schema": {"path": "schemas/mfem-annular-v8-d1-validation.schema.json", "sha256": "9065351e0056342c4be1c22c53745b1cea841bebd4121b5ef953fb36045c63ef", "byte_length": 1632}
+  },
+  "outcome_semantics": {"pass": "d1-pass-proceed-to-convergence", "fail": "d1-rejected", "release_acceptance": false}
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v3-producer-audit.schema.json",
+  "title": "MFEM annular-loop v7 producer-side D0 audit contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "purpose", "prior_evidence", "dependency", "artifacts", "model", "audit", "acceptance", "execution", "validity_claim"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-annular-v7-d0-v3-producer-audit.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v3-producer-audit/v0"},
+    "id": {"const": "mfem-annular-loop-v7-d0-v3-producer-audit"},
+    "purpose": {"type": "string", "minLength": 1},
+    "prior_evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["v6_benchmark", "serial_r1_report", "parallel_r2_manifest"],
+      "properties": {
+        "v6_benchmark": {"$ref": "#/$defs/reference"},
+        "serial_r1_report": {"$ref": "#/$defs/reference"},
+        "parallel_r2_manifest": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "dependency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "version", "commit", "license", "base_image_tag", "base_image_id"],
+      "properties": {
+        "name": {"const": "MFEM TeslaSolver"},
+        "version": {"const": "4.9.0"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "license": {"const": "BSD-3-Clause"},
+        "base_image_tag": {"const": "physics-visualisations-mfem:4.9"},
+        "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"}
+      }
+    },
+    "artifacts": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "input_msh"],
+        "properties": {
+          "id": {"enum": ["fine", "air-large"]},
+          "input_msh": {"$ref": "#/$defs/reference"}
+        }
+      }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark", "coordinate_unit", "fe_order", "mpi_ranks", "threads", "common_arguments"],
+      "properties": {
+        "benchmark": {"const": "mfem-annular-loop-v6"},
+        "coordinate_unit": {"const": "m"},
+        "fe_order": {"const": 1},
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "common_arguments": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "audit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["measurement_boundary", "system", "mass_form", "mixed_form", "stored_rhs", "true_dof_transform", "additional_h_recovery_solve"],
+      "properties": {
+        "measurement_boundary": {"const": "immediately-after-TeslaSolver-Solve-before-serialization"},
+        "system": {"const": "M_H H = M_HDiv_to_HCurl(mu^-1) B"},
+        "mass_form": {"const": "TeslaSolver::hCurlMass_"},
+        "mixed_form": {"const": "TeslaSolver::hDivHCurlMuInv_"},
+        "stored_rhs": {"const": "TeslaSolver::bd_"},
+        "true_dof_transform": {"const": "ParBilinearForm::FormLinearSystem(copy_interior=1)"},
+        "additional_h_recovery_solve": {"const": false}
+      }
+    },
+    "acceptance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stored_h_relative_residual", "byte_identical_repeat_relative_delta", "failure_semantics"],
+      "properties": {
+        "stored_h_relative_residual": {"const": 1e-10},
+        "byte_identical_repeat_relative_delta": {"const": 0.0},
+        "failure_semantics": {"type": "string", "minLength": 1}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_timeout_s", "image_tag", "image_id", "container_executable", "executable_sha256", "frozen_adapter", "audit_source", "audit_accessors_patch", "dockerfile", "electromagnetics_header", "runner", "run_command", "validate_command"],
+      "properties": {
+        "run_timeout_s": {"const": 600},
+        "image_tag": {"const": "physics-visualisations-mfem-annular-v7-d0-v3:producer-audit"},
+        "image_id": {"const": "sha256:b4e230d9695c246e3e3ebfe00600da78466f9be2b43dbec0c79edb7bacba3418"},
+        "container_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v3-producer-audit"},
+        "executable_sha256": {"const": "c0e9965713aba82e2b9673e213f7e5939d7ed3cad4849f9c999366460e7d7b49"},
+        "frozen_adapter": {"$ref": "#/$defs/reference"},
+        "audit_source": {"$ref": "#/$defs/reference"},
+        "audit_accessors_patch": {"$ref": "#/$defs/reference"},
+        "dockerfile": {"$ref": "#/$defs/reference"},
+        "electromagnetics_header": {"$ref": "#/$defs/reference"},
+        "runner": {"$ref": "#/$defs/reference"},
+        "run_command": {"type": "string", "minLength": 1},
+        "validate_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "reference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

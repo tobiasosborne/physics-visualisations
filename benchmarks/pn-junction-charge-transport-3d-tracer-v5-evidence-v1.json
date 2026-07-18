@@ -1,0 +1,91 @@
+{
+  "$schema": "../schemas/benchmark-charge-transport-3d-tracer-v5-evidence-v1.schema.json",
+  "schema_version": "charge-transport-direct3d-tracer-v5-evidence/v1",
+  "id": "pn-junction-charge-transport-3d-tracer-v5-evidence-v1",
+  "purpose": "Hash-distinct offline-only correction of the completed v5 evidence adapter: preserve every solver byte and scientific gate, replace only cross-language binary64 coordinate set equality with a bijective match using the original validator near-equality predicate, and reuse interrupted-seal copies only when byte-identical.",
+  "original_benchmark": {
+    "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v5.json",
+    "sha256": "4091992b0054274442d178af26305601f72edbfa887c79c4b62fd723b11ea94b"
+  },
+  "schema": {
+    "path": "schemas/benchmark-charge-transport-3d-tracer-v5-evidence-v1.schema.json",
+    "sha256": "bef21e0d199ae89f42cde248d1cfefba7df462cf6a546cca963aa68b99d808c5",
+    "byte_length": 2642
+  },
+  "validator": {
+    "path": "src/physics_visualisations/charge_transport_3d_tracer_v5_evidence_v1.py",
+    "sha256": "4633d5c4719ad79bbd01bb204b89ffec2bc052ce52706149029fdd0042048df9",
+    "byte_length": 8698
+  },
+  "raw_evidence": {
+    "solver_stdout": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/logs/solver.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "solver_stderr": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/logs/solver.stderr.log",
+      "sha256": "ac8d2188e0b5482c576466c7439fe9b741330ac82c14c4612573cc76b4ad22a0"
+    },
+    "system_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/raw/checkpoint-system-built.json",
+      "sha256": "0361d9f4c498c9032e986bc8346a71a73524aa64577dce4548ebe2cd19c83660"
+    },
+    "equilibrium_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/raw/checkpoint-equilibrium.json",
+      "sha256": "d889c6e09e23c6bc67d1d0261462b502fc7685528583b094f04ed6efc3bd9256"
+    },
+    "forward_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/raw/checkpoint-forward-0p1V.json",
+      "sha256": "08a8d0fe7aefa051040be0863be12f0682cb247db6a5f25c1f3f37d5f66c93da"
+    },
+    "result": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/raw/result.json",
+      "sha256": "08a8d0fe7aefa051040be0863be12f0682cb247db6a5f25c1f3f37d5f66c93da"
+    },
+    "interrupted_benchmark_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/benchmark.json",
+      "sha256": "4091992b0054274442d178af26305601f72edbfa887c79c4b62fd723b11ea94b"
+    },
+    "interrupted_v4_support_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/source/v4_support.jl",
+      "sha256": "755095e7cb4dd05af0e22876406f0072143e0091140989c76c96da745e258411"
+    },
+    "interrupted_v5_support_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/source/v5_support.jl",
+      "sha256": "cb4a12b44904c255b1ba6bd39c5719c05309ef3c0086902131428e8eb38b719d"
+    },
+    "interrupted_runner_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/source/run_tracer_v5.jl",
+      "sha256": "a4abfe7d6439bef1cad10fb50479752d9c1b9bba2748c46e15301ee75a142203"
+    },
+    "interrupted_project_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/environment/Project.toml",
+      "sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b"
+    },
+    "interrupted_manifest_copy": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/environment/Manifest.toml",
+      "sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1"
+    }
+  },
+  "correction_policy": {
+    "scope": "offline evidence adapter only",
+    "allowed_change": "match raw binary64 coordinates bijectively to the frozen 17x2x2 tensor inventory using the original validator near-equality predicate",
+    "field_value_change": false,
+    "current_value_change": false,
+    "residual_value_change": false,
+    "gate_or_threshold_change": false,
+    "solver_rerun": false,
+    "existing_exact_seal_copies": "reuse only when byte-identical after the interrupted original seal"
+  },
+  "execution": {
+    "pde_solve_performed": false,
+    "canonical_seal_command": "make charge-transport-3d-v5-evidence-v1-seal",
+    "validation_command": "make charge-transport-3d-v5-evidence-v1-validate"
+  },
+  "limitations": [
+    "This successor changes no solver input, solver output, field value, current value, residual value, oracle, scientific gate, threshold, or terminal disposition rule.",
+    "It exists because the original sealer copied exact inputs and then stopped before report creation on cross-language binary64 coordinate set equality.",
+    "The original benchmark and all completed raw/log/checkpoint bytes remain hash-bound and no PDE process is rerun.",
+    "The scientific claim remains the original bounded single-mesh full-face direct-3D tracer claim."
+  ]
+}

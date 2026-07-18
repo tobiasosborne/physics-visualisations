@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-2d-symmetry-v2.schema.json",
+  "title": "Mesh-refined DEVSIM 2D symmetry acceptance benchmark v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "title", "purpose", "inherits", "refinement_evidence", "fine_mesh", "numerical_floor_decision", "observable_revision", "fresh_solve", "execution", "validity_claim", "limitations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "benchmark-2d-symmetry/v2"},
+    "id": {"const": "pn-junction-2d-symmetry-v2"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "inherits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "disposition"],
+      "properties": {
+        "id": {"const": "pn-junction-2d-symmetry-v1"},
+        "path": {"const": "benchmarks/pn-junction-2d-symmetry-v1.json"},
+        "sha256": {"const": "f6f0658d652723f54d983030145d4d0be73235f9a7a33ef2f171ea7c48a24c0e"},
+        "disposition": {"const": "preserved-rejected-tracer"}
+      }
+    },
+    "refinement_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study_id", "study_path", "study_sha256", "report_path", "report_sha256", "report_file_sha256", "raw_result_path", "raw_result_file_sha256", "required_status", "required_claim_level", "required_gate_count", "required_passed_gate_count"],
+      "properties": {
+        "study_id": {"const": "pn-junction-2d-refinement-study-v0"},
+        "study_path": {"const": "benchmarks/pn-junction-2d-refinement-study-v0.json"},
+        "study_sha256": {"$ref": "#/$defs/hash"},
+        "report_path": {"const": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/validation-report.json"},
+        "report_sha256": {"$ref": "#/$defs/hash"},
+        "report_file_sha256": {"$ref": "#/$defs/hash"},
+        "raw_result_path": {"const": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/raw-study-result.json"},
+        "raw_result_file_sha256": {"$ref": "#/$defs/hash"},
+        "required_status": {"const": "characterized"},
+        "required_claim_level": {"const": "refinement-evidence-only"},
+        "required_gate_count": {"const": 132},
+        "required_passed_gate_count": {"const": 132}
+      }
+    },
+    "fine_mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "msh_path", "msh_sha256", "topology_sha256", "node_count", "edge_count", "triangle_count", "boundary_element_counts"],
+      "properties": {
+        "id": {"const": "pn-junction-2d-refinement-fine"},
+        "msh_path": {"const": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/mesh-fine-si.msh"},
+        "msh_sha256": {"$ref": "#/$defs/hash"},
+        "topology_sha256": {"$ref": "#/$defs/hash"},
+        "node_count": {"const": 22533},
+        "edge_count": {"const": 65412},
+        "triangle_count": {"const": 42880},
+        "boundary_element_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Anode", "Cathode", "Junction", "Sidewalls"],
+          "properties": {
+            "Anode": {"const": 20},
+            "Cathode": {"const": 20},
+            "Junction": {"const": 20},
+            "Sidewalls": {"const": 2144}
+          }
+        }
+      }
+    },
+    "numerical_floor_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "old_bound_v", "characterized_worst_floor_v", "accepted_bound_v", "bound_over_floor_factor", "cross_dimensional_potential_budget_v", "cross_dimensional_budget_over_bound_factor", "rationale", "decision_timing"],
+      "properties": {
+        "metric": {"const": "maximum within-clustered-x node potential range"},
+        "old_bound_v": {"const": 1e-12},
+        "characterized_worst_floor_v": {"const": 5.286771020962533e-12},
+        "accepted_bound_v": {"const": 1e-11},
+        "bound_over_floor_factor": {"type": "number", "minimum": 1.89, "maximum": 1.90},
+        "cross_dimensional_potential_budget_v": {"const": 0.001},
+        "cross_dimensional_budget_over_bound_factor": {"const": 100000000.0},
+        "rationale": {"type": "string", "minLength": 80},
+        "decision_timing": {"const": "frozen-before-v2-solve"}
+      }
+    },
+    "observable_revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replaces", "replacement", "overlap_relative_l2_threshold", "voltage_drop_relative_threshold", "voltage_drop_intervals", "all_other_thresholds_and_associations"],
+      "properties": {
+        "replaces": {"const": "v1 pointwise edge-ownership-phase electric-field probes"},
+        "replacement": {"const": "exact overlap integration over the union of piecewise-constant 2D and 1D centreline edge partitions, plus exact voltage-drop integrals"},
+        "overlap_relative_l2_threshold": {"const": 0.01},
+        "voltage_drop_relative_threshold": {"const": 0.01},
+        "voltage_drop_intervals": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+        "all_other_thresholds_and_associations": {"const": "inherit-exactly-from-v1"}
+      }
+    },
+    "fresh_solve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "mesh_level", "state_count", "state_ids", "precision", "solver_tolerance", "reuse_refinement_solution_forbidden"],
+      "properties": {
+        "required": {"const": true},
+        "mesh_level": {"const": "fine"},
+        "state_count": {"const": 11},
+        "state_ids": {"type": "array", "minItems": 11, "maxItems": 11, "uniqueItems": true, "items": {"type": "string"}},
+        "precision": {"const": "extended"},
+        "solver_tolerance": {"const": "v1-baseline-unchanged"},
+        "reuse_refinement_solution_forbidden": {"const": true}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_command", "validation_command", "output_dir", "thread_count", "solver_process_timeout_s"],
+      "properties": {
+        "canonical_command": {"type": "string"},
+        "validation_command": {"type": "string"},
+        "output_dir": {"const": "runs/2026-07-16-pn-junction-2d-symmetry-v2"},
+        "thread_count": {"const": 1},
+        "solver_process_timeout_s": {"const": 900}
+      }
+    },
+    "validity_claim": {"type": "string"},
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

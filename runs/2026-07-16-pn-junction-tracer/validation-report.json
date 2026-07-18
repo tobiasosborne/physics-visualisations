@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/validation-report.schema.json",
+  "benchmark_id": "pn-junction-1d-v0",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "solver-converged:equilibrium",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:equilibrium",
+      "observed": 2.9509794743537023e-32,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:equilibrium",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged:forward-0p1V",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative-error:forward-0p1V",
+      "observed": 9.163538167965875e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "dimensionless"
+    },
+    {
+      "comparison": ">=",
+      "id": "positive-carriers:forward-0p1V",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-mass-action",
+      "observed": 3.33066907387547e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "abs(log(np/ni^2))"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-built-in-potential",
+      "observed": 5.1736392947532295e-14,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "frozen-doping-profile",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-bulk-neutrality",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium-zero-current",
+      "observed": 2.1956564213365675e-25,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-current-uniformity",
+      "observed": 3.4724502823800544e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    }
+  ],
+  "input_bundle_sha256": "d6c8efb5997f698184a0a22d6c6c01bfdb316323c3090eb0b1f320ab62ff9c40",
+  "schema_version": "validation-report/v0",
+  "status": "accepted",
+  "warnings": []
+}

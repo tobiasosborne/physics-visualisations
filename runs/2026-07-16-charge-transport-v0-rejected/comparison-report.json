@@ -1,0 +1,166 @@
+{
+  "benchmark_id": "pn-junction-1d-v0",
+  "common_grid": {
+    "count": 201,
+    "definition": "201 uniformly spaced physical-x samples including contacts and junction",
+    "edge_sampling": "200 uniform cell-centre cuts evaluated piecewise-constantly on each native edge mesh",
+    "maximum_m": 4e-06,
+    "minimum_m": 0.0,
+    "nodal_interpolation": "piecewise-linear independently on each native mesh"
+  },
+  "gates": [
+    {
+      "id": "reference-local-validation",
+      "observed": 1.0,
+      "passed": false,
+      "state_id": "all",
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "id": "equilibrium-potential",
+      "observed": 0.0010405798820715497,
+      "passed": false,
+      "state_id": "equilibrium",
+      "threshold": 0.001,
+      "unit": "V",
+      "x_at_max_error_m": 2e-06
+    },
+    {
+      "id": "equilibrium-electron-density-log10",
+      "observed": 0.027687913528637864,
+      "passed": false,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades",
+      "x_at_max_error_m": 1.9200000000000003e-06
+    },
+    {
+      "id": "equilibrium-hole-density-log10",
+      "observed": 0.017457207453162482,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades",
+      "x_at_max_error_m": 2e-06
+    },
+    {
+      "id": "equilibrium-reference-current-floor",
+      "observed": 2.5758802812805445e-10,
+      "passed": false,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "id": "forward-0p1V-potential",
+      "observed": 0.0009589663484603356,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.001,
+      "unit": "V",
+      "x_at_max_error_m": 2e-06
+    },
+    {
+      "id": "forward-0p1V-electron-density-log10",
+      "observed": 0.022326315073739167,
+      "passed": false,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades",
+      "x_at_max_error_m": 1.9200000000000003e-06
+    },
+    {
+      "id": "forward-0p1V-hole-density-log10",
+      "observed": 0.01608802503757545,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades",
+      "x_at_max_error_m": 2e-06
+    },
+    {
+      "id": "forward-0p1V-terminal-current",
+      "observed": 0.00046945583678638256,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "id": "forward-0p1V-total-current-profile",
+      "observed": 0.0033327054764868704,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.01,
+      "unit": "relative",
+      "x_at_max_error_m": 2.33e-06
+    }
+  ],
+  "generated_at_utc": "2026-07-16T06:41:35.027366Z",
+  "limitations": [
+    "This report compares the current frozen meshes; it is not a mesh-convergence study.",
+    "Equilibrium terminal current uses an absolute floor because relative error is undefined at zero current."
+  ],
+  "metrics": {
+    "equilibrium": {
+      "electron-density-log10": {
+        "max_abs_error": 0.027687913528637864,
+        "unit": "decades",
+        "x_m": 1.9200000000000003e-06
+      },
+      "hole-density-log10": {
+        "max_abs_error": 0.017457207453162482,
+        "unit": "decades",
+        "x_m": 2e-06
+      },
+      "potential": {
+        "max_abs_error": 0.0010405798820715497,
+        "unit": "V",
+        "x_m": 2e-06
+      }
+    },
+    "forward-0p1V": {
+      "electron-density-log10": {
+        "max_abs_error": 0.022326315073739167,
+        "unit": "decades",
+        "x_m": 1.9200000000000003e-06
+      },
+      "hole-density-log10": {
+        "max_abs_error": 0.01608802503757545,
+        "unit": "decades",
+        "x_m": 2e-06
+      },
+      "potential": {
+        "max_abs_error": 0.0009589663484603356,
+        "unit": "V",
+        "x_m": 2e-06
+      },
+      "terminal-current": {
+        "production_a_per_m2": 7.805742950352486e-05,
+        "reference_a_per_m2": 7.809409123047153e-05,
+        "relative_error": 0.00046945583678638256
+      },
+      "total-current-profile": {
+        "max_relative_error": 0.0033327054764868704,
+        "x_m": 2.33e-06
+      }
+    }
+  },
+  "schema_version": "cross-solver-comparison/v0",
+  "sources": {
+    "benchmark": {
+      "path": "benchmarks/pn-junction-1d-v0.json",
+      "sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d"
+    },
+    "production": {
+      "path": "runs/2026-07-16-pn-junction-tracer/field-bundle.json",
+      "sha256": "015b252369d8a366a75cb01bf40bf4518c9f5f6c16fe063b5ebbe850039da123"
+    },
+    "reference": {
+      "path": "references/charge_transport/output/reference-samples.json",
+      "sha256": "97427a641b770a3fb28317f841d658a84e22067ad9a21941d288a41697f0846f"
+    }
+  },
+  "status": "rejected"
+}

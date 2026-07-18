@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schemas/manufactured-solver-evidence.schema.json",
+  "benchmark": {
+    "id": "semiconductor-manufactured-operators-v2",
+    "sha256": "1b16b8a9086880098f9c11ed7cc07850beee2b793a9f7ad04f703e9d2b725066"
+  },
+  "field_contracts": {
+    "electron_continuity_residual_density": {
+      "association": "node-dual-cell",
+      "basis_order": 0,
+      "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume",
+      "unit": "A/m^3",
+      "value_type": "float64"
+    },
+    "electron_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "orientation": "edge-node-0-to-node-1-conventional-current",
+      "unit": "A/m^2",
+      "value_type": "float64"
+    },
+    "electron_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64"
+    },
+    "hole_continuity_residual_density": {
+      "association": "node-dual-cell",
+      "basis_order": 0,
+      "definition": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume",
+      "unit": "A/m^3",
+      "value_type": "float64"
+    },
+    "hole_current_density": {
+      "association": "edge",
+      "basis_order": 0,
+      "orientation": "edge-node-0-to-node-1-conventional-current",
+      "unit": "A/m^2",
+      "value_type": "float64"
+    },
+    "hole_density": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "m^-3",
+      "value_type": "float64"
+    },
+    "potential": {
+      "association": "node",
+      "basis_order": 1,
+      "unit": "V",
+      "value_type": "float64"
+    }
+  },
+  "levels": [
+    {
+      "adapter_contract": {
+        "assembly_rhs_maximum_relative": 1.0883062038168988e-16,
+        "contact_electron_maximum_relative": 0.0,
+        "contact_hole_maximum_relative": 0.0,
+        "contact_potential_maximum_abs_v": 0.0,
+        "terminal_current_mapping_maximum_relative": 0.0
+      },
+      "continuity_residuals": {
+        "electron_global_relative": 1.065840507847315e-16,
+        "electron_maximum_local_relative": 1.6214672893751342e-16,
+        "hole_global_relative": 1.555691786483998e-16,
+        "hole_maximum_local_relative": 1.6833263107303997e-16
+      },
+      "id": "coarse",
+      "input_sha256": "918fffac86eb22fb3da7cc2c8912291b490283f66bd3522fe8b5812816d0979b",
+      "maximum_spacing_m": 1.25e-08,
+      "node_count": 161,
+      "relative_l2_errors": {
+        "electron_current_density": 0.011599954940167596,
+        "electron_density": 3.0459714185738087e-05,
+        "hole_current_density": 0.01136729873719688,
+        "hole_density": 2.9638065467363237e-05,
+        "potential": 1.0006391151707277e-05
+      },
+      "result_sha256": "7bc04d8bdb9d345606e83d7eb981f344772162d8efe55c44b5c2335e98b54cdb",
+      "row_semantics": "dirichlet-constraint-rows-not-continuity-pde-rows",
+      "solver_final_relative_error": 1.0701992302906787e-33
+    },
+    {
+      "adapter_contract": {
+        "assembly_rhs_maximum_relative": 1.1062880682579341e-16,
+        "contact_electron_maximum_relative": 0.0,
+        "contact_hole_maximum_relative": 0.0,
+        "contact_potential_maximum_abs_v": 0.0,
+        "terminal_current_mapping_maximum_relative": 0.0
+      },
+      "continuity_residuals": {
+        "electron_global_relative": 2.5225730089685714e-17,
+        "electron_maximum_local_relative": 2.1053810468431062e-16,
+        "hole_global_relative": 1.2700077080901027e-17,
+        "hole_maximum_local_relative": 1.7806675435467637e-16
+      },
+      "id": "medium",
+      "input_sha256": "7166f2c49a1a27a89f2a762ad0843d23375bfb1d31336991b3b1180bfccde2b5",
+      "maximum_spacing_m": 6.25e-09,
+      "node_count": 321,
+      "relative_l2_errors": {
+        "electron_current_density": 0.005799779659528809,
+        "electron_density": 7.612988608368979e-06,
+        "hole_current_density": 0.005683474422930639,
+        "hole_density": 7.409520434303318e-06,
+        "potential": 2.5012482240580737e-06
+      },
+      "result_sha256": "93034c666bb9a4de59c63dc81664831e16c2150650f0a99b4fe92379e3d74487",
+      "row_semantics": "dirichlet-constraint-rows-not-continuity-pde-rows",
+      "solver_final_relative_error": 9.826576768031439e-34
+    },
+    {
+      "adapter_contract": {
+        "assembly_rhs_maximum_relative": 1.1035794368136682e-16,
+        "contact_electron_maximum_relative": 0.0,
+        "contact_hole_maximum_relative": 0.0,
+        "contact_potential_maximum_abs_v": 0.0,
+        "terminal_current_mapping_maximum_relative": 0.0
+      },
+      "continuity_residuals": {
+        "electron_global_relative": 1.1206234109207723e-16,
+        "electron_maximum_local_relative": 1.924959807708037e-16,
+        "hole_global_relative": 2.255273984566659e-16,
+        "hole_maximum_local_relative": 1.9334382305979705e-16
+      },
+      "id": "fine",
+      "input_sha256": "e5baaadb85175133855adfbe01e6f43424e8ffa166bb3703d4710789f43e6b32",
+      "maximum_spacing_m": 3.12501e-09,
+      "node_count": 641,
+      "relative_l2_errors": {
+        "electron_current_density": 0.002899873234289302,
+        "electron_density": 1.9031053062237402e-06,
+        "hole_current_density": 0.0028417240527707998,
+        "hole_density": 1.8522089111944314e-06,
+        "potential": 6.252942173590836e-07
+      },
+      "result_sha256": "5eb2b2097094ec051fcbde011d34bdbbcdbdcb9ce1cf1ec67df65fa411c726af",
+      "row_semantics": "dirichlet-constraint-rows-not-continuity-pde-rows",
+      "solver_final_relative_error": 9.095375812006371e-34
+    }
+  ],
+  "schema_version": "manufactured-solver-evidence/v0",
+  "solver": {
+    "all_levels_fresh": true,
+    "converged": true,
+    "name": "DEVSIM",
+    "version": "2.10.0"
+  }
+}

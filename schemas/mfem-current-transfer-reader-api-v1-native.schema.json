@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1-native.schema.json",
+  "title": "Pinned MFEM 4.9 closed-circuit reader/API native output",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "mode", "mfem_version", "mpi_ranks", "mesh", "named_faces", "finite_element_api", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-current-transfer-reader-api/v1"},
+    "mode": {"const": "reader-api-preflight-only"},
+    "mfem_version": {"const": "4.9.0"},
+    "mpi_ranks": {"const": 1},
+    "mesh": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dimension", "space_dimension", "vertices", "elements", "faces", "boundary_elements", "volume_attribute_counts", "boundary_attribute_counts"],
+      "properties": {
+        "dimension": {"const": 3}, "space_dimension": {"const": 3},
+        "vertices": {"const": 4462}, "elements": {"const": 25086},
+        "faces": {"const": 50900}, "boundary_elements": {"const": 3144},
+        "volume_attribute_counts": {"const": {"1": 218, "2": 70, "3": 200, "4": 100, "5": 272, "6": 101, "7": 505, "8": 101, "9": 272, "10": 100, "11": 200, "12": 65, "100": 22882}},
+        "boundary_attribute_counts": {"const": {"201": 14, "202": 14, "203": 14, "204": 14, "205": 14, "206": 14, "207": 14, "208": 14, "209": 14, "210": 14, "211": 14, "212": 14, "301": 1520, "302": 1456}}
+      }
+    },
+    "named_faces": {
+      "type": "array", "minItems": 14, "maxItems": 14,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["attribute", "element_count", "one_owner_count", "two_owner_count", "unexpected_owner_count", "owner_attributes"],
+        "properties": {
+          "attribute": {"enum": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 301, 302]},
+          "element_count": {"type": "integer", "minimum": 1},
+          "one_owner_count": {"type": "integer", "minimum": 0},
+          "two_owner_count": {"type": "integer", "minimum": 0},
+          "unexpected_owner_count": {"const": 0},
+          "owner_attributes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 100]}}
+        }
+      }
+    },
+    "finite_element_api": {
+      "const": {"current_family": "Raviart-Thomas", "current_order": 1, "current_true_dofs": 227958, "multiplier_family": "discontinuous-L2", "multiplier_order": 1, "multiplier_true_dofs": 100344}
+    },
+    "operations": {
+      "const": {"mesh_load": true, "parallel_mesh_wrap": true, "finite_element_spaces": true, "submesh": false, "grid_function": false, "form": false, "matrix": false, "operator": false, "assembly": false, "solve": false}
+    }
+  }
+}

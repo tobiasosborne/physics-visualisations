@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v1-validation.schema.json",
+  "title": "Independent MFEM annular v8 D1 topology D0 v1 validation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "benchmark_semantic_sha256", "report_sha256", "mesh_sha256", "independently_reparsed_mesh", "independently_recomputed_fixed_order_oracle", "independently_reran_compile_probe_describe", "gates", "production_d1_run", "pde_run"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0-validation/v1"},
+    "status": {"enum": ["accepted-no-solve-evidence", "rejected-no-solve-evidence"]},
+    "benchmark_semantic_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "mesh_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "independently_reparsed_mesh": {"const": true},
+    "independently_recomputed_fixed_order_oracle": {"const": true},
+    "independently_reran_compile_probe_describe": {"const": true},
+    "gates": {"type": "object", "minProperties": 10, "additionalProperties": {"const": true}},
+    "production_d1_run": {"const": false},
+    "pde_run": {"const": false}
+  }
+}

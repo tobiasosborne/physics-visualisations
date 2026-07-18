@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-solver-observables.schema.json",
+  "title": "Raw MFEM current-transfer observables v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "input_manifest_sha256", "source", "mesh", "finite_elements", "solver", "interface_fluxes", "compatibility", "claims"],
+  "properties": {
+    "schema_version": {"const": "mfem-current-transfer-solver-observables/v0"},
+    "status": {"enum": ["converged", "nonconverged"]},
+    "input_manifest_sha256": {"$ref": "#/$defs/sha256"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index_sha256", "state_analysis_chunk_sha256", "state_id", "axis_current_density_a_per_m2", "cycle_current_a", "post_solve_rescaled"],
+      "properties": {
+        "index_sha256": {"$ref": "#/$defs/sha256"},
+        "state_analysis_chunk_sha256": {"$ref": "#/$defs/sha256"},
+        "state_id": {"type": "string"},
+        "axis_current_density_a_per_m2": {"type": "number"},
+        "cycle_current_a": {"type": "number"},
+        "post_solve_rescaled": {"const": false}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_sha256", "topology_sha256", "dimension", "coordinate_unit", "element_count"],
+      "properties": {
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "dimension": {"const": 3},
+        "coordinate_unit": {"const": "m"},
+        "element_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "finite_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_family", "current_conformity", "current_order", "multiplier_family", "multiplier_order", "current_true_dofs", "multiplier_true_dofs"],
+      "properties": {
+        "current_family": {"const": "Raviart-Thomas"},
+        "current_conformity": {"const": "H(div)"},
+        "current_order": {"type": "integer", "minimum": 1},
+        "multiplier_family": {"const": "discontinuous-L2"},
+        "multiplier_order": {"type": "integer", "minimum": 1},
+        "current_true_dofs": {"type": "integer", "minimum": 1},
+        "multiplier_true_dofs": {"type": "integer", "minimum": 1}
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "algebra_owner", "converged", "iterations", "maximum_iterations", "relative_residual", "relative_tolerance"],
+      "properties": {
+        "name": {"const": "MFEM MINRES"},
+        "algebra_owner": {"const": "MFEM/Hypre"},
+        "converged": {"type": "boolean"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "maximum_iterations": {"type": "integer", "minimum": 1},
+        "relative_residual": {"type": "number", "minimum": 0.0},
+        "relative_tolerance": {"const": 1e-12}
+      }
+    },
+    "interface_fluxes": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["physical_tag", "forward_integrated_current_a"],
+        "properties": {
+          "physical_tag": {"type": "integer", "minimum": 1},
+          "forward_integrated_current_a": {"type": "number"}
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "exterior_normal_flux_a", "integrated_volume_divergence_a", "net_compatibility_residual_a", "weak_divergence_relative_error"],
+      "properties": {
+        "unit": {"const": "A"},
+        "exterior_normal_flux_a": {"type": "number"},
+        "integrated_volume_divergence_a": {"type": "number"},
+        "net_compatibility_residual_a": {"type": "number"},
+        "weak_divergence_relative_error": {"type": "number", "minimum": 0.0}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnetic_solve_performed", "post_solve_rescaled"],
+      "properties": {
+        "magnetic_solve_performed": {"const": false},
+        "post_solve_rescaled": {"const": false}
+      }
+    }
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

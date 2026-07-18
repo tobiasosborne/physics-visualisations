@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/current-transfer-report.schema.json",
+  "title": "Closed-circuit physical current-transfer report v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "benchmark",
+    "status",
+    "claim_level",
+    "source",
+    "mesh",
+    "transfer",
+    "current_field",
+    "interface_fluxes",
+    "compatibility",
+    "gates",
+    "provenance",
+    "warnings",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "current-transfer-report/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "status": {"enum": ["accepted", "rejected"]},
+    "claim_level": {
+      "enum": ["characterization-only", "closed-circuit-current-transfer"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "index",
+        "validation_report",
+        "selected_state_id",
+        "state_analysis_chunk",
+        "terminal_current_density_a_per_m2",
+        "diagnostics",
+        "axis_current_density_a_per_m2",
+        "cycle_current_a"
+      ],
+      "properties": {
+        "kind": {"const": "accepted-direct-3d-semiconductor"},
+        "index": {"$ref": "#/$defs/artifact"},
+        "validation_report": {"$ref": "#/$defs/artifact"},
+        "selected_state_id": {
+          "enum": [
+            "reverse-0p5V",
+            "reverse-0p4V",
+            "reverse-0p3V",
+            "reverse-0p2V",
+            "reverse-0p1V",
+            "forward-0p1V",
+            "forward-0p2V",
+            "forward-0p3V",
+            "forward-0p4V",
+            "forward-0p5V"
+          ]
+        },
+        "state_analysis_chunk": {"$ref": "#/$defs/artifact"},
+        "terminal_current_density_a_per_m2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode", "unit"],
+          "properties": {
+            "anode": {"type": "number"},
+            "cathode": {"type": "number"},
+            "unit": {"const": "A/m^2"}
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "terminal_balance_relative",
+            "current_uniformity_relative",
+            "transverse_component_relative"
+          ],
+          "properties": {
+            "terminal_balance_relative": {"type": "number", "minimum": 0.0},
+            "current_uniformity_relative": {"type": "number", "minimum": 0.0},
+            "transverse_component_relative": {"type": "number", "minimum": 0.0}
+          }
+        },
+        "axis_current_density_a_per_m2": {"type": "number"},
+        "cycle_current_a": {"type": "number"}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "version",
+        "format",
+        "coordinate_unit",
+        "artifact",
+        "conformal",
+        "region_physical_tags",
+        "interface_physical_tags"
+      ],
+      "properties": {
+        "generator": {"const": "Gmsh"},
+        "version": {"const": "4.15.2"},
+        "format": {"const": "MSH-2.2"},
+        "coordinate_unit": {"const": "m"},
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "conformal": {"const": true},
+        "region_physical_tags": {"type": "object"},
+        "interface_physical_tags": {"type": "object"}
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "version",
+        "finite_element_family",
+        "finite_element_space",
+        "order",
+        "algebra_owner",
+        "linear_solver",
+        "relative_residual",
+        "converged",
+        "iteration_count",
+        "maximum_iterations",
+        "project_owned_numerical_core"
+      ],
+      "properties": {
+        "owner": {"const": "MFEM"},
+        "version": {"const": "4.9"},
+        "finite_element_family": {"const": "Raviart-Thomas"},
+        "finite_element_space": {"const": "H(div)"},
+        "order": {"type": "integer", "minimum": 1},
+        "algebra_owner": {"const": "MFEM/Hypre"},
+        "linear_solver": {"type": "string", "minLength": 1},
+        "relative_residual": {"type": "number", "minimum": 0.0},
+        "converged": {"type": "boolean"},
+        "iteration_count": {"type": "integer", "minimum": 0},
+        "maximum_iterations": {"type": "integer", "minimum": 1},
+        "project_owned_numerical_core": {"const": false}
+      }
+    },
+    "current_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "meaning",
+        "unit",
+        "association",
+        "basis_family",
+        "basis_order",
+        "value_type",
+        "component_names",
+        "artifact",
+        "topology_reference",
+        "topology_sha256",
+        "post_solve_rescaled"
+      ],
+      "properties": {
+        "name": {"const": "closed_circuit_total_conventional_current_density"},
+        "meaning": {"const": "stationary closed-circuit total conventional current density"},
+        "unit": {"const": "A/m^2"},
+        "association": {"const": "Raviart-Thomas-Hdiv-grid-function"},
+        "basis_family": {"const": "Raviart-Thomas"},
+        "basis_order": {"type": "integer", "minimum": 1},
+        "value_type": {"const": "float64"},
+        "component_names": {"const": ["x", "y", "z"]},
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "topology_reference": {"const": "mesh.artifact"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "post_solve_rescaled": {"const": false}
+      }
+    },
+    "interface_fluxes": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "interface_id",
+          "forward_integrated_current_a",
+          "relative_error"
+        ],
+        "properties": {
+          "interface_id": {"type": "string"},
+          "forward_integrated_current_a": {"type": "number"},
+          "relative_error": {"type": "number", "minimum": 0.0}
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "exterior_normal_flux_a",
+        "integrated_volume_divergence_a",
+        "net_compatibility_residual_a",
+        "weak_divergence_relative_error"
+      ],
+      "properties": {
+        "unit": {"const": "A"},
+        "exterior_normal_flux_a": {"type": "number"},
+        "integrated_volume_divergence_a": {"type": "number"},
+        "net_compatibility_residual_a": {"type": "number"},
+        "weak_divergence_relative_error": {"type": "number", "minimum": 0.0}
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "passed": {"type": "boolean"},
+          "observed": {"type": "number"},
+          "threshold": {"type": "number"},
+          "comparison": {"enum": ["<=", ">="]},
+          "unit": {"type": "string"}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_command", "thread_count", "environment", "hash_algorithm"],
+      "properties": {
+        "canonical_command": {"type": "string", "minLength": 1},
+        "thread_count": {"const": 1},
+        "environment": {"$ref": "#/$defs/artifact"},
+        "hash_algorithm": {"const": "sha256"}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "accepted"}}},
+      "then": {
+        "properties": {
+          "claim_level": {"const": "closed-circuit-current-transfer"},
+          "transfer": {"properties": {"converged": {"const": true}}},
+          "gates": {"items": {"properties": {"passed": {"const": true}}}}
+        }
+      },
+      "else": {"properties": {"claim_level": {"const": "characterization-only"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

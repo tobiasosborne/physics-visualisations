@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/silicon-model-pack.schema.json",
+  "title": "Provenance-backed silicon model pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "claim",
+    "mobility",
+    "intrinsic_carrier_density",
+    "recombination",
+    "integration",
+    "validity_envelope",
+    "excluded_physics",
+    "provenance"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "silicon-model-pack/v1"},
+    "id": {"const": "silicon-moderate-doping-v1"},
+    "title": {"type": "string", "minLength": 1},
+    "claim": {"type": "string", "minLength": 1},
+    "mobility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "driving_dopant_density",
+        "field_regime",
+        "temperature_k",
+        "total_ionized_dopant_density_per_m3",
+        "reported_fit_relative_uncertainty",
+        "electron",
+        "hole",
+        "source_id"
+      ],
+      "properties": {
+        "model": {"const": "arora-1982-low-field"},
+        "driving_dopant_density": {"const": "N_D_plus_N_A_fully_ionized"},
+        "field_regime": {"const": "low-field"},
+        "temperature_k": {"$ref": "#/$defs/closedPositiveRange"},
+        "total_ionized_dopant_density_per_m3": {"$ref": "#/$defs/closedNonnegativeRange"},
+        "reported_fit_relative_uncertainty": {"type": "number", "const": 0.13},
+        "electron": {"$ref": "#/$defs/aroraCarrier"},
+        "hole": {"$ref": "#/$defs/aroraCarrier"},
+        "source_id": {"const": "arora-1982"}
+      }
+    },
+    "intrinsic_carrier_density": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "prefactor_per_cm3",
+        "reference_temperature_k",
+        "temperature_power",
+        "activation_temperature_k",
+        "measured_temperature_k",
+        "normalization",
+        "output_unit",
+        "source_ids"
+      ],
+      "properties": {
+        "model": {"const": "misiakos-tsamakis-1993-normalized-at-300K"},
+        "prefactor_per_cm3": {"type": "number", "const": 5.29e19},
+        "reference_temperature_k": {"type": "number", "const": 300.0},
+        "temperature_power": {"type": "number", "const": 2.54},
+        "activation_temperature_k": {"type": "number", "const": 6726.0},
+        "measured_temperature_k": {
+          "allOf": [
+            {"$ref": "#/$defs/closedPositiveRange"},
+            {"properties": {"minimum": {"const": 78.0}, "maximum": {"const": 340.0}}}
+          ]
+        },
+        "normalization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "temperature_k", "target_per_cm3", "source_id"],
+          "properties": {
+            "method": {"const": "multiplicative-shape-preserving"},
+            "temperature_k": {"type": "number", "const": 300.0},
+            "target_per_cm3": {"type": "number", "const": 9.65e9},
+            "source_id": {"const": "altermatt-2003"}
+          }
+        },
+        "output_unit": {"const": "m^-3"},
+        "source_ids": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "misiakos-tsamakis-1993"},
+            {"const": "altermatt-2003"}
+          ],
+          "items": false
+        }
+      }
+    },
+    "recombination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["srh", "traditional_auger", "radiative", "net_rate_sign"],
+      "properties": {
+        "srh": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "trap_energy_relative_to_intrinsic_j",
+            "electron_lifetime_s",
+            "hole_lifetime_s",
+            "lifetime_semantics",
+            "calibration_claim",
+            "source_ids"
+          ],
+          "properties": {
+            "model": {"const": "single-level-shockley-read-hall"},
+            "trap_energy_relative_to_intrinsic_j": {"type": "number"},
+            "electron_lifetime_s": {"type": "number", "exclusiveMinimum": 0},
+            "hole_lifetime_s": {"type": "number", "exclusiveMinimum": 0},
+            "lifetime_semantics": {"const": "explicit-effective-bulk-lifetimes"},
+            "calibration_claim": {"const": "numerical-regression-input-only"},
+            "source_ids": {
+              "type": "array",
+              "prefixItems": [{"const": "shockley-read-1952"}, {"const": "hall-1952"}],
+              "items": false
+            }
+          }
+        },
+        "traditional_auger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "electron_coefficient_m6_per_s",
+            "hole_coefficient_m6_per_s",
+            "coefficient_temperature_k",
+            "source_ids"
+          ],
+          "properties": {
+            "model": {"const": "traditional-dziewior-schmid"},
+            "electron_coefficient_m6_per_s": {"type": "number", "const": 2.8e-43},
+            "hole_coefficient_m6_per_s": {"type": "number", "const": 9.9e-44},
+            "coefficient_temperature_k": {"type": "number", "const": 300.0},
+            "source_ids": {
+              "type": "array",
+              "prefixItems": [{"const": "dziewior-schmid-1977"}, {"const": "richter-2012"}],
+              "items": false
+            }
+          }
+        },
+        "radiative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "coefficient_m3_per_s", "coefficient_temperature_k", "source_id"],
+          "properties": {
+            "model": {"const": "trupke-2003-300K"},
+            "coefficient_m3_per_s": {"type": "number", "const": 4.73e-21},
+            "coefficient_temperature_k": {"type": "number", "const": 300.0},
+            "source_id": {"const": "trupke-2003"}
+          }
+        },
+        "net_rate_sign": {"const": "positive-recombination-negative-generation"}
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_units", "devsim", "charge_transport"],
+      "properties": {
+        "project_units": {"const": "SI"},
+        "devsim": {"$ref": "#/$defs/integrationBoundary"},
+        "charge_transport": {"$ref": "#/$defs/integrationBoundary"}
+      }
+    },
+    "validity_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "combined_temperature_k",
+        "moderate_total_ionized_dopant_density_per_m3",
+        "statistics",
+        "ionisation",
+        "claim"
+      ],
+      "properties": {
+        "combined_temperature_k": {
+          "allOf": [
+            {"$ref": "#/$defs/closedPositiveRange"},
+            {"properties": {"minimum": {"const": 300.0}, "maximum": {"const": 300.0}}}
+          ]
+        },
+        "moderate_total_ionized_dopant_density_per_m3": {
+          "allOf": [
+            {"$ref": "#/$defs/closedNonnegativeRange"},
+            {"properties": {"minimum": {"const": 0.0}, "maximum": {"const": 1e24}}}
+          ]
+        },
+        "statistics": {"const": "maxwell-boltzmann"},
+        "ionisation": {"const": "complete"},
+        "claim": {"type": "string", "minLength": 1}
+      }
+    },
+    "excluded_physics": {
+      "type": "array",
+      "minItems": 10,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "provenance": {
+      "type": "object",
+      "minProperties": 7,
+      "additionalProperties": {"$ref": "#/$defs/source"}
+    }
+  },
+  "$defs": {
+    "closedPositiveRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum", "maximum", "unit"],
+      "properties": {
+        "minimum": {"type": "number", "exclusiveMinimum": 0},
+        "maximum": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"const": "K"}
+      }
+    },
+    "closedNonnegativeRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum", "maximum", "unit"],
+      "properties": {
+        "minimum": {"type": "number", "minimum": 0},
+        "maximum": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"const": "m^-3"}
+      }
+    },
+    "aroraCarrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mobility_minimum_reference_cm2_per_v_s",
+        "mobility_minimum_temperature_power",
+        "mobility_difference_prefactor_cm2_k_power_per_v_s",
+        "mobility_difference_temperature_power",
+        "reference_dopant_density_per_cm3",
+        "reference_dopant_temperature_power",
+        "transition_exponent_reference",
+        "transition_exponent_temperature_power"
+      ],
+      "properties": {
+        "mobility_minimum_reference_cm2_per_v_s": {"type": "number", "exclusiveMinimum": 0},
+        "mobility_minimum_temperature_power": {"type": "number"},
+        "mobility_difference_prefactor_cm2_k_power_per_v_s": {"type": "number", "exclusiveMinimum": 0},
+        "mobility_difference_temperature_power": {"type": "number"},
+        "reference_dopant_density_per_cm3": {"type": "number", "exclusiveMinimum": 0},
+        "reference_dopant_temperature_power": {"type": "number"},
+        "transition_exponent_reference": {"type": "number", "exclusiveMinimum": 0},
+        "transition_exponent_temperature_power": {"type": "number"}
+      }
+    },
+    "integrationBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_version", "native_units", "supported_models", "limitation"],
+      "properties": {
+        "minimum_version": {"type": "string", "minLength": 1},
+        "native_units": {"type": "string", "minLength": 1},
+        "supported_models": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "limitation": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation", "doi", "url", "used_for"],
+      "properties": {
+        "citation": {"type": "string", "minLength": 1},
+        "doi": {"type": "string", "pattern": "^10\\."},
+        "url": {"type": "string", "pattern": "^https://"},
+        "used_for": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

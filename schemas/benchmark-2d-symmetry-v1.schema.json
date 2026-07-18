@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-2d-symmetry-v1.schema.json",
+  "title": "Association-corrected DEVSIM 2D symmetry tracer revision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "supersedes",
+    "observable_correction",
+    "execution",
+    "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "benchmark-2d-symmetry/v1"},
+    "id": {"const": "pn-junction-2d-symmetry-v1"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "supersedes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "disposition", "reason"],
+      "properties": {
+        "id": {"const": "pn-junction-2d-symmetry-v0"},
+        "path": {"const": "benchmarks/pn-junction-2d-symmetry-v0.json"},
+        "sha256": {"const": "b1850a97b82579724e263bcb51aec2a33192b28830645d86f9bec26da1e83d76"},
+        "disposition": {"const": "rejected-observable-selector"},
+        "reason": {"type": "string"}
+      }
+    },
+    "observable_correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replaces", "with", "tolerance_source", "acceptance_thresholds_changed"],
+      "properties": {
+        "replaces": {"const": "abs(DEVSIM-unity)<=1e-14"},
+        "with": {"const": "abs(y_node1_m-y_node0_m)<=coordinate_identity_tolerance_m"},
+        "tolerance_source": {"const": "supersedes.observable_definitions.coordinate_identity_tolerance_m"},
+        "acceptance_thresholds_changed": {"const": false}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_command", "output_dir"],
+      "properties": {
+        "canonical_command": {"type": "string"},
+        "output_dir": {"const": "runs/2026-07-16-pn-junction-2d-symmetry-v1"}
+      }
+    },
+    "validity_claim": {"type": "string"}
+  }
+}

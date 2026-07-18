@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-observer-build.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "benchmark", "source", "container", "build", "operations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-straight-conductor-v1-observer-build.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-v1-observer-build/v0"},
+    "status": {"const": "pinned-read-only-image-built-and-described"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "semantic_sha256", "file_sha256"],
+      "properties": {
+        "id": {"const": "mfem-straight-conductor-v1"},
+        "semantic_sha256": {"$ref": "#/$defs/sha256"},
+        "file_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "dockerfile", "dockerfile_sha256"],
+      "properties": {
+        "path": {"const": "magnetics/straight_conductor_v1_observer.cpp"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "dockerfile": {"const": "magnetics/Dockerfile.mfem-straight-v1-observer"},
+        "dockerfile_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "image_id", "base_image_id", "mfem_commit", "executable", "executable_sha256", "describe"],
+      "properties": {
+        "tag": {"const": "physics-visualisations-mfem-straight-v1-observer:contract-v0"},
+        "image_id": {"const": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8"},
+        "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+        "mfem_commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "executable": {"const": "/opt/mfem-v4.9/bin/mfem-straight-v1-observer"},
+        "executable_sha256": {"$ref": "#/$defs/sha256"},
+        "describe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adapter_contract", "mfem_version", "scalar", "solve_capability", "mesh_generation_capability", "rescaling_capability"],
+          "properties": {
+            "adapter_contract": {"const": "mfem-straight-conductor-v1-read-only/v0"},
+            "mfem_version": {"const": "4.9.0"},
+            "scalar": {"const": "float64"},
+            "solve_capability": {"const": false},
+            "mesh_generation_capability": {"const": false},
+            "rescaling_capability": {"const": false}
+          }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network", "provenance_attestation", "consecutive_rebuild_image_ids", "canonical_make_target"],
+      "properties": {
+        "network": {"const": "none"},
+        "provenance_attestation": {"const": false},
+        "consecutive_rebuild_image_ids": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8"},
+            {"const": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8"}
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "canonical_make_target": {"const": "make mfem-straight-v1-observer-image"}
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_generated", "magnetostatic_solve", "field_projection", "rescaling"],
+      "properties": {
+        "mesh_generated": {"const": false},
+        "magnetostatic_solve": {"const": false},
+        "field_projection": {"const": false},
+        "rescaling": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

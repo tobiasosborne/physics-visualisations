@@ -1,0 +1,53 @@
+Pinned ChargeTransport 1.8.0 source review
+Release commit: e2148fe06dd40cee3625607ee24379c53b00d464
+
+src/ct_system.jl
+SHA-256 bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333
+
+line 1201:
+data.boundaryType = BoundaryModelType[InterfaceNone for i in 1:numberOfBoundaryRegions]
+
+lines 1709-1711:
+# For internal boundaries, do nothing
+function __set_contact!(ctsys, ibreg, Δu, ::InterfaceModelType)
+    return
+end
+
+src/ct_physics.jl
+SHA-256 67d9ed96507ca53c7b3b2875d16a12143f1699376da74cc112f315454b1db2df
+
+line 566:
+breaction!(f, u, bnode, data, ::Type{InterfaceNone}) = emptyFunction()
+
+line 692:
+bstorage!(f, u, bnode, data, ::Type{InterfaceNone}) = emptyFunction()
+
+examples/Grid_3D.jl
+SHA-256 a4790f3806d549d971708765e6ce238cecd9d0f847480147dfc6b80a391e959b
+
+lines 31-36 declare positive boundary regions 1 through 5, including:
+bregionNoFlux = 5
+
+lines 71-99 assign bregionNoFlux to all outer no-flux facets.
+
+examples/PSC_2D_unstructuredGrid.jl
+SHA-256 7b8028c20befc748013a435923f4e78936c8d7085988d1508fe267011182da14
+
+lines 47-48 allocate five boundary regions and declare:
+bregionNoFlux = 5
+
+lines 101-105 assign bregionNoFlux to both outer no-flux facets.
+
+examples/PSC_3D.jl
+SHA-256 6cb62d7a46aa2365aa5a2e67b718522b63709268fd4ce2730e0f8773ba32621c
+
+lines 93-97 instead assign region 0 to tensor-grid sidewalls. That example and the
+pinned equilibrium_solve! region loop are inconsistent on this call path. This
+is evidence for an adapter/API-contract review, not authority to patch upstream.
+
+Supported correction candidate, proposal only:
+Assign all tensor-grid sidewalls one positive boundary region, proposed region
+3, while retaining contact regions 1 and 2. Allow Data to initialize region 3
+as InterfaceNone. Do not relabel sidewalls as contacts and do not change the
+mesh, model, tolerances, homotopy, precision, compilation policy, thread count,
+or process cap. This candidate has not been implemented or run.

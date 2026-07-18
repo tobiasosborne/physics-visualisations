@@ -1,0 +1,233 @@
+{
+  "$schema": "../schemas/benchmark-charge-transport-3d-tracer-v6.schema.json",
+  "schema_version": "charge-transport-direct3d-tracer/v6",
+  "id": "pn-junction-charge-transport-3d-tracer-v6",
+  "purpose": "Hash-distinct precision discriminator for the sole v5 scientific failure: keep the exact 68-node 3D mesh, physical Data, nonlinear policy, extraction definitions, 19 gates and DEVSIM oracles, but solve and diagnose only the rewrapped target System in Double64 instead of Float64.",
+  "claim_level": "bounded-single-mesh-biased-direct3d-tracer",
+  "base_benchmark": {
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d"
+  },
+  "predecessor_v5": {
+    "benchmark": {
+      "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v5.json",
+      "sha256": "4091992b0054274442d178af26305601f72edbfa887c79c4b62fd723b11ea94b"
+    },
+    "evidence_correction": {
+      "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v5-evidence-v1.json",
+      "sha256": "91bb9e22a24d1b84c911e97caf6a2b9d94663292a3b8b475d934350e9905a4dd"
+    },
+    "report": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/report.json",
+      "sha256": "fcfcf8184e8548cff920538e61f00412380a201701c0c361a8234a63a6eb9fa7"
+    },
+    "checksums": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v5-screen/SHA256SUMS",
+      "sha256": "8ab18f5f685a02c0eb389fceb4c68cca6773687bd9a9b368acd8a82eb720ae7f"
+    },
+    "required_status": "rejected-scientific-gates",
+    "required_failed_gate": "equilibrium_current_density_abs_a_per_m2",
+    "required_failed_value": 1.9457313375004383e-8
+  },
+  "environment": {
+    "project_path": "references/charge_transport/v2/Project.toml",
+    "project_sha256": "3b45d64721907eeef4ac4756a2f60728d7c47227904e200abb081006635deb0b",
+    "manifest_path": "references/charge_transport/v2/Manifest.toml",
+    "manifest_sha256": "3341c9c46936a657fbe44d826e0c930bac96c0c751fe03b2849cb3882141f8c1",
+    "julia_version": "1.12.5",
+    "packages": {
+      "ChargeTransport": "1.8.0",
+      "DoubleFloats": "1.9.4",
+      "ExtendableGrids": "1.14.2",
+      "JSON3": "1.14.3",
+      "VoronoiFVM": "3.5.0"
+    }
+  },
+  "schemas": {
+    "benchmark": {
+      "path": "schemas/benchmark-charge-transport-3d-tracer-v6.schema.json",
+        "sha256": "0861b77f783192085862b08e9f811e9f1cfb109c1d153e4f38a4f8d0fd3f533d",
+        "byte_length": 2529
+    },
+    "result": {
+      "path": "schemas/result-charge-transport-3d-tracer-v6.schema.json",
+      "sha256": "8beff35b90caf706dfdd2733eaba9d2b1f93eaa42e77acdb45c8f552a248c0a0",
+      "byte_length": 1656
+    },
+    "report": {
+      "path": "schemas/report-charge-transport-3d-tracer-v6.schema.json",
+      "sha256": "684532d5400bd895d01d720e026d5eaaffe5e952f47bf9be10a827666d401c05",
+      "byte_length": 2818
+    }
+  },
+  "integration_mechanics": {
+    "v4_support": {
+      "path": "references/charge_transport/direct3d_tracer/v4_support.jl",
+      "sha256": "755095e7cb4dd05af0e22876406f0072143e0091140989c76c96da745e258411",
+      "byte_length": 9643
+    },
+    "v5_support": {
+      "path": "references/charge_transport/direct3d_tracer/v5_support.jl",
+      "sha256": "cb4a12b44904c255b1ba6bd39c5719c05309ef3c0086902131428e8eb38b719d",
+      "byte_length": 7031
+    },
+    "v6_support": {
+      "path": "references/charge_transport/direct3d_tracer/v6_support.jl",
+      "sha256": "311f0fc9e59b239becafbf1d0e877bcff2225ab0d85c2a73ec950e4bef383d62",
+      "byte_length": 10764
+    },
+    "preflight": {
+      "path": "references/charge_transport/direct3d_tracer/preflight_v6.jl",
+      "sha256": "868916d0aadae215194c7cb1412313dee623fd64be397f102785471dd92eb684",
+      "byte_length": 1789
+    },
+    "runner": {
+      "path": "references/charge_transport/direct3d_tracer/run_tracer_v6.jl",
+      "sha256": "1143f98e3b28bcc04ca886a7dc10f6b442f4eb9463f6a36c6db043218443fcf9",
+      "byte_length": 4399
+    },
+    "validator": {
+      "path": "src/physics_visualisations/charge_transport_3d_tracer_v6_evidence.py",
+        "sha256": "4bf8168e48b901e6dd0eff50fa46d6419be769003ba00ff6f4e0d61b3b121e27",
+        "byte_length": 25559
+    },
+    "precision_change": {
+      "unknown_assembly_algebra_from": "Float64",
+      "unknown_assembly_algebra_to": "Double64",
+      "physical_parameter_source": "Float64 unchanged",
+      "json_scientific_export": "Float64 rounded once after diagnostics",
+      "equilibrium_correction_passes": 0,
+      "scaffold_system_solved": false,
+      "target_system_solved": "Double64 only"
+    },
+    "system_rewrap": "construct v4 Float64 System only as an unsolved configuration scaffold; snapshot its Data; construct Double64 System with the exact same Data object; require before/after physical snapshot equality",
+    "stage_order": ["build-system-3d", "equilibrium-3d", "forward-0p1V-3d"],
+    "output_policy": "fresh-directory-no-overwrite-atomic-checkpoints"
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "junction_x_m": 2e-6,
+    "width_m": 5e-7,
+    "depth_m": 5e-7,
+    "contacts": "full x-normal faces",
+    "sidewalls": "zero-flux"
+  },
+  "mesh": {
+    "dimension": 3,
+    "owner": "ExtendableGrids.simplexgrid",
+    "recipe": "library tensor-simplex",
+    "x_node_count": 17,
+    "transverse_node_count": 2,
+    "expected_node_count": 68,
+    "expected_cell_count": 96,
+    "expected_contact_face_count_each": 2,
+    "expected_contact_node_count_each": 4,
+    "expected_sidewall_face_count": 128,
+    "sidewall_region": 3,
+    "expected_boundary_region_inventory": [1, 2, 3],
+    "junction_aligned": true,
+    "custom_connectivity": false
+  },
+  "states": [
+    {"id": "equilibrium", "anode_v": 0.0, "cathode_v": 0.0},
+    {"id": "forward-0p1V", "anode_v": 0.1, "cathode_v": 0.0}
+  ],
+  "solver_control": {
+    "value_type": "Double64",
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-12,
+    "maximum_iterations": 100,
+    "roundoff_tolerance": 1e-8,
+    "maximum_roundoff_steps": 5,
+    "initial_damping": 0.5,
+    "equilibrium_homotopy_steps": 20,
+    "forward_continuation_step_v": 0.1
+  },
+  "oracles": {
+    "sampling": {
+      "states": ["equilibrium", "forward-0p1V"],
+      "direct3d_samples": "all 68 raw transverse nodes at the 17 exact direct-3D x coordinates",
+      "oracle_interpolation": "piecewise-linear potential and piecewise-linear log10 carrier density in x",
+      "potential_gauge": "native shared ohmic-contact gauge; no fitted offset",
+      "carrier_comparison": "maximum absolute log10 density difference over electrons and holes",
+      "current_comparison": "symmetric relative error of signed forward terminal current density",
+      "denominator": "max(abs(direct3d),abs(oracle),floatmin(Float64))"
+    },
+    "devsim_1d": {
+      "field_bundle": {
+        "path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+        "sha256": "28e62588afee964b11f0d0a53ed01c1855ab8280905fb11c9ad60d24c2acca15"
+      },
+      "claim": "accepted independent DEVSIM 1D production path"
+    },
+    "devsim_2d": {
+      "source_bundle": {
+        "path": "runs/2026-07-16-pn-junction-2d-symmetry-v2/field-bundle.json",
+        "sha256": "48ec1890143b0e14ace9cc9bb72b71593b04c8a600f1be70d9cdfe3d9fee3356"
+      },
+      "fixture": {
+        "path": "references/charge_transport/direct3d_tracer/devsim_2d_v5_oracle.json",
+        "sha256": "51343d1bb6e484fe59e909c0953beeb9df6bb9600262de6bf1fffe3ccdfcabe8"
+      },
+      "derivation_script": {
+        "path": "references/charge_transport/direct3d_tracer/derive_devsim_2d_v5_oracle.py",
+        "sha256": "99257983b41a5da1db421bfeb20d1261d4ecc2059bf71b97ec1f7d6eda3b6412"
+      },
+      "derivation_command": "jq -c '{nodes:.mesh.nodes,states:[.states[] | select(.id==\"equilibrium\" or .id==\"forward-0p1V\") | {id,terminal_current_density_a_per_m2:.terminals.anode.total_current_density_a_per_m2,potential_v:.fields.potential.values,electron_density_per_m3:.fields.electron_density.values,hole_density_per_m3:.fields.hole_density.values}]}' runs/2026-07-16-pn-junction-2d-symmetry-v2/field-bundle.json | uv run --frozen python references/charge_transport/direct3d_tracer/derive_devsim_2d_v5_oracle.py",
+      "validation_report": {
+        "path": "runs/2026-07-16-pn-junction-2d-symmetry-v2/validation-report.json",
+        "sha256": "3cd9c2843e286cbb8bae202f42d064979876919fe15d6129b438119717006111"
+      },
+      "required_status": "accepted",
+      "required_bridge_gates": [
+        "equilibrium:one-dimensional-potential",
+        "equilibrium:one-dimensional-carriers",
+        "forward-0p1V:one-dimensional-potential",
+        "forward-0p1V:one-dimensional-carriers",
+        "forward-0p1V:one-dimensional-current"
+      ]
+    }
+  },
+  "gates": {
+    "boundary_audit": {"comparison": "exact", "threshold": 1},
+    "finite_active_unknown_count": {"comparison": "exact", "threshold": 408},
+    "current_unit_roundtrip_relative": {"comparison": "<=", "threshold": 1e-14},
+    "minimum_carrier_density_per_m3": {"comparison": ">", "threshold": 0.0},
+    "equilibrium_mass_action_max_abs_log_error": {"comparison": "<=", "threshold": 1e-8},
+    "equilibrium_built_in_potential_abs_error_v": {"comparison": "<=", "threshold": 0.08},
+    "equilibrium_current_density_abs_a_per_m2": {"comparison": "<=", "threshold": 1e-8},
+    "equilibrium_carrier_imbalance_density_abs_a_per_m2": {"comparison": "<=", "threshold": 1e-8},
+    "maximum_transverse_potential_spread_v": {"comparison": "<=", "threshold": 1e-8},
+    "maximum_transverse_carrier_spread_decades": {"comparison": "<=", "threshold": 1e-6},
+    "maximum_assembled_total_carrier_residual_relative": {"comparison": "<=", "threshold": 0.01},
+    "maximum_section_current_uniformity_relative": {"comparison": "<=", "threshold": 0.01},
+    "maximum_terminal_to_worst_section_relative": {"comparison": "<=", "threshold": 0.01},
+    "devsim_1d_potential_max_abs_v": {"comparison": "<=", "threshold": 0.1},
+    "devsim_1d_carrier_max_abs_decades": {"comparison": "<=", "threshold": 2.0},
+    "devsim_1d_forward_current_relative": {"comparison": "<=", "threshold": 0.75},
+    "devsim_2d_potential_max_abs_v": {"comparison": "<=", "threshold": 0.1},
+    "devsim_2d_carrier_max_abs_decades": {"comparison": "<=", "threshold": 2.0},
+    "devsim_2d_forward_current_relative": {"comparison": "<=", "threshold": 0.75}
+  },
+  "execution": {
+    "julia_threads": 1,
+    "preflight_timeout_s": 180,
+    "process_timeout_s": 600,
+    "address_space_cap_bytes": 12884901888,
+    "julia_compile_policy": "normal",
+    "network_permitted": false,
+    "preflight_command": "make charge-transport-3d-v6-preflight",
+    "canonical_command": "make charge-transport-3d-v6-screen",
+    "seal_command": "make charge-transport-3d-v6-seal",
+    "validation_command": "make charge-transport-3d-v6-validate",
+    "run_once_no_retry": true
+  },
+  "limitations": [
+    "A passing result establishes only a precision-qualified tiny full-face transverse-symmetry tracer; it is not general or production direct-3D acceptance.",
+    "Double64 is double-double arithmetic, not IEEE binary128, and it improves numerical evaluation only of the unchanged Float64 physical inputs.",
+    "The Float64 System is constructed solely as an unsolved configuration scaffold; only the same-Data Double64 System may enter equilibrium, bias, current integration or residual assembly.",
+    "No equilibrium correction passes, mesh changes, tolerance changes, gate changes, threshold changes, oracle changes or solver-output reuse are permitted.",
+    "The 600 s one-shot cap and 12 GiB address-space cap are preregistered from v5's 140.07 s and 1.45 GiB result plus generic DoubleFloats compilation/algebra overhead; timeout is terminal and is not retried.",
+    "The raw result remains evidence-only and is not directly renderable."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/partial-contact-3d-execution-report.schema.json",
+  "title": "Finite-contact production execution and validation report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study_id", "study_sha256", "status", "claim_level", "phase", "source_admission", "execution_policy", "execution_policy_sha256", "mesh_manifest", "processes", "gates", "summaries", "accepted_result_index_present", "limitations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/partial-contact-3d-execution-report.schema.json"},
+    "schema_version": {"const": "partial-contact-3d-execution-report/v0"},
+    "study_id": {"const": "pn-junction-3d-partial-contact-study-v0"},
+    "study_sha256": {"$ref": "#/$defs/hash"},
+    "status": {"enum": ["accepted", "rejected"]},
+    "claim_level": {"enum": ["mesh-refined-partial-contact-3d", "characterization-only"]},
+    "phase": {"enum": ["admission", "mesh-preparation", "screen", "full"]},
+    "source_admission": {"type": "object"},
+    "execution_policy": {"type": "object"},
+    "execution_policy_sha256": {"$ref": "#/$defs/hash"},
+    "mesh_manifest": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"const": "mesh-manifest.json"}, "sha256": {"$ref": "#/$defs/hash"}}}]},
+    "processes": {"type": "array", "items": {"$ref": "#/$defs/process"}},
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}},
+    "summaries": {"type": "object"},
+    "accepted_result_index_present": {"type": "boolean"},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableHash": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hash"}]},
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "command", "command_sha256", "outcome", "completed", "failure_reason", "return_code", "signal_number", "config_path", "config_sha256", "log_path", "log_sha256", "output_path", "output_sha256", "timeout_class", "timeout_s", "maximum_resident_memory_bytes", "peak_process_tree_resident_memory_bytes", "thread_count"],
+      "properties": {
+        "id": {"type": "string"},
+        "command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "command_sha256": {"$ref": "#/$defs/hash"},
+        "outcome": {"enum": ["completed", "skipped", "timeout", "memory-limit", "nonzero-exit", "output-missing", "invalid-output", "launch-error"]},
+        "completed": {"type": "boolean"},
+        "failure_reason": {"type": ["string", "null"]},
+        "return_code": {"type": ["integer", "null"]},
+        "signal_number": {"type": ["integer", "null"]},
+        "config_path": {"type": "string", "pattern": "^solver-inputs/"},
+        "config_sha256": {"$ref": "#/$defs/hash"},
+        "log_path": {"type": "string", "pattern": "^logs/"},
+        "log_sha256": {"$ref": "#/$defs/hash"},
+        "output_path": {"type": "string", "pattern": "^raw/"},
+        "output_sha256": {"$ref": "#/$defs/nullableHash"},
+        "timeout_class": {"type": "string"},
+        "timeout_s": {"type": "integer", "minimum": 1},
+        "maximum_resident_memory_bytes": {"type": "integer", "minimum": 1},
+        "peak_process_tree_resident_memory_bytes": {"type": "integer", "minimum": 0},
+        "thread_count": {"const": 1}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

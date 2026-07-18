@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v1-report.schema.json",
+  "title": "MFEM annular v8 D1 topology D0 v1 report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "claim", "status", "benchmark", "producing_command", "mesh", "api_compile_probe", "fixed_order_oracle", "gates", "operations", "next_step"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0-report/v1"},
+    "claim": {"const": "topology-resource-and-api-only-no-pde"},
+    "status": {"enum": ["accepted-no-solve-evidence", "rejected-no-solve-evidence"]},
+    "benchmark": {"$ref": "#/$defs/object"},
+    "producing_command": {"type": "string", "minLength": 1},
+    "mesh": {"$ref": "#/$defs/object"},
+    "api_compile_probe": {"$ref": "#/$defs/object"},
+    "fixed_order_oracle": {"$ref": "#/$defs/object"},
+    "gates": {"type": "object", "minProperties": 10, "additionalProperties": {"type": "boolean"}},
+    "operations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["production_mesh_loaded_in_mfem", "field_created", "form_created", "operator_created", "assembly_performed", "solve_performed"],
+      "properties": {
+        "production_mesh_loaded_in_mfem": {"const": false}, "field_created": {"const": false},
+        "form_created": {"const": false}, "operator_created": {"const": false},
+        "assembly_performed": {"const": false}, "solve_performed": {"const": false}
+      }
+    },
+    "next_step": {"type": "string", "minLength": 1}
+  },
+  "$defs": {"object": {"type": "object", "minProperties": 1}}
+}

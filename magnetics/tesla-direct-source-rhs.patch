@@ -1,0 +1,101 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.hpp b/miniapps/electromagnetics/tesla_solver.hpp
+index 3f395bd..633b6f2 100644
+--- a/miniapps/electromagnetics/tesla_solver.hpp
++++ b/miniapps/electromagnetics/tesla_solver.hpp
+@@ -82,6 +82,9 @@ private:
+    ParGridFunction * m_;  // Magnetization (HDiv)
+    ParGridFunction * bd_; // Dual of B (HCurl)
+    ParGridFunction * jd_; // Dual of J, the rhs vector (HCurl)
++   int sourceRHSMode_ = 0;
++   int sourceRieszIterations_ = 0;
++   real_t sourceRieszFinalResidual_ = 0.0;
+ 
+    DivergenceFreeProjector * DivFreeProj_;
+    SurfaceCurrent          * SurfCur_;
+diff --git a/miniapps/electromagnetics/tesla_solver.cpp b/miniapps/electromagnetics/tesla_solver.cpp
+index 037e84c..f9bd196 100644
+--- a/miniapps/electromagnetics/tesla_solver.cpp
++++ b/miniapps/electromagnetics/tesla_solver.cpp
+@@ -326,11 +326,75 @@ TeslaSolver::Solve()
+    // Initialize the volumetric current density
+    if ( jr_ )
+    {
+-      jr_->ProjectCoefficient(*jCoef_);
+-
+-      // Compute the discretely divergence-free portion of jr_
+-      DivFreeProj_->Mult(*jr_, *j_);
+-
+-      // Compute the dual of j_
+-      hCurlMass_->AddMult(*j_, *jd_);
++      if (sourceRHSMode_ == 2)
++      {
++         // First form the H(curl) L2 Riesz representative jr of the untouched
++         // callback: M jr = f, f_i = integral W_i.J.  This avoids coefficient
++         // interpolation while restoring the representation expected by the
++         // upstream divergence-free projector.
++         ParLinearForm sourceFunctional(HCurlFESpace_);
++         sourceFunctional.AddDomainIntegrator(
++            new VectorFEDomainLFIntegrator(*jCoef_));
++         sourceFunctional.Assemble();
++         *jr_ = 0.0;
++
++         // FormLinearSystem consumes a ParBilinearForm's assembled local
++         // matrix.  Use a separate mass form so Tesla's persistent
++         // hCurlMass_ remains valid for the unchanged M*j source dual and H
++         // recovery later in this Solve call.
++         const int sourceMassIntegrationOrder =
++            pmesh_->GetTypicalElementTransformation()->OrderW() + 2 * order_;
++         const Geometry::Type sourceMassGeometry =
++            pmesh_->GetTypicalElementGeometry();
++         const IntegrationRule * sourceMassRule =
++            &IntRules.Get(sourceMassGeometry, sourceMassIntegrationOrder);
++         ParBilinearForm sourceMassForm(HCurlFESpace_);
++         BilinearFormIntegrator * sourceMassIntegrator =
++            new VectorFEMassIntegrator;
++         sourceMassIntegrator->SetIntRule(sourceMassRule);
++         sourceMassForm.AddDomainIntegrator(sourceMassIntegrator);
++         sourceMassForm.Assemble();
++         sourceMassForm.Finalize();
++
++         HypreParMatrix SourceMass;
++         Vector JR, F;
++         Array<int> noEssentialDofs;
++         sourceMassForm.FormLinearSystem(noEssentialDofs, *jr_,
++                                         sourceFunctional, SourceMass, JR, F);
++
++         HyprePCG sourcePCG(SourceMass);
++         sourcePCG.SetTol(1e-12);
++         sourcePCG.SetMaxIter(500);
++         sourcePCG.SetPrintLevel(0);
++         HypreDiagScale sourceDiag;
++         sourcePCG.SetPreconditioner(sourceDiag);
++         sourcePCG.Mult(F, JR);
++         sourcePCG.GetNumIterations(sourceRieszIterations_);
++         sourcePCG.GetFinalResidualNorm(sourceRieszFinalResidual_);
++         sourceMassForm.RecoverFEMSolution(JR, sourceFunctional, *jr_);
++      }
++      else
++      {
++         // Preserve the pristine upstream coefficient projection by default.
++         jr_->ProjectCoefficient(*jCoef_);
++      }
++
++      // Compute the discretely divergence-free portion of jr_ using the
++      // pristine upstream projector.
++      DivFreeProj_->Mult(*jr_, *j_);
++
++      if (sourceRHSMode_ == 1)
++      {
++         // Retain the v4 raw-direct diagnostic mode for exact reproducibility.
++         ParLinearForm directSource(HCurlFESpace_);
++         directSource.AddDomainIntegrator(
++            new VectorFEDomainLFIntegrator(*jCoef_));
++         directSource.Assemble();
++         *jd_ += directSource;
++      }
++      else
++      {
++         // Preserve the pristine upstream current-to-dual-vector path.
++         hCurlMass_->AddMult(*j_, *jd_);
++      }
+    }

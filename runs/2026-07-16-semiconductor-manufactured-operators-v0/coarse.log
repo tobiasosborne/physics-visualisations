@@ -1,0 +1,21 @@
+Searching DEVSIM_MATH_LIBS="libopenblas.so:liblapack.so:libblas.so"
+Loading "libopenblas.so": MISSING DLL
+Loading "liblapack.so": ALL BLAS/LAPACK LOADED
+Skipping libblas.so
+loading UMFPACK 5.1 as direct solver
+x_max
+ (region: manufactured_semiconductor)
+ (contact: x_min)
+ (contact: x_max)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/manufactured_devsim_adapter.py", line 1637, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/manufactured_devsim_adapter.py", line 1621, in main
+    result = solve_level(
+             ^^^^^^^^^^^^
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/manufactured_devsim_adapter.py", line 1224, in solve_level
+    raise ManufacturedDevsimContractError("DEVSIM returned nonconverged")
+ManufacturedDevsimContractError: DEVSIM returned nonconverged

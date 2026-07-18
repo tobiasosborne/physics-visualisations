@@ -1,0 +1,404 @@
+{
+  "$schema": "../schemas/benchmark-3d-partial-contact-study.schema.json",
+  "schema_version": "benchmark-3d-partial-contact-study/v0",
+  "id": "pn-junction-3d-partial-contact-study-v0",
+  "title": "Centred finite-contact 3D p-n junction refinement contract",
+  "purpose": "Freeze a result-independent finite-contact geometry, paired same-topology full-face control, conservative terminal-current observable, contact-edge diagnostics, refinement gates, and a fail-closed serial production runner. Execution remains blocked until exact accepted direct full-face 3D symmetry artifacts are content-addressed here.",
+  "status": "production-runner-blocked-on-content-addressed-accepted-full-face-control",
+  "inputs": {
+    "base_benchmark": {
+      "id": "pn-junction-1d-v0",
+      "path": "benchmarks/pn-junction-1d-v0.json",
+      "sha256": "9f59fffe3b3731882cbd7ba1e67360bf41810db543af908ad232c0911b52587e"
+    },
+    "full_face_control": {
+      "id": "pn-junction-3d-symmetry-study-v1",
+      "study_path": "benchmarks/pn-junction-3d-symmetry-study-v1.json",
+      "study_sha256": "c6a653df6cccfa427c4aaa1537b0a214297f2a192416aac7c59b5456ee1a1460",
+      "run_path": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1",
+      "validation_report_path": "validation-report.json",
+      "validation_report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "field_bundle_index_path": "field-bundle/field-bundle-index.json",
+      "field_bundle_index_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fine_raw_result_path": "raw/primary-fine-full.json",
+      "fine_raw_result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run_inventory_path": "SHA256SUMS",
+      "run_inventory_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "unfrozen_hash_sentinel": "0000000000000000000000000000000000000000000000000000000000000000",
+      "required_status": "accepted",
+      "required_claim_level": "mesh-refined-3d-symmetry",
+      "required_phase": "full",
+      "required_validator_command": "uv run --group geometry --frozen python -m physics_visualisations.symmetry_3d validate --study benchmarks/pn-junction-3d-symmetry-study-v1.json --output-dir runs/2026-07-16-pn-junction-3d-symmetry-study-v1"
+    }
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "x_direction": "p-type-anode-to-n-type-cathode",
+    "y_direction": "device-width",
+    "z_direction": "device-depth",
+    "origin": "x-min-y-min-z-min-semiconductor-corner"
+  },
+  "model_contract": {
+    "inherit_exactly_from": "inputs.base_benchmark",
+    "permitted_overrides": [
+      "dimension",
+      "contact-footprint",
+      "terminal-remainder-boundary-identity",
+      "mesh"
+    ],
+    "forbidden_changes": [
+      "material",
+      "doping",
+      "temperature",
+      "statistics",
+      "mobility",
+      "recombination",
+      "contact-model",
+      "solver-tolerances",
+      "accepted-bias-values"
+    ],
+    "pde_flux_and_nonlinear_owner": "DEVSIM 2.10.0 simple_physics Scharfetter-Gummel models and nonlinear/direct solvers",
+    "project_owned_numerical_core": false
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "width_m": 1e-6,
+    "depth_m": 1e-6,
+    "junction_x_m": 2e-6,
+    "junction_is_conformal_surface": true,
+    "contact_patches": {
+      "anode": {
+        "plane": "x-min",
+        "outward_normal": [-1.0, 0.0, 0.0],
+        "y_interval_m": [2.5e-7, 7.5e-7],
+        "z_interval_m": [2.5e-7, 7.5e-7],
+        "boundary_condition": "ideal-ohmic"
+      },
+      "cathode": {
+        "plane": "x-max",
+        "outward_normal": [1.0, 0.0, 0.0],
+        "y_interval_m": [2.5e-7, 7.5e-7],
+        "z_interval_m": [2.5e-7, 7.5e-7],
+        "boundary_condition": "ideal-ohmic"
+      }
+    },
+    "contact_area_m2": 2.5e-13,
+    "terminal_face_area_m2": 1e-12,
+    "contact_area_fraction": 0.25,
+    "terminal_remainders": {
+      "anode": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux",
+      "cathode": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux"
+    },
+    "sidewalls": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux",
+    "reflection_symmetry_planes": [
+      "y=5e-7-m",
+      "z=5e-7-m"
+    ],
+    "paired_full_face_control": "On the identical volume mesh, assign each contact patch and its terminal remainder to one ideal-ohmic contact. Change no other model, state, solver, or mesh value."
+  },
+  "topology": {
+    "dimension": 3,
+    "element_type": "tetrahedron",
+    "element_order": 1,
+    "tetrahedron_orientation": "positive-signed-six-volume",
+    "contact_edges_are_conformal_mesh_curves": true,
+    "physical_groups": {
+      "Bulk": {"dimension": 3, "tag": 1, "meaning": "all conformal semiconductor volumes"},
+      "Anode": {"dimension": 2, "tag": 2, "meaning": "centred x-min ideal-ohmic contact patch"},
+      "Cathode": {"dimension": 2, "tag": 3, "meaning": "centred x-max ideal-ohmic contact patch"},
+      "AnodeTerminalInsulator": {"dimension": 2, "tag": 4, "meaning": "x-min terminal face excluding Anode"},
+      "CathodeTerminalInsulator": {"dimension": 2, "tag": 5, "meaning": "x-max terminal face excluding Cathode"},
+      "Junction": {"dimension": 2, "tag": 6, "meaning": "internal conformal plane x=2e-6 m; geometry identity only"},
+      "Sidewalls": {"dimension": 2, "tag": 7, "meaning": "y-min, y-max, z-min, and z-max exterior faces"}
+    }
+  },
+  "generator": {
+    "name": "Gmsh",
+    "required_version": "4.15.2",
+    "api": "python",
+    "kernel": "built-in-geo-multiblock",
+    "kernel_reason": "The structured multiblock construction shares points, curves, surfaces, and volumes explicitly, making the contact perimeter and junction conformal without tolerance-dependent Boolean fragments at micrometre scale.",
+    "msh_file_version": "2.2",
+    "encoding": "ascii",
+    "save_all": false,
+    "num_threads": 1,
+    "surface_arrangement": "Left",
+    "recombine": false
+  },
+  "devsim_import": {
+    "required_version": "2.10.0",
+    "region_physical_group": "Bulk",
+    "region_name": "bulk",
+    "contact_physical_groups": {"Anode": "anode", "Cathode": "cathode"},
+    "msh_4_1_supported": false,
+    "probe_may_create_pde_models_or_solve": false
+  },
+  "topology_probe": {
+    "id": "topology-probe",
+    "solve_admissible": false,
+    "x_nodes_per_half": 5,
+    "terminal_margin_nodes": 3,
+    "contact_span_nodes": 5,
+    "horizontal_progression_toward_junction": 0.8,
+    "expected_unique_x_count": 9,
+    "expected_unique_y_count": 9,
+    "expected_unique_z_count": 9,
+    "expected_node_count": 729,
+    "expected_tetrahedron_count": 3072,
+    "expected_anode_triangle_count": 32,
+    "expected_cathode_triangle_count": 32,
+    "expected_anode_insulator_triangle_count": 96,
+    "expected_cathode_insulator_triangle_count": 96,
+    "expected_junction_triangle_count": 128,
+    "expected_sidewall_triangle_count": 512
+  },
+  "mesh_levels": [
+    {
+      "id": "coarse",
+      "x_nodes_per_half": 135,
+      "terminal_margin_nodes": 3,
+      "contact_span_nodes": 5,
+      "horizontal_progression_toward_junction": 0.976,
+      "expected_unique_x_count": 269,
+      "expected_unique_y_count": 9,
+      "expected_unique_z_count": 9,
+      "expected_node_count": 21789,
+      "expected_tetrahedron_count": 102912,
+      "expected_anode_triangle_count": 32,
+      "expected_cathode_triangle_count": 32,
+      "expected_anode_insulator_triangle_count": 96,
+      "expected_cathode_insulator_triangle_count": 96,
+      "expected_junction_triangle_count": 128,
+      "expected_sidewall_triangle_count": 17152
+    },
+    {
+      "id": "medium",
+      "x_nodes_per_half": 269,
+      "terminal_margin_nodes": 4,
+      "contact_span_nodes": 7,
+      "horizontal_progression_toward_junction": 0.9879271228182775,
+      "expected_unique_x_count": 537,
+      "expected_unique_y_count": 13,
+      "expected_unique_z_count": 13,
+      "expected_node_count": 90753,
+      "expected_tetrahedron_count": 463104,
+      "expected_anode_triangle_count": 72,
+      "expected_cathode_triangle_count": 72,
+      "expected_anode_insulator_triangle_count": 216,
+      "expected_cathode_insulator_triangle_count": 216,
+      "expected_junction_triangle_count": 288,
+      "expected_sidewall_triangle_count": 51456
+    },
+    {
+      "id": "fine",
+      "x_nodes_per_half": 537,
+      "terminal_margin_nodes": 5,
+      "contact_span_nodes": 9,
+      "horizontal_progression_toward_junction": 0.9939452312971161,
+      "expected_unique_x_count": 1073,
+      "expected_unique_y_count": 17,
+      "expected_unique_z_count": 17,
+      "expected_node_count": 310097,
+      "expected_tetrahedron_count": 1646592,
+      "expected_anode_triangle_count": 128,
+      "expected_cathode_triangle_count": 128,
+      "expected_anode_insulator_triangle_count": 384,
+      "expected_cathode_insulator_triangle_count": 384,
+      "expected_junction_triangle_count": 512,
+      "expected_sidewall_triangle_count": 137216
+    }
+  ],
+  "state_policy": {
+    "screen_state_ids": ["equilibrium", "forward-0p1V"],
+    "accepted_state_ids": [
+      "reverse-0p5V",
+      "reverse-0p4V",
+      "reverse-0p3V",
+      "reverse-0p2V",
+      "reverse-0p1V",
+      "equilibrium",
+      "forward-0p1V",
+      "forward-0p2V",
+      "forward-0p3V",
+      "forward-0p4V",
+      "forward-0p5V"
+    ],
+    "paired_boundary_modes": ["partial-contact", "full-face-control"],
+    "maximum_continuation_step_v": 0.1,
+    "continuation_path_v": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "full_sweep_condition": "accepted-full-face-input-and-all-three-level-paired-screen-and-control-gates-pass"
+  },
+  "solver": {
+    "name": "DEVSIM",
+    "required_version": "2.10.0",
+    "extended_precision_required": true,
+    "potential_solve": {
+      "absolute_error": 1e-20,
+      "relative_error": 1e-20,
+      "maximum_iterations": 100
+    },
+    "drift_diffusion_solve": {
+      "absolute_error": 1e-6,
+      "relative_error": 1e-20,
+      "maximum_iterations": 100
+    },
+    "tight_drift_diffusion_solve": {
+      "absolute_error": 1e-8,
+      "relative_error": 1e-24,
+      "maximum_iterations": 100
+    },
+    "linear_solver_policy": "DEVSIM direct solver; no project-owned sparse or nonlinear solver"
+  },
+  "unit_boundary": {
+    "project_coordinate_unit": "m",
+    "devsim_coordinate_unit": "cm",
+    "coordinate_m_to_cm_factor": 100.0,
+    "node_density_per_cm3_to_per_m3_factor": 1000000.0,
+    "electric_field_v_per_cm_to_v_per_m_factor": 100.0,
+    "current_density_a_per_cm2_to_a_per_m2_factor": 10000.0,
+    "contact_current_native_unit": "A",
+    "contact_area_m2": 2.5e-13,
+    "mean_contact_current_density_formula": "J_mean_SI=I_contact_native/contact_area_m2"
+  },
+  "observable_definitions": {
+    "conservative_terminal_current": {
+      "owner": "DEVSIM contact-equation assembly via get_contact_current for ElectronContinuityEquation plus HoleContinuityEquation",
+      "anode_outward_current_a": "I_anode=I_anode_electron+I_anode_hole",
+      "cathode_outward_current_a": "I_cathode=I_cathode_electron+I_cathode_hole",
+      "terminal_balance": "abs(I_anode+I_cathode)/max(abs(I_anode),abs(I_cathode),1e-30-A)",
+      "prohibition": "Do not replace the conservative terminal current with an integral of element_from_edge_model vectors."
+    },
+    "contact_edge_probe_offset_m": 1.25e-7,
+    "contact_edge_offset_sample_coordinates_m": [1.25e-7, 3.75e-7, 6.25e-7, 8.75e-7],
+    "terminal_interior_probe_x_m": [2.5e-7, 3.75e-6],
+    "contact_edge_lines": [
+      {"id": "anode-y-cut", "axis": "y", "fixed_coordinates_m": {"x": 2.5e-7, "z": 5e-7}, "interval_m": [0.0, 1e-6]},
+      {"id": "anode-z-cut", "axis": "z", "fixed_coordinates_m": {"x": 2.5e-7, "y": 5e-7}, "interval_m": [0.0, 1e-6]},
+      {"id": "cathode-y-cut", "axis": "y", "fixed_coordinates_m": {"x": 3.75e-6, "z": 5e-7}, "interval_m": [0.0, 1e-6]},
+      {"id": "cathode-z-cut", "axis": "z", "fixed_coordinates_m": {"x": 3.75e-6, "y": 5e-7}, "interval_m": [0.0, 1e-6]}
+    ],
+    "line_fields": ["Potential", "Electrons", "Holes", "ElectricField", "ElectronCurrentDensity", "HoleCurrentDensity", "TotalCurrentDensity"],
+    "common_line_sampling_point_count": 257,
+    "line_sampling": "tetrahedron-containing-point evaluation with node-linear interpolation for node fields and the declared DEVSIM element-edge vector samples retained without node relabelling",
+    "edge_effect_metrics": [
+      "partial-minus-paired-control potential along each contact-edge line in V",
+      "partial-minus-paired-control log10 carrier density along each contact-edge line away from the declared density floor in decades",
+      "volume-weighted transverse-to-axial total-current L2 ratio in each terminal interior slab",
+      "partial-to-paired-control conservative terminal-current ratio for each nonzero-current state"
+    ],
+    "refinement_change_formula": "norm(observable_finer-observable_coarser)/max(norm(observable_finer),norm(observable_coarser),unit-specific-floor)",
+    "refinement_norms": {
+      "potential_line": "L-infinity on the 257-point physical line grid",
+      "carrier_log10_line": "L-infinity on the 257-point physical line grid away from the declared density floor",
+      "vector_line": "componentwise L2 trapezoidal norm on the 257-point physical line grid",
+      "terminal_current": "absolute scalar norm"
+    },
+    "refinement_denominator_floors": {
+      "potential_v": 1e-12,
+      "carrier_log10_decades": 1e-12,
+      "electric_field_v_per_m": 1e-30,
+      "current_density_a_per_m2": 1e-30,
+      "terminal_current_a": 1e-30
+    },
+    "exact_contact_edge_values": "report-only; excluded from pointwise acceptance because ideal mixed-boundary edges may be singular",
+    "comparison_rule": "Report signed and absolute partial-minus-control values. No minimum difference or expected sign is an acceptance gate."
+  },
+  "acceptance": {
+    "accepted_full_face_control_required": true,
+    "schema_and_unit_contract_required": true,
+    "positive_carriers_and_finite_fields_required": true,
+    "all_solver_states_reported_converged_required": true,
+    "nonzero_terminal_balance_relative_max": 1e-6,
+    "equilibrium_mean_contact_current_density_abs_a_per_m2": 1e-10,
+    "successive_mesh_terminal_current_relative_change_max": 0.005,
+    "successive_mesh_contact_edge_observable_relative_change_max": 0.005,
+    "tight_tolerance_observable_relative_change_max": 0.0005,
+    "paired_control_potential_max_abs_error_v": 0.001,
+    "paired_control_carrier_max_abs_log10_error_decades": 0.02,
+    "paired_control_nonzero_terminal_current_relative_error_max": 0.01,
+    "solver_final_relative_error_max": 1e-12,
+    "positive_carrier_minimum_per_m3": 0.0,
+    "total_current_component_identity_relative_max": 1e-12,
+    "minimum_signed_six_volume_m3": 0.0,
+    "coordinate_identity_tolerance_m": 1e-17,
+    "partial_control_effect_threshold": "none-report-exact-differences",
+    "all_named_gates_must_pass": true
+  },
+  "stop_conditions": [
+    "Stop before any partial-contact solve unless the exact full-face v1 validation report and field-bundle index are present, independently revalidated, accepted, and content-addressed.",
+    "Stop if Gmsh 4.15.2 does not produce MSH 2.2 ASCII with the frozen groups, conformal contact edges, positive tetrahedra, and identical partial/control volume topology.",
+    "Stop if DEVSIM 2.10.0 cannot import the partial surface contacts without adding the insulating terminal remainders as contacts or cannot expose conservative electron and hole contact currents separately.",
+    "Stop if a contact edge, junction plane, terminal normal, unit conversion, field association, or current sign is ambiguous.",
+    "Stop rather than integrating reconstructed element-edge vectors as a substitute for DEVSIM's conservative terminal current.",
+    "Stop on nonconvergence, non-finite fields, non-positive carriers, failed current balance, failed paired-control agreement, or nonconvergent mesh/tolerance trends; do not weaken a threshold from observed results.",
+    "Stop if the fine mesh exceeds the separately recorded resource envelope; characterize coarse first and freeze a bounded serial execution policy before production generation."
+  ],
+  "execution": {
+    "implemented_commands": ["preflight", "topology-probe", "audit-topology-probe", "run", "solve-config", "validate"],
+    "production_mesh_or_solve_command_implemented": true,
+    "heavy_mesh_or_solve_in_baseline_smoke": false,
+    "serial_required": true,
+    "thread_count": 1,
+    "lane_order": [
+      "partial-coarse-screen",
+      "control-coarse-screen",
+      "partial-medium-screen",
+      "control-medium-screen",
+      "partial-fine-screen",
+      "control-fine-screen",
+      "partial-fine-tight",
+      "control-fine-tight",
+      "partial-fine-full",
+      "control-fine-full"
+    ],
+    "process_timeouts_s": {
+      "coarse-screen": 7200,
+      "medium-screen": 14400,
+      "fine-screen": 43200,
+      "fine-tight": 43200,
+      "fine-full": 86400
+    },
+    "maximum_resident_memory_bytes": {
+      "coarse-screen": 12884901888,
+      "medium-screen": 21474836480,
+      "fine-screen": 28991029248,
+      "fine-tight": 28991029248,
+      "fine-full": 28991029248
+    },
+    "minimum_available_memory_reserve_bytes": 2147483648,
+    "source_validator_timeout_s": 7200,
+    "memory_poll_interval_s": 1.0,
+    "termination_grace_s": 10.0,
+    "memory_enforcement": "Linux /proc process-tree resident-set sampling; start a new process group, terminate the group on the first frozen-cap breach, then kill after the frozen grace period",
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.partial_contact_3d run --study benchmarks/pn-junction-3d-partial-contact-study-v0.json --output-dir runs/2026-07-16-pn-junction-3d-partial-contact-study-v0",
+    "solver_worker_argv_template": [
+      "python-executable",
+      "-m",
+      "physics_visualisations.partial_contact_3d",
+      "solve-config",
+      "--study",
+      "study-path",
+      "--config",
+      "config-path",
+      "--output",
+      "raw-output-path"
+    ],
+    "required_before_first_solve": [
+      "content-addressed accepted and independently revalidated full-face v1 report, index, fine raw result, and complete run inventory",
+      "available host memory at least the lane resident-memory cap plus the frozen reserve",
+      "Gmsh 4.15.2 and extended-precision DEVSIM 2.10.0",
+      "serial execution with every generated config, command, mesh, log, and result hash retained",
+      "coarse paired result passes before medium launch and medium paired result passes before fine launch",
+      "all paired screen and tight-tolerance gates pass before either eleven-state fine process"
+    ]
+  },
+  "validity_claim": "Finite-contact execution and validation contract only; no finite-contact semiconductor field has yet been solved or accepted.",
+  "limitations": [
+    "The ideal abrupt contact-to-insulator perimeter may create mesh-sensitive local field singularities; exact edge values are not acceptance observables.",
+    "The centred equal square patches retain y and z reflection symmetries; this is a bounded 3D edge-effect case, not arbitrary contact geometry.",
+    "The numerical benchmark material model is retained and makes no fabrication-specific silicon claim.",
+    "MSH 2.2 ASCII remains an explicit DEVSIM 2.10 compatibility boundary.",
+    "DEVSIM element-edge vector reconstruction is not assumed to be a conservative face-flux representation.",
+    "The runner and result contract are implemented, but no partial-contact production mesh, semiconductor solve, accepted bundle, or viewer path is retained yet."
+  ]
+}

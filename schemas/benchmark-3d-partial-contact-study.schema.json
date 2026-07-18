@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-3d-partial-contact-study.schema.json",
+  "title": "Pre-solve finite-contact 3D p-n junction study contract v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "status",
+    "inputs",
+    "coordinate_system",
+    "model_contract",
+    "geometry",
+    "topology",
+    "generator",
+    "devsim_import",
+    "topology_probe",
+    "mesh_levels",
+    "state_policy",
+    "solver",
+    "unit_boundary",
+    "observable_definitions",
+    "acceptance",
+    "stop_conditions",
+    "execution",
+    "validity_claim",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-3d-partial-contact-study.schema.json"},
+    "schema_version": {"const": "benchmark-3d-partial-contact-study/v0"},
+    "id": {"const": "pn-junction-3d-partial-contact-study-v0"},
+    "title": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "status": {"const": "production-runner-blocked-on-content-addressed-accepted-full-face-control"},
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_benchmark", "full_face_control"],
+      "properties": {
+        "base_benchmark": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "path", "sha256"],
+          "properties": {
+            "id": {"const": "pn-junction-1d-v0"},
+            "path": {"const": "benchmarks/pn-junction-1d-v0.json"},
+            "sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "full_face_control": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "study_path", "study_sha256", "run_path", "validation_report_path", "validation_report_sha256", "field_bundle_index_path", "field_bundle_index_sha256", "fine_raw_result_path", "fine_raw_result_sha256", "run_inventory_path", "run_inventory_sha256", "unfrozen_hash_sentinel", "required_status", "required_claim_level", "required_phase", "required_validator_command"],
+          "properties": {
+            "id": {"const": "pn-junction-3d-symmetry-study-v1"},
+            "study_path": {"const": "benchmarks/pn-junction-3d-symmetry-study-v1.json"},
+            "study_sha256": {"$ref": "#/$defs/sha256"},
+            "run_path": {"const": "runs/2026-07-16-pn-junction-3d-symmetry-study-v1"},
+            "validation_report_path": {"const": "validation-report.json"},
+            "validation_report_sha256": {"$ref": "#/$defs/sha256"},
+            "field_bundle_index_path": {"const": "field-bundle/field-bundle-index.json"},
+            "field_bundle_index_sha256": {"$ref": "#/$defs/sha256"},
+            "fine_raw_result_path": {"const": "raw/primary-fine-full.json"},
+            "fine_raw_result_sha256": {"$ref": "#/$defs/sha256"},
+            "run_inventory_path": {"const": "SHA256SUMS"},
+            "run_inventory_sha256": {"$ref": "#/$defs/sha256"},
+            "unfrozen_hash_sentinel": {"const": "0000000000000000000000000000000000000000000000000000000000000000"},
+            "required_status": {"const": "accepted"},
+            "required_claim_level": {"const": "mesh-refined-3d-symmetry"},
+            "required_phase": {"const": "full"},
+            "required_validator_command": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "x_direction", "y_direction", "z_direction", "origin"],
+      "properties": {
+        "unit": {"const": "m"},
+        "x_direction": {"const": "p-type-anode-to-n-type-cathode"},
+        "y_direction": {"const": "device-width"},
+        "z_direction": {"const": "device-depth"},
+        "origin": {"const": "x-min-y-min-z-min-semiconductor-corner"}
+      }
+    },
+    "model_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inherit_exactly_from", "permitted_overrides", "forbidden_changes", "pde_flux_and_nonlinear_owner", "project_owned_numerical_core"],
+      "properties": {
+        "inherit_exactly_from": {"const": "inputs.base_benchmark"},
+        "permitted_overrides": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+        "forbidden_changes": {"type": "array", "minItems": 9, "uniqueItems": true, "items": {"type": "string"}},
+        "pde_flux_and_nonlinear_owner": {"type": "string", "pattern": "^DEVSIM 2\\.10\\.0"},
+        "project_owned_numerical_core": {"const": false}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "width_m", "depth_m", "junction_x_m", "junction_is_conformal_surface", "contact_patches", "contact_area_m2", "terminal_face_area_m2", "contact_area_fraction", "terminal_remainders", "sidewalls", "reflection_symmetry_planes", "paired_full_face_control"],
+      "properties": {
+        "length_m": {"const": 4e-6},
+        "width_m": {"const": 1e-6},
+        "depth_m": {"const": 1e-6},
+        "junction_x_m": {"const": 2e-6},
+        "junction_is_conformal_surface": {"const": true},
+        "contact_patches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode"],
+          "properties": {
+            "anode": {"$ref": "#/$defs/contactPatch"},
+            "cathode": {"$ref": "#/$defs/contactPatch"}
+          }
+        },
+        "contact_area_m2": {"const": 2.5e-13},
+        "terminal_face_area_m2": {"const": 1e-12},
+        "contact_area_fraction": {"const": 0.25},
+        "terminal_remainders": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode"],
+          "properties": {
+            "anode": {"const": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux"},
+            "cathode": {"const": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux"}
+          }
+        },
+        "sidewalls": {"const": "electrically-insulating-zero-normal-electron-hole-and-displacement-flux"},
+        "reflection_symmetry_planes": {
+          "const": ["y=5e-7-m", "z=5e-7-m"]
+        },
+        "paired_full_face_control": {"type": "string", "minLength": 1}
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "element_type", "element_order", "tetrahedron_orientation", "contact_edges_are_conformal_mesh_curves", "physical_groups"],
+      "properties": {
+        "dimension": {"const": 3},
+        "element_type": {"const": "tetrahedron"},
+        "element_order": {"const": 1},
+        "tetrahedron_orientation": {"const": "positive-signed-six-volume"},
+        "contact_edges_are_conformal_mesh_curves": {"const": true},
+        "physical_groups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Bulk", "Anode", "Cathode", "AnodeTerminalInsulator", "CathodeTerminalInsulator", "Junction", "Sidewalls"],
+          "properties": {
+            "Bulk": {"$ref": "#/$defs/group3d"},
+            "Anode": {"$ref": "#/$defs/group2d"},
+            "Cathode": {"$ref": "#/$defs/group2d"},
+            "AnodeTerminalInsulator": {"$ref": "#/$defs/group2d"},
+            "CathodeTerminalInsulator": {"$ref": "#/$defs/group2d"},
+            "Junction": {"$ref": "#/$defs/group2d"},
+            "Sidewalls": {"$ref": "#/$defs/group2d"}
+          }
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "api", "kernel", "kernel_reason", "msh_file_version", "encoding", "save_all", "num_threads", "surface_arrangement", "recombine"],
+      "properties": {
+        "name": {"const": "Gmsh"},
+        "required_version": {"const": "4.15.2"},
+        "api": {"const": "python"},
+        "kernel": {"const": "built-in-geo-multiblock"},
+        "kernel_reason": {"type": "string", "minLength": 1},
+        "msh_file_version": {"const": "2.2"},
+        "encoding": {"const": "ascii"},
+        "save_all": {"const": false},
+        "num_threads": {"const": 1},
+        "surface_arrangement": {"const": "Left"},
+        "recombine": {"const": false}
+      }
+    },
+    "devsim_import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_version", "region_physical_group", "region_name", "contact_physical_groups", "msh_4_1_supported", "probe_may_create_pde_models_or_solve"],
+      "properties": {
+        "required_version": {"const": "2.10.0"},
+        "region_physical_group": {"const": "Bulk"},
+        "region_name": {"const": "bulk"},
+        "contact_physical_groups": {
+          "const": {"Anode": "anode", "Cathode": "cathode"}
+        },
+        "msh_4_1_supported": {"const": false},
+        "probe_may_create_pde_models_or_solve": {"const": false}
+      }
+    },
+    "topology_probe": {"$ref": "#/$defs/meshPolicy"},
+    "mesh_levels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/meshPolicy"}
+    },
+    "state_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screen_state_ids", "accepted_state_ids", "paired_boundary_modes", "maximum_continuation_step_v", "continuation_path_v", "full_sweep_condition"],
+      "properties": {
+        "screen_state_ids": {"const": ["equilibrium", "forward-0p1V"]},
+        "accepted_state_ids": {"type": "array", "minItems": 11, "maxItems": 11, "uniqueItems": true, "items": {"type": "string"}},
+        "paired_boundary_modes": {"const": ["partial-contact", "full-face-control"]},
+        "maximum_continuation_step_v": {"const": 0.1},
+        "continuation_path_v": {"const": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]},
+        "full_sweep_condition": {"type": "string", "minLength": 1}
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "extended_precision_required", "potential_solve", "drift_diffusion_solve", "tight_drift_diffusion_solve", "linear_solver_policy"],
+      "properties": {
+        "name": {"const": "DEVSIM"},
+        "required_version": {"const": "2.10.0"},
+        "extended_precision_required": {"const": true},
+        "potential_solve": {"$ref": "#/$defs/solverSettings"},
+        "drift_diffusion_solve": {"$ref": "#/$defs/solverSettings"},
+        "tight_drift_diffusion_solve": {"$ref": "#/$defs/solverSettings"},
+        "linear_solver_policy": {"type": "string", "pattern": "^DEVSIM direct solver"}
+      }
+    },
+    "unit_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_coordinate_unit", "devsim_coordinate_unit", "coordinate_m_to_cm_factor", "node_density_per_cm3_to_per_m3_factor", "electric_field_v_per_cm_to_v_per_m_factor", "current_density_a_per_cm2_to_a_per_m2_factor", "contact_current_native_unit", "contact_area_m2", "mean_contact_current_density_formula"],
+      "properties": {
+        "project_coordinate_unit": {"const": "m"},
+        "devsim_coordinate_unit": {"const": "cm"},
+        "coordinate_m_to_cm_factor": {"const": 100.0},
+        "node_density_per_cm3_to_per_m3_factor": {"const": 1000000.0},
+        "electric_field_v_per_cm_to_v_per_m_factor": {"const": 100.0},
+        "current_density_a_per_cm2_to_a_per_m2_factor": {"const": 10000.0},
+        "contact_current_native_unit": {"const": "A"},
+        "contact_area_m2": {"const": 2.5e-13},
+        "mean_contact_current_density_formula": {"const": "J_mean_SI=I_contact_native/contact_area_m2"}
+      }
+    },
+    "observable_definitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conservative_terminal_current", "contact_edge_probe_offset_m", "contact_edge_offset_sample_coordinates_m", "terminal_interior_probe_x_m", "contact_edge_lines", "line_fields", "common_line_sampling_point_count", "line_sampling", "edge_effect_metrics", "refinement_change_formula", "refinement_norms", "refinement_denominator_floors", "exact_contact_edge_values", "comparison_rule"],
+      "properties": {
+        "conservative_terminal_current": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner", "anode_outward_current_a", "cathode_outward_current_a", "terminal_balance", "prohibition"],
+          "properties": {
+            "owner": {"type": "string", "pattern": "DEVSIM.*get_contact_current"},
+            "anode_outward_current_a": {"type": "string"},
+            "cathode_outward_current_a": {"type": "string"},
+            "terminal_balance": {"type": "string", "pattern": "I_anode\\+I_cathode"},
+            "prohibition": {"type": "string", "pattern": "Do not replace"}
+          }
+        },
+        "contact_edge_probe_offset_m": {"const": 1.25e-7},
+        "contact_edge_offset_sample_coordinates_m": {"const": [1.25e-7, 3.75e-7, 6.25e-7, 8.75e-7]},
+        "terminal_interior_probe_x_m": {"const": [2.5e-7, 3.75e-6]},
+        "contact_edge_lines": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/probeLine"}},
+        "line_fields": {"type": "array", "minItems": 7, "uniqueItems": true, "items": {"type": "string"}},
+        "common_line_sampling_point_count": {"const": 257},
+        "line_sampling": {"type": "string", "minLength": 1},
+        "edge_effect_metrics": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+        "refinement_change_formula": {"type": "string", "pattern": "unit-specific-floor"},
+        "refinement_norms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["potential_line", "carrier_log10_line", "vector_line", "terminal_current"],
+          "properties": {
+            "potential_line": {"type": "string"},
+            "carrier_log10_line": {"type": "string"},
+            "vector_line": {"type": "string"},
+            "terminal_current": {"type": "string"}
+          }
+        },
+        "refinement_denominator_floors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["potential_v", "carrier_log10_decades", "electric_field_v_per_m", "current_density_a_per_m2", "terminal_current_a"],
+          "properties": {
+            "potential_v": {"const": 1e-12},
+            "carrier_log10_decades": {"const": 1e-12},
+            "electric_field_v_per_m": {"const": 1e-30},
+            "current_density_a_per_m2": {"const": 1e-30},
+            "terminal_current_a": {"const": 1e-30}
+          }
+        },
+        "exact_contact_edge_values": {"type": "string", "pattern": "report-only"},
+        "comparison_rule": {"type": "string", "pattern": "No minimum difference"}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted_full_face_control_required", "schema_and_unit_contract_required", "positive_carriers_and_finite_fields_required", "all_solver_states_reported_converged_required", "nonzero_terminal_balance_relative_max", "equilibrium_mean_contact_current_density_abs_a_per_m2", "successive_mesh_terminal_current_relative_change_max", "successive_mesh_contact_edge_observable_relative_change_max", "tight_tolerance_observable_relative_change_max", "paired_control_potential_max_abs_error_v", "paired_control_carrier_max_abs_log10_error_decades", "paired_control_nonzero_terminal_current_relative_error_max", "solver_final_relative_error_max", "positive_carrier_minimum_per_m3", "total_current_component_identity_relative_max", "minimum_signed_six_volume_m3", "coordinate_identity_tolerance_m", "partial_control_effect_threshold", "all_named_gates_must_pass"],
+      "properties": {
+        "accepted_full_face_control_required": {"const": true},
+        "schema_and_unit_contract_required": {"const": true},
+        "positive_carriers_and_finite_fields_required": {"const": true},
+        "all_solver_states_reported_converged_required": {"const": true},
+        "nonzero_terminal_balance_relative_max": {"const": 1e-6},
+        "equilibrium_mean_contact_current_density_abs_a_per_m2": {"const": 1e-10},
+        "successive_mesh_terminal_current_relative_change_max": {"const": 0.005},
+        "successive_mesh_contact_edge_observable_relative_change_max": {"const": 0.005},
+        "tight_tolerance_observable_relative_change_max": {"const": 0.0005},
+        "paired_control_potential_max_abs_error_v": {"const": 0.001},
+        "paired_control_carrier_max_abs_log10_error_decades": {"const": 0.02},
+        "paired_control_nonzero_terminal_current_relative_error_max": {"const": 0.01},
+        "solver_final_relative_error_max": {"const": 1e-12},
+        "positive_carrier_minimum_per_m3": {"const": 0.0},
+        "total_current_component_identity_relative_max": {"const": 1e-12},
+        "minimum_signed_six_volume_m3": {"const": 0.0},
+        "coordinate_identity_tolerance_m": {"const": 1e-17},
+        "partial_control_effect_threshold": {"const": "none-report-exact-differences"},
+        "all_named_gates_must_pass": {"const": true}
+      }
+    },
+    "stop_conditions": {"type": "array", "minItems": 7, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implemented_commands", "production_mesh_or_solve_command_implemented", "heavy_mesh_or_solve_in_baseline_smoke", "serial_required", "thread_count", "lane_order", "process_timeouts_s", "maximum_resident_memory_bytes", "minimum_available_memory_reserve_bytes", "source_validator_timeout_s", "memory_poll_interval_s", "termination_grace_s", "memory_enforcement", "canonical_command", "solver_worker_argv_template", "required_before_first_solve"],
+      "properties": {
+        "implemented_commands": {"const": ["preflight", "topology-probe", "audit-topology-probe", "run", "solve-config", "validate"]},
+        "production_mesh_or_solve_command_implemented": {"const": true},
+        "heavy_mesh_or_solve_in_baseline_smoke": {"const": false},
+        "serial_required": {"const": true},
+        "thread_count": {"const": 1},
+        "lane_order": {"const": ["partial-coarse-screen", "control-coarse-screen", "partial-medium-screen", "control-medium-screen", "partial-fine-screen", "control-fine-screen", "partial-fine-tight", "control-fine-tight", "partial-fine-full", "control-fine-full"]},
+        "process_timeouts_s": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coarse-screen", "medium-screen", "fine-screen", "fine-tight", "fine-full"],
+          "properties": {
+            "coarse-screen": {"const": 7200},
+            "medium-screen": {"const": 14400},
+            "fine-screen": {"const": 43200},
+            "fine-tight": {"const": 43200},
+            "fine-full": {"const": 86400}
+          }
+        },
+        "maximum_resident_memory_bytes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coarse-screen", "medium-screen", "fine-screen", "fine-tight", "fine-full"],
+          "properties": {
+            "coarse-screen": {"const": 12884901888},
+            "medium-screen": {"const": 21474836480},
+            "fine-screen": {"const": 28991029248},
+            "fine-tight": {"const": 28991029248},
+            "fine-full": {"const": 28991029248}
+          }
+        },
+        "minimum_available_memory_reserve_bytes": {"const": 2147483648},
+        "source_validator_timeout_s": {"const": 7200},
+        "memory_poll_interval_s": {"const": 1.0},
+        "termination_grace_s": {"const": 10.0},
+        "memory_enforcement": {"type": "string", "pattern": "^Linux /proc process-tree resident-set sampling"},
+        "canonical_command": {"const": "uv run --group geometry --frozen python -m physics_visualisations.partial_contact_3d run --study benchmarks/pn-junction-3d-partial-contact-study-v0.json --output-dir runs/2026-07-16-pn-junction-3d-partial-contact-study-v0"},
+        "solver_worker_argv_template": {"const": ["python-executable", "-m", "physics_visualisations.partial_contact_3d", "solve-config", "--study", "study-path", "--config", "config-path", "--output", "raw-output-path"]},
+        "required_before_first_solve": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "validity_claim": {"type": "string", "pattern": "^Finite-contact execution"},
+    "limitations": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "contactPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plane", "outward_normal", "y_interval_m", "z_interval_m", "boundary_condition"],
+      "properties": {
+        "plane": {"enum": ["x-min", "x-max"]},
+        "outward_normal": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "y_interval_m": {"const": [2.5e-7, 7.5e-7]},
+        "z_interval_m": {"const": [2.5e-7, 7.5e-7]},
+        "boundary_condition": {"const": "ideal-ohmic"}
+      }
+    },
+    "group2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {
+        "dimension": {"const": 2},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string", "minLength": 1}
+      }
+    },
+    "group3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {
+        "dimension": {"const": 3},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string", "minLength": 1}
+      }
+    },
+    "meshPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "x_nodes_per_half", "terminal_margin_nodes", "contact_span_nodes", "horizontal_progression_toward_junction", "expected_unique_x_count", "expected_unique_y_count", "expected_unique_z_count", "expected_node_count", "expected_tetrahedron_count", "expected_anode_triangle_count", "expected_cathode_triangle_count", "expected_anode_insulator_triangle_count", "expected_cathode_insulator_triangle_count", "expected_junction_triangle_count", "expected_sidewall_triangle_count"],
+      "properties": {
+        "id": {"enum": ["topology-probe", "coarse", "medium", "fine"]},
+        "solve_admissible": {"const": false},
+        "x_nodes_per_half": {"type": "integer", "minimum": 2},
+        "terminal_margin_nodes": {"type": "integer", "minimum": 2},
+        "contact_span_nodes": {"type": "integer", "minimum": 2},
+        "horizontal_progression_toward_junction": {"type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0},
+        "expected_unique_x_count": {"type": "integer", "minimum": 3},
+        "expected_unique_y_count": {"type": "integer", "minimum": 4},
+        "expected_unique_z_count": {"type": "integer", "minimum": 4},
+        "expected_node_count": {"type": "integer", "minimum": 1},
+        "expected_tetrahedron_count": {"type": "integer", "minimum": 1},
+        "expected_anode_triangle_count": {"type": "integer", "minimum": 1},
+        "expected_cathode_triangle_count": {"type": "integer", "minimum": 1},
+        "expected_anode_insulator_triangle_count": {"type": "integer", "minimum": 1},
+        "expected_cathode_insulator_triangle_count": {"type": "integer", "minimum": 1},
+        "expected_junction_triangle_count": {"type": "integer", "minimum": 1},
+        "expected_sidewall_triangle_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "probeLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "axis", "fixed_coordinates_m", "interval_m"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "axis": {"enum": ["y", "z"]},
+        "fixed_coordinates_m": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 2,
+          "additionalProperties": false,
+          "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}}
+        },
+        "interval_m": {"const": [0.0, 1e-6]}
+      }
+    },
+    "solverSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["absolute_error", "relative_error", "maximum_iterations"],
+      "properties": {
+        "absolute_error": {"type": "number", "exclusiveMinimum": 0.0},
+        "relative_error": {"type": "number", "exclusiveMinimum": 0.0},
+        "maximum_iterations": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "double_control": {
+    "status": "not-run-because-mesh-preparation-failed"
+  },
+  "full_sweep_permitted": false,
+  "gates": [
+    {
+      "comparison": "==",
+      "id": "mesh-preparation:completed",
+      "observed": 0.0,
+      "passed": false,
+      "threshold": 1.0,
+      "unit": "boolean"
+    }
+  ],
+  "processes": [],
+  "status": "failed",
+  "study_sha256": "466e1be3a66519ba79fe6a90c2ad639a14c77c1a643e91dd6c88135735718722",
+  "summaries": {
+    "log": "logs/mesh-preparation.log",
+    "log_sha256": "d9de87f069bce0cd71b706b97a3deec2b8ccb2393a3a3f013ef5e7938b40ad4d",
+    "mesh_preparation_error": "Mesh3DContractError: left junction spacing mismatch: observed 9.8056128212568056e-10, expected 9.8056143217207861e-10",
+    "scientific_evaluation": "not-run-because-mesh-preparation-failed"
+  }
+}

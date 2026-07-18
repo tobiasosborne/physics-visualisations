@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/mfem-straight-conductor-v1-observer-build.schema.json",
+  "schema_version": "mfem-straight-conductor-v1-observer-build/v0",
+  "status": "pinned-read-only-image-built-and-described",
+  "benchmark": {
+    "id": "mfem-straight-conductor-v1",
+    "semantic_sha256": "5b956209e7215c1227a23fdae1210cd2d18ab48004774c3a2847eb84cb4b699a",
+    "file_sha256": "53dfb3516df3b1e750b764dc523438adc90da4eb720733a761145b1c920f5b2b"
+  },
+  "source": {
+    "path": "magnetics/straight_conductor_v1_observer.cpp",
+    "sha256": "b34cf115f5e7fef896c8c4ecd62b3b608f4c3fc0352c7bf76087b53f10162df8",
+    "dockerfile": "magnetics/Dockerfile.mfem-straight-v1-observer",
+    "dockerfile_sha256": "4417086eda0dd7bbcda5f159c5cdad0a737cc3532b740f86a9590dec2a8f7cab"
+  },
+  "container": {
+    "tag": "physics-visualisations-mfem-straight-v1-observer:contract-v0",
+    "image_id": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "executable": "/opt/mfem-v4.9/bin/mfem-straight-v1-observer",
+    "executable_sha256": "4a42dd957591238684c15156c990bd3cdf9074d4112544d693e42560250a0a2f",
+    "describe": {
+      "adapter_contract": "mfem-straight-conductor-v1-read-only/v0",
+      "mfem_version": "4.9.0",
+      "scalar": "float64",
+      "solve_capability": false,
+      "mesh_generation_capability": false,
+      "rescaling_capability": false
+    }
+  },
+  "build": {
+    "network": "none",
+    "provenance_attestation": false,
+    "consecutive_rebuild_image_ids": [
+      "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8",
+      "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8"
+    ],
+    "canonical_make_target": "make mfem-straight-v1-observer-image"
+  },
+  "operations": {
+    "mesh_generated": false,
+    "magnetostatic_solve": false,
+    "field_projection": false,
+    "rescaling": false
+  }
+}

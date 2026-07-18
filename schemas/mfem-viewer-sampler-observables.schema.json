@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-viewer-sampler-observables.schema.json",
+  "title": "Raw MFEM browser-sampler observables v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "adapter_contract", "adapter_source_sha256", "mfem", "mesh", "fields", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-viewer-sampler-observables/v0"},
+    "adapter_contract": {"const": "mfem-viewer-sampler/v0"},
+    "adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+    "mfem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "commit", "scalar"],
+      "properties": {
+        "version": {"pattern": "^4\\.9(?:\\.0)?$"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "scalar": {"const": "float64"}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "space_dimension", "node_count", "cell_count", "element", "geometry_order"],
+      "properties": {
+        "dimension": {"const": 3},
+        "space_dimension": {"const": 3},
+        "node_count": {"type": "integer", "minimum": 4},
+        "cell_count": {"type": "integer", "minimum": 1},
+        "element": {"const": "tetrahedron"},
+        "geometry_order": {"const": 1}
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnetic_vector_potential", "magnetic_flux_density"],
+      "properties": {
+        "magnetic_vector_potential": {"$ref": "#/$defs/field"},
+        "magnetic_flux_density": {"$ref": "#/$defs/field"}
+      }
+    },
+    "operations": {
+      "const": {
+        "solve_performed": false,
+        "projection_performed": false,
+        "averaging_performed": false,
+        "rescaling_performed": false,
+        "field_lines_generated": false
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finite_element_collection", "vector_dimension", "sample_count"],
+      "properties": {
+        "finite_element_collection": {"type": "string", "minLength": 1},
+        "vector_dimension": {"const": 3},
+        "sample_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

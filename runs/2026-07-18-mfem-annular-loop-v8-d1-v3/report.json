@@ -1,0 +1,589 @@
+{
+  "$schema": "../../schemas/mfem-annular-v8-d1-report-v3.schema.json",
+  "benchmark": {
+    "id": "mfem-annular-loop-v8-d1-v3",
+    "semantic_sha256": "15ae2d9712d16b6fb89f329e7b3ed9134f7c3dc11d96f7645b46adb9ba186fc2"
+  },
+  "claim": "single-mesh-analytic-discriminator-not-field-acceptance",
+  "execution": {
+    "container_memory_peak_bytes": 542834688,
+    "preflight_exit_code": 0,
+    "preflight_wall_elapsed_s": 7.306741806998616,
+    "retry_count": 0,
+    "solve_exit_code": 0,
+    "solve_wall_elapsed_s": 220.98054717999185
+  },
+  "gates": [
+    {
+      "comparison": "==",
+      "id": "preflight:no-solve-import",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "tesla:outer-only-essential-marker",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "tesla:outer-only-zero-tangential-marker",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "source-projector:outer-only-boundary-marker",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "tesla:outer-essential-true-dofs",
+      "observed": 11631.0,
+      "passed": true,
+      "threshold": 11631.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:analytic-integral",
+      "observed": 2.1084395886461046e-81,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:callback-midpoint",
+      "observed": 2.526374171591467e-16,
+      "passed": true,
+      "threshold": 1e-14,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:MFEM-imported-volume",
+      "observed": 2.2087209711541507e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:Riesz-iterations",
+      "observed": 66.0,
+      "passed": true,
+      "threshold": 500.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:Riesz-residual",
+      "observed": 8.019072044496623e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:Riesz-configured-tolerance",
+      "observed": 8.019072044496623e-13,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary:iterations",
+      "observed": 17.0,
+      "passed": true,
+      "threshold": 50.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary:relative-residual",
+      "observed": 4.10854e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "primary:configured-tolerance",
+      "observed": 4.10854e-13,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:gradient-compatibility-outer-only",
+      "observed": 5.284520325652497e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "source:clean-weak-divergence-outer-only",
+      "observed": 1.6993818037773804e-18,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "field:div-B",
+      "observed": 8.857201791145514e-14,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "H-recovery:stored-dual-residual",
+      "observed": 7.280843856379938e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "H-recovery:recomputed-dual-residual",
+      "observed": 7.280843856379938e-13,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "H-recovery:stored-vs-recomputed-dual",
+      "observed": 0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "Ampere:conformal-discrete-curl-H-flux",
+      "observed": 0.03505144585414233,
+      "passed": false,
+      "threshold": 0.02,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "Ampere:quadrature-repeat",
+      "observed": 0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-102:analytic-average-Bz",
+      "observed": 0.004259019944986793,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-102:quadrature-repeat",
+      "observed": 0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-103:analytic-average-Bz",
+      "observed": 0.014121889516023025,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-103:quadrature-repeat",
+      "observed": 0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-104:analytic-average-Bz",
+      "observed": 0.014997495607210278,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "disk-104:quadrature-repeat",
+      "observed": 0,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "1"
+    },
+    {
+      "comparison": "==",
+      "id": "fields:finite-and-nonzero",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    },
+    {
+      "comparison": "<=",
+      "id": "resources:container-memory-peak",
+      "observed": 542834688.0,
+      "passed": true,
+      "threshold": 12884901888.0,
+      "unit": "byte"
+    },
+    {
+      "comparison": "<=",
+      "id": "resources:wall-time",
+      "observed": 220.98054717999185,
+      "passed": true,
+      "threshold": 600.0,
+      "unit": "s"
+    },
+    {
+      "comparison": "==",
+      "id": "operations:no-rescale-no-serial-reopen-acceptance",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "1"
+    }
+  ],
+  "lineage": {
+    "accepted_d0_mesh_sha256": "9e9c91cb18caf72131c309e94bf6a537f5ed0b9ad248e175841f347bc2116527",
+    "accepted_d0_report_sha256": "3973d39a1073f7a32b2aee472f605e8c831b746580bb5f20eac02c8960f466ae",
+    "rejected_v1_producer_seal_sha256": "c36fda9f29b944dbc12f6dc55b668a6c0c6698b6122204d9872cbd58a6fa804f",
+    "rejected_v2_producer_seal_sha256": "a11eff1ed46c1f0d8d178868bf2fcb77eda36b94a6f3338effcb9dbffc4c3505",
+    "scientific_successor_axis": "outer-only-source-projector-boundary-marker"
+  },
+  "next_step": "retain rejected D1 evidence",
+  "preflight": {
+    "mesh": {
+      "analytic_curved_source_volume_m3": 0.015707963267948963,
+      "attribute_counts": {
+        "1": 7754,
+        "101": 3710,
+        "102": 244,
+        "103": 244,
+        "104": 244
+      },
+      "boundary_attribute_max": 104,
+      "boundary_elements": 12196,
+      "curved_source_volume_relative_deficit": 1.1057802560522499e-06,
+      "disk_maximum_geometry_errors_m": [
+        1.734723475976807e-18,
+        1.734723475976807e-18,
+        1.734723475976807e-18
+      ],
+      "embedded_two_owner_counts": {
+        "101": 3710,
+        "102": 244,
+        "103": 244,
+        "104": 244
+      },
+      "minimum_normal_dot": {
+        "1": 0.0034024859983867793,
+        "101": 1.624192693400812e-06,
+        "102": 1.8542268668218433e-07,
+        "103": 1.8542268668218433e-07,
+        "104": 1.8542268668218433e-07
+      },
+      "outer_maximum_radius_error_m": 6.661338147750939e-16,
+      "retained_d0_source_volume_m3": 0.015707945898393316,
+      "signed_embedded_areas_m2": {
+        "101": 0.010000000000000366,
+        "102": 0.0003139350203046867,
+        "103": 0.0003139350203046867,
+        "104": 0.0003139350203046867
+      },
+      "source_maximum_geometry_error_m": 7.347880794884119e-17,
+      "surface_areas_m2": {
+        "1": 32.14444388638826,
+        "101": 0.010000000000000366,
+        "102": 0.0003139350203046867,
+        "103": 0.0003139350203046867,
+        "104": 0.0003139350203046867
+      },
+      "tetrahedra": 202779,
+      "vertices": 35727,
+      "volume_attribute_counts": {
+        "1": 110812,
+        "2": 91967
+      },
+      "volume_m3": {
+        "1": 17.117027098749663,
+        "2": 0.01570794589839332
+      }
+    },
+    "mfem_version": "4.9.0",
+    "mpi_ranks": 1,
+    "operations": {
+      "assembly_performed": false,
+      "field_created": false,
+      "finite_element_spaces_created": true,
+      "form_created": false,
+      "operator_created": false,
+      "production_mesh_loaded": true,
+      "solve_performed": false
+    },
+    "schema_version": "mfem-annular-v8-d1-mesh-preflight/v1",
+    "spaces": {
+      "h1_fec": "H1_3D_P1",
+      "h1_global_true_dofs": 35727,
+      "hcurl_fec": "ND_3D_P1",
+      "hcurl_global_true_dofs": 242382,
+      "hdiv_fec": "RT_3D_P0",
+      "hdiv_global_true_dofs": 409435,
+      "outer_essential_true_dofs": 11631
+    }
+  },
+  "producer": {
+    "image_id": "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "mfem_version": "4.9.0",
+    "mpi_ranks": 1,
+    "preflight_executable_sha256": "63001364d564faef7e07ccb16b531f425fef46569c3a513c6777c900634067c6",
+    "producer_executable_sha256": "960edf94ee9377a16e47c9ab02fbf0170301f34889c466db46b5a81963953495",
+    "threads": 1
+  },
+  "release_acceptance": false,
+  "schema_version": "mfem-annular-v8-d1-report/v3",
+  "scientific": {
+    "curved_source_volume_relative_deficit": 1.1057802560522499e-06,
+    "div_b_relative_l2": 8.857201791145514e-14,
+    "fields_finite_and_nonzero": true,
+    "h_recovery": {
+      "mixed_recomputed_dual_residual": {
+        "denominator": "max(rhs_l2,min_positive_float64)",
+        "mass_times_stored_h_norm": 0.08769867070085272,
+        "relative_residual": 7.280843856379938e-13,
+        "residual_norm": 6.385203277849872e-14,
+        "rhs_norm": 0.08769867070085223
+      },
+      "stored_tesla_dual_residual": {
+        "denominator": "max(rhs_l2,min_positive_float64)",
+        "mass_times_stored_h_norm": 0.08769867070085272,
+        "relative_residual": 7.280843856379938e-13,
+        "residual_norm": 6.385203277849872e-14,
+        "rhs_norm": 0.08769867070085223
+      },
+      "stored_vs_recomputed_dual": {
+        "difference_local_l2": 0,
+        "relative_difference": 0,
+        "stored_dual_local_l2": 0.08769867070085223
+      }
+    },
+    "legacy_point_line_diagnostics_used_for_acceptance": false,
+    "observation_disks": [
+      {
+        "attribute": 102,
+        "high_average_bz_t": 2.4935937696140145e-06,
+        "high_flux_wb": 7.828264106954159e-10,
+        "oracle_average_bz_t": 2.5042594606041494e-06,
+        "ordinary_average_bz_t": 2.4935937696140145e-06,
+        "ordinary_flux_wb": 7.828264106954159e-10,
+        "polygonal_area_m2": 0.0003139350203046867,
+        "quadrature_relative_change": 0,
+        "relative_error": 0.004259019944986793,
+        "z_m": 0
+      },
+      {
+        "attribute": 103,
+        "high_average_bz_t": 1.9790525908091032e-06,
+        "high_flux_wb": 6.212939152796986e-10,
+        "oracle_average_bz_t": 2.0074008843117203e-06,
+        "ordinary_average_bz_t": 1.9790525908091032e-06,
+        "ordinary_flux_wb": 6.212939152796986e-10,
+        "polygonal_area_m2": 0.0003139350203046867,
+        "quadrature_relative_change": 0,
+        "relative_error": 0.014121889516023025,
+        "z_m": 0.1
+      },
+      {
+        "attribute": 104,
+        "high_average_bz_t": 1.1792142908853574e-06,
+        "high_flux_wb": 3.7019666235267137e-10,
+        "oracle_average_bz_t": 1.1971688250805927e-06,
+        "ordinary_average_bz_t": 1.1792142908853574e-06,
+        "ordinary_flux_wb": 3.7019666235267137e-10,
+        "polygonal_area_m2": 0.0003139350203046867,
+        "quadrature_relative_change": 0,
+        "relative_error": 0.014997495607210278,
+        "z_m": 0.2
+      }
+    ],
+    "outer_only_algebraic_diagnostics": {
+      "clean_source_weak_divergence_relative": 1.6993818037773804e-18,
+      "source_gradient_compatibility_relative": 5.284520325652497e-16
+    },
+    "primary_pcg": {
+      "configured_tolerance": 1e-12,
+      "configured_tolerance_satisfied": true,
+      "dofs": {
+        "H(curl)": 242382,
+        "H(div)": 409435,
+        "H1": 35727
+      },
+      "final_relative_residual": 4.10854e-13,
+      "iterations": 17,
+      "source": "pinned HyprePCG stdout summary"
+    },
+    "rescaling": false,
+    "source_callback_relative_error": 2.526374171591467e-16,
+    "source_cross_section": {
+      "attribute": 101,
+      "expected_current_a": 1.0,
+      "high_flux_a": 0.9649485541458577,
+      "ordinary_flux_a": 0.9649485541458577,
+      "quadrature_relative_change": 0,
+      "relative_error": 0.03505144585414233
+    },
+    "source_normalization_audit": {
+      "analytic_integrated_current_a": 1.0,
+      "decimal_digits": 80,
+      "divergence": "zero analytically and distributionally: axisymmetric J_phi has no phi dependence and the compact profile vanishes on all four cross-section interfaces",
+      "integrated_current_a_decimal": "1.0",
+      "integrated_current_relative_error": 2.1084395886461046e-81,
+      "midpoint_current_density_a_per_m2": 225.00000000000003,
+      "mpmath_version": "1.4.0",
+      "normalization_coefficient": 36.0,
+      "oracle": "mpmath two-dimensional Gauss-Legendre quadrature",
+      "profile": "smooth-compact-polynomial-cross-section",
+      "upstream_current_ring_used": false
+    },
+    "source_projector_boundary_marker": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_riesz": {
+      "final_relative_residual": 8.019072044496623e-13,
+      "iterations": 66
+    },
+    "source_volume_relative_error": 2.2087209711541507e-16
+  },
+  "status": "d1-rejected"
+}

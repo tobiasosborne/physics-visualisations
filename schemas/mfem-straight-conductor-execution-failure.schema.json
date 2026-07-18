@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-execution-failure.schema.json",
+  "title": "MFEM periodic straight-conductor execution failure v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "status",
+    "configuration_id",
+    "study",
+    "reason",
+    "message",
+    "returncode",
+    "timeout_s",
+    "command",
+    "artifacts"
+  ],
+  "properties": {
+    "$schema": {"const": "../../../../schemas/mfem-straight-conductor-execution-failure.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor-execution-failure/v0"},
+    "status": {"const": "rejected"},
+    "configuration_id": {"type": "string", "minLength": 1},
+    "study": {"enum": ["mesh", "domain"]},
+    "reason": {"type": "string", "minLength": 1},
+    "message": {"type": "string", "minLength": 1},
+    "returncode": {"type": ["integer", "null"]},
+    "timeout_s": {"type": "integer", "minimum": 1},
+    "command": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "artifacts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }
+  }
+}

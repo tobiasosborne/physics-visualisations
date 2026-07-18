@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/closed-circuit-mesh-spec.schema.json",
+  "title": "Gmsh closed-circuit topology mesh specification v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "geometry_contract",
+    "domain_policy",
+    "generator",
+    "mesh_policy",
+    "physical_groups",
+    "export_boundary",
+    "acceptance",
+    "execution",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "closed-circuit-mesh-spec/v0"},
+    "id": {"const": "pn-junction-closed-circuit-mesh-v0"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "geometry_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "schema_version"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+        "path": {"const": "benchmarks/pn-junction-closed-circuit-transfer-v0.json"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "closed-circuit-current-transfer/v0"}
+      }
+    },
+    "domain_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_domain_id", "allowed_domain_ids", "run_bundle_domain_id"],
+      "properties": {
+        "default_domain_id": {"const": "nominal"},
+        "allowed_domain_ids": {"const": ["nominal", "large"]},
+        "run_bundle_domain_id": {"const": "nominal"}
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "required_version",
+        "api",
+        "kernel",
+        "license",
+        "threads",
+        "random_factor",
+        "random_seed",
+        "algorithm_3d",
+        "geometry_tolerance_m",
+        "boolean_tolerance_m"
+      ],
+      "properties": {
+        "name": {"const": "Gmsh"},
+        "required_version": {"const": "4.15.2"},
+        "api": {"const": "python"},
+        "kernel": {"const": "OpenCASCADE"},
+        "license": {"const": "GPL-2.0-or-later with Gmsh linking exception"},
+        "threads": {"const": 1},
+        "random_factor": {"const": 1e-12},
+        "random_seed": {"const": 1},
+        "algorithm_3d": {"const": 1},
+        "geometry_tolerance_m": {"const": 1e-12},
+        "boolean_tolerance_m": {"const": 1e-12}
+      }
+    },
+    "mesh_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "element",
+        "order",
+        "conductor_boundary_size_m",
+        "air_size_m",
+        "size_from_points",
+        "extend_from_boundary",
+        "curvature_sizing"
+      ],
+      "properties": {
+        "dimension": {"const": 3},
+        "element": {"const": "tetrahedron"},
+        "order": {"const": 1},
+        "conductor_boundary_size_m": {"const": 5e-7},
+        "air_size_m": {"const": 5e-6},
+        "size_from_points": {"const": true},
+        "extend_from_boundary": {"const": true},
+        "curvature_sizing": {"const": false}
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["air_volume", "conductor_volumes", "interfaces", "conductor_exterior", "air_outer_boundary"],
+      "properties": {
+        "air_volume": {"$ref": "#/$defs/group"},
+        "conductor_volumes": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {"$ref": "#/$defs/owned_group"}
+        },
+        "interfaces": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {"$ref": "#/$defs/owned_group"}
+        },
+        "conductor_exterior": {"$ref": "#/$defs/group"},
+        "air_outer_boundary": {"$ref": "#/$defs/group"}
+      }
+    },
+    "export_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumer",
+        "consumer_version",
+        "format",
+        "version",
+        "encoding",
+        "save_all",
+        "coordinate_unit",
+        "native_coordinate_interpretation",
+        "project_m_to_native_factor",
+        "internal_interface_triangles",
+        "solver_import_probe_performed"
+      ],
+      "properties": {
+        "consumer": {"const": "MFEM Gmsh mesh reader"},
+        "consumer_version": {"const": "4.9"},
+        "format": {"const": "MSH"},
+        "version": {"const": "2.2"},
+        "encoding": {"const": "ascii"},
+        "save_all": {"const": false},
+        "coordinate_unit": {"const": "m"},
+        "native_coordinate_interpretation": {"const": "numeric coordinates are metres"},
+        "project_m_to_native_factor": {"const": 1.0},
+        "internal_interface_triangles": {"const": "retained as named physical surfaces for topology audit"},
+        "solver_import_probe_performed": {"const": false}
+      }
+    },
+    "acceptance": {"type": "object"},
+    "execution": {"type": "object"},
+    "limitations": {"type": "array", "minItems": 6, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "dimension", "tag", "meaning"],
+      "properties": {
+        "name": {"type": "string"},
+        "dimension": {"enum": [2, 3]},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string"}
+      }
+    },
+    "owned_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_id", "name", "dimension", "tag", "meaning"],
+      "properties": {
+        "owner_id": {"type": "string"},
+        "name": {"type": "string"},
+        "dimension": {"enum": [2, 3]},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string"}
+      }
+    }
+  }
+}

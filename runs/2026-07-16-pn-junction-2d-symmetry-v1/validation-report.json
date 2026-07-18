@@ -1,0 +1,1646 @@
+{
+  "$schema": "../../schemas/validation-report-2d-symmetry.schema.json",
+  "benchmark_id": "pn-junction-2d-symmetry-v1",
+  "claim_level": "tracer-only",
+  "gates": [
+    {
+      "comparison": "==",
+      "id": "field-bundle-v1-schema",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "benchmark-content-hash",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "state-data-content-hash",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "solver-native-mesh-content-hash",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "exact-base-material-model",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-node-count",
+      "observed": 2959.0,
+      "passed": true,
+      "threshold": 2959.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-edge-count",
+      "observed": 8318.0,
+      "passed": true,
+      "threshold": 8318.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-triangle-count",
+      "observed": 5360.0,
+      "passed": true,
+      "threshold": 5360.0,
+      "unit": "count"
+    },
+    {
+      "comparison": ">=",
+      "id": "mesh-triangle-orientation",
+      "observed": 1.973105886710164e-16,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^2-signed-double-area"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-index-bounds",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-physical-group-identity",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-topology-content-hash",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "mesh-source-si-hash",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "field-association-contract",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "field-unit-contract",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "field-component-contract",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "field-finite-extrema-and-count-contract",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "count"
+    },
+    {
+      "comparison": "==",
+      "id": "state-set-and-order",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p5V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p5V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:solver-final-relative-error",
+      "observed": 1.0350602776616683e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "reverse-0p5V:positive-carriers",
+      "observed": 57950347.101842634,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:node-potential-transverse-symmetry",
+      "observed": 2.555622380384648e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:node-carrier-transverse-symmetry",
+      "observed": 4.2874148675764445e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:node-signed-field-transverse-symmetry",
+      "observed": 2.4379728514751573e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:horizontal-edge-transverse-symmetry",
+      "observed": 1.3495483014321314e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:element-edge-y-component",
+      "observed": 4.722465156021271e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:current-uniformity",
+      "observed": 6.0694346017695935e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:one-dimensional-potential",
+      "observed": 0.0005527447927670126,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:one-dimensional-carriers",
+      "observed": 0.008958378738071815,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:one-dimensional-electric-field",
+      "observed": 0.04201107911121552,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p5V:one-dimensional-current",
+      "observed": 0.0001299087474882585,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p4V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p4V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:solver-final-relative-error",
+      "observed": 4.7438219697240975e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "reverse-0p4V:positive-carriers",
+      "observed": 63890424.90547316,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:node-potential-transverse-symmetry",
+      "observed": 2.460309733720578e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:node-carrier-transverse-symmetry",
+      "observed": 4.127542752030422e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:node-signed-field-transverse-symmetry",
+      "observed": 2.37343105350438e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:horizontal-edge-transverse-symmetry",
+      "observed": 1.3473361182248101e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:element-edge-y-component",
+      "observed": 4.703315754788165e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:current-uniformity",
+      "observed": 5.898682521411881e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:one-dimensional-potential",
+      "observed": 0.00044250471323770135,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:one-dimensional-carriers",
+      "observed": 0.006898381739304682,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:one-dimensional-electric-field",
+      "observed": 0.0444020501271015,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p4V:one-dimensional-current",
+      "observed": 0.0001457010444621715,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p3V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p3V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:solver-final-relative-error",
+      "observed": 3.4849924308338024e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "reverse-0p3V:positive-carriers",
+      "observed": 85118399.80876093,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:node-potential-transverse-symmetry",
+      "observed": 2.354560990625032e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:node-carrier-transverse-symmetry",
+      "observed": 3.950262339458277e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:node-signed-field-transverse-symmetry",
+      "observed": 2.2703093183127178e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:horizontal-edge-transverse-symmetry",
+      "observed": 1.3442462000010847e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:element-edge-y-component",
+      "observed": 4.687172917986567e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:current-uniformity",
+      "observed": 5.667452075492306e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:one-dimensional-potential",
+      "observed": 0.00034591496430946833,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:one-dimensional-carriers",
+      "observed": 0.005456778811165464,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:one-dimensional-electric-field",
+      "observed": 0.04649668515997945,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p3V:one-dimensional-current",
+      "observed": 0.0001684436330467962,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p2V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p2V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:solver-final-relative-error",
+      "observed": 5.2666577749602225e-30,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "reverse-0p2V:positive-carriers",
+      "observed": 149918467.2841659,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:terminal-balance",
+      "observed": 2.4457793676663827e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:node-potential-transverse-symmetry",
+      "observed": 2.238487173400472e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:node-carrier-transverse-symmetry",
+      "observed": 3.7552183584921295e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:node-signed-field-transverse-symmetry",
+      "observed": 2.1796159179521442e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:horizontal-edge-transverse-symmetry",
+      "observed": 1.3379673219353382e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:element-edge-y-component",
+      "observed": 4.656845824039104e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:current-uniformity",
+      "observed": 5.2751792291244115e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:one-dimensional-potential",
+      "observed": 0.00026360501486411003,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:one-dimensional-carriers",
+      "observed": 0.0047595073184787395,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:one-dimensional-electric-field",
+      "observed": 0.04824982387709435,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p2V:one-dimensional-current",
+      "observed": 0.00020347708172368915,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p1V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "reverse-0p1V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:solver-final-relative-error",
+      "observed": 1.1914766815996756e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "reverse-0p1V:positive-carriers",
+      "observed": 578280858.8573668,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:terminal-balance",
+      "observed": 1.8245761571989826e-16,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:node-potential-transverse-symmetry",
+      "observed": 2.106925744982391e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:node-carrier-transverse-symmetry",
+      "observed": 3.5345948390386184e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:node-signed-field-transverse-symmetry",
+      "observed": 2.2192001669778868e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:horizontal-edge-transverse-symmetry",
+      "observed": 1.453716909872697e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:element-edge-y-component",
+      "observed": 4.582383260460311e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:current-uniformity",
+      "observed": 4.48626785530118e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:one-dimensional-potential",
+      "observed": 0.00019541012066526253,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:one-dimensional-carriers",
+      "observed": 0.0031734900040056857,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:one-dimensional-electric-field",
+      "observed": 0.0496471946406939,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "reverse-0p1V:one-dimensional-current",
+      "observed": 0.0002552875723915469,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "equilibrium:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "equilibrium:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:solver-final-relative-error",
+      "observed": 4.66535683870115e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:absolute-terminal-current",
+      "observed": 5.439650944020314e-27,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:node-potential-transverse-symmetry",
+      "observed": 1.958905260224242e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:node-carrier-transverse-symmetry",
+      "observed": 3.2862601528904634e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:node-signed-field-transverse-symmetry",
+      "observed": 1.0220094007211292e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:horizontal-edge-transverse-symmetry",
+      "observed": 4.115041819725309e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:element-edge-y-component",
+      "observed": 1.7058626036471329e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:current-uniformity",
+      "observed": 2.776021399662299e-25,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:one-dimensional-potential",
+      "observed": 0.00014048946072325874,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:one-dimensional-carriers",
+      "observed": 0.0024089788807621915,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:one-dimensional-electric-field",
+      "observed": 0.05070165690601873,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "equilibrium:one-dimensional-current",
+      "observed": 3.86374264265444e-26,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p1V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p1V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:solver-final-relative-error",
+      "observed": 7.023991402389169e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "forward-0p1V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:node-potential-transverse-symmetry",
+      "observed": 1.7888746040028991e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:node-carrier-transverse-symmetry",
+      "observed": 3.001154880166723e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:node-signed-field-transverse-symmetry",
+      "observed": 3.008353471996686e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:horizontal-edge-transverse-symmetry",
+      "observed": 1.221794178981955e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:element-edge-y-component",
+      "observed": 3.7947046461115256e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:current-uniformity",
+      "observed": 3.080817263671898e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:one-dimensional-potential",
+      "observed": 9.751558176757102e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:one-dimensional-carriers",
+      "observed": 0.0018830409934444958,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:one-dimensional-electric-field",
+      "observed": 0.05144600532942107,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p1V:one-dimensional-current",
+      "observed": 0.00024866378043741797,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p2V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p2V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:solver-final-relative-error",
+      "observed": 4.392942636668127e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "forward-0p2V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:node-potential-transverse-symmetry",
+      "observed": 1.5932064695300951e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:node-carrier-transverse-symmetry",
+      "observed": 2.672706500561617e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:node-signed-field-transverse-symmetry",
+      "observed": 2.837774093027382e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:horizontal-edge-transverse-symmetry",
+      "observed": 1.212526142970461e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:element-edge-y-component",
+      "observed": 3.758200184678993e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:current-uniformity",
+      "observed": 3.920610697072288e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:one-dimensional-potential",
+      "observed": 6.488182158442823e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:one-dimensional-carriers",
+      "observed": 0.0013335095429169996,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:one-dimensional-electric-field",
+      "observed": 0.0519248153102352,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p2V:one-dimensional-current",
+      "observed": 0.00022011458589773727,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p3V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p3V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:solver-final-relative-error",
+      "observed": 2.1514120426377763e-28,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "forward-0p3V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:node-potential-transverse-symmetry",
+      "observed": 1.3625073291834155e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:node-carrier-transverse-symmetry",
+      "observed": 2.2858159809402423e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:node-signed-field-transverse-symmetry",
+      "observed": 2.4700180155411078e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:horizontal-edge-transverse-symmetry",
+      "observed": 1.1710503867561475e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:element-edge-y-component",
+      "observed": 3.689059683516717e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:current-uniformity",
+      "observed": 3.7754036017603614e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:one-dimensional-potential",
+      "observed": 4.0886958598808365e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:one-dimensional-carriers",
+      "observed": 0.0009284860883322921,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:one-dimensional-electric-field",
+      "observed": 0.0521872240761723,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p3V:one-dimensional-current",
+      "observed": 0.00020996492640846902,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p4V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p4V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:solver-final-relative-error",
+      "observed": 7.44866613350587e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "forward-0p4V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:node-potential-transverse-symmetry",
+      "observed": 1.0880740752838847e-12,
+      "passed": false,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:node-carrier-transverse-symmetry",
+      "observed": 1.8253842881676974e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:node-signed-field-transverse-symmetry",
+      "observed": 2.0170529173164876e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:horizontal-edge-transverse-symmetry",
+      "observed": 1.0312815300002172e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:element-edge-y-component",
+      "observed": 3.279137250904219e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:current-uniformity",
+      "observed": 3.323739802452724e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:one-dimensional-potential",
+      "observed": 2.3874127536641088e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:one-dimensional-carriers",
+      "observed": 0.000641471093469903,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:one-dimensional-electric-field",
+      "observed": 0.05228217836270952,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p4V:one-dimensional-current",
+      "observed": 0.0002027391436024676,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p5V:bias-contract",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "==",
+      "id": "forward-0p5V:solver-converged",
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 1.0,
+      "unit": "boolean"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:solver-final-relative-error",
+      "observed": 8.231962378593988e-29,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "forward-0p5V:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "threshold": 5e-324,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:node-potential-transverse-symmetry",
+      "observed": 7.603639939901541e-13,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:node-carrier-transverse-symmetry",
+      "observed": 1.27649002479302e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:node-signed-field-transverse-symmetry",
+      "observed": 1.4431681495437267e-11,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:horizontal-edge-transverse-symmetry",
+      "observed": 8.385897513402226e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:element-edge-y-component",
+      "observed": 2.669119214985054e-12,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:current-uniformity",
+      "observed": 2.675640320327617e-12,
+      "passed": true,
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:one-dimensional-potential",
+      "observed": 1.2304640043370174e-05,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:one-dimensional-carriers",
+      "observed": 0.0004448669097172342,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:one-dimensional-electric-field",
+      "observed": 0.052297496093589906,
+      "passed": false,
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "forward-0p5V:one-dimensional-current",
+      "observed": 0.00019508594183669935,
+      "passed": true,
+      "threshold": 0.01,
+      "unit": "relative"
+    }
+  ],
+  "input_bundle_sha256": "afeb4a3f3128c01b42c78062fc5ddccc38d44274ab01df0349a8f86e355d3c65",
+  "limitations": [
+    "A single 2D mesh cannot establish mesh convergence; this run remains tracer-only even when every declared gate passes.",
+    "The 1D cross-dimensional reference also uses DEVSIM, so this is an adapter/dimension check, not independent-solver evidence.",
+    "DEVSIM element_from_edge_model vectors are visualization/post-processing reconstructions on element edges, not a new conservative project-owned vector discretisation.",
+    "Only full-face contacts and insulating sidewalls are in scope; no finite-contact edge effect is claimed.",
+    "No magnetic result is permitted because this cropped diode does not include a closed current return path."
+  ],
+  "schema_version": "validation-report-2d-symmetry/v0",
+  "status": "rejected",
+  "summaries": {
+    "mesh": {
+      "minimum_signed_double_area_m2": 1.973105886710164e-16
+    },
+    "states": {
+      "equilibrium": {
+        "carrier_transverse_range_decades": 3.2862601528904634e-11,
+        "current_uniformity": 2.776021399662299e-25,
+        "element_edge_y_component_relative": 1.7058626036471329e-12,
+        "horizontal_edge_transverse_relative_range": 4.115041819725309e-12,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0024089788807621915,
+        "one_dimensional_current_error": 3.86374264265444e-26,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.05070165690601873,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.00014048946072325874,
+        "potential_transverse_range_v": 1.958905260224242e-12,
+        "signed_node_field_transverse_relative_range": 1.0220094007211292e-11,
+        "terminal_metric": 5.439650944020314e-27
+      },
+      "forward-0p1V": {
+        "carrier_transverse_range_decades": 3.001154880166723e-11,
+        "current_uniformity": 3.080817263671898e-12,
+        "element_edge_y_component_relative": 3.7947046461115256e-12,
+        "horizontal_edge_transverse_relative_range": 1.221794178981955e-11,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0018830409934444958,
+        "one_dimensional_current_error": 0.00024866378043741797,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.05144600532942107,
+        "one_dimensional_potential_probe_max_abs_error_v": 9.751558176757102e-05,
+        "potential_transverse_range_v": 1.7888746040028991e-12,
+        "signed_node_field_transverse_relative_range": 3.008353471996686e-11,
+        "terminal_metric": 0.0
+      },
+      "forward-0p2V": {
+        "carrier_transverse_range_decades": 2.672706500561617e-11,
+        "current_uniformity": 3.920610697072288e-12,
+        "element_edge_y_component_relative": 3.758200184678993e-12,
+        "horizontal_edge_transverse_relative_range": 1.212526142970461e-11,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0013335095429169996,
+        "one_dimensional_current_error": 0.00022011458589773727,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.0519248153102352,
+        "one_dimensional_potential_probe_max_abs_error_v": 6.488182158442823e-05,
+        "potential_transverse_range_v": 1.5932064695300951e-12,
+        "signed_node_field_transverse_relative_range": 2.837774093027382e-11,
+        "terminal_metric": 0.0
+      },
+      "forward-0p3V": {
+        "carrier_transverse_range_decades": 2.2858159809402423e-11,
+        "current_uniformity": 3.7754036017603614e-12,
+        "element_edge_y_component_relative": 3.689059683516717e-12,
+        "horizontal_edge_transverse_relative_range": 1.1710503867561475e-11,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0009284860883322921,
+        "one_dimensional_current_error": 0.00020996492640846902,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.0521872240761723,
+        "one_dimensional_potential_probe_max_abs_error_v": 4.0886958598808365e-05,
+        "potential_transverse_range_v": 1.3625073291834155e-12,
+        "signed_node_field_transverse_relative_range": 2.4700180155411078e-11,
+        "terminal_metric": 0.0
+      },
+      "forward-0p4V": {
+        "carrier_transverse_range_decades": 1.8253842881676974e-11,
+        "current_uniformity": 3.323739802452724e-12,
+        "element_edge_y_component_relative": 3.279137250904219e-12,
+        "horizontal_edge_transverse_relative_range": 1.0312815300002172e-11,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.000641471093469903,
+        "one_dimensional_current_error": 0.0002027391436024676,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.05228217836270952,
+        "one_dimensional_potential_probe_max_abs_error_v": 2.3874127536641088e-05,
+        "potential_transverse_range_v": 1.0880740752838847e-12,
+        "signed_node_field_transverse_relative_range": 2.0170529173164876e-11,
+        "terminal_metric": 0.0
+      },
+      "forward-0p5V": {
+        "carrier_transverse_range_decades": 1.27649002479302e-11,
+        "current_uniformity": 2.675640320327617e-12,
+        "element_edge_y_component_relative": 2.669119214985054e-12,
+        "horizontal_edge_transverse_relative_range": 8.385897513402226e-12,
+        "minimum_carrier_density_per_m3": 9999999999.99,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0004448669097172342,
+        "one_dimensional_current_error": 0.00019508594183669935,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.052297496093589906,
+        "one_dimensional_potential_probe_max_abs_error_v": 1.2304640043370174e-05,
+        "potential_transverse_range_v": 7.603639939901541e-13,
+        "signed_node_field_transverse_relative_range": 1.4431681495437267e-11,
+        "terminal_metric": 0.0
+      },
+      "reverse-0p1V": {
+        "carrier_transverse_range_decades": 3.5345948390386184e-11,
+        "current_uniformity": 4.48626785530118e-12,
+        "element_edge_y_component_relative": 4.582383260460311e-12,
+        "horizontal_edge_transverse_relative_range": 1.453716909872697e-11,
+        "minimum_carrier_density_per_m3": 578280858.8573668,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0031734900040056857,
+        "one_dimensional_current_error": 0.0002552875723915469,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.0496471946406939,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.00019541012066526253,
+        "potential_transverse_range_v": 2.106925744982391e-12,
+        "signed_node_field_transverse_relative_range": 2.2192001669778868e-11,
+        "terminal_metric": 1.8245761571989826e-16
+      },
+      "reverse-0p2V": {
+        "carrier_transverse_range_decades": 3.7552183584921295e-11,
+        "current_uniformity": 5.2751792291244115e-12,
+        "element_edge_y_component_relative": 4.656845824039104e-12,
+        "horizontal_edge_transverse_relative_range": 1.3379673219353382e-11,
+        "minimum_carrier_density_per_m3": 149918467.2841659,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.0047595073184787395,
+        "one_dimensional_current_error": 0.00020347708172368915,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.04824982387709435,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.00026360501486411003,
+        "potential_transverse_range_v": 2.238487173400472e-12,
+        "signed_node_field_transverse_relative_range": 2.1796159179521442e-11,
+        "terminal_metric": 2.4457793676663827e-16
+      },
+      "reverse-0p3V": {
+        "carrier_transverse_range_decades": 3.950262339458277e-11,
+        "current_uniformity": 5.667452075492306e-12,
+        "element_edge_y_component_relative": 4.687172917986567e-12,
+        "horizontal_edge_transverse_relative_range": 1.3442462000010847e-11,
+        "minimum_carrier_density_per_m3": 85118399.80876093,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.005456778811165464,
+        "one_dimensional_current_error": 0.0001684436330467962,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.04649668515997945,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.00034591496430946833,
+        "potential_transverse_range_v": 2.354560990625032e-12,
+        "signed_node_field_transverse_relative_range": 2.2703093183127178e-11,
+        "terminal_metric": 0.0
+      },
+      "reverse-0p4V": {
+        "carrier_transverse_range_decades": 4.127542752030422e-11,
+        "current_uniformity": 5.898682521411881e-12,
+        "element_edge_y_component_relative": 4.703315754788165e-12,
+        "horizontal_edge_transverse_relative_range": 1.3473361182248101e-11,
+        "minimum_carrier_density_per_m3": 63890424.90547316,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.006898381739304682,
+        "one_dimensional_current_error": 0.0001457010444621715,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.0444020501271015,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.00044250471323770135,
+        "potential_transverse_range_v": 2.460309733720578e-12,
+        "signed_node_field_transverse_relative_range": 2.37343105350438e-11,
+        "terminal_metric": 0.0
+      },
+      "reverse-0p5V": {
+        "carrier_transverse_range_decades": 4.2874148675764445e-11,
+        "current_uniformity": 6.0694346017695935e-12,
+        "element_edge_y_component_relative": 4.722465156021271e-12,
+        "horizontal_edge_transverse_relative_range": 1.3495483014321314e-11,
+        "minimum_carrier_density_per_m3": 57950347.101842634,
+        "one_dimensional_carrier_probe_max_abs_error_decades": 0.008958378738071815,
+        "one_dimensional_current_error": 0.0001299087474882585,
+        "one_dimensional_electric_field_probe_relative_rms_error": 0.04201107911121552,
+        "one_dimensional_potential_probe_max_abs_error_v": 0.0005527447927670126,
+        "potential_transverse_range_v": 2.555622380384648e-12,
+        "signed_node_field_transverse_relative_range": 2.4379728514751573e-11,
+        "terminal_metric": 0.0
+      }
+    }
+  },
+  "warnings": [
+    "Passing this report establishes only a single-mesh 2D integration tracer; Milestone 3 still requires three-level 2D mesh refinement.",
+    "The cross-dimensional reference uses DEVSIM and is not an independent-solver oracle."
+  ]
+}

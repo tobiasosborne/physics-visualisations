@@ -1,0 +1,73 @@
+{
+    "physical_data_rewrap_idempotent": true,
+    "boundary_audit": {
+        "passed": true,
+        "node_count": 68,
+        "boundary_region_inventory": [
+            1,
+            2,
+            3
+        ],
+        "zero_region_face_count": 0,
+        "sidewall_region": 3,
+        "contacts": {
+            "cathode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 2
+            },
+            "anode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 1
+            }
+        },
+        "cell_count": 96,
+        "sidewall_face_count": 128
+    },
+    "unknown_storage_type": "VoronoiFVM.SparseSolutionArray{Double64, 2, Int32}",
+    "value_type": "Double64",
+    "boundary_type_inventory": [
+        "OhmicContact",
+        "OhmicContact",
+        "InterfaceNone"
+    ],
+    "solved_system": null,
+    "base_benchmark_sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d",
+    "status": "passed-no-solve-preflight",
+    "physical_snapshot_sha256": "77b5a2c1bcd3d5c9ac13ab57288870c68a4d8bcdfaeb4a13f98476437686094d",
+    "equation_system_created": true,
+    "pde_solve_performed": false,
+    "benchmark_sha256": "2d8618d4367f8acff48a136fca8981d43acb199bf047a8ca955fab061a14fbf6",
+    "unknown_value_type": "Double64",
+    "systems_constructed": [
+        "Float64 unsolved scaffold",
+        "Double64 target"
+    ],
+    "active_unknown_count": 204,
+    "schema_version": "charge-transport-direct3d-double64-preflight/v6"
+}

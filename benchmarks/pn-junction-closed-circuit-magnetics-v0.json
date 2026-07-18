@@ -1,0 +1,65 @@
+{
+  "$schema": "../schemas/closed-circuit-magnetics-benchmark.schema.json",
+  "schema_version": "closed-circuit-magnetics-benchmark/v0",
+  "id": "pn-junction-closed-circuit-magnetics-v0",
+  "purpose": "Freeze the admission and validation contract for the later MFEM closed-circuit diode self-field. This file performs no solve and cannot itself support a magnetic-field claim.",
+  "source_contract": {
+    "id": "pn-junction-closed-circuit-transfer-v0",
+    "path": "benchmarks/pn-junction-closed-circuit-transfer-v0.json",
+    "sha256": "bfe1e6f072e31174edfba6161aea8923a31f3e470aaf92767bc38a66c1272c3e",
+    "accepted_schema": "current-transfer-report/v0",
+    "accepted_claim": "closed-circuit-current-transfer"
+  },
+  "solver": {
+    "name": "MFEM",
+    "required_version": "4.9",
+    "finite_element_library": "MFEM/Hypre",
+    "vector_potential_space": "Nedelec H(curl)",
+    "magnetic_flux_space": "Raviart-Thomas H(div)",
+    "project_owned_numerical_core": false
+  },
+  "coordinate_frame": {
+    "id": "closed-circuit-cartesian",
+    "handedness": "right-handed",
+    "axes": ["x", "y", "z"],
+    "origin_m": [0.0, 0.0, 0.0],
+    "coordinate_unit": "m"
+  },
+  "fields": {
+    "magnetic_vector_potential": {
+      "unit": "T*m",
+      "association": "Nedelec-Hcurl-grid-function",
+      "basis_family": "Nedelec"
+    },
+    "magnetic_flux_density": {
+      "unit": "T",
+      "association": "Raviart-Thomas-Hdiv-grid-function",
+      "basis_family": "Raviart-Thomas"
+    }
+  },
+  "acceptance": {
+    "required_gates": [
+      {"id": "source-interface-current-max-relative-error", "threshold": 1e-6, "comparison": "<=", "unit": "relative"},
+      {"id": "source-weak-divergence-relative-error", "threshold": 1e-10, "comparison": "<=", "unit": "relative"},
+      {"id": "magnetics-linear-relative-residual", "threshold": 1e-12, "comparison": "<=", "unit": "relative"},
+      {"id": "div-b-relative-l2", "threshold": 1e-10, "comparison": "<=", "unit": "relative"},
+      {"id": "ampere-loop-relative-error", "threshold": 1e-2, "comparison": "<=", "unit": "relative"},
+      {"id": "straight-conductor-analytic-relative-error", "threshold": 1e-2, "comparison": "<=", "unit": "relative"},
+      {"id": "closed-loop-analytic-relative-error", "threshold": 1e-2, "comparison": "<=", "unit": "relative"},
+      {"id": "mesh-b-probe-relative-change", "threshold": 1e-2, "comparison": "<=", "unit": "relative"},
+      {"id": "air-domain-b-probe-relative-change", "threshold": 1e-2, "comparison": "<=", "unit": "relative"}
+    ],
+    "all_required_gates_must_pass": true
+  },
+  "execution": {
+    "serial": true,
+    "network_after_bootstrap": false,
+    "production_activation": "blocked until accepted direct-3D transfer and fresh MFEM diode-self-field evidence exist"
+  },
+  "validity_claim": "One-way stationary self-field of the accepted full-face symmetry diode and its explicit closed return circuit only; no applied field, magnetic feedback, transient, thermal, or finite-contact claim.",
+  "limitations": [
+    "This is a pre-solve acceptance contract, not a magnetic field or validation artifact.",
+    "No production magnetics index or validation report exists until every named gate is evaluated from fresh MFEM and analytic/refinement evidence.",
+    "The accepted current-transfer mesh and Raviart-Thomas current-field topology must be consumed without reassociation or post-solve rescaling."
+  ]
+}

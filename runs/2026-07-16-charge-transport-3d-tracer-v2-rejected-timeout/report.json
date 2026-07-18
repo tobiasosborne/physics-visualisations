@@ -1,0 +1,87 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/report-charge-transport-3d-tracer-v2.schema.json",
+  "schema_version": "charge-transport-direct3d-tracer-report/v2",
+  "status": "rejected-timeout",
+  "decision": "not-eligible-for-direct3d-acceptance",
+  "claim_level": "bounded-integration-tracer-timeout-evidence",
+  "benchmark": {
+    "path": "benchmark.json",
+    "sha256": "50b1601c328ebcd954bafe9c1d67163075728a0928796a220bada498ad0caa07"
+  },
+  "source": {
+    "path": "source/run_tracer_v1.jl",
+    "sha256": "571f798422b5f8ed9f90fb567bfbe9743650929397b06df490d9ff5fa3332d70"
+  },
+  "preflight": {
+    "status": "passed-no-solve-preflight",
+    "path": "preflight.json",
+    "sha256": "278478fbf93e3e8150f05626679897ed139056adc2a98154309a57ef2836f151",
+    "source_path": "source/preflight_v2.jl",
+    "source_sha256": "7b409fb7a9b6b1a0a30da26735950feb6e9c3731fb44b61755e88ed2dfc6236b",
+    "pde_solve_performed": false,
+    "all_boundary_audits_passed": true,
+    "mesh_counts": {
+      "1d": {"nodes": 17, "cells": 16, "anode_faces": 1, "cathode_faces": 1, "sidewall_faces": 0},
+      "2d": {"nodes": 34, "cells": 32, "anode_faces": 1, "cathode_faces": 1, "sidewall_faces": 32},
+      "3d": {"nodes": 68, "cells": 96, "anode_faces": 2, "cathode_faces": 2, "sidewall_faces": 128}
+    }
+  },
+  "execution": {
+    "command": "JULIA_NUM_THREADS=1 timeout --signal=TERM --kill-after=5s 180s julia --startup-file=no --compile=min --optimize=0 --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/run_tracer_v1.jl benchmarks/pn-junction-charge-transport-3d-tracer-v2.json benchmarks/pn-junction-1d-v0.json /tmp/ct3d-v2-raw.RCQZ1K.json",
+    "process_cap_s": 180,
+    "wrapper": "GNU timeout",
+    "exit_code": 124,
+    "signal": "SIGTERM",
+    "julia_threads": 1,
+    "compile_policy": ["--compile=min", "--optimize=0"],
+    "network_used": false,
+    "log_excerpt_path": "logs/solver-progress-and-stack-excerpt.log"
+  },
+  "progress": {
+    "pde_solve_started": true,
+    "completed_state_count": 0,
+    "active_state_at_timeout": "dimension-1 equilibrium",
+    "active_stage": "ChargeTransport equilibrium solve / VoronoiFVM node assembly",
+    "pde_result_available": false
+  },
+  "partial_output": {
+    "byte_count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gates": [
+    {"name": "pinned-dependencies", "status": "passed-preflight"},
+    {"name": "official-source-hashes", "status": "passed-preflight"},
+    {"name": "library-owned-tensor-simplex", "status": "passed-preflight"},
+    {"name": "no-custom-connectivity", "status": "passed-preflight"},
+    {"name": "full-face-contact-boundary-audit", "status": "passed-preflight"},
+    {"name": "minimum_carrier_density_per_m3", "status": "not-evaluated-timeout"},
+    {"name": "equilibrium_mass_action_max_abs_log_error", "status": "not-evaluated-timeout"},
+    {"name": "equilibrium_built_in_potential_abs_error_v", "status": "not-evaluated-timeout"},
+    {"name": "equilibrium_current_density_abs_a_per_m2", "status": "not-evaluated-timeout"},
+    {"name": "maximum_transverse_potential_spread_v", "status": "not-evaluated-timeout"},
+    {"name": "maximum_transverse_carrier_spread_decades", "status": "not-evaluated-timeout"},
+    {"name": "maximum_assembled_total_carrier_residual_relative", "status": "not-evaluated-timeout"},
+    {"name": "maximum_section_current_uniformity_relative", "status": "not-evaluated-timeout"},
+    {"name": "maximum_terminal_to_section_mean_relative", "status": "not-evaluated-timeout"},
+    {"name": "same_solver_dimensional_potential_max_abs_v", "status": "not-evaluated-timeout"},
+    {"name": "same_solver_dimensional_carrier_max_abs_decades", "status": "not-evaluated-timeout"},
+    {"name": "same_solver_dimensional_current_relative", "status": "not-evaluated-timeout"},
+    {"name": "devsim_1d_potential_max_abs_v", "status": "not-evaluated-timeout"},
+    {"name": "devsim_1d_carrier_max_abs_decades", "status": "not-evaluated-timeout"},
+    {"name": "devsim_1d_forward_current_relative", "status": "not-evaluated-timeout"}
+  ],
+  "oracle_policy": {
+    "devsim_1d_2d_role": "accepted external dimensional and adapter oracles",
+    "charge_transport_dimensional_role": "same-implementation consistency only; not independent",
+    "charge_transport_v2_accepted_role": "not an oracle and no inherited direct-3D acceptance",
+    "charon_role": "future optional partial-contact oracle only"
+  },
+  "limitations": [
+    "The no-solve mesh/contact/version preflight passed, but no equilibrium or biased state completed.",
+    "All scientific gates remain not-evaluated and no direct-3D field may be rendered or transferred.",
+    "Float64 is a bounded tracer execution policy, not the production precision decision.",
+    "The accepted ChargeTransport v2 one-dimensional evidence is not an oracle for this path.",
+    "The same-solver dimensional lanes are not independent implementations.",
+    "The process cap and every pre-registered numerical threshold remained unchanged."
+  ]
+}

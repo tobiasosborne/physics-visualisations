@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/symmetry_3d.py", line 2221, in build_study
+    _prepare_meshes(study, output_dir)
+  File "/home/tobias/Projects/physics-visualisations/src/physics_visualisations/symmetry_3d.py", line 1935, in _prepare_meshes
+    "node_count": audit["counts"]["nodes"],
+                  ~~~~~^^^^^^^^^^
+KeyError: 'counts'

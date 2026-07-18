@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/magnetics-field-bundle-index.schema.json",
+  "title": "Content-addressed MFEM closed-circuit magnetics field-bundle index v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "benchmark",
+    "provenance",
+    "source",
+    "coordinate_frame",
+    "mesh",
+    "states",
+    "validation",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "magnetics-field-bundle-index/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "solver", "environment", "hash_algorithm"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "solver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "source_revision", "finite_element_library"],
+          "properties": {
+            "name": {"const": "MFEM"},
+            "version": {"const": "4.9"},
+            "source_revision": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "finite_element_library": {"const": "MFEM/Hypre"}
+          }
+        },
+        "environment": {"$ref": "#/$defs/artifact"},
+        "hash_algorithm": {"const": "sha256"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "current_transfer_report",
+        "selected_semiconductor_state_id",
+        "cycle_current_a",
+        "current_field",
+        "current_mesh",
+        "current_field_topology_reference",
+        "current_field_topology_sha256"
+      ],
+      "properties": {
+        "kind": {"const": "accepted-closed-circuit-current-transfer"},
+        "current_transfer_report": {"$ref": "#/$defs/artifact"},
+        "selected_semiconductor_state_id": {"type": "string", "minLength": 1},
+        "cycle_current_a": {"type": "number"},
+        "current_field": {"$ref": "#/$defs/artifact"},
+        "current_mesh": {"$ref": "#/$defs/artifact"},
+        "current_field_topology_reference": {"const": "mesh.artifact"},
+        "current_field_topology_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "coordinate_frame": {"$ref": "#/$defs/frame"},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_unit", "artifact", "topology", "dimension"],
+      "properties": {
+        "coordinate_unit": {"const": "m"},
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "topology": {"type": "string", "minLength": 1},
+        "dimension": {"const": 3}
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/state"}
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "claim_level", "report", "gates", "warnings"],
+      "properties": {
+        "status": {"enum": ["accepted", "rejected"]},
+        "claim_level": {
+          "enum": ["characterization-only", "closed-circuit-diode-self-field"]
+        },
+        "report": {"$ref": "#/$defs/artifact"},
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/gate"}
+        },
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"validation": {"properties": {"status": {"const": "accepted"}}}}},
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "claim_level": {"const": "closed-circuit-diode-self-field"},
+              "gates": {"items": {"properties": {"passed": {"const": true}}}}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "validation": {
+            "properties": {"claim_level": {"const": "characterization-only"}}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handedness", "axes", "origin_m", "coordinate_unit"],
+      "properties": {
+        "id": {"const": "closed-circuit-cartesian"},
+        "handedness": {"const": "right-handed"},
+        "axes": {"const": ["x", "y", "z"]},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "coordinate_unit": {"const": "m"}
+      }
+    },
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+      "properties": {
+        "anode_v": {"type": "number"},
+        "cathode_v": {"type": "number"},
+        "anode_minus_cathode_v": {"type": "number"}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "meaning",
+        "association",
+        "topology_reference",
+        "component_names",
+        "unit",
+        "basis_family",
+        "basis_order",
+        "value_type",
+        "analysis",
+        "source_operation",
+        "orientation"
+      ],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "meaning": {"type": "string", "minLength": 1},
+        "association": {
+          "enum": [
+            "Nedelec-Hcurl-grid-function",
+            "Raviart-Thomas-Hdiv-grid-function"
+          ]
+        },
+        "topology_reference": {"type": "string", "minLength": 1},
+        "component_names": {"const": ["x", "y", "z"]},
+        "unit": {"enum": ["T*m", "T"]},
+        "basis_family": {"enum": ["Nedelec", "Raviart-Thomas"]},
+        "basis_order": {"type": "integer", "minimum": 1},
+        "value_type": {"const": "float64"},
+        "analysis": {"$ref": "#/$defs/artifact"},
+        "source_operation": {"type": "string", "minLength": 1},
+        "orientation": {"type": "string", "minLength": 1}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "semiconductor_state_id", "bias", "fields"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "semiconductor_state_id": {"type": "string", "minLength": 1},
+        "bias": {"$ref": "#/$defs/bias"},
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["magnetic_vector_potential", "magnetic_flux_density"],
+          "properties": {
+            "magnetic_vector_potential": {
+              "allOf": [
+                {"$ref": "#/$defs/field"},
+                {
+                  "properties": {
+                    "association": {"const": "Nedelec-Hcurl-grid-function"},
+                    "unit": {"const": "T*m"},
+                    "basis_family": {"const": "Nedelec"}
+                  }
+                }
+              ]
+            },
+            "magnetic_flux_density": {
+              "allOf": [
+                {"$ref": "#/$defs/field"},
+                {
+                  "properties": {
+                    "association": {"const": "Raviart-Thomas-Hdiv-grid-function"},
+                    "unit": {"const": "T"},
+                    "basis_family": {"const": "Raviart-Thomas"}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

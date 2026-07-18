@@ -1,0 +1,31 @@
+number of equations 63
+Iteration: 0
+  Device: "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5"	RelError: 8.88178e-03	AbsError: 3.29417e+12
+    Region: "manufactured_semiconductor"	RelError: 8.88178e-03	AbsError: 3.29417e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.86113e-03	AbsError: 2.64901e+12
+      Equation: "HoleContinuityEquation"	RelError: 3.25790e-03	AbsError: 6.45165e+11
+      Equation: "PotentialEquation"	RelError: 2.76275e-03	AbsError: 2.06635e-04
+Iteration: 1
+  Device: "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5"	RelError: 3.74987e-05	AbsError: 1.49878e+10
+    Region: "manufactured_semiconductor"	RelError: 3.74987e-05	AbsError: 1.49878e+10
+      Equation: "ElectronContinuityEquation"	RelError: 7.61691e-06	AbsError: 9.12004e+09
+      Equation: "HoleContinuityEquation"	RelError: 2.98818e-05	AbsError: 5.86775e+09
+      Equation: "PotentialEquation"	RelError: 4.72424e-19	AbsError: 5.09971e-20
+Iteration: 2
+  Device: "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5"	RelError: 7.63278e-20	AbsError: 1.66339e-05
+    Region: "manufactured_semiconductor"	RelError: 7.63278e-20	AbsError: 1.66339e-05
+      Equation: "ElectronContinuityEquation"	RelError: 2.52271e-21	AbsError: 2.01242e-06
+      Equation: "HoleContinuityEquation"	RelError: 7.38051e-20	AbsError: 1.46215e-05
+      Equation: "PotentialEquation"	RelError: 4.88516e-34	AbsError: 6.11654e-35
+Iteration: 3
+  Device: "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5"	RelError: 1.10672e-33	AbsError: 1.01954e-18
+    Region: "manufactured_semiconductor"	RelError: 1.10672e-33	AbsError: 1.01954e-18
+      Equation: "ElectronContinuityEquation"	RelError: 8.30382e-34	AbsError: 9.86350e-19
+      Equation: "HoleContinuityEquation"	RelError: 1.91561e-34	AbsError: 3.31871e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35
+Iteration: 4
+  Device: "manufactured_device_coarse_39734179c1234f4db8657394dabe87b5"	RelError: 6.41982e-34	AbsError: 5.42503e-19
+    Region: "manufactured_semiconductor"	RelError: 6.41982e-34	AbsError: 5.42503e-19
+      Equation: "ElectronContinuityEquation"	RelError: 4.38012e-34	AbsError: 5.20283e-19
+      Equation: "HoleContinuityEquation"	RelError: 1.19192e-34	AbsError: 2.22207e-20
+      Equation: "PotentialEquation"	RelError: 8.47785e-35	AbsError: 1.06148e-35

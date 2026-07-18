@@ -1,0 +1,24 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-d0-validation.schema.json",
+  "benchmark": {
+    "file_sha256": "f6c6e8ac1811c5e121d4aa159442a0502000d535891d0c3b3420eeced822f978",
+    "id": "mfem-straight-conductor-v1-mesh-d0",
+    "semantic_sha256": "9f65d5ac32e2d43230c6520fb911d8331a524b735cbbea00c67a933e41cf038d"
+  },
+  "checks": {
+    "all_gates_recomputed_pass": true,
+    "benchmark_snapshot_exact": true,
+    "field_created": false,
+    "finite_element_form_created": false,
+    "mesh_topology_recomputed": true,
+    "mfem_probe_rerun": true,
+    "raw_to_sanitized_periodic_section_only": true,
+    "solve_performed": false
+  },
+  "gate_count": 89,
+  "mfem_input_mesh_sha256": "884d940ec4222eae9cdb604731a3fa4d612e8f462058254dcb4a6c2876b64f4c",
+  "raw_periodic_mesh_sha256": "fa5dd76ed7ebcd1d041929e963f610eed3aa10990e3dd78b3456b1391d571757",
+  "report_sha256": "9d0633bfe1dcee8edfaeefff61e59e00fa7e07ba27999bed37f00b5da5ca57bb",
+  "schema_version": "mfem-straight-conductor-mesh-d0-validation/v0",
+  "status": "accepted-independent-reopen"
+}

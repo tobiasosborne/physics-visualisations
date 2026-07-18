@@ -1,0 +1,33 @@
+{
+  "cathode_bias_v": 0.0,
+  "id": "mesh-medium-baseline",
+  "mesh": {
+    "contact_spacing_m": 5e-08,
+    "junction_spacing_m": 2e-09
+  },
+  "nonlinear_tolerance": {
+    "absolute_error": 1e-06,
+    "maximum_iterations": 100,
+    "relative_error": 1e-20
+  },
+  "schema_version": "dc-solver-input/v0",
+  "solve_order_v": [
+    0.0,
+    -0.1,
+    -0.2,
+    -0.3,
+    -0.4,
+    -0.5,
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.1,
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "study_path": "benchmarks/pn-junction-1d-dc-study-v0.json"
+}

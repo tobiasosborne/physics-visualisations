@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1.schema.json",
+  "title": "MFEM periodic straight-conductor compatible-observable contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "inherited_v0",
+    "dependency", "geometry", "source", "physics", "mesh_contract",
+    "discretization", "observations", "studies", "conditional_rhs_discriminator",
+    "acceptance", "execution", "validity_claim"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-straight-conductor-v1.schema.json"},
+    "schema_version": {"const": "mfem-straight-conductor/v1"},
+    "id": {"const": "mfem-straight-conductor-v1"},
+    "purpose": {"type": "string", "minLength": 1},
+    "inherited_v0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "benchmark_sha256", "adapter", "adapter_sha256", "status", "reason", "immutable"],
+      "properties": {
+        "benchmark": {"const": "benchmarks/mfem-straight-conductor-v0.json"},
+        "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter": {"const": "magnetics/straight_conductor_adapter.cpp"},
+        "adapter_sha256": {"$ref": "#/$defs/sha256"},
+        "status": {"const": "diagnostic-only-invalid-acceptance-observables"},
+        "reason": {"type": "string", "minLength": 1},
+        "immutable": {"const": true}
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver", "mesh_generator", "oracle", "observer"],
+      "properties": {
+        "solver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "commit", "license", "archive_sha256"],
+          "properties": {
+            "name": {"const": "MFEM TeslaSolver"},
+            "version": {"const": "4.9"},
+            "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+            "license": {"const": "BSD-3-Clause"},
+            "archive_sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "mesh_generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "license", "format"],
+          "properties": {
+            "name": {"const": "Gmsh"},
+            "version": {"const": "4.15.2"},
+            "license": {"type": "string", "minLength": 1},
+            "format": {"const": "MSH-2.2"}
+          }
+        },
+        "oracle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "license", "decimal_digits"],
+          "properties": {
+            "name": {"const": "mpmath"},
+            "version": {"const": "1.4.0"},
+            "license": {"const": "BSD-3-Clause"},
+            "decimal_digits": {"const": 80}
+          }
+        },
+        "observer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "source_sha256", "byte_length", "build_status", "dockerfile", "image_tag", "image_id", "executable", "executable_sha256", "capability"],
+          "properties": {
+            "source": {"const": "magnetics/straight_conductor_v1_observer.cpp"},
+            "source_sha256": {"$ref": "#/$defs/sha256"},
+            "byte_length": {"type": "integer", "minimum": 1},
+            "build_status": {"const": "pinned-read-only-image-built-and-described"},
+            "dockerfile": {"const": "magnetics/Dockerfile.mfem-straight-v1-observer"},
+            "image_tag": {"const": "physics-visualisations-mfem-straight-v1-observer:contract-v0"},
+            "image_id": {"const": "sha256:b8be2efac6d8f9349266082f3e0346128542021e12a3c1e8f927de0d016fddc8"},
+            "executable": {"const": "/opt/mfem-v4.9/bin/mfem-straight-v1-observer"},
+            "executable_sha256": {"$ref": "#/$defs/sha256"},
+            "capability": {"const": "read-only-no-magnetostatic-solve"}
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_system", "axis", "origin_m", "cross_section", "periodic_length_m", "axial_boundary", "outer_boundary_condition", "end_effect_disposition"],
+      "properties": {
+        "coordinate_system": {"const": "right-handed Cartesian SI"},
+        "axis": {"const": "+z"},
+        "origin_m": {"const": [0.0, 0.0, 0.0]},
+        "cross_section": {"const": "square"},
+        "periodic_length_m": {"const": 0.4},
+        "axial_boundary": {"type": "string", "minLength": 1},
+        "outer_boundary_condition": {"const": "zero tangential A on four transverse faces"},
+        "end_effect_disposition": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "profile", "inner_conductor_radius_m", "return_inner_radius_m", "return_outer_radius_m", "current_a", "inner_direction", "return_direction", "enclosed_current_definition", "closure_claim"],
+      "properties": {
+        "type": {"const": "periodic-coaxial-volume-current"},
+        "profile": {"const": "smooth-radial-polynomial"},
+        "inner_conductor_radius_m": {"const": 0.1},
+        "return_inner_radius_m": {"const": 0.2},
+        "return_outer_radius_m": {"const": 0.3},
+        "current_a": {"const": 1.0},
+        "inner_direction": {"const": "+z"},
+        "return_direction": {"const": "-z"},
+        "enclosed_current_definition": {"type": "string", "minLength": 1},
+        "closure_claim": {"type": "string", "minLength": 1}
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_unit", "current_unit", "magnetic_flux_unit", "magnetic_flux_density_unit", "permeability_h_per_m", "formulation", "finite_radius_oracle"],
+      "properties": {
+        "coordinate_unit": {"const": "m"},
+        "current_unit": {"const": "A"},
+        "magnetic_flux_unit": {"const": "Wb"},
+        "magnetic_flux_density_unit": {"const": "T"},
+        "permeability_h_per_m": {"const": 1.2566370614359173e-6},
+        "formulation": {"const": "curl(mu^-1 curl(A))=J, B=curl(A)"},
+        "finite_radius_oracle": {"type": "string", "minLength": 1}
+      }
+    },
+    "mesh_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "construction", "periodic_operation", "volume_attributes", "surface_ownership", "internal_surfaces_are_boundary", "duplicate_face_use", "orientation_rule", "source_regions_are_material_interfaces"],
+      "properties": {
+        "element": {"const": "tetrahedron"},
+        "construction": {"type": "string", "minLength": 1},
+        "periodic_operation": {"type": "string", "minLength": 1},
+        "volume_attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["air", "inner_conductor", "return_conductor"],
+          "properties": {"air": {"const": 1}, "inner_conductor": {"const": 2}, "return_conductor": {"const": 3}}
+        },
+        "surface_ownership": {"type": "string", "minLength": 1},
+        "internal_surfaces_are_boundary": {"const": false},
+        "duplicate_face_use": {"const": false},
+        "orientation_rule": {"const": "geometric-normal-dotted-with-declared-positive-normal"},
+        "source_regions_are_material_interfaces": {"const": false}
+      }
+    },
+    "discretization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fe_order", "a_space", "b_space", "h_space", "ampere_field", "source_rhs", "linear_relative_tolerance", "linear_max_iterations", "h_recovery_relative_tolerance", "h_recovery_max_iterations", "face_flux_quadrature_order", "face_flux_repeat_quadrature_order", "volume_quadrature_order", "forbidden_acceptance_operations"],
+      "properties": {
+        "fe_order": {"const": 1},
+        "a_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div), MFEM discrete curl of A"},
+        "h_space": {"const": "Nedelec H(curl), mass recovery from mu^-1 B"},
+        "ampere_field": {"const": "Raviart-Thomas H(div), MFEM discrete curl of recovered H"},
+        "source_rhs": {"type": "string", "minLength": 1},
+        "linear_relative_tolerance": {"const": 1e-12},
+        "linear_max_iterations": {"const": 50},
+        "h_recovery_relative_tolerance": {"const": 1e-12},
+        "h_recovery_max_iterations": {"const": 500},
+        "face_flux_quadrature_order": {"const": 4},
+        "face_flux_repeat_quadrature_order": {"const": 8},
+        "volume_quadrature_order": {"const": 8},
+        "forbidden_acceptance_operations": {
+          "const": ["point-sample normal J from H(curl)", "off-mesh line integral of H", "field rescaling", "pointwise A oracle"]
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_disks", "b_flux_patches", "b_volume", "h_recovery"],
+      "properties": {
+        "current_disks": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/currentDisk"}},
+        "b_flux_patches": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/bPatch"}},
+        "b_volume": {
+          "type": "object", "additionalProperties": false,
+          "required": ["full_periodic_cell", "gap_shell"],
+          "properties": {
+            "full_periodic_cell": {"type": "string", "minLength": 1},
+            "gap_shell": {
+              "type": "object", "additionalProperties": false,
+              "required": ["radial_interval_m", "z_extent"],
+              "properties": {"radial_interval_m": {"const": [0.12, 0.18]}, "z_extent": {"const": "complete periodic cell"}}
+            }
+          }
+        },
+        "h_recovery": {"type": "string", "minLength": 1}
+      }
+    },
+    "studies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh", "air_mesh", "air_domain", "shared_anchor"],
+      "properties": {
+        "mesh": {"$ref": "#/$defs/configurations"},
+        "air_mesh": {"$ref": "#/$defs/configurations"},
+        "air_domain": {"$ref": "#/$defs/configurations"},
+        "shared_anchor": {"type": "string", "minLength": 1}
+      }
+    },
+    "conditional_rhs_discriminator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "activation", "baseline", "alternative", "same_mesh_required", "rescaling", "threshold_relaxation", "outcome"],
+      "properties": {
+        "status": {"const": "contract-only-not-executed"},
+        "activation": {"type": "string", "minLength": 1},
+        "baseline": {"const": "v0 callback H(curl) mass Riesz, upstream DivergenceFreeProjector, upstream H(curl) mass dual"},
+        "alternative": {"const": "analytic H(curl) source potential, MFEM discrete curl to Raviart-Thomas H(div), then MFEM mixed mass-dual RHS"},
+        "same_mesh_required": {"const": true},
+        "rescaling": {"const": false},
+        "threshold_relaxation": {"const": false},
+        "outcome": {"type": "string", "minLength": 1}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linear_relative_residual", "h_recovery_relative_residual", "div_b_relative_l2", "current_flux_relative_error", "current_flux_quadrature_relative_change", "b_flux_relative_error", "b_flux_quadrature_relative_change", "b_full_volume_relative_l2_error", "b_gap_shell_relative_l2_error", "analytic_reference_quadrature_relative_error", "current_disk_area_relative_error", "b_patch_area_relative_error", "surface_orientation_defect", "mesh_observable_relative_change", "air_mesh_observable_relative_change", "air_domain_observable_relative_change"],
+      "properties": {
+        "linear_relative_residual": {"const": 1e-10},
+        "h_recovery_relative_residual": {"const": 1e-10},
+        "div_b_relative_l2": {"const": 1e-10},
+        "current_flux_relative_error": {"const": 0.02},
+        "current_flux_quadrature_relative_change": {"const": 0.01},
+        "b_flux_relative_error": {"const": 0.01},
+        "b_flux_quadrature_relative_change": {"const": 0.01},
+        "b_full_volume_relative_l2_error": {"const": 0.01},
+        "b_gap_shell_relative_l2_error": {"const": 0.01},
+        "analytic_reference_quadrature_relative_error": {"const": 0.001},
+        "current_disk_area_relative_error": {"const": 0.005},
+        "b_patch_area_relative_error": {"const": 1e-12},
+        "surface_orientation_defect": {"const": 1e-12},
+        "mesh_observable_relative_change": {"const": 0.01},
+        "air_mesh_observable_relative_change": {"const": 0.01},
+        "air_domain_observable_relative_change": {"const": 0.01}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "mpi_ranks", "threads", "run_timeout_s", "preflight_command", "production_command", "preflight_operations"],
+      "properties": {
+        "status": {"const": "contract-only-no-build-no-mesh-no-solve"},
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "run_timeout_s": {"const": 600},
+        "preflight_command": {"type": "string", "minLength": 1},
+        "production_command": {"type": "string", "minLength": 1},
+        "preflight_operations": {
+          "const": {"docker_build": false, "docker_inspect": false, "mesh_generation": false, "solve": false, "projection": false, "rescaling": false}
+        }
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "currentDisk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "radius_m", "z_m", "positive_normal"],
+      "properties": {
+        "id": {"enum": ["current-inner-profile", "current-source-free-gap", "current-return-profile", "current-outside-return"]},
+        "radius_m": {"type": "number", "exclusiveMinimum": 0},
+        "z_m": {"type": "number", "exclusiveMinimum": -0.2, "exclusiveMaximum": 0.2},
+        "positive_normal": {"const": [0.0, 0.0, 1.0]}
+      }
+    },
+    "bPatch": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "plane", "x_interval_m", "z_interval_m", "positive_normal"],
+      "properties": {
+        "id": {"enum": ["b-flux-inner-profile", "b-flux-source-free-gap", "b-flux-return-profile", "b-flux-outside-return"]},
+        "plane": {"const": {"axis": "y", "value_m": 0.0}},
+        "x_interval_m": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+        "z_interval_m": {"const": [-0.05, 0.05]},
+        "positive_normal": {"const": [0.0, 1.0, 0.0]}
+      }
+    },
+    "configurations": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "outer_half_width_m", "source_mesh_size_m", "air_mesh_size_m", "observation_mesh_size_m"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "outer_half_width_m": {"type": "number", "exclusiveMinimum": 0.38},
+          "source_mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+          "air_mesh_size_m": {"type": "number", "exclusiveMinimum": 0},
+          "observation_mesh_size_m": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    }
+  }
+}

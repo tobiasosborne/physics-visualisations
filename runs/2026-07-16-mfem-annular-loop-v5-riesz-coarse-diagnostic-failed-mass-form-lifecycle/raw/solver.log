@@ -1,0 +1,25 @@
+Updating ...
+Number of H1      unknowns: 15163
+Number of H(Curl) unknowns: 101137
+Number of H(Div)  unknowns: 168062
+Assembling ... done.
+Running solver ... 
+[62e16fa65113:00010] *** Process received signal ***
+[62e16fa65113:00010] Signal: Segmentation fault (11)
+[62e16fa65113:00010] Signal code: Address not mapped (1)
+[62e16fa65113:00010] Failing at address: (nil)
+[62e16fa65113:00010] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x42520)[0x74a46a340520]
+[62e16fa65113:00010] [ 1] /opt/mfem-v4.9/lib/libmfem.so.4.9.0(_ZNK4mfem12BilinearForm7AddMultERKNS_6VectorERS1_d+0x4)[0x74a46b382f44]
+[62e16fa65113:00010] [ 2] mfem-annular-loop(+0x1601f)[0x55be7018201f]
+[62e16fa65113:00010] [ 3] mfem-annular-loop(+0x9ca8)[0x55be70175ca8]
+[62e16fa65113:00010] [ 4] /lib/x86_64-linux-gnu/libc.so.6(+0x29d90)[0x74a46a327d90]
+[62e16fa65113:00010] [ 5] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x80)[0x74a46a327e40]
+[62e16fa65113:00010] [ 6] mfem-annular-loop(+0x8ba5)[0x55be70174ba5]
+[62e16fa65113:00010] *** End of error message ***
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 0 with PID 0 on node 62e16fa65113 exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

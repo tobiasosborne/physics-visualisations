@@ -1,0 +1,167 @@
+{
+  "$schema": "../schemas/mfem-annular-v7-d0-v2.schema.json",
+  "schema_version": "mfem-annular-v7-d0-v2/v2",
+  "id": "mfem-annular-loop-v7-d0-v2",
+  "purpose": "Hash-distinct read-only replay of the pinned MFEM 4.9 TeslaSolver H-recovery algebra. Parallel revision r2 transfers the retained SaveAsOne fields through MFEM's supported one-rank ParMesh/ParGridFunction path, audits the serialization round trip, and compares the true-DOF ParBilinear/ParMixed residual with the immutable serial r1 result.",
+  "immutable_v1_evidence": {
+    "benchmark": {
+      "path": "benchmarks/mfem-annular-loop-v7-discriminator.json",
+      "sha256": "cd165bf9879904f9503cac7c198f64df2d602688a912a9ff56f3b66dc58e7675",
+      "semantic_sha256": "a8b1b0b4ecfebb01afcf60533ef84b9c0bd2fa2f9eea794b647b073cccc5129e",
+      "byte_length": 11729
+    },
+    "adapter_source": {
+      "path": "magnetics/annular_loop_v7_discriminator_adapter.cpp",
+      "sha256": "8e9c2ccb6858c4ec297fc0088fc4f5e39a61dd9fe6a2fbdb4f59b09d9a9150a7",
+      "byte_length": 23187
+    },
+    "run_report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0/d0-report.json",
+      "sha256": "7dbd3ae26b2d066325cb201f0a4e6238e1bc6484f4d5d420e9cda11e138b47bc",
+      "semantic_sha256": "2618bb3f1e8e2dc00eef7c0dbeacb44a52343a821f503730a1c07576fe1df6cd",
+      "byte_length": 304148,
+      "observed_relative_residual": 0.003875927858663248,
+      "interpretation": "immutable diagnostic output from a non-exact replay; it is retained and not relabelled"
+    }
+  },
+  "immutable_v2_r0_evidence": {
+    "benchmark_snapshot": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2/benchmark.json",
+      "sha256": "57f91b18ee2ea7bf4b2935304c6e59f4cf511ed39ac274f7d728df301c358de3",
+      "byte_length": 5463
+    },
+    "adapter_source": {
+      "path": "magnetics/annular_loop_v7_d0_v2_exact_replay.cpp",
+      "sha256": "a7f2c5229917607cacbf2b37ccd35285c842f5c1856211bf907c6f243038411d",
+      "byte_length": 7251
+    },
+    "run_report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2/d0-v2-report.json",
+      "sha256": "6db6a53e06ab9b81e7ecf09154a8fc3a387359d5288f177d0867f2c6da628f9b",
+      "byte_length": 4332
+    },
+    "validation_report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2/validation-report.json",
+      "sha256": "e578c3da346e1b6e5caa092c4527cea0a2983b0c77c6dc69bb32025452ad63f6",
+      "byte_length": 1049
+    },
+    "image_id": "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d",
+    "observed_relative_residual": 1.0,
+    "interpretation": "immutable rejected r0 evidence: the form assembly was exact, but FormLinearSystem with copy_interior=0 zeroed the stored-H evaluation vector"
+  },
+  "immutable_v2_r1_evidence": {
+    "benchmark_snapshot": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/benchmark.json",
+      "sha256": "e41e3f1f4bbfc43fabd8af773a18e82538233b833280af34db7abc73a1eb0a28",
+      "byte_length": 6837
+    },
+    "adapter_source": {
+      "path": "magnetics/annular_loop_v7_d0_v2_exact_replay_r1.cpp",
+      "sha256": "e70e88c0f37c694e3d1242f167084864e5108defb1d0d7fb22f8caf4575b6dcf",
+      "byte_length": 6953
+    },
+    "run_report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/d0-v2-report.json",
+      "sha256": "181c96c4a2f5d62fc49dc26b1a3367e138d6f00576c9a12f555fa3c5251e47d7",
+      "byte_length": 4504
+    },
+    "validation_report": {
+      "path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/validation-report.json",
+      "sha256": "b69d74b6d6a41f3e2e969a1d28441a3e88f58af0592d596cd9202bc7cb6f5d16",
+      "byte_length": 1069
+    },
+    "image_id": "sha256:52700b6d8ea16abbe06bfae25a020f62e02ccbf2d52a33ee4835dfafb270b699",
+    "observed_relative_residual": 0.0038759278586632476,
+    "interpretation": "immutable independently reopened serial exact replay; residual gate failed and D1 remained prohibited"
+  },
+  "dependency": {
+    "name": "MFEM TeslaSolver",
+    "version": "4.9",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "base_image_tag": "physics-visualisations-mfem:4.9",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"
+  },
+  "artifacts": [
+    {
+      "id": "fine",
+      "mesh": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/mesh.mesh",
+        "sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262",
+        "byte_length": 6779945
+      },
+      "h_grid_function": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/H.gf",
+        "sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+        "byte_length": 4674763
+      },
+      "b_grid_function": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/B.gf",
+        "sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+        "byte_length": 8106613
+      }
+    },
+    {
+      "id": "air-large",
+      "mesh": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/mesh.mesh",
+        "sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262",
+        "byte_length": 6779945
+      },
+      "h_grid_function": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/H.gf",
+        "sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+        "byte_length": 4674763
+      },
+      "b_grid_function": {
+        "path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/B.gf",
+        "sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+        "byte_length": 8106613
+      }
+    }
+  ],
+  "exact_replay": {
+    "system": "M_H H = M_HDiv_to_HCurl(mu^-1) B",
+    "h_space": "Nedelec H(curl)",
+    "b_space": "Raviart-Thomas H(div)",
+    "mass_integrator": "VectorFEMassIntegrator",
+    "mixed_integrator": "VectorFEMassIntegrator(mu^-1)",
+    "quadrature_order": "OrderW + 2*order",
+    "stored_vector_evaluation": "direct BilinearForm::Mult on stored H; no FormLinearSystem initial-guess transformation",
+    "parallel_reopen": "one MPI rank; ParGridFunction(ParMesh*,const GridFunction*,nullptr); true-DOF FormLinearSystem with copy_interior=1; MFEM GetSerialGridFunction round-trip audit",
+    "essential_true_dofs": [],
+    "permeability_h_per_m": 1.2566370614359173e-6,
+    "denominator": "max(rhs_l2,min_positive_float64)",
+    "operations": {
+      "solve": false,
+      "mesh_generation": false,
+      "projection": false,
+      "rescaling": false
+    }
+  },
+  "acceptance": {
+    "stored_h_relative_residual": 1e-10,
+    "serialization_roundtrip_relative_delta": 0.0,
+    "failure_semantics": "D1 remains blocked unless both byte-identical artifact replays independently satisfy the unchanged residual threshold"
+  },
+  "execution": {
+    "threads": 1,
+    "run_timeout_s": 600,
+    "image_tag": "physics-visualisations-mfem-annular-v7-d0-v2:parallel-r2",
+    "image_id": "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600",
+    "container_executable": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2",
+    "adapter_source": {
+      "path": "magnetics/annular_loop_v7_d0_v2_parallel_r2.cpp",
+      "sha256": "ace0234403b87d4fbf9771190d4e81a5100411b5c6d0b388091e83f9bd1ce850",
+      "byte_length": 13309
+    },
+    "adapter_dockerfile": {
+      "path": "magnetics/Dockerfile.mfem-v7-d0-v2-parallel-r2",
+      "sha256": "5ec62698ff1b131454452b75d6db3193cd82bb1bf991c305d67c45e82ba52cb2",
+      "byte_length": 1192
+    },
+    "run_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_d0_v2 run --benchmark benchmarks/mfem-annular-loop-v7-d0-v2.json --image-tag physics-visualisations-mfem-annular-v7-d0-v2:parallel-r2 --expected-image-id sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600 --container-executable /opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2 --output-dir runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2",
+    "validate_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_d0_v2 validate-bundle --bundle runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2"
+  },
+  "validity_claim": "Read-only exact replay of the stored-H recovery algebra only. It does not validate the rejected magnetic field, run D1, or authorize release acceptance."
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-charge-transport-3d-tracer-v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "status", "decision", "claim_level",
+    "benchmark", "source", "preflight", "execution", "progress",
+    "partial_output", "gates", "oracle_policy", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/report-charge-transport-3d-tracer-v2.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-tracer-report/v2"},
+    "status": {"const": "rejected-timeout"},
+    "decision": {"const": "not-eligible-for-direct3d-acceptance"},
+    "claim_level": {"const": "bounded-integration-tracer-timeout-evidence"},
+    "benchmark": {"$ref": "#/$defs/pathHash"},
+    "source": {"$ref": "#/$defs/pathHash"},
+    "preflight": {"type": "object"},
+    "execution": {"type": "object"},
+    "progress": {"type": "object"},
+    "partial_output": {"type": "object"},
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["passed-preflight", "not-evaluated-timeout"]}
+        }
+      }
+    },
+    "oracle_policy": {"type": "object"},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+diff --git a/miniapps/electromagnetics/tesla_solver.cpp b/miniapps/electromagnetics/tesla_solver.cpp
+--- a/miniapps/electromagnetics/tesla_solver.cpp
++++ b/miniapps/electromagnetics/tesla_solver.cpp
+@@ -356,11 +356,23 @@ void TeslaSolver::Solve()
+    HypreAMS ams(CurlMuInvCurl, HCurlFESpace_);
+    ams.SetSingularProblem();
+ 
+-   HyprePCG pcg (CurlMuInvCurl);
+-   pcg.SetTol(1e-12);
+-   pcg.SetMaxIter(50);
+-   pcg.SetPrintLevel(2);
+-   pcg.SetPreconditioner(ams);
+-   pcg.Mult(RHS, A);
++   HypreFGMRES fgmres(CurlMuInvCurl);
++   fgmres.SetTol(1e-12);
++   fgmres.SetMaxIter(1000);
++   fgmres.SetKDim(200);
++   fgmres.SetLogging(1);
++   fgmres.SetPrintLevel(1);
++   fgmres.SetPreconditioner(ams);
++   fgmres.Mult(RHS, A);
++   int linear_iterations = 0;
++   real_t linear_relative_residual = 0.0;
++   fgmres.GetNumIterations(linear_iterations);
++   fgmres.GetFinalResidualNorm(linear_relative_residual);
++   if (myid_ == 0)
++   {
++      cout << "PROJECT Linear Iterations = " << linear_iterations << endl;
++      cout << "PROJECT Final Linear Relative Residual Norm = "
++           << linear_relative_residual << endl;
++   }
+ 
+    // Extract the parallel grid function corresponding to the finite

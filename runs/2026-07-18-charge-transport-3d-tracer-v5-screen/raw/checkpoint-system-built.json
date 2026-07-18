@@ -1,0 +1,64 @@
+{
+    "boundary_type_inventory": [
+        "OhmicContact",
+        "OhmicContact",
+        "InterfaceNone"
+    ],
+    "custom_connectivity": false,
+    "mesh_owner": "ExtendableGrids.simplexgrid",
+    "base_benchmark_sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d",
+    "equation_system_created": true,
+    "pde_solve_started": false,
+    "stage": "system-built",
+    "boundary_audit": {
+        "passed": true,
+        "node_count": 68,
+        "boundary_region_inventory": [
+            1,
+            2,
+            3
+        ],
+        "zero_region_face_count": 0,
+        "sidewall_region": 3,
+        "contacts": {
+            "cathode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 2
+            },
+            "anode": {
+                "passed": true,
+                "face_count": 2,
+                "node_count": 4,
+                "maximum_x_error_m": 0,
+                "transverse_extents_m": [
+                    [
+                        0,
+                        5.0e-7
+                    ],
+                    [
+                        0,
+                        5.0e-7
+                    ]
+                ],
+                "region": 1
+            }
+        },
+        "cell_count": 96,
+        "sidewall_face_count": 128
+    },
+    "schema_version": "charge-transport-direct3d-checkpoint/v5",
+    "benchmark_sha256": "4091992b0054274442d178af26305601f72edbfa887c79c4b62fd723b11ea94b"
+}

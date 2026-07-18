@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schemas/mfem-annular-v7-d0-v2-report.schema.json",
+  "artifacts": [
+    {
+      "b_sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+      "h_sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+      "id": "fine",
+      "mesh_sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262"
+    },
+    {
+      "b_sha256": "ae9c71139d7abe8e7eded9364096b8a32050450caefbb8780c706ccc27cfb1db",
+      "h_sha256": "deb6943645867c52c81fb8492e25065f87ccb3da3f1c2129a1983a62d5b39973",
+      "id": "air-large",
+      "mesh_sha256": "c057ed26d8d11c0ee4e5fc85cec3dbbb50184c24416813299a3f40bed3d60262"
+    }
+  ],
+  "benchmark": {
+    "id": "mfem-annular-loop-v7-d0-v2",
+    "semantic_sha256": "8615ae77b0af1590ab7b49311741407ce675725af08ad3a60a54294fb13bca00"
+  },
+  "benchmark_snapshot": {
+    "byte_length": 5463,
+    "path": "benchmark.json",
+    "sha256": "57f91b18ee2ea7bf4b2935304c6e59f4cf511ed39ac274f7d728df301c358de3"
+  },
+  "d1_permitted": false,
+  "gate": {
+    "comparison": "<=",
+    "id": "exact-stored-H-relative-residual",
+    "observed_max_relative_residual": 1,
+    "passed": false,
+    "threshold": 1e-10
+  },
+  "immutable_v1_report": {
+    "interpretation": "non-exact coefficient/linear-form replay retained as immutable diagnostic evidence",
+    "observed_relative_residual": 0.003875927858663248,
+    "path": "runs/2026-07-16-mfem-annular-loop-v7-d0/d0-report.json",
+    "sha256": "7dbd3ae26b2d066325cb201f0a4e6238e1bc6484f4d5d420e9cda11e138b47bc"
+  },
+  "limitations": [
+    "This replays only Tesla's stored-H recovery algebra.",
+    "A pass does not validate the rejected v6 magnetic observables or authorize release acceptance."
+  ],
+  "operations": {
+    "acceptance": false,
+    "mesh_generation": false,
+    "projection": false,
+    "rescaling": false,
+    "solve": false
+  },
+  "producer": {
+    "adapter_source_sha256": "a7f2c5229917607cacbf2b37ccd35285c842f5c1856211bf907c6f243038411d",
+    "capability": "read-only-exact-algebra-no-solve",
+    "container_executable": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2",
+    "executable_sha256": "3bd8aae20e6c2dc1aa60d4b6853a77540d63ef7e09dc5d5218449f119ad89ffc",
+    "execution_mode": "container-image",
+    "image_id": "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d",
+    "image_tag": "physics-visualisations-mfem-annular-v7-d0-v2:contract-v0",
+    "mfem_version": "4.9.0"
+  },
+  "replays": [
+    {
+      "artifact_id": "fine",
+      "assembly": {
+        "b_space": "Raviart-Thomas H(div)",
+        "geometry": "Tetrahedron",
+        "h_space": "Nedelec H(curl)",
+        "integration_order": 2,
+        "inverse_permeability_per_h_m": 795774.7154594767,
+        "mass_integrator": "VectorFEMassIntegrator",
+        "mixed_integrator": "VectorFEMassIntegrator(mu^-1)",
+        "order": 1,
+        "order_w": 0,
+        "system": "M_H H = M_HDiv_to_HCurl(mu^-1) B",
+        "test_dofs": 209722,
+        "trial_dofs": 353706,
+        "true_system_size": 209722
+      },
+      "h_recovery": {
+        "denominator": "max(rhs_l2,min_positive_float64)",
+        "relative_residual": 1,
+        "residual_norm": 0.08943462083395468,
+        "rhs_norm": 0.08943462083395468
+      },
+      "native_sha256": "f2749a8a38d2dc4f4a2e3f695ea1a0f9a9f491b902013bf6ef65a5fe5755360f"
+    },
+    {
+      "artifact_id": "air-large",
+      "assembly": {
+        "b_space": "Raviart-Thomas H(div)",
+        "geometry": "Tetrahedron",
+        "h_space": "Nedelec H(curl)",
+        "integration_order": 2,
+        "inverse_permeability_per_h_m": 795774.7154594767,
+        "mass_integrator": "VectorFEMassIntegrator",
+        "mixed_integrator": "VectorFEMassIntegrator(mu^-1)",
+        "order": 1,
+        "order_w": 0,
+        "system": "M_H H = M_HDiv_to_HCurl(mu^-1) B",
+        "test_dofs": 209722,
+        "trial_dofs": 353706,
+        "true_system_size": 209722
+      },
+      "h_recovery": {
+        "denominator": "max(rhs_l2,min_positive_float64)",
+        "relative_residual": 1,
+        "residual_norm": 0.08943462083395468,
+        "rhs_norm": 0.08943462083395468
+      },
+      "native_sha256": "62580e813af397b43e9c99727105ea7ccd403c2815f4dd3565ef5ad7800f6453"
+    }
+  ],
+  "schema_version": "mfem-annular-v7-d0-v2-report/v0",
+  "status": "exact-replay-rejected"
+}

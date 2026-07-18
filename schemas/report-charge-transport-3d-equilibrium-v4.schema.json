@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v4.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "status", "decision", "claim_level",
+    "benchmark", "support", "runner", "preflight", "environment",
+    "execution", "progress", "result", "gates", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "https://physics-visualisations.local/schemas/report-charge-transport-3d-equilibrium-v4.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-equilibrium-report/v4"},
+    "status": {"enum": ["backend-finite-equilibrium", "rejected-timeout", "rejected-process-error"]},
+    "decision": {"enum": ["eligible-for-scientific-gate-successor-not-physics-accepted", "not-eligible-timeout", "not-eligible-process-error"]},
+    "claim_level": {"const": "bounded-backend-equilibrium-discriminator-not-physics-acceptance"},
+    "benchmark": {"$ref": "#/$defs/pathHash"},
+    "support": {"$ref": "#/$defs/pathHashLength"},
+    "runner": {"$ref": "#/$defs/pathHashLength"},
+    "preflight": {"$ref": "#/$defs/pathHash"},
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "manifest", "julia", "packages"],
+      "properties": {
+        "project": {"$ref": "#/$defs/pathHash"},
+        "manifest": {"$ref": "#/$defs/pathHash"},
+        "julia": {"const": "1.12.5"},
+        "packages": {
+          "const": {
+            "ChargeTransport": "1.8.0",
+            "ExtendableGrids": "1.14.2",
+            "JSON3": "1.14.3",
+            "VoronoiFVM": "3.5.0"
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["exit_code", "elapsed_wall_s", "process_cap_s", "julia_threads", "compilation_policy", "network_used", "stdout_path", "stdout_sha256", "stderr_path", "stderr_sha256"],
+      "properties": {
+        "exit_code": {"type": "integer"},
+        "elapsed_wall_s": {"type": "number", "exclusiveMinimum": 0},
+        "process_cap_s": {"const": 180},
+        "julia_threads": {"const": 1},
+        "compilation_policy": {"const": "normal"},
+        "network_used": {"const": false},
+        "stdout_path": {"type": "string", "minLength": 1},
+        "stdout_sha256": {"$ref": "#/$defs/sha256"},
+        "stderr_path": {"type": "string", "minLength": 1},
+        "stderr_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "progress": {"type": "object"},
+    "result": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/pathHash"}
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["passed", "not-evaluated-timeout", "not-evaluated-process-error"]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

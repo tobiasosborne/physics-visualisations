@@ -1,0 +1,151 @@
+{
+  "$schema": "../schemas/benchmark-charge-transport-3d-tracer-v6-evidence-v1.schema.json",
+  "schema_version": "charge-transport-direct3d-tracer-v6-evidence/v1",
+  "id": "pn-junction-charge-transport-3d-tracer-v6-evidence-v1",
+  "purpose": "Hash-distinct evidence successor for the completed v6 Double64 solve: preserve every solver byte, add a complete no-solve ChargeTransport.Data and VoronoiFVM equation-contract audit, and measure the unchanged 19 gates from independently recomputed Float64 scientific exports rather than requiring near-zero Double64 producer summaries to equal their rounded-JSON recomputations.",
+  "original_benchmark": {
+    "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v6.json",
+    "sha256": "2d8618d4367f8acff48a136fca8981d43acb199bf047a8ca955fab061a14fbf6"
+  },
+  "schema": {
+    "path": "schemas/benchmark-charge-transport-3d-tracer-v6-evidence-v1.schema.json",
+    "sha256": "7aa24cac789a9333dcfcfac5e0068dec8794dbf8f3b4125cbba088814966261f",
+    "byte_length": 3877
+  },
+  "validator": {
+    "path": "src/physics_visualisations/charge_transport_3d_tracer_v6_evidence_v1.py",
+    "sha256": "e915d272429a344b796e95da6b12290835e88f8c613cce5c00088e0e9774b7d6",
+    "byte_length": 25705
+  },
+  "integration_sources": {
+    "v4_support": {
+      "path": "references/charge_transport/direct3d_tracer/v4_support.jl",
+      "sha256": "755095e7cb4dd05af0e22876406f0072143e0091140989c76c96da745e258411",
+      "byte_length": 9643
+    },
+    "v5_support": {
+      "path": "references/charge_transport/direct3d_tracer/v5_support.jl",
+      "sha256": "cb4a12b44904c255b1ba6bd39c5719c05309ef3c0086902131428e8eb38b719d",
+      "byte_length": 7031
+    },
+    "v6_support": {
+      "path": "references/charge_transport/direct3d_tracer/v6_support.jl",
+      "sha256": "311f0fc9e59b239becafbf1d0e877bcff2225ab0d85c2a73ec950e4bef383d62",
+      "byte_length": 10764
+    },
+    "original_preflight": {
+      "path": "references/charge_transport/direct3d_tracer/preflight_v6.jl",
+      "sha256": "868916d0aadae215194c7cb1412313dee623fd64be397f102785471dd92eb684",
+      "byte_length": 1789
+    },
+    "solver_runner": {
+      "path": "references/charge_transport/direct3d_tracer/run_tracer_v6.jl",
+      "sha256": "1143f98e3b28bcc04ca886a7dc10f6b442f4eb9463f6a36c6db043218443fcf9",
+      "byte_length": 4399
+    },
+    "complete_audit": {
+      "path": "references/charge_transport/direct3d_tracer/v6_evidence_v1_audit.jl",
+      "sha256": "ac9b0b7f7327e651e62ae53ad6bf1c6191e6338fea35f62a3f4118f9ff2c6747",
+      "byte_length": 12388
+    },
+    "audit_preflight": {
+      "path": "references/charge_transport/direct3d_tracer/preflight_v6_evidence_v1.jl",
+      "sha256": "dd2704a455e08e0cb05bcefc56c6fce656a4738e4f1499af47244770338b91d3",
+      "byte_length": 1108
+    }
+  },
+  "raw_evidence": {
+    "solver_stdout": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/logs/solver.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "solver_stderr": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/logs/solver.stderr.log",
+      "sha256": "6fdbe7cc3179dfea3272797a104e06006f2bac2c7c4739d9984f66235cc639b8"
+    },
+    "system_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/raw/checkpoint-system-built.json",
+      "sha256": "32e6dbf72c44137f6cdb961725dcd5d2660f2352afab589ed635a6b9b702bc66"
+    },
+    "equilibrium_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/raw/checkpoint-equilibrium.json",
+      "sha256": "7f507e5c931cf2bb8defcb841e7260e2f12a9eddc4b274ef95166d0a758f4661"
+    },
+    "forward_checkpoint": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/raw/checkpoint-forward-0p1V.json",
+      "sha256": "90ec5e084d6f723d15b0275c66881b06dd4915b84a39f266ea3be29bf0dc949c"
+    },
+    "result": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-screen/raw/result.json",
+      "sha256": "90ec5e084d6f723d15b0275c66881b06dd4915b84a39f266ea3be29bf0dc949c"
+    },
+    "original_preflight": {
+      "path": "runs/2026-07-18-charge-transport-3d-tracer-v6-preflight/preflight.json",
+      "sha256": "53a6118c2d2f9eec4c8facb744b609b8ff38f6fff7b88bf9347c0765e332dcdc"
+    }
+  },
+  "correction_policy": {
+    "scope": "offline evidence adapter plus no-solve constructor audit only",
+    "producer_diagnostics_preserved": true,
+    "gate_measurement_source": "independently recomputed Float64 scientific export",
+    "field_value_change": false,
+    "current_value_change": false,
+    "residual_vector_change": false,
+    "oracle_change": false,
+    "gate_or_threshold_change": false,
+    "pde_solver_rerun": false
+  },
+  "audit_policy": {
+    "data_field_inventory": [
+      "F", "qFModel", "regionVolumes", "boundaryType",
+      "contactVoltageFunction", "bulkRecombination", "generationData",
+      "laserModel", "isContinuous", "chargeCarrierList",
+      "electricCarrierList", "ionicCarrierList", "trapCarrierList",
+      "index_psi", "barrierLoweringInfo", "fluxApproximation",
+      "calculationType", "modelType", "generationModel", "λ1", "λ2",
+      "λ3", "generationComplete", "ohmicContactModel", "tempBEE1",
+      "tempBEE2", "tempDOS1", "tempDOS2", "params", "paramsnodal",
+      "paramsoptical", "constants"
+    ],
+    "physics_callback_inventory": [
+      "flux", "storage", "reaction", "edgereaction", "source", "bflux",
+      "breaction", "bsource", "bstorage", "boutflow", "generic_operator",
+      "generic_operator_sparsity"
+    ],
+    "fvm_system_field_inventory": [
+      "grid", "physics", "boundary_values", "boundary_factors",
+      "region_species", "bregion_species", "node_dof", "matrixtype",
+      "species_homogeneous", "num_quantities", "num_parameters",
+      "assembly_data", "boundary_assembly_data", "assembly_type",
+      "is_linear", "outflownoderegions", "generic_matrix_prep",
+      "generic_matrix_backend", "is_complete", "gridaccesslock"
+    ],
+    "sparse_solution_field_inventory": ["u", "history"],
+    "required_equalities": [
+      "complete Data before construction equals after construction equals after unknown completion",
+      "Float64 scaffold equation contract remains unchanged",
+      "Double64 target equation contract equals Float64 scaffold after value-type normalization",
+      "Float64 and Double64 sparse unknown structures are identical and initially zero",
+      "grid and Data objects retain exact identity",
+      "all twelve physics callbacks retain exact function identity"
+    ]
+  },
+  "execution": {
+    "julia_threads": 1,
+    "preflight_timeout_s": 180,
+    "address_space_cap_bytes": 12884901888,
+    "network_permitted": false,
+    "pde_solve_performed": false,
+    "preflight_command": "make charge-transport-3d-v6-evidence-v1-preflight",
+    "preflight_validation_command": "make charge-transport-3d-v6-evidence-v1-preflight-validate",
+    "canonical_seal_command": "make charge-transport-3d-v6-evidence-v1-seal",
+    "validation_command": "make charge-transport-3d-v6-evidence-v1-validate"
+  },
+  "limitations": [
+    "This successor changes no solver input, solver output, raw field, integrated current, residual vector, oracle, gate, threshold, or claim level and performs no PDE rerun.",
+    "The complete constructor audit reproduces only system construction and unknown inventory under the exact pinned v6 environment; it performs no residual, flux, equilibrium, biased, or other PDE evaluation.",
+    "Producer Double64 summary diagnostics remain immutable provenance; the scientific gates consume independently recomputed Float64 JSON exports so rounding near theoretical zero cannot invalidate an otherwise identical diagnostic.",
+    "Integrated currents and assembled residual vectors remain producer-owned primitives; the offline validator checks their sums, conversions, finiteness, and normalizations but does not reintegrate or reassemble them.",
+    "Acceptance remains a precision-qualified, single-mesh, tiny transverse-symmetry tracer and is not evidence for arbitrary direct-3D geometry, refinement convergence, or production use."
+  ]
+}

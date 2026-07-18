@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-producer-v3.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "measurement_boundary", "mpi_ranks", "spaces", "essential_boundary_marker", "zero_tangential_boundary_marker", "source_projector_boundary_marker", "outer_essential_true_dofs", "h_recovery", "source_riesz", "outer_only_algebraic_diagnostics", "source_cross_section", "observation_disks", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v8-d1-producer/v1"},
+    "measurement_boundary": {"const": "immediately-after-TeslaSolver-Solve-before-serialization"},
+    "mpi_ranks": {"const": 1},
+    "spaces": {"const": {"h_fec": "ND_3D_P1", "b_fec": "RT_3D_P0", "h_order": 1, "b_order": 1, "h_global_true_vsize": 242382, "b_global_true_vsize": 409435}},
+    "essential_boundary_marker": {"$ref": "#/$defs/marker"},
+    "zero_tangential_boundary_marker": {"$ref": "#/$defs/marker"},
+    "source_projector_boundary_marker": {"$ref": "#/$defs/marker"},
+    "outer_essential_true_dofs": {"const": 11631},
+    "h_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stored_tesla_dual_residual", "mixed_recomputed_dual_residual", "stored_vs_recomputed_dual"],
+      "properties": {
+        "stored_tesla_dual_residual": {"$ref": "#/$defs/residual"},
+        "mixed_recomputed_dual_residual": {"$ref": "#/$defs/residual"},
+        "stored_vs_recomputed_dual": {"type": "object", "additionalProperties": false, "required": ["stored_dual_local_l2", "difference_local_l2", "relative_difference"], "properties": {"stored_dual_local_l2": {"type": "number", "exclusiveMinimum": 0}, "difference_local_l2": {"type": "number", "minimum": 0}, "relative_difference": {"type": "number", "minimum": 0}}}
+      }
+    },
+    "source_riesz": {"type": "object", "additionalProperties": false, "required": ["iterations", "final_relative_residual"], "properties": {"iterations": {"type": "integer", "minimum": 0}, "final_relative_residual": {"type": "number", "minimum": 0}}},
+    "outer_only_algebraic_diagnostics": {"type": "object", "additionalProperties": false, "required": ["clean_source_weak_divergence_relative", "source_gradient_compatibility_relative"], "properties": {"clean_source_weak_divergence_relative": {"type": "number", "minimum": 0}, "source_gradient_compatibility_relative": {"type": "number", "minimum": 0}}},
+    "source_cross_section": {"type": "object", "additionalProperties": false, "required": ["attribute", "positive_normal", "flux_unit", "discrete_field", "flux"], "properties": {"attribute": {"const": 101}, "positive_normal": {"const": [0, 1, 0]}, "flux_unit": {"const": "A"}, "discrete_field": {"const": "MFEM discrete curl(H) in Raviart-Thomas H(div)"}, "flux": {"$ref": "#/$defs/flux"}}},
+    "observation_disks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {"$ref": "#/$defs/disk102"},
+        {"$ref": "#/$defs/disk103"},
+        {"$ref": "#/$defs/disk104"}
+      ],
+      "items": false
+    },
+    "operations": {"const": {"producer_solve": true, "additional_h_recovery_solve": false, "discrete_curl_operator": true, "boundary_linear_forms_assembled": true, "outer_only_diagnostic_forms_assembled": true, "serialization_before_measurement": false, "rescaling": false}}
+  },
+  "$defs": {
+    "marker": {"type": "array", "minItems": 104, "maxItems": 104, "prefixItems": [{"const": 1}], "items": {"const": 0}},
+    "residual": {"type": "object", "additionalProperties": false, "required": ["mass_times_stored_h_norm", "rhs_norm", "residual_norm", "denominator", "relative_residual"], "properties": {"mass_times_stored_h_norm": {"type": "number", "minimum": 0}, "rhs_norm": {"type": "number", "exclusiveMinimum": 0}, "residual_norm": {"type": "number", "minimum": 0}, "denominator": {"const": "max(rhs_l2,min_positive_float64)"}, "relative_residual": {"type": "number", "minimum": 0}}},
+    "flux": {"type": "object", "additionalProperties": false, "required": ["ordinary", "high", "relative_change", "ordinary_quadrature_order", "high_quadrature_order"], "properties": {"ordinary": {"type": "number"}, "high": {"type": "number"}, "relative_change": {"type": "number", "minimum": 0}, "ordinary_quadrature_order": {"const": 4}, "high_quadrature_order": {"const": 8}}},
+    "diskBase": {"type": "object", "additionalProperties": false, "required": ["attribute", "z_m", "positive_normal", "flux_unit", "discrete_field", "flux"], "properties": {"attribute": {"enum": [102, 103, 104]}, "z_m": {"enum": [0, 0.1, 0.2]}, "positive_normal": {"const": [0, 0, 1]}, "flux_unit": {"const": "Wb"}, "discrete_field": {"const": "Tesla B in Raviart-Thomas H(div)"}, "flux": {"$ref": "#/$defs/flux"}}},
+    "disk102": {"allOf": [{"$ref": "#/$defs/diskBase"}, {"properties": {"attribute": {"const": 102}, "z_m": {"const": 0}}}]},
+    "disk103": {"allOf": [{"$ref": "#/$defs/diskBase"}, {"properties": {"attribute": {"const": 103}, "z_m": {"const": 0.1}}}]},
+    "disk104": {"allOf": [{"$ref": "#/$defs/diskBase"}, {"properties": {"attribute": {"const": 104}, "z_m": {"const": 0.2}}}]}
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mesh-2d-symmetry.schema.json",
+  "title": "Frozen 2D symmetry mesh specification v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "coordinate_system",
+    "geometry",
+    "topology",
+    "transfinite",
+    "generator",
+    "physical_groups",
+    "devsim_import_probe",
+    "acceptance",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mesh-spec/v0"},
+    "id": {"const": "pn-junction-2d-symmetry-mesh-v0"},
+    "title": {"type": "string"},
+    "purpose": {"type": "string"},
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "plane", "x_direction", "y_direction", "z_m"],
+      "properties": {
+        "unit": {"const": "m"},
+        "plane": {"const": "x-y"},
+        "x_direction": {"const": "anode-to-cathode"},
+        "y_direction": {"const": "bottom-sidewall-to-top-sidewall"},
+        "z_m": {"const": 0.0}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_m", "height_m", "junction_x_m", "surfaces", "junction_is_conformal_curve"],
+      "properties": {
+        "length_m": {"const": 4e-6},
+        "height_m": {"const": 1e-6},
+        "junction_x_m": {"const": 2e-6},
+        "surfaces": {"const": 2},
+        "junction_is_conformal_curve": {"const": true}
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "element_type", "element_order", "triangle_orientation"],
+      "properties": {
+        "dimension": {"const": 2},
+        "element_type": {"const": "triangle"},
+        "element_order": {"const": 1},
+        "triangle_orientation": {"const": "counterclockwise-positive-x-y"}
+      }
+    },
+    "transfinite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_nodes_per_half", "y_nodes", "horizontal_progression_toward_junction", "surface_arrangement", "recombine"],
+      "properties": {
+        "x_nodes_per_half": {"const": 135},
+        "y_nodes": {"const": 11},
+        "horizontal_progression_toward_junction": {"const": 0.976},
+        "surface_arrangement": {"const": "AlternateRight"},
+        "recombine": {"const": false}
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_version", "api", "kernel", "msh_file_version", "encoding", "save_all", "num_threads"],
+      "properties": {
+        "name": {"const": "Gmsh"},
+        "required_version": {"const": "4.15.2"},
+        "api": {"const": "python"},
+        "kernel": {"const": "built-in-geo"},
+        "msh_file_version": {"const": "2.2"},
+        "encoding": {"const": "ascii"},
+        "save_all": {"const": false},
+        "num_threads": {"const": 1}
+      }
+    },
+    "physical_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bulk", "Anode", "Cathode", "Junction", "Sidewalls"],
+      "properties": {
+        "Bulk": {"$ref": "#/$defs/group2d"},
+        "Anode": {"$ref": "#/$defs/group1d"},
+        "Cathode": {"$ref": "#/$defs/group1d"},
+        "Junction": {"$ref": "#/$defs/group1d"},
+        "Sidewalls": {"$ref": "#/$defs/group1d"}
+      }
+    },
+    "devsim_import_probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_version", "region_physical_group", "region_name", "contact_physical_groups", "msh_4_1_supported"],
+      "properties": {
+        "required_version": {"const": "2.10.0"},
+        "region_physical_group": {"const": "Bulk"},
+        "region_name": {"const": "bulk"},
+        "contact_physical_groups": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Anode", "Cathode"],
+          "properties": {
+            "Anode": {"const": "anode"},
+            "Cathode": {"const": "cathode"}
+          }
+        },
+        "msh_4_1_supported": {"const": false}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_count", "triangle_count", "unique_x_count", "unique_y_count", "anode_line_element_count", "cathode_line_element_count", "junction_line_element_count", "sidewall_line_element_count", "coordinate_deduplication_tolerance_m", "junction_adjacent_spacing_m", "junction_spacing_relative_tolerance", "minimum_signed_double_area_m2"],
+      "properties": {
+        "node_count": {"const": 2959},
+        "triangle_count": {"const": 5360},
+        "unique_x_count": {"const": 269},
+        "unique_y_count": {"const": 11},
+        "anode_line_element_count": {"const": 10},
+        "cathode_line_element_count": {"const": 10},
+        "junction_line_element_count": {"const": 10},
+        "sidewall_line_element_count": {"const": 536},
+        "coordinate_deduplication_tolerance_m": {"const": 1e-17},
+        "junction_adjacent_spacing_m": {"const": 1.9731058867163325e-9},
+        "junction_spacing_relative_tolerance": {"const": 1e-9},
+        "minimum_signed_double_area_m2": {"const": 0.0}
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "group1d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {
+        "dimension": {"const": 1},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string"}
+      }
+    },
+    "group2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "tag", "meaning"],
+      "properties": {
+        "dimension": {"const": 2},
+        "tag": {"type": "integer", "minimum": 1},
+        "meaning": {"type": "string"}
+      }
+    }
+  }
+}

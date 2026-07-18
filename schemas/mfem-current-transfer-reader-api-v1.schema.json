@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-reader-api-v1.schema.json",
+  "title": "Hash-distinct MFEM closed-circuit current-transfer reader/API v1 contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "purpose", "claim_level", "current_transfer_contract", "input_fixture", "immutable_mesh_seam_v1", "immutable_predecessor_preflight", "mesh", "dependencies", "expected", "execution", "successor_policy", "limitations"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-current-transfer-reader-api-v1.schema.json"},
+    "schema_version": {"const": "mfem-current-transfer-reader-api-contract/v1"},
+    "id": {"const": "mfem-current-transfer-reader-api-v1"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "reader-api-preflight-only-no-field-no-form-no-solve"},
+    "current_transfer_contract": {"$ref": "#/$defs/reference"},
+    "input_fixture": {"$ref": "#/$defs/reference"},
+    "immutable_mesh_seam_v1": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "immutable_predecessor_preflight": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "mesh": {
+      "type": "object", "additionalProperties": false,
+      "required": ["manifest_path", "manifest_sha256", "artifact_path", "artifact_sha256", "topology_sha256", "format", "coordinate_unit", "domain_id"],
+      "properties": {
+        "manifest_path": {"type": "string", "minLength": 1},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "artifact_path": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "format": {"const": "Gmsh MSH 2.2 ASCII"},
+        "coordinate_unit": {"const": "m"},
+        "domain_id": {"const": "nominal"}
+      }
+    },
+    "dependencies": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mfem_name", "mfem_version", "mfem_commit", "mfem_license", "mfem_base_image_id", "gmsh_version"],
+      "properties": {
+        "mfem_name": {"const": "MFEM"},
+        "mfem_version": {"const": "4.9.0"},
+        "mfem_commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "mfem_license": {"const": "BSD-3-Clause"},
+        "mfem_base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+        "gmsh_version": {"const": "4.15.2"}
+      }
+    },
+    "expected": {
+      "const": {
+        "node_count": 4462,
+        "element_count": 25086,
+        "face_count": 50900,
+        "boundary_element_count": 3144,
+        "volume_attribute_counts": {"1": 218, "2": 70, "3": 200, "4": 100, "5": 272, "6": 101, "7": 505, "8": 101, "9": 272, "10": 100, "11": 200, "12": 65, "100": 22882},
+        "boundary_attribute_counts": {"201": 14, "202": 14, "203": 14, "204": 14, "205": 14, "206": 14, "207": 14, "208": 14, "209": 14, "210": 14, "211": 14, "212": 14, "301": 1520, "302": 1456},
+        "boundary_attributes": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 301, 302],
+        "interface_owner_attributes": {"201": [1, 2], "202": [2, 3], "203": [3, 4], "204": [4, 5], "205": [5, 6], "206": [6, 7], "207": [7, 8], "208": [8, 9], "209": [9, 10], "210": [10, 11], "211": [11, 12], "212": [1, 12]},
+        "current_true_dofs": 227958,
+        "multiplier_true_dofs": 100344,
+        "operations": {"mesh_load": true, "parallel_mesh_wrap": true, "finite_element_spaces": true, "submesh": false, "grid_function": false, "form": false, "matrix": false, "operator": false, "assembly": false, "solve": false}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["generator_source", "reader", "timeout_s", "canonical_command"],
+      "properties": {
+        "generator_source": {"$ref": "#/$defs/reference"},
+        "timeout_s": {"const": 120},
+        "canonical_command": {"type": "string", "minLength": 1},
+        "reader": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source", "dockerfile", "image_tag", "image_id", "executable", "executable_sha256", "labels", "capability"],
+          "properties": {
+            "source": {"$ref": "#/$defs/reference"},
+            "dockerfile": {"$ref": "#/$defs/reference"},
+            "image_tag": {"const": "physics-visualisations-mfem-current-transfer-reader:v1"},
+            "image_id": {"const": "sha256:08e1d1736c5b3f878aaa1121626b3ed7efbe67d4386d845fbee7c90abf41e276"},
+            "executable": {"const": "/opt/mfem-v4.9/bin/mfem-current-transfer-reader-v1"},
+            "executable_sha256": {"const": "3742d07e41cbd6c6db610c84c35bba1c5e5555182fa3f79d30c3b7bd620ec89a"},
+            "labels": {"type": "object", "minProperties": 4, "additionalProperties": {"type": "string"}},
+            "capability": {"const": "read-only-reader-api-no-form-no-matrix-no-solve"}
+          }
+        }
+      }
+    },
+    "successor_policy": {
+      "const": {"reader_api_compatible_only_if_all_gates_pass": true, "transfer_solve_permitted": false, "requires_accepted_direct_3d_source": true}
+    },
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 0},
+        "semantic_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

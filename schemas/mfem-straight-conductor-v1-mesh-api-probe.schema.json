@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-api-probe.schema.json",
+  "title": "Pinned MFEM 4.9 read-only mesh API probe",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "mode", "mfem_version", "raw_mesh", "observation_surfaces", "periodic_mapping", "periodic_before_internal_removal", "periodic_after_internal_removal", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-straight-conductor-mesh-api-probe/v0"},
+    "mode": {"const": "read-only-mesh-api"}, "mfem_version": {"const": "4.9.0"},
+    "raw_mesh": {"$ref": "#/$defs/mesh"},
+    "observation_surfaces": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/observation"}},
+    "periodic_mapping": {
+      "type": "object", "additionalProperties": false, "required": ["translation_m", "input_vertex_count", "identified_vertex_count"],
+      "properties": {"translation_m": {"const": [0, 0, 0.4]}, "input_vertex_count": {"type": "integer", "minimum": 1}, "identified_vertex_count": {"type": "integer", "minimum": 1}}
+    },
+    "periodic_before_internal_removal": {"$ref": "#/$defs/mesh"},
+    "periodic_after_internal_removal": {"$ref": "#/$defs/mesh"},
+    "operations": {"const": {"mesh_load": true, "create_periodic_vertex_mapping": true, "make_periodic": true, "remove_internal_boundaries": true, "finite_element_form": false, "field": false, "solve": false}}
+  },
+  "$defs": {
+    "counts": {"type": "object", "propertyNames": {"pattern": "^[1-3]$"}, "additionalProperties": {"type": "integer", "minimum": 1}},
+    "mesh": {
+      "type": "object", "additionalProperties": false, "required": ["dimension", "space_dimension", "vertices", "elements", "faces", "boundary_elements", "element_attribute_counts", "boundary_attribute_counts"],
+      "properties": {"dimension": {"const": 3}, "space_dimension": {"const": 3}, "vertices": {"type": "integer", "minimum": 1}, "elements": {"type": "integer", "minimum": 1}, "faces": {"type": "integer", "minimum": 1}, "boundary_elements": {"type": "integer", "minimum": 1}, "element_attribute_counts": {"$ref": "#/$defs/counts"}, "boundary_attribute_counts": {"$ref": "#/$defs/counts"}}
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false, "required": ["id", "face_count", "two_owner_count", "same_attribute_owner_count", "boundary_element_count", "owner_attributes"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "face_count": {"type": "integer", "minimum": 1}, "two_owner_count": {"type": "integer", "minimum": 1}, "same_attribute_owner_count": {"type": "integer", "minimum": 1}, "boundary_element_count": {"const": 0}, "owner_attributes": {"type": "array", "minItems": 1, "items": {"enum": [1, 2, 3]}, "uniqueItems": true}}
+    }
+  }
+}

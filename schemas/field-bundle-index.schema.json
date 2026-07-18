@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/field-bundle-index.schema.json",
+  "title": "Content-addressed chunked scientific field bundle index v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "benchmark", "provenance", "model", "mesh", "states", "validation", "content", "limitations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "field-bundle-index/v0"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"type": "string"},
+        "schema_version": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "canonical_command", "solver", "mesh_generator", "sources", "unit_conversions"],
+      "properties": {
+        "producer": {"const": "physics-visualisations"},
+        "canonical_command": {"type": "string"},
+        "solver": {"type": "object"},
+        "mesh_generator": {"type": "object"},
+        "sources": {"type": "object"},
+        "unit_conversions": {"type": "array", "minItems": 4, "items": {"type": "object"}}
+      }
+    },
+    "model": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "coordinate_unit", "axes", "counts", "analysis_chunk", "arrays", "regions", "boundaries", "contacts", "orientation", "source", "render_geometry"],
+      "properties": {
+        "dimension": {"const": 3},
+        "coordinate_unit": {"const": "m"},
+        "axes": {"prefixItems": [{"const": "x"}, {"const": "y"}, {"const": "z"}], "items": false},
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes", "edges", "tetrahedra", "element_edges", "surface_triangles", "interface_triangles"],
+          "properties": {
+            "nodes": {"type": "integer", "minimum": 4},
+            "edges": {"type": "integer", "minimum": 6},
+            "tetrahedra": {"type": "integer", "minimum": 1},
+            "element_edges": {"type": "integer", "minimum": 6},
+            "surface_triangles": {"type": "integer", "minimum": 4},
+            "interface_triangles": {"type": "integer", "minimum": 1}
+          }
+        },
+        "analysis_chunk": {"$ref": "#/$defs/chunk"},
+        "arrays": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes", "edges", "tetrahedra", "element_edges", "surface_triangles", "surface_boundary_ids", "surface_owner_tetrahedra", "interface_triangles"],
+          "properties": {
+            "nodes": {"$ref": "#/$defs/array"},
+            "edges": {"$ref": "#/$defs/array"},
+            "tetrahedra": {"$ref": "#/$defs/array"},
+            "element_edges": {"$ref": "#/$defs/array"},
+            "surface_triangles": {"$ref": "#/$defs/array"},
+            "surface_boundary_ids": {"$ref": "#/$defs/array"},
+            "surface_owner_tetrahedra": {"$ref": "#/$defs/array"},
+            "interface_triangles": {"$ref": "#/$defs/array"}
+          }
+        },
+        "regions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entity"}},
+        "boundaries": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/entity"}},
+        "contacts": {"type": "array", "minItems": 2, "items": {"type": "object"}},
+        "orientation": {"type": "object"},
+        "source": {"type": "object"},
+        "render_geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["chunk", "surface", "cut_planes", "coordinate_encoding", "analysis_values_authoritative"],
+          "properties": {
+            "chunk": {"$ref": "#/$defs/chunk"},
+            "surface": {"$ref": "#/$defs/render_geometry"},
+            "cut_planes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cut_geometry"}},
+            "coordinate_encoding": {"$ref": "#/$defs/coordinate_encoding"},
+            "analysis_values_authoritative": {"const": true}
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/state"}
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "claim_level", "report_path", "report_sha256", "gates", "warnings"],
+      "properties": {
+        "status": {"enum": ["pending", "accepted", "rejected"]},
+        "claim_level": {"enum": ["characterization-only", "mesh-refined-3d-symmetry"]},
+        "report_path": {"type": ["string", "null"]},
+        "report_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "gates": {"type": "array", "items": {"type": "object"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash_algorithm", "chunk_count", "range_requests_supported", "index_contains_raw_arrays"],
+      "properties": {
+        "hash_algorithm": {"const": "sha256"},
+        "chunk_count": {"type": "integer", "minimum": 3},
+        "range_requests_supported": {"const": true},
+        "index_contains_raw_arrays": {"const": false}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "chunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length", "media_type"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1},
+        "media_type": {"const": "application/octet-stream"}
+      }
+    },
+    "array": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chunk_path", "byte_offset", "byte_length", "dtype", "shape", "order"],
+      "properties": {
+        "chunk_path": {"type": "string"},
+        "byte_offset": {"type": "integer", "minimum": 0},
+        "byte_length": {"type": "integer", "minimum": 1},
+        "dtype": {"enum": ["float64-le", "float32-le", "uint32-le"]},
+        "shape": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "integer", "minimum": 1}},
+        "order": {"const": "C"}
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "dimension", "physical_tag", "topology", "topology_reference", "indices", "meaning"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "dimension": {"type": "integer", "minimum": 0, "maximum": 3},
+        "physical_tag": {"type": "integer", "minimum": 1},
+        "topology": {"enum": ["nodes", "edges", "triangles", "tetrahedra"]},
+        "topology_reference": {"type": "string"},
+        "indices": {"$ref": "#/$defs/array"},
+        "meaning": {"type": "string"}
+      }
+    },
+    "coordinate_encoding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "origin_m", "scale_m", "value_type", "maximum_abs_reconstruction_error_m", "threshold_m"],
+      "properties": {
+        "formula": {"const": "encoded=(coordinate-origin_m)/scale_m"},
+        "origin_m": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "scale_m": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0.0}},
+        "value_type": {"const": "float32-le"},
+        "maximum_abs_reconstruction_error_m": {"type": "number", "minimum": 0.0},
+        "threshold_m": {"type": "number", "exclusiveMinimum": 0.0}
+      }
+    },
+    "render_geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "global_node_indices", "coordinates", "triangles"],
+      "properties": {
+        "source": {"type": "string"},
+        "global_node_indices": {"$ref": "#/$defs/array"},
+        "coordinates": {"$ref": "#/$defs/array"},
+        "triangles": {"$ref": "#/$defs/array"}
+      }
+    },
+    "cut_geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "axis", "position_m", "tolerance_m", "source", "global_node_indices", "coordinates", "triangles", "supported_association"],
+      "properties": {
+        "id": {"type": "string"},
+        "axis": {"enum": ["x", "y", "z"]},
+        "position_m": {"type": "number"},
+        "tolerance_m": {"type": "number", "exclusiveMinimum": 0.0},
+        "source": {"const": "conformal-tetrahedron-faces-on-plane"},
+        "global_node_indices": {"$ref": "#/$defs/array"},
+        "coordinates": {"$ref": "#/$defs/array"},
+        "triangles": {"$ref": "#/$defs/array"},
+        "supported_association": {"const": "node-first-order"}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "symbol", "association", "topology_reference", "component_names", "unit", "basis_order", "analysis", "component_min", "component_max", "source_operation", "orientation", "display_transform", "render"],
+      "properties": {
+        "name": {"type": "string"},
+        "symbol": {"type": "string"},
+        "association": {"enum": ["node", "edge", "element-edge", "face", "cell"]},
+        "topology_reference": {"type": "string"},
+        "component_names": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}},
+        "unit": {"type": "string"},
+        "basis_order": {"type": "integer", "minimum": 0},
+        "analysis": {"$ref": "#/$defs/array"},
+        "component_min": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "number"}},
+        "component_max": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "number"}},
+        "source_operation": {"type": "string"},
+        "orientation": {"type": "string"},
+        "display_transform": {"enum": ["linear", "log10", "signed-log10"]},
+        "render": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["chunk_path", "surface", "cut_planes", "conversion"],
+          "properties": {
+            "chunk_path": {"type": "string"},
+            "surface": {"$ref": "#/$defs/array"},
+            "cut_planes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/array"}},
+            "conversion": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value_type", "maximum_abs_reconstruction_error", "maximum_floor_relative_reconstruction_error", "relative_floor", "relative_threshold", "analysis_values_authoritative"],
+              "properties": {
+                "value_type": {"const": "float32-le"},
+                "maximum_abs_reconstruction_error": {"type": "number", "minimum": 0.0},
+                "maximum_floor_relative_reconstruction_error": {"type": "number", "minimum": 0.0},
+                "relative_floor": {"type": "number", "exclusiveMinimum": 0.0},
+                "relative_threshold": {"type": "number", "exclusiveMinimum": 0.0},
+                "analysis_values_authoritative": {"const": true}
+              }
+            }
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias", "solver", "analysis_chunk", "render_chunk", "fields", "terminals", "diagnostics"],
+      "properties": {
+        "id": {"type": "string"},
+        "bias": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+          "properties": {"anode_v": {"type": "number"}, "cathode_v": {"type": "number"}, "anode_minus_cathode_v": {"type": "number"}}
+        },
+        "solver": {"type": "object"},
+        "analysis_chunk": {"$ref": "#/$defs/chunk"},
+        "render_chunk": {"$ref": "#/$defs/chunk"},
+        "fields": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/field"},
+          "required": ["electron_density", "hole_density", "net_doping", "charge_density", "potential", "srh_recombination_rate", "electric_field_edge_projection", "electron_current_density_edge_projection", "hole_current_density_edge_projection", "total_current_density_edge_projection", "electric_field", "electron_current_density", "hole_current_density", "total_current_density"]
+        },
+        "terminals": {"type": "object"},
+        "diagnostics": {"type": "object"}
+      }
+    }
+  }
+}

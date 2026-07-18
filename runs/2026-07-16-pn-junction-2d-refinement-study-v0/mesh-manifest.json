@@ -1,0 +1,23 @@
+{
+  "coarse": {
+    "minimum_signed_double_area_m2": 1.973105886710164e-16,
+    "native_msh_sha256": "c7e843a363ecc06cc52353d3312934c0a512e7a2a2d76f8a39d73b328d2723d1",
+    "node_count": 2959,
+    "si_msh_sha256": "5f25f800bf645619951fd2479ded5e3f0cb329a7cf6d0a3974aee68bb2fbf98e",
+    "triangle_count": 5360
+  },
+  "fine": {
+    "minimum_signed_double_area_m2": 2.4439593072667863e-17,
+    "native_msh_sha256": "9c793fcda682e991622dd32520d96e3264da0eb4a0d49e50f1e27f82daee7875",
+    "node_count": 22533,
+    "si_msh_sha256": "c8cef0310d6417de8cb69845e2f30ec49ea18c61f21afe9ace8f8bfd8e7e00ea",
+    "triangle_count": 42880
+  },
+  "medium": {
+    "minimum_signed_double_area_m2": 7.00400915802176e-17,
+    "native_msh_sha256": "c378503933305bf4636951e54f69ac3bb27c13e5469310102971c744993f6ba7",
+    "node_count": 8055,
+    "si_msh_sha256": "af7f9863363c86d95ea9fee30bd0ecb9957a26db64bc02ae5e1e9f2ccb688239",
+    "triangle_count": 15008
+  }
+}

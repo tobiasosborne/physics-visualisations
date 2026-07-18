@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-viewer-sampling-request.schema.json",
+  "title": "Hash-bound request for the MFEM browser sampler v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "status", "contract", "source", "state", "runtime", "outputs", "claims"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-viewer-sampling-request/v0"},
+    "id": {"type": "string", "minLength": 1},
+    "status": {"const": "ready-to-sample-accepted-source"},
+    "contract": {"$ref": "#/$defs/artifact"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["combined_index", "magnetics_index", "magnetics_validation_report_sha256", "current_transfer_report_sha256", "current_field_sha256", "topology_sha256", "mesh", "magnetic_vector_potential", "magnetic_flux_density"],
+      "properties": {
+        "combined_index": {"$ref": "#/$defs/artifact"},
+        "magnetics_index": {"$ref": "#/$defs/artifact"},
+        "magnetics_validation_report_sha256": {"$ref": "#/$defs/sha256"},
+        "current_transfer_report_sha256": {"$ref": "#/$defs/sha256"},
+        "current_field_sha256": {"$ref": "#/$defs/sha256"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "mesh": {"$ref": "#/$defs/artifact"},
+        "magnetic_vector_potential": {"$ref": "#/$defs/source_field"},
+        "magnetic_flux_density": {"$ref": "#/$defs/source_field"}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "semiconductor_state_id", "bias"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "semiconductor_state_id": {"type": "string", "minLength": 1},
+        "bias": {"$ref": "#/$defs/bias"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "version", "commit", "base_image_id", "sampler_image_id", "executable_sha256", "adapter_source_sha256", "runner_source_sha256", "mpi_ranks", "threads", "timeout_s"],
+      "properties": {
+        "owner": {"const": "MFEM"},
+        "version": {"const": "4.9"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"},
+        "sampler_image_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "executable_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "runner_source_sha256": {"$ref": "#/$defs/sha256"},
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "timeout_s": {"const": 600}
+      }
+    },
+    "outputs": {
+      "const": [
+        "sampler-observables.json",
+        "mesh.positions.f64le",
+        "mesh.positions.f32le",
+        "mesh.tetrahedra.u32le",
+        "mesh.attributes.u32le",
+        "mesh.cell-centers.f64le",
+        "A.cells.f64le",
+        "A.cells.f32le",
+        "B.cells.f64le",
+        "B.cells.f32le"
+      ]
+    },
+    "claims": {
+      "const": {
+        "physics_solve_performed": false,
+        "native_grid_functions_replaced": false,
+        "field_lines_generated": false,
+        "accepted_browser_artifact_exists": false
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "source_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "unit", "association", "basis_family", "basis_order", "value_type", "component_names", "topology_sha256"],
+      "properties": {
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "unit": {"enum": ["T*m", "T"]},
+        "association": {"enum": ["Nedelec-Hcurl-grid-function", "Raviart-Thomas-Hdiv-grid-function"]},
+        "basis_family": {"enum": ["Nedelec", "Raviart-Thomas"]},
+        "basis_order": {"type": "integer", "minimum": 1},
+        "value_type": {"const": "float64"},
+        "component_names": {"const": ["x", "y", "z"]},
+        "topology_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anode_v", "cathode_v", "anode_minus_cathode_v"],
+      "properties": {
+        "anode_v": {"type": "number"},
+        "cathode_v": {"type": "number"},
+        "anode_minus_cathode_v": {"type": "number"}
+      }
+    }
+  }
+}

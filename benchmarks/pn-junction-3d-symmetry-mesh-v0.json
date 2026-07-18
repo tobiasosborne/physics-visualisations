@@ -1,0 +1,104 @@
+{
+  "$schema": "../schemas/mesh-3d-symmetry.schema.json",
+  "schema_version": "mesh-3d-spec/v0",
+  "id": "pn-junction-3d-symmetry-mesh-v0",
+  "title": "Conformal tetrahedral mesh for the full-face-contact 3D symmetry control",
+  "purpose": "Freeze and verify only the Gmsh-to-DEVSIM 3D geometry seam; this specification contains no semiconductor PDE or accepted 3D solve.",
+  "coordinate_system": {
+    "unit": "m",
+    "x_direction": "anode-to-cathode",
+    "y_direction": "sidewall-to-sidewall",
+    "z_direction": "sidewall-to-sidewall"
+  },
+  "geometry": {
+    "length_m": 4e-6,
+    "width_m": 1e-6,
+    "depth_m": 1e-6,
+    "junction_x_m": 2e-6,
+    "volumes": 2,
+    "junction_is_conformal_surface": true
+  },
+  "topology": {
+    "dimension": 3,
+    "element_type": "tetrahedron",
+    "element_order": 1,
+    "tetrahedron_orientation": "positive-signed-six-volume"
+  },
+  "transfinite": {
+    "x_nodes_per_half": 65,
+    "y_nodes": 5,
+    "z_nodes": 5,
+    "horizontal_progression_toward_junction": 0.95,
+    "surface_arrangement": "AlternateRight",
+    "recombine": false
+  },
+  "generator": {
+    "name": "Gmsh",
+    "required_version": "4.15.2",
+    "api": "python",
+    "kernel": "OpenCASCADE",
+    "msh_file_version": "2.2",
+    "encoding": "ascii",
+    "save_all": false,
+    "num_threads": 1
+  },
+  "physical_groups": {
+    "Bulk": {
+      "dimension": 3,
+      "tag": 1,
+      "meaning": "the two conformal semiconductor volumes"
+    },
+    "Anode": {
+      "dimension": 2,
+      "tag": 2,
+      "meaning": "full x-min contact face"
+    },
+    "Cathode": {
+      "dimension": 2,
+      "tag": 3,
+      "meaning": "full x-max contact face"
+    },
+    "Junction": {
+      "dimension": 2,
+      "tag": 4,
+      "meaning": "internal conformal face at x=2 micrometres; geometry identity only"
+    },
+    "Sidewalls": {
+      "dimension": 2,
+      "tag": 5,
+      "meaning": "combined y-min, y-max, z-min, and z-max boundary faces"
+    }
+  },
+  "devsim_import_probe": {
+    "required_version": "2.10.0",
+    "region_physical_group": "Bulk",
+    "region_name": "bulk",
+    "contact_physical_groups": {
+      "Anode": "anode",
+      "Cathode": "cathode"
+    },
+    "msh_4_1_supported": false
+  },
+  "acceptance": {
+    "node_count": 3225,
+    "tetrahedron_count": 12288,
+    "unique_x_count": 129,
+    "unique_y_count": 5,
+    "unique_z_count": 5,
+    "anode_triangle_count": 32,
+    "cathode_triangle_count": 32,
+    "junction_triangle_count": 32,
+    "sidewall_triangle_count": 4096,
+    "coordinate_deduplication_tolerance_m": 1e-17,
+    "junction_adjacent_spacing_m": 4.103905044869798e-9,
+    "junction_spacing_relative_tolerance": 1e-7,
+    "minimum_signed_six_volume_m3": 0.0
+  },
+  "limitations": [
+    "This is a topology and import contract, not a converged or accepted 3D semiconductor result.",
+    "The full-face contacts make this a dimensional-symmetry control, not a finite-contact device.",
+    "MSH 2.2 ASCII is an explicit DEVSIM 2.10 compatibility boundary.",
+    "The 5 by 5 transverse grid is an import tracer; a 3D solve still requires transverse and longitudinal refinement evidence.",
+    "The single Bulk group retains the junction surface as provenance; doping remains a solver-model concern."
+  ]
+}

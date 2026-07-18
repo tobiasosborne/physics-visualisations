@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v3-producer-native.schema.json",
+  "title": "MFEM annular-loop v7 producer-side native D0 audit",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "measurement_boundary", "mpi_ranks", "system", "spaces", "assembly", "stored_tesla_dual_residual", "mixed_recomputed_dual_residual", "stored_vs_recomputed_dual", "operations"],
+  "properties": {
+    "schema_version": {"const": "mfem-annular-v7-d0-v3-producer-audit/v0"},
+    "artifact_id": {"enum": ["fine", "air-large"]},
+    "measurement_boundary": {"const": "immediately-after-TeslaSolver-Solve-before-serialization"},
+    "mpi_ranks": {"const": 1},
+    "system": {"const": "M_H H = M_HDiv_to_HCurl(mu^-1) B"},
+    "spaces": {
+      "type": "object", "additionalProperties": false,
+      "required": ["h_fec", "b_fec", "h_order", "b_order", "h_vsize", "b_vsize", "h_true_vsize", "b_true_vsize", "h_global_true_vsize", "b_global_true_vsize"],
+      "properties": {
+        "h_fec": {"const": "ND_3D_P1"}, "b_fec": {"const": "RT_3D_P0"},
+        "h_order": {"const": 1}, "b_order": {"const": 1},
+        "h_vsize": {"type": "integer", "minimum": 1}, "b_vsize": {"type": "integer", "minimum": 1},
+        "h_true_vsize": {"type": "integer", "minimum": 1}, "b_true_vsize": {"type": "integer", "minimum": 1},
+        "h_global_true_vsize": {"type": "integer", "minimum": 1}, "b_global_true_vsize": {"type": "integer", "minimum": 1}
+      }
+    },
+    "assembly": {
+      "const": {"mass_form": "TeslaSolver::hCurlMass_", "mixed_form": "TeslaSolver::hDivHCurlMuInv_", "stored_rhs": "TeslaSolver::bd_", "true_dof_transform": "ParBilinearForm::FormLinearSystem(copy_interior=1)"}
+    },
+    "stored_tesla_dual_residual": {"$ref": "#/$defs/residual"},
+    "mixed_recomputed_dual_residual": {"$ref": "#/$defs/residual"},
+    "stored_vs_recomputed_dual": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stored_dual_local_l2", "difference_local_l2", "relative_difference"],
+      "properties": {
+        "stored_dual_local_l2": {"type": "number", "exclusiveMinimum": 0},
+        "difference_local_l2": {"type": "number", "minimum": 0},
+        "relative_difference": {"type": "number", "minimum": 0}
+      }
+    },
+    "operations": {"const": {"producer_solve": true, "additional_h_recovery_solve": false, "serialization_before_measurement": false, "mesh_generation": false, "projection": false, "coefficient_reordering": false, "rescaling": false}}
+  },
+  "$defs": {
+    "residual": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mass_times_stored_h_norm", "rhs_norm", "residual_norm", "denominator", "relative_residual"],
+      "properties": {
+        "mass_times_stored_h_norm": {"type": "number", "minimum": 0},
+        "rhs_norm": {"type": "number", "exclusiveMinimum": 0},
+        "residual_norm": {"type": "number", "minimum": 0},
+        "denominator": {"const": "max(rhs_l2,min_positive_float64)"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

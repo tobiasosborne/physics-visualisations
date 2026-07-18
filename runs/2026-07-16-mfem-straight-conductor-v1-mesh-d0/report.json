@@ -1,0 +1,1277 @@
+{
+  "$schema": "https://physics-visualisations.local/schemas/mfem-straight-conductor-v1-mesh-d0-report.schema.json",
+  "benchmark": {
+    "file_sha256": "f6c6e8ac1811c5e121d4aa159442a0502000d535891d0c3b3420eeced822f978",
+    "id": "mfem-straight-conductor-v1-mesh-d0",
+    "semantic_sha256": "9f65d5ac32e2d43230c6520fb911d8331a524b735cbbea00c67a933e41cf038d"
+  },
+  "claim_level": "conformal-mesh-api-only-no-field-no-solve",
+  "configuration": {
+    "air_mesh_size_m": 0.08,
+    "classification": "deliberately-coarse-single-discriminator",
+    "id": "coarse-d0",
+    "observation_mesh_size_m": 0.02,
+    "outer_half_width_m": 0.6,
+    "source_mesh_size_m": 0.04
+  },
+  "dependencies": {
+    "contract_schema_sha256": "2bd9b28f3daa8f2f7e2568efae69553728c817ccfbe5ad682f7b004e3c0afc02",
+    "generator_source_sha256": "edba422ecab5a046aab7af2f5d1e6006ed80692af4b9d8bc26d88f2dc703088b",
+    "gmsh_linux_wheel_sha256": "4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c",
+    "gmsh_version": "4.15.2",
+    "mfem_commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "mfem_version": "4.9.0",
+    "probe_dockerfile_sha256": "a279cd98cc1f03ba378493988ef731d1041a184275cd6f3fc1115188da28141c",
+    "probe_schema_sha256": "32718073670d6eb839a82ff0ae561d281fa126549365e252876ae584f510b833",
+    "probe_source_sha256": "f469af943d8269d1d64a60a67a40501d5ba644879f465f189caf9d9c22ea68fc",
+    "report_schema_sha256": "c46bb53a9cba2498361b4200b624d6d524d958ef0e04c1a4e86476d8ab25144d",
+    "validation_schema_sha256": "f5da429e4dc85048faba7142b1d95fc2b8f828fce3b5baba904cc878c0b2b669"
+  },
+  "gates": [
+    {
+      "id": "tetrahedron-positive-orientation",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "tetrahedron-minimum-signed-six-volume",
+      "observed": 4.156364504558307e-07,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1e-18
+    },
+    {
+      "id": "tetrahedron-minimum-quality",
+      "observed": 0.2849711497617757,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 0.1
+    },
+    {
+      "id": "manifold-face-ownership",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "boundary-export-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "periodic-node-set-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "periodic-node-translation",
+      "observed": 1.9984014443252814e-15,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "material-volume-attribute-1",
+      "observed": 0.00017248946288283545,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.01
+    },
+    {
+      "id": "material-volume-attribute-2",
+      "observed": 0.0024777560478024194,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.01
+    },
+    {
+      "id": "material-volume-attribute-3",
+      "observed": 0.0008787283524414066,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.01
+    },
+    {
+      "id": "current-inner-profile-nonempty",
+      "observed": 454,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "current-inner-profile-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-inner-profile-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-inner-profile-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-inner-profile-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-inner-profile-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "current-inner-profile-area",
+      "observed": 0.0028533426503633942,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.005
+    },
+    {
+      "id": "current-inner-profile-owner-attribute-set",
+      "observed": [
+        2
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        2
+      ]
+    },
+    {
+      "id": "current-source-free-gap-nonempty",
+      "observed": 746,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "current-source-free-gap-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-source-free-gap-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-source-free-gap-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-source-free-gap-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-source-free-gap-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "current-source-free-gap-area",
+      "observed": 0.0028533426503628053,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.005
+    },
+    {
+      "id": "current-source-free-gap-owner-attribute-set",
+      "observed": [
+        1,
+        2
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "current-return-profile-nonempty",
+      "observed": 1623,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "current-return-profile-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-return-profile-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-return-profile-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-return-profile-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-return-profile-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "current-return-profile-area",
+      "observed": 0.0010539425610441408,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.005
+    },
+    {
+      "id": "current-return-profile-owner-attribute-set",
+      "observed": [
+        1,
+        2,
+        3
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "current-outside-return-nonempty",
+      "observed": 2892,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "current-outside-return-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-outside-return-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-outside-return-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-outside-return-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "current-outside-return-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "current-outside-return-area",
+      "observed": 0.0005436911547400677,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 0.005
+    },
+    {
+      "id": "current-outside-return-owner-attribute-set",
+      "observed": [
+        1,
+        2,
+        3
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "b-flux-inner-profile-nonempty",
+      "observed": 38,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "b-flux-inner-profile-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-inner-profile-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-inner-profile-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-inner-profile-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-inner-profile-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-inner-profile-area",
+      "observed": 2.1684043449710089e-16,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-inner-profile-owner-attribute-set",
+      "observed": [
+        2
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        2
+      ]
+    },
+    {
+      "id": "b-flux-source-free-gap-nonempty",
+      "observed": 60,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "b-flux-source-free-gap-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-source-free-gap-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-source-free-gap-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-source-free-gap-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-source-free-gap-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-source-free-gap-area",
+      "observed": 1.4456028966473392e-16,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-source-free-gap-owner-attribute-set",
+      "observed": [
+        1
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        1
+      ]
+    },
+    {
+      "id": "b-flux-return-profile-nonempty",
+      "observed": 53,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "b-flux-return-profile-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-return-profile-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-return-profile-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-return-profile-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-return-profile-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-return-profile-area",
+      "observed": 1.4456028966473387e-16,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-return-profile-owner-attribute-set",
+      "observed": [
+        3
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        3
+      ]
+    },
+    {
+      "id": "b-flux-outside-return-nonempty",
+      "observed": 42,
+      "operator": ">=",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "b-flux-outside-return-unique-coverage",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-outside-return-two-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-outside-return-same-attribute-owner",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-outside-return-not-boundary",
+      "observed": 0,
+      "operator": "==",
+      "passed": true,
+      "threshold": 0
+    },
+    {
+      "id": "b-flux-outside-return-orientation",
+      "observed": 0.0,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-outside-return-area",
+      "observed": 1.4456028966473392e-16,
+      "operator": "<=",
+      "passed": true,
+      "threshold": 1e-12
+    },
+    {
+      "id": "b-flux-outside-return-owner-attribute-set",
+      "observed": [
+        1
+      ],
+      "operator": "==",
+      "passed": true,
+      "threshold": [
+        1
+      ]
+    },
+    {
+      "id": "mfem-input-region-attributes",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-input-boundary-attributes",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-periodic-identification-nonempty",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-periodic-region-attributes-preserved",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-remove-internal-boundaries",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-outer-boundary-count-preserved",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-no-form-field-solve",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-current-inner-profile-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-current-source-free-gap-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-current-return-profile-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-current-outside-return-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-b-flux-inner-profile-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-b-flux-source-free-gap-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-b-flux-return-profile-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    },
+    {
+      "id": "mfem-b-flux-outside-return-ownership",
+      "observed": 1,
+      "operator": "==",
+      "passed": true,
+      "threshold": 1
+    }
+  ],
+  "gmsh": {
+    "metadata": {
+      "axial_entity_count": 8,
+      "final_volume_count": 10,
+      "observation_entity_count": 17,
+      "outer_transverse_entity_count": 4,
+      "periodic_pairs": [
+        {
+          "affine": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lower_entity": 56,
+          "node_pair_count": 252,
+          "upper_entity": 51
+        },
+        {
+          "affine": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lower_entity": 45,
+          "node_pair_count": 346,
+          "upper_entity": 39
+        },
+        {
+          "affine": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lower_entity": 35,
+          "node_pair_count": 240,
+          "upper_entity": 30
+        },
+        {
+          "affine": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lower_entity": 63,
+          "node_pair_count": 451,
+          "upper_entity": 61
+        }
+      ],
+      "radial_fragment_volume_count": 4
+    },
+    "mfem_input_mesh": {
+      "byte_length": 4809171,
+      "path": "mesh.msh",
+      "sha256": "884d940ec4222eae9cdb604731a3fa4d612e8f462058254dcb4a6c2876b64f4c"
+    },
+    "periodic_metadata_sanitization": {
+      "node_or_element_record_changed": false,
+      "operation": "remove-only-MSH-Periodic-section",
+      "removed_byte_count": 12519,
+      "section_count": 1
+    },
+    "raw_periodic_mesh": {
+      "byte_length": 4821690,
+      "path": "mesh.gmsh-periodic.msh",
+      "sha256": "fa5dd76ed7ebcd1d041929e963f610eed3aa10990e3dd78b3456b1391d571757"
+    },
+    "warning_or_error_count": 0
+  },
+  "limitations": [
+    "one deliberately coarse mesh configuration only",
+    "topology and mesh API evidence only; no electromagnetic field",
+    "not a Tesla result and not a diode self-field artifact",
+    "does not activate or validate the inexact v1 observer"
+  ],
+  "mesh_audit": {
+    "connectivity": {
+      "exported_boundary_face_count": 5204,
+      "minimum_signed_six_volume_m3": 4.156364504558307e-07,
+      "missing_boundary_export_count": 0,
+      "nonmanifold_face_count": 0,
+      "nonpositive_orientation_count": 0,
+      "positive_orientation_count": 99637,
+      "topological_boundary_face_count": 5204,
+      "unexpected_boundary_export_count": 0
+    },
+    "face_count": 201876,
+    "format": "Gmsh MSH 2.2 ASCII, linear tetrahedra",
+    "material_ownership": {
+      "attributes": [
+        1,
+        2,
+        3
+      ],
+      "unowned_or_unexpected_tetrahedron_count": 0,
+      "volumes": [
+        {
+          "analytic_volume_m3": 0.500601776313845,
+          "attribute": 1,
+          "observed_volume_m3": 0.5006881248453595,
+          "relative_error": 0.00017248946288283545,
+          "tetrahedron_count": 52658
+        },
+        {
+          "analytic_volume_m3": 0.012566370614359175,
+          "attribute": 2,
+          "observed_volume_m3": 0.01253523421357052,
+          "relative_error": 0.0024777560478024194,
+          "tetrahedron_count": 25354
+        },
+        {
+          "analytic_volume_m3": 0.06283185307179585,
+          "attribute": 3,
+          "observed_volume_m3": 0.06277664094106523,
+          "relative_error": 0.0008787283524414066,
+          "tetrahedron_count": 21625
+        }
+      ]
+    },
+    "node_count": 17506,
+    "observation_surfaces": [
+      {
+        "analytic_area_m2": 0.017671458676442587,
+        "area_m2": 0.01762103594970696,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          2
+        ],
+        "face_count": 454,
+        "id": "current-inner-profile",
+        "kind": "disk",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          2
+        ],
+        "relative_area_error": 0.0028533426503633942,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 454
+      },
+      {
+        "analytic_area_m2": 0.07068583470577035,
+        "area_m2": 0.07048414379882788,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          1,
+          2
+        ],
+        "face_count": 746,
+        "id": "current-source-free-gap",
+        "kind": "disk",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          1,
+          2
+        ],
+        "relative_area_error": 0.0028533426503628053,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 746
+      },
+      {
+        "analytic_area_m2": 0.19634954084936207,
+        "area_m2": 0.19614259971141945,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          1,
+          2,
+          3
+        ],
+        "face_count": 1623,
+        "id": "current-return-profile",
+        "kind": "disk",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          1,
+          2,
+          3
+        ],
+        "relative_area_error": 0.0010539425610441408,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 1623
+      },
+      {
+        "analytic_area_m2": 0.3848451000647496,
+        "area_m2": 0.38463586318789933,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          1,
+          2,
+          3
+        ],
+        "face_count": 2892,
+        "id": "current-outside-return",
+        "kind": "disk",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          1,
+          2,
+          3
+        ],
+        "relative_area_error": 0.0005436911547400677,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 2892
+      },
+      {
+        "analytic_area_m2": 0.004,
+        "area_m2": 0.003999999999999999,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          2
+        ],
+        "face_count": 38,
+        "id": "b-flux-inner-profile",
+        "kind": "rectangle",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          2
+        ],
+        "relative_area_error": 2.1684043449710089e-16,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 38
+      },
+      {
+        "analytic_area_m2": 0.006,
+        "area_m2": 0.006000000000000001,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          1
+        ],
+        "face_count": 60,
+        "id": "b-flux-source-free-gap",
+        "kind": "rectangle",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          1
+        ],
+        "relative_area_error": 1.4456028966473392e-16,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 60
+      },
+      {
+        "analytic_area_m2": 0.006000000000000003,
+        "area_m2": 0.006000000000000004,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          3
+        ],
+        "face_count": 53,
+        "id": "b-flux-return-profile",
+        "kind": "rectangle",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          3
+        ],
+        "relative_area_error": 1.4456028966473387e-16,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 53
+      },
+      {
+        "analytic_area_m2": 0.006,
+        "area_m2": 0.005999999999999999,
+        "boundary_face_count": 0,
+        "expected_owner_attributes": [
+          1
+        ],
+        "face_count": 42,
+        "id": "b-flux-outside-return",
+        "kind": "rectangle",
+        "maximum_orientation_defect": 0.0,
+        "owner_attributes": [
+          1
+        ],
+        "relative_area_error": 1.4456028966473392e-16,
+        "same_attribute_owner_mismatch_count": 0,
+        "two_owner_mismatch_count": 0,
+        "unique_face_count": 42
+      }
+    ],
+    "periodic_nodes": {
+      "lower_count": 1145,
+      "matched_count": 1145,
+      "maximum_translation_residual_m": 1.9984014443252814e-15,
+      "unmatched_lower_count": 0,
+      "unmatched_upper_count": 0,
+      "upper_count": 1145
+    },
+    "physical_groups": [
+      {
+        "dimension": 2,
+        "name": "OuterBoundary",
+        "tag": 1
+      },
+      {
+        "dimension": 2,
+        "name": "AxialPeriodic",
+        "tag": 2
+      },
+      {
+        "dimension": 3,
+        "name": "Air",
+        "tag": 1
+      },
+      {
+        "dimension": 3,
+        "name": "InnerConductor",
+        "tag": 2
+      },
+      {
+        "dimension": 3,
+        "name": "ReturnConductor",
+        "tag": 3
+      }
+    ],
+    "quality": {
+      "mean": 0.8081361116400345,
+      "metric": "tetrahedral mean-ratio 12*(3V)^(2/3)/sum(edge^2)",
+      "minimum": 0.2849711497617757
+    },
+    "tetrahedron_count": 99637,
+    "triangle_count": 5204
+  },
+  "mfem_probe": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--volume",
+      "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-straight-conductor-v1-mesh-d0/mesh.msh:/input/mesh.msh:ro",
+      "physics-visualisations-mfem-straight-v1-mesh-api-probe:d0",
+      "/opt/mfem-v4.9/bin/mfem-straight-v1-mesh-api-probe",
+      "--mode",
+      "mesh-api",
+      "--mesh",
+      "/input/mesh.msh"
+    ],
+    "result": {
+      "mfem_version": "4.9.0",
+      "mode": "read-only-mesh-api",
+      "observation_surfaces": [
+        {
+          "boundary_element_count": 0,
+          "face_count": 454,
+          "id": "current-inner-profile",
+          "owner_attributes": [
+            2
+          ],
+          "same_attribute_owner_count": 454,
+          "two_owner_count": 454
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 746,
+          "id": "current-source-free-gap",
+          "owner_attributes": [
+            1,
+            2
+          ],
+          "same_attribute_owner_count": 746,
+          "two_owner_count": 746
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 1623,
+          "id": "current-return-profile",
+          "owner_attributes": [
+            1,
+            2,
+            3
+          ],
+          "same_attribute_owner_count": 1623,
+          "two_owner_count": 1623
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 2892,
+          "id": "current-outside-return",
+          "owner_attributes": [
+            1,
+            2,
+            3
+          ],
+          "same_attribute_owner_count": 2892,
+          "two_owner_count": 2892
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 38,
+          "id": "b-flux-inner-profile",
+          "owner_attributes": [
+            2
+          ],
+          "same_attribute_owner_count": 38,
+          "two_owner_count": 38
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 60,
+          "id": "b-flux-source-free-gap",
+          "owner_attributes": [
+            1
+          ],
+          "same_attribute_owner_count": 60,
+          "two_owner_count": 60
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 53,
+          "id": "b-flux-return-profile",
+          "owner_attributes": [
+            3
+          ],
+          "same_attribute_owner_count": 53,
+          "two_owner_count": 53
+        },
+        {
+          "boundary_element_count": 0,
+          "face_count": 42,
+          "id": "b-flux-outside-return",
+          "owner_attributes": [
+            1
+          ],
+          "same_attribute_owner_count": 42,
+          "two_owner_count": 42
+        }
+      ],
+      "operations": {
+        "create_periodic_vertex_mapping": true,
+        "field": false,
+        "finite_element_form": false,
+        "make_periodic": true,
+        "mesh_load": true,
+        "remove_internal_boundaries": true,
+        "solve": false
+      },
+      "periodic_after_internal_removal": {
+        "boundary_attribute_counts": {
+          "1": 748
+        },
+        "boundary_elements": 748,
+        "dimension": 3,
+        "element_attribute_counts": {
+          "1": 52658,
+          "2": 25354,
+          "3": 21625
+        },
+        "elements": 99637,
+        "faces": 199648,
+        "space_dimension": 3,
+        "vertices": 16361
+      },
+      "periodic_before_internal_removal": {
+        "boundary_attribute_counts": {
+          "1": 748,
+          "2": 4456
+        },
+        "boundary_elements": 5204,
+        "dimension": 3,
+        "element_attribute_counts": {
+          "1": 52658,
+          "2": 25354,
+          "3": 21625
+        },
+        "elements": 99637,
+        "faces": 199648,
+        "space_dimension": 3,
+        "vertices": 16361
+      },
+      "periodic_mapping": {
+        "identified_vertex_count": 1145,
+        "input_vertex_count": 17506,
+        "translation_m": [
+          0,
+          0,
+          0.4
+        ]
+      },
+      "raw_mesh": {
+        "boundary_attribute_counts": {
+          "1": 748,
+          "2": 4456
+        },
+        "boundary_elements": 5204,
+        "dimension": 3,
+        "element_attribute_counts": {
+          "1": 52658,
+          "2": 25354,
+          "3": 21625
+        },
+        "elements": 99637,
+        "faces": 201876,
+        "space_dimension": 3,
+        "vertices": 17506
+      },
+      "schema_version": "mfem-straight-conductor-mesh-api-probe/v0"
+    },
+    "stderr_byte_length": 0,
+    "stdout_json_sha256": "6ab7db693c9dcbb5e0140684f2031b0a92a5df852b7975527e1590caf26751bd"
+  },
+  "operations": {
+    "field_created": false,
+    "finite_element_form_created": false,
+    "mesh_generated": true,
+    "mfem_mesh_api_probe": true,
+    "solve_performed": false,
+    "tesla_executed": false
+  },
+  "producer": {
+    "executable": "/opt/mfem-v4.9/bin/mfem-straight-v1-mesh-api-probe",
+    "executable_sha256": "51fd382949e4b708f4f78219e5f5d558f439c225f88974321489471225969ea6",
+    "image_id": "sha256:3e2f6fb27d3fbfa38d0650dab6df26464b142e7d42a04405dc333c3b094f294f",
+    "image_tag": "physics-visualisations-mfem-straight-v1-mesh-api-probe:d0",
+    "labels_verified": true
+  },
+  "schema_version": "mfem-straight-conductor-mesh-d0-report/v0",
+  "status": "accepted-mesh-api-d0",
+  "successor_policy": {
+    "eligible_for_exact_observer_successor": true,
+    "field_or_form_successor_implemented": false,
+    "tesla_execution_permitted": false
+  }
+}

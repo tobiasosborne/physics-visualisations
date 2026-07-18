@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-topology-d0-v3.schema.json",
+  "title": "MFEM annular v8 D1 topology D0 v3 mesh-quality successor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "claim", "purpose", "predecessor_v2", "mesh_correction", "acceptance", "operations", "execution"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-annular-v8-d1-topology-d0-v3.schema.json"},
+    "schema_version": {"const": "mfem-annular-v8-d1-topology-d0/v3"},
+    "id": {"const": "mfem-annular-loop-v8-d1-topology-d0-v3"},
+    "claim": {"const": "topology-resource-and-api-only-no-pde"},
+    "purpose": {"type": "string", "minLength": 1},
+    "predecessor_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "report", "validation", "producer_seal", "validation_seal", "mesh", "required_status", "only_failed_gate"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/reference"},
+        "report": {"$ref": "#/$defs/reference"},
+        "validation": {"$ref": "#/$defs/reference"},
+        "producer_seal": {"$ref": "#/$defs/reference"},
+        "validation_seal": {"$ref": "#/$defs/reference"},
+        "mesh": {"$ref": "#/$defs/reference"},
+        "required_status": {"const": "rejected-no-solve-evidence"},
+        "only_failed_gate": {"const": "tetrahedron_quality_within_gate"}
+      }
+    },
+    "mesh_correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "distance_field", "threshold_field", "background_min", "post_generation_optimizer", "physics_changed", "acceptance_gate_changed"],
+      "properties": {
+        "owner": {"const": "Gmsh-4.15.2-native-background-fields"},
+        "distance_field": {
+          "const": {"type": "Distance", "physical_surface_attributes": [101, 102, 103, 104], "sampling": 100}
+        },
+        "threshold_field": {
+          "const": {"type": "Threshold", "size_min_m": 0.0025, "size_max_m": 0.1, "distance_min_m": 0.0, "distance_max_m": 0.1, "sigmoid": false, "stop_at_distance_max": false}
+        },
+        "background_min": {"const": "Min(v2-background, observer-threshold)"},
+        "post_generation_optimizer": {"const": "none"},
+        "physics_changed": {"const": false},
+        "acceptance_gate_changed": {"const": false}
+      }
+    },
+    "acceptance": {
+      "const": {"tetrahedron_mean_ratio_minimum": 0.1, "tetrahedra_maximum": 600000, "memory_bytes": 12884901888, "wall_timeout_s": 600, "mpi_ranks": 1, "threads": 1}
+    },
+    "operations": {"$ref": "#/$defs/operations"},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runner", "contract_schema", "report_schema", "validation_schema", "preflight_command", "bounded_d0_command", "independent_validation_command", "read_only_reopen_command", "production_d1_command"],
+      "properties": {
+        "runner": {"$ref": "#/$defs/reference"},
+        "contract_schema": {"$ref": "#/$defs/reference"},
+        "report_schema": {"$ref": "#/$defs/reference"},
+        "validation_schema": {"$ref": "#/$defs/reference"},
+        "preflight_command": {"type": "string", "minLength": 1},
+        "bounded_d0_command": {"type": "string", "minLength": 1},
+        "independent_validation_command": {"type": "string", "minLength": 1},
+        "read_only_reopen_command": {"type": "string", "minLength": 1},
+        "production_d1_command": {"const": "intentionally absent and unauthorized"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production_mesh_loaded_in_mfem", "field_created", "form_created", "operator_created", "assembly_performed", "solve_performed"],
+      "properties": {
+        "production_mesh_loaded_in_mfem": {"const": false},
+        "field_created": {"const": false},
+        "form_created": {"const": false},
+        "operator_created": {"const": false},
+        "assembly_performed": {"const": false},
+        "solve_performed": {"const": false}
+      }
+    }
+  }
+}

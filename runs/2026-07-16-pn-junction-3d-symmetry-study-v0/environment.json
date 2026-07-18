@@ -1,0 +1,7 @@
+{
+  "lockfile_sha256": "2f800ff0d9ddc2211eda491fdaeba179790e2262bbb0bd8d557716ed0cd685dc",
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "solver_process_timeout_s": 1800,
+  "thread_count": 1
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-report-v3.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "claim", "benchmark", "lineage", "producer", "execution", "preflight", "scientific", "gates", "next_step", "release_acceptance"],
+  "properties": {
+    "$schema": {"const": "../../schemas/mfem-annular-v8-d1-report-v3.schema.json"},
+    "schema_version": {"const": "mfem-annular-v8-d1-report/v3"},
+    "status": {"enum": ["d1-pass-proceed-to-convergence", "d1-rejected"]},
+    "claim": {"const": "single-mesh-analytic-discriminator-not-field-acceptance"},
+    "benchmark": {"$ref": "#/$defs/identity"},
+    "lineage": {"type": "object", "required": ["accepted_d0_mesh_sha256", "accepted_d0_report_sha256", "rejected_v1_producer_seal_sha256", "rejected_v2_producer_seal_sha256", "scientific_successor_axis"], "additionalProperties": false, "properties": {"accepted_d0_mesh_sha256": {"$ref": "#/$defs/sha256"}, "accepted_d0_report_sha256": {"$ref": "#/$defs/sha256"}, "rejected_v1_producer_seal_sha256": {"$ref": "#/$defs/sha256"}, "rejected_v2_producer_seal_sha256": {"$ref": "#/$defs/sha256"}, "scientific_successor_axis": {"const": "outer-only-source-projector-boundary-marker"}}},
+    "producer": {"type": "object", "required": ["image_id", "producer_executable_sha256", "preflight_executable_sha256", "mfem_version", "mfem_commit", "mpi_ranks", "threads"], "additionalProperties": false, "properties": {"image_id": {"const": "sha256:5bf9be1a19fbd818795b8c4ba2d60186801ae4ce087390124599c486a8ee948e"}, "producer_executable_sha256": {"const": "960edf94ee9377a16e47c9ab02fbf0170301f34889c466db46b5a81963953495"}, "preflight_executable_sha256": {"const": "63001364d564faef7e07ccb16b531f425fef46569c3a513c6777c900634067c6"}, "mfem_version": {"const": "4.9.0"}, "mfem_commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"}, "mpi_ranks": {"const": 1}, "threads": {"const": 1}}},
+    "execution": {"type": "object", "required": ["preflight_exit_code", "preflight_wall_elapsed_s", "solve_exit_code", "solve_wall_elapsed_s", "container_memory_peak_bytes", "retry_count"], "additionalProperties": false, "properties": {"preflight_exit_code": {"const": 0}, "preflight_wall_elapsed_s": {"type": "number", "minimum": 0}, "solve_exit_code": {"const": 0}, "solve_wall_elapsed_s": {"type": "number", "minimum": 0, "maximum": 600}, "container_memory_peak_bytes": {"type": "integer", "minimum": 1, "maximum": 12884901888}, "retry_count": {"const": 0}}},
+    "preflight": {"type": "object"},
+    "scientific": {"type": "object", "required": ["source_projector_boundary_marker"], "additionalProperties": true},
+    "gates": {"type": "array", "minItems": 32, "maxItems": 32, "items": {"$ref": "#/$defs/gate"}},
+    "next_step": {"type": "string", "minLength": 1},
+    "release_acceptance": {"const": false}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["id", "semantic_sha256"], "properties": {"id": {"const": "mfem-annular-loop-v8-d1-v3"}, "semantic_sha256": {"$ref": "#/$defs/sha256"}}},
+    "gate": {"type": "object", "additionalProperties": false, "required": ["id", "observed", "comparison", "threshold", "unit", "passed"], "properties": {"id": {"type": "string", "minLength": 1}, "observed": {"type": "number"}, "comparison": {"enum": ["<=", "=="]}, "threshold": {"type": "number"}, "unit": {"type": "string"}, "passed": {"type": "boolean"}}}
+  }
+}

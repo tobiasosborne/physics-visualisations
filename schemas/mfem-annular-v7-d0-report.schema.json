@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-report.schema.json",
+  "title": "MFEM annular-loop v7 D0 read-only path audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "producer", "status", "artifacts", "path_diagnostics", "h_recovery", "identity_audit", "operations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-annular-v7-d0-report/v1"},
+    "benchmark": {"$ref": "#/$defs/identity"},
+    "producer": {"$ref": "#/$defs/producer"},
+    "status": {"const": "diagnostic-only-no-acceptance"},
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "mesh_sha256", "h_sha256", "b_sha256", "metrics_sha256"],
+        "properties": {
+          "id": {"enum": ["fine", "air-large"]},
+          "mesh_sha256": {"$ref": "#/$defs/sha256"},
+          "h_sha256": {"$ref": "#/$defs/sha256"},
+          "b_sha256": {"$ref": "#/$defs/sha256"},
+          "metrics_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "path_diagnostics": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "path_id", "unit", "functional_value_si", "samples", "unique_element_count", "offset_sensitivity"],
+        "properties": {
+          "artifact_id": {"enum": ["fine", "air-large"]},
+          "path_id": {"enum": ["axis-z-0", "axis-z-0p1", "axis-z-0p2", "ampere-xz"]},
+          "unit": {"enum": ["T", "A"]},
+          "functional_value_si": {"type": "number"},
+          "samples": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sample_index", "containing_element_id", "containing_element_diameter_m"],
+              "properties": {
+                "sample_index": {"type": "integer", "minimum": 0},
+                "containing_element_id": {"type": "integer", "minimum": 0},
+                "containing_element_diameter_m": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          },
+          "unique_element_count": {"type": "integer", "minimum": 1},
+          "offset_sensitivity": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["offset_m", "direction", "functional_value_si", "relative_change"],
+              "properties": {
+                "offset_m": {"enum": [1e-8, 1e-6, 1e-4]},
+                "direction": {"enum": ["+x", "-x", "+y", "-y"]},
+                "functional_value_si": {"type": "number"},
+                "relative_change": {"type": "number", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    },
+    "h_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "iterations", "iteration_limit", "exhausted", "reported_converged", "relative_residual"],
+      "properties": {
+        "system": {"const": "M_H H = F_H(mu^-1 B)"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "iteration_limit": {"type": "integer", "minimum": 1},
+        "exhausted": {"type": "boolean"},
+        "reported_converged": {"type": "boolean"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "identity_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_byte_identical", "h_byte_identical", "b_byte_identical", "metrics_byte_identical"],
+      "properties": {
+        "mesh_byte_identical": {"type": "boolean"},
+        "h_byte_identical": {"type": "boolean"},
+        "b_byte_identical": {"type": "boolean"},
+        "metrics_byte_identical": {"type": "boolean"}
+      }
+    },
+    "operations": {
+      "const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false, "acceptance": false}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "mfem-annular-loop-v7-discriminator"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_source_sha256", "execution_mode", "image_tag", "image_id", "executable_path", "executable_sha256", "mfem_version", "capability"],
+      "properties": {
+        "adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "execution_mode": {"enum": ["host-executable", "container-image"]},
+        "image_tag": {
+          "type": ["string", "null"]
+        },
+        "image_id": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+          ]
+        },
+        "executable_path": {"type": "string", "minLength": 1, "pattern": "^/"},
+        "executable_sha256": {"$ref": "#/$defs/sha256"},
+        "mfem_version": {"const": "4.9.0"},
+        "capability": {"const": "read-only-no-magnetostatic-solve"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"execution_mode": {"const": "container-image"}}},
+          "then": {
+            "properties": {
+              "image_tag": {"const": "physics-visualisations-mfem-annular-v7-discriminator:contract-v0"},
+              "image_id": {"const": "sha256:2a903046af621bcbd41535e38119271d24869151f5f374223eaabf9f56453a82"},
+              "executable_path": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v7-discriminator"}
+            }
+          },
+          "else": {
+            "properties": {
+              "image_tag": {"type": "null"},
+              "image_id": {"type": "null"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

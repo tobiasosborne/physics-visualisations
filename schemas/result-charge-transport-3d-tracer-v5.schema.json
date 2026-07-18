@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/result-charge-transport-3d-tracer-v5.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "claim_level", "benchmark_sha256",
+    "base_benchmark_sha256", "mesh_owner", "boundary_audit",
+    "boundary_type_inventory", "value_type", "vacancy_energy_calculation",
+    "current_unit_policy", "states"
+  ],
+  "properties": {
+    "schema_version": {"const": "charge-transport-direct3d-tracer-result/v5"},
+    "status": {"const": "solver-finite-biased-tracer"},
+    "claim_level": {"const": "bounded-single-mesh-biased-direct3d-tracer"},
+    "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "base_benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_owner": {"const": "ExtendableGrids.simplexgrid"},
+    "boundary_audit": {"type": "object"},
+    "boundary_type_inventory": {"const": ["OhmicContact", "OhmicContact", "InterfaceNone"]},
+    "value_type": {"const": "Float64"},
+    "vacancy_energy_calculation": {"const": false},
+    "current_unit_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integrated", "density", "area_m2", "density_conversion"],
+      "properties": {
+        "integrated": {"const": "A"},
+        "density": {"const": "A/m^2"},
+        "area_m2": {"const": 2.5e-13},
+        "density_conversion": {"const": "integrated current divided exactly once by width_m*depth_m"}
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {"allOf": [{"$ref": "#/$defs/state"}, {"properties": {"id": {"const": "equilibrium"}, "bias_v": {"const": 0.0}}}]},
+        {"allOf": [{"$ref": "#/$defs/state"}, {"properties": {"id": {"const": "forward-0p1V"}, "bias_v": {"const": 0.1}}}]}
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "number17": {"type": "array", "minItems": 17, "maxItems": 17, "items": {"type": "number"}},
+    "number16": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "number"}},
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias_v", "finite_active_unknown_count", "total_active_unknown_count", "cross_section_area_m2", "raw_nodes", "fields", "sections", "terminal", "diagnostics"],
+      "properties": {
+        "id": {"type": "string"},
+        "bias_v": {"type": "number"},
+        "finite_active_unknown_count": {"const": 204},
+        "total_active_unknown_count": {"const": 204},
+        "cross_section_area_m2": {"const": 2.5e-13},
+        "raw_nodes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coordinates_m", "potential_v", "electron_density_per_m3", "hole_density_per_m3"],
+          "properties": {
+            "coordinates_m": {
+              "type": "array",
+              "minItems": 68,
+              "maxItems": 68,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {"type": "number"}
+              }
+            },
+            "potential_v": {"$ref": "#/$defs/number68"},
+            "electron_density_per_m3": {"$ref": "#/$defs/number68"},
+            "hole_density_per_m3": {"$ref": "#/$defs/number68"}
+          }
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x_m", "potential_v", "electron_density_per_m3", "hole_density_per_m3"],
+          "properties": {
+            "x_m": {"$ref": "#/$defs/number17"},
+            "potential_v": {"$ref": "#/$defs/number17"},
+            "electron_density_per_m3": {"$ref": "#/$defs/number17"},
+            "hole_density_per_m3": {"$ref": "#/$defs/number17"}
+          }
+        },
+        "sections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cut_x_m", "electron_current_a", "hole_current_a", "total_current_a", "electron_current_density_a_per_m2", "hole_current_density_a_per_m2", "total_current_density_a_per_m2"],
+          "properties": {
+            "cut_x_m": {"$ref": "#/$defs/number16"},
+            "electron_current_a": {"$ref": "#/$defs/number16"},
+            "hole_current_a": {"$ref": "#/$defs/number16"},
+            "total_current_a": {"$ref": "#/$defs/number16"},
+            "electron_current_density_a_per_m2": {"$ref": "#/$defs/number16"},
+            "hole_current_density_a_per_m2": {"$ref": "#/$defs/number16"},
+            "total_current_density_a_per_m2": {"$ref": "#/$defs/number16"}
+          }
+        },
+        "terminal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["current_a", "current_density_a_per_m2"],
+          "properties": {
+            "current_a": {"type": "number"},
+            "current_density_a_per_m2": {"type": "number"}
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum_electron_density_per_m3", "minimum_hole_density_per_m3", "mass_action_max_abs_log_error", "transverse_potential_spread_v", "transverse_electron_spread_decades", "transverse_hole_spread_decades", "section_current_uniformity_relative", "terminal_to_worst_section_relative", "assembled_total_carrier_residual", "potential_drop_left_minus_right_v"],
+          "properties": {
+            "minimum_electron_density_per_m3": {"type": "number"},
+            "minimum_hole_density_per_m3": {"type": "number"},
+            "mass_action_max_abs_log_error": {"type": "number"},
+            "transverse_potential_spread_v": {"type": "number"},
+            "transverse_electron_spread_decades": {"type": "number"},
+            "transverse_hole_spread_decades": {"type": "number"},
+            "section_current_uniformity_relative": {"type": "number"},
+            "terminal_to_worst_section_relative": {"type": "number"},
+            "potential_drop_left_minus_right_v": {"type": "number"},
+            "assembled_total_carrier_residual": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["interior_node_indices_1based", "interior_total_carrier_imbalance_a", "maximum_interior_total_carrier_imbalance_a", "integrated_current_scale_a", "maximum_relative_to_integrated_current", "definition"],
+              "properties": {
+                "interior_node_indices_1based": {
+                  "type": "array",
+                  "minItems": 60,
+                  "maxItems": 60,
+                  "items": {"type": "integer", "minimum": 1, "maximum": 68}
+                },
+                "interior_total_carrier_imbalance_a": {"$ref": "#/$defs/number60"},
+                "maximum_interior_total_carrier_imbalance_a": {"type": "number"},
+                "integrated_current_scale_a": {"type": "number", "exclusiveMinimum": 0},
+                "maximum_relative_to_integrated_current": {"type": "number"},
+                "definition": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "number60": {"type": "array", "minItems": 60, "maxItems": 60, "items": {"type": "number"}},
+    "number68": {"type": "array", "minItems": 68, "maxItems": 68, "items": {"type": "number"}}
+  }
+}

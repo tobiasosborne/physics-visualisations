@@ -1,0 +1,61 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+ARG D1_V2_IMAGE=physics-visualisations-mfem-annular-v8-d1:v2
+FROM ${D1_V2_IMAGE}
+USER root
+ARG D1_V2_IMAGE_ID=sha256:1d217c96420b42340c9d419f267549851844bc864c5dcfcc2871d7218ffe4e70
+ARG PFEM_EXTRAS_HEADER_SHA256=cb8f8c5e0afed3b7b9ef022d31b74477fc1b26f757fe0a06207f76eaec64603d
+ARG TESLA_HEADER_SHA256=388994bce965d3a26738eac03acd18ace4607bbdae6084dc5bd99ed583581264
+ARG PRODUCER_V2_SOURCE_SHA256=eed7b3eec919afccbc771bc09a4605f4e3c42890aa9e8ed504e1cbddf5f644b7
+ARG MFEM_COMMON_V2_SHA256=bc6797e56e2b1b933412504d528f802edbdd159a42ef6ecdadc4431f66379837
+ARG PROJECTOR_PATCH_SHA256
+ARG TESLA_PROJECTOR_PATCH_SHA256
+ARG PRODUCER_V3_PATCH_SHA256
+COPY magnetics/pfem-extras-outer-only-projector.patch /tmp/projector.patch
+COPY magnetics/tesla-projector-boundary-marker.patch /tmp/tesla-projector.patch
+COPY magnetics/annular_loop_v8_d1_producer_v3.patch /tmp/producer-v3.patch
+RUN test -n "${PROJECTOR_PATCH_SHA256}" \
+    && test -n "${TESLA_PROJECTOR_PATCH_SHA256}" \
+    && test -n "${PRODUCER_V3_PATCH_SHA256}" \
+    && echo "${PFEM_EXTRAS_HEADER_SHA256}  /opt/mfem-v4.9/share/mfem/common/pfem_extras.hpp" | sha256sum --check --strict \
+    && echo "${TESLA_HEADER_SHA256}  /opt/mfem-v4.9/share/mfem/electromagnetics/tesla_solver.hpp" | sha256sum --check --strict \
+    && echo "${PRODUCER_V2_SOURCE_SHA256}  /tmp/producer.cpp" | sha256sum --check --strict \
+    && echo "${MFEM_COMMON_V2_SHA256}  /opt/mfem-v4.9/lib/libmfem-common.so.4.9.0" | sha256sum --check --strict \
+    && echo "${PROJECTOR_PATCH_SHA256}  /tmp/projector.patch" | sha256sum --check --strict \
+    && echo "${TESLA_PROJECTOR_PATCH_SHA256}  /tmp/tesla-projector.patch" | sha256sum --check --strict \
+    && echo "${PRODUCER_V3_PATCH_SHA256}  /tmp/producer-v3.patch" | sha256sum --check --strict \
+    && cd /opt/mfem-v4.9/share/mfem \
+    && patch --fuzz=0 --strip=2 < /tmp/projector.patch \
+    && patch --fuzz=0 --strip=2 < /tmp/tesla-projector.patch \
+    && cd /tmp \
+    && patch --fuzz=0 --strip=1 < /tmp/producer-v3.patch \
+    && rg='SetEssentialBoundaryMarker(marker)' \
+    && grep -F "$rg" /opt/mfem-v4.9/share/mfem/electromagnetics/tesla_solver.hpp \
+    && grep -F 'GetSourceProjectorBoundaryMarker' /tmp/producer.cpp \
+    && mpicxx -std=c++17 -O3 -DNDEBUG -fPIC -shared \
+      -Wl,-soname,libmfem-common.so.4.9.0 \
+      -I/opt/mfem-v4.9/include -I/usr/local/include -I/usr/include \
+      /opt/mfem-v4.9/share/mfem/common/mesh_extras.cpp \
+      /opt/mfem-v4.9/share/mfem/common/fem_extras.cpp \
+      /opt/mfem-v4.9/share/mfem/common/particles_extras.cpp \
+      /opt/mfem-v4.9/share/mfem/common/pfem_extras.cpp \
+      /opt/mfem-v4.9/share/mfem/common/dist_solver.cpp \
+      -L/opt/mfem-v4.9/lib -Wl,-rpath,/opt/mfem-v4.9/lib -lmfem \
+      -L/usr/local/lib -Wl,-rpath,/usr/local/lib -lHYPRE \
+      -L/usr/lib/x86_64-linux-gnu \
+      -Wl,-rpath,/usr/lib/x86_64-linux-gnu -lmetis \
+      -o /opt/mfem-v4.9/lib/libmfem-common.so.4.9.0 \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      -I/opt/mfem-v4.9/share/mfem/electromagnetics \
+      -I/opt/mfem-v4.9/share/mfem/common \
+      /tmp/producer.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/tesla_solver.cpp \
+      -L/opt/mfem-v4.9/lib -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common -lmfem -L/usr/local/lib -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-annular-v8-d1-v3
+LABEL org.physics-visualisations.mfem-annular-v8-d1-v3.predecessor-image-id="${D1_V2_IMAGE_ID}" \
+      org.physics-visualisations.mfem-annular-v8-d1-v3.scientific-axis="outer-only-source-projector-boundary-marker" \
+      org.physics-visualisations.mfem-annular-v8-d1-v3.projector-patch-sha256="${PROJECTOR_PATCH_SHA256}" \
+      org.physics-visualisations.mfem-annular-v8-d1-v3.tesla-projector-patch-sha256="${TESLA_PROJECTOR_PATCH_SHA256}" \
+      org.physics-visualisations.mfem-annular-v8-d1-v3.producer-patch-sha256="${PRODUCER_V3_PATCH_SHA256}" \
+      org.physics-visualisations.mfem-annular-v8-d1-v3.mfem-common-rebuilt="true"

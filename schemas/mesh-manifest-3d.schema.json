@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mesh-manifest-3d.schema.json",
+  "title": "Gmsh-to-DEVSIM 3D mesh seam manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "mesh_spec", "generator", "mesh_format", "physical_groups", "metrics", "devsim_import_probe", "hashes", "canonical_command", "limitations", "warnings"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mesh-manifest-3d/v0"},
+    "status": {"const": "import-compatible"},
+    "mesh_spec": {
+      "type": "object", "additionalProperties": false, "required": ["id", "schema_version", "sha256"],
+      "properties": {"id": {"const": "pn-junction-3d-symmetry-mesh-v0"}, "schema_version": {"const": "mesh-3d-spec/v0"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "generator": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version", "api", "kernel", "license", "license_exception", "num_threads"],
+      "properties": {"name": {"const": "Gmsh"}, "version": {"const": "4.15.2"}, "api": {"const": "python"}, "kernel": {"const": "OpenCASCADE"}, "license": {"const": "GPL-2.0-or-later"}, "license_exception": {"const": "Gmsh linking exception"}, "num_threads": {"const": 1}}
+    },
+    "mesh_format": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version", "encoding", "floating_point_size_bytes"],
+      "properties": {"name": {"const": "MSH"}, "version": {"const": "2.2"}, "encoding": {"const": "ascii"}, "floating_point_size_bytes": {"const": 8}}
+    },
+    "physical_groups": {"type": "object", "minProperties": 5, "additionalProperties": {"$ref": "#/$defs/group"}},
+    "metrics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node_count", "triangle_count", "tetrahedron_count", "unique_x_count", "unique_y_count", "unique_z_count", "bounding_box_m", "junction_left_spacing_m", "junction_right_spacing_m", "junction_mean_spacing_m", "junction_spacing_asymmetry_relative", "minimum_signed_six_volume_m3", "maximum_signed_six_volume_m3"],
+      "properties": {
+        "node_count": {"type": "integer", "minimum": 1}, "triangle_count": {"type": "integer", "minimum": 1}, "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "unique_x_count": {"type": "integer", "minimum": 1}, "unique_y_count": {"type": "integer", "minimum": 1}, "unique_z_count": {"type": "integer", "minimum": 1},
+        "bounding_box_m": {"type": "object", "additionalProperties": false, "required": ["x", "y", "z"], "properties": {"x": {"$ref": "#/$defs/range"}, "y": {"$ref": "#/$defs/range"}, "z": {"$ref": "#/$defs/range"}}},
+        "junction_left_spacing_m": {"type": "number", "exclusiveMinimum": 0}, "junction_right_spacing_m": {"type": "number", "exclusiveMinimum": 0},
+        "junction_mean_spacing_m": {"type": "number", "exclusiveMinimum": 0}, "junction_spacing_asymmetry_relative": {"type": "number", "minimum": 0},
+        "minimum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0}, "maximum_signed_six_volume_m3": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "devsim_import_probe": {
+      "type": "object", "additionalProperties": false, "required": ["status", "version", "mesh_format", "regions", "contacts", "region_node_count", "pde_solve_performed"],
+      "properties": {"status": {"const": "imported"}, "version": {"const": "2.10.0"}, "mesh_format": {"const": "MSH 2.2 ASCII"}, "regions": {"type": "array", "items": {"type": "string"}}, "contacts": {"type": "array", "items": {"type": "string"}}, "region_node_count": {"type": "integer", "minimum": 1}, "pde_solve_performed": {"const": false}}
+    },
+    "hashes": {
+      "type": "object", "additionalProperties": false, "required": ["mesh_spec_sha256", "msh_sha256", "topology_sha256", "uv_lock_sha256"],
+      "properties": {"mesh_spec_sha256": {"$ref": "#/$defs/sha256"}, "msh_sha256": {"$ref": "#/$defs/sha256"}, "topology_sha256": {"$ref": "#/$defs/sha256"}, "uv_lock_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "canonical_command": {"type": "string"}, "limitations": {"type": "array", "minItems": 5, "items": {"type": "string"}}, "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "range": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "items": false},
+    "group": {"type": "object", "additionalProperties": false, "required": ["dimension", "tag", "entity_tags", "element_count", "meaning"], "properties": {"dimension": {"enum": [2, 3]}, "tag": {"type": "integer", "minimum": 1}, "entity_tags": {"type": "array", "items": {"type": "integer", "minimum": 1}}, "element_count": {"type": "integer", "minimum": 1}, "meaning": {"type": "string"}}}
+  }
+}

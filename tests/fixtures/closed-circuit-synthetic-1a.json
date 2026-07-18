@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/current-transfer-control.schema.json",
+  "schema_version": "current-transfer-control/v0",
+  "id": "closed-circuit-synthetic-1a-control",
+  "source_kind": "synthetic-unit-current-control",
+  "status": "contract-control-only",
+  "nominal_current_a": 1.0,
+  "interface_fluxes": [
+    {"interface_id": "semiconductor-to-cathode-contact", "forward_integrated_current_a": 1.0},
+    {"interface_id": "cathode-contact-to-right-lead", "forward_integrated_current_a": 1.0},
+    {"interface_id": "right-lead-to-right-top-elbow", "forward_integrated_current_a": 1.0},
+    {"interface_id": "right-top-elbow-to-right-riser", "forward_integrated_current_a": 1.0},
+    {"interface_id": "right-riser-to-right-bottom-elbow", "forward_integrated_current_a": 1.0},
+    {"interface_id": "right-bottom-elbow-to-return", "forward_integrated_current_a": 1.0},
+    {"interface_id": "return-to-left-bottom-elbow", "forward_integrated_current_a": 1.0},
+    {"interface_id": "left-bottom-elbow-to-left-riser", "forward_integrated_current_a": 1.0},
+    {"interface_id": "left-riser-to-left-top-elbow", "forward_integrated_current_a": 1.0},
+    {"interface_id": "left-top-elbow-to-left-lead", "forward_integrated_current_a": 1.0},
+    {"interface_id": "left-lead-to-anode-contact", "forward_integrated_current_a": 1.0},
+    {"interface_id": "anode-contact-to-semiconductor", "forward_integrated_current_a": 1.0}
+  ],
+  "compatibility": {
+    "exterior_normal_flux_a": 0.0,
+    "integrated_volume_divergence_a": 0.0,
+    "net_compatibility_residual_a": 0.0,
+    "units": "A"
+  },
+  "field_generation": {
+    "discrete_hdiv_field_generated": false,
+    "magnetic_solve_performed": false
+  },
+  "claims": {
+    "diode_current": false,
+    "diode_magnetic_field": false,
+    "accepted_physics": false
+  }
+}

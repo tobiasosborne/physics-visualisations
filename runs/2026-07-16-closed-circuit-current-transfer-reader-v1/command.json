@@ -1,0 +1,16 @@
+{
+  "canonical_command": "uv run --frozen python -m physics_visualisations.mfem_current_transfer_reader_v1 generate --benchmark benchmarks/mfem-current-transfer-reader-api-v1.json --output-dir runs/2026-07-16-closed-circuit-current-transfer-reader-v1",
+  "operations": {
+    "assembly": false,
+    "finite_element_spaces": true,
+    "form": false,
+    "grid_function": false,
+    "matrix": false,
+    "mesh_load": true,
+    "operator": false,
+    "parallel_mesh_wrap": true,
+    "solve": false,
+    "submesh": false
+  },
+  "schema_version": "mfem-current-transfer-reader-api-command/v1"
+}

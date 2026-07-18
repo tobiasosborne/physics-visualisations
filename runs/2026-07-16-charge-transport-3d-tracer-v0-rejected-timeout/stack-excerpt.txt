@@ -1,0 +1,11 @@
+signal 15: Terminated
+in expression starting at references/charge_transport/direct3d_tracer/run_tracer.jl:278
+VoronoiFVM.assemble_nodes at VoronoiFVM/src/vfvm_assembly.jl:75
+VoronoiFVM.eval_and_assemble at VoronoiFVM/src/vfvm_assembly.jl:520
+VoronoiFVM.solve_step! at VoronoiFVM/src/vfvm_solver.jl:27
+ChargeTransport._equilibrium_solve! at ChargeTransport/src/ct_system.jl:1814
+ChargeTransport.equilibrium_solve! at ChargeTransport/src/ct_system.jl:1800
+solve_dimension at references/charge_transport/direct3d_tracer/run_tracer.jl:226
+main at references/charge_transport/direct3d_tracer/run_tracer.jl:253
+maximum observed RSS: 1334752 KiB
+allocations at termination: 115320058; GC cycles: 22

@@ -1,0 +1,158 @@
+{
+    "audit": {
+        "scaffold_equation_digest_after_construct": "c2709dcba03b831127195490b8b5e62b2aa74c2144eeb671376f16ec407e7cf5",
+        "fvm_system_field_inventory": [
+            "grid",
+            "physics",
+            "boundary_values",
+            "boundary_factors",
+            "region_species",
+            "bregion_species",
+            "node_dof",
+            "matrixtype",
+            "species_homogeneous",
+            "num_quantities",
+            "num_parameters",
+            "assembly_data",
+            "boundary_assembly_data",
+            "assembly_type",
+            "is_linear",
+            "outflownoderegions",
+            "generic_matrix_prep",
+            "generic_matrix_backend",
+            "is_complete",
+            "gridaccesslock"
+        ],
+        "target_active_unknown_count": 204,
+        "sparse_solution_field_inventory": [
+            "u",
+            "history"
+        ],
+        "target_equation_digest_after_construct": "c2709dcba03b831127195490b8b5e62b2aa74c2144eeb671376f16ec407e7cf5",
+        "boundary_audit": {
+            "passed": true,
+            "node_count": 68,
+            "boundary_region_inventory": [
+                1,
+                2,
+                3
+            ],
+            "zero_region_face_count": 0,
+            "sidewall_region": 3,
+            "contacts": {
+                "cathode": {
+                    "passed": true,
+                    "face_count": 2,
+                    "node_count": 4,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 2
+                },
+                "anode": {
+                    "passed": true,
+                    "face_count": 2,
+                    "node_count": 4,
+                    "maximum_x_error_m": 0,
+                    "transverse_extents_m": [
+                        [
+                            0,
+                            5.0e-7
+                        ],
+                        [
+                            0,
+                            5.0e-7
+                        ]
+                    ],
+                    "region": 1
+                }
+            },
+            "cell_count": 96,
+            "sidewall_face_count": 128
+        },
+        "scaffold_unknown_storage_type": "VoronoiFVM.SparseSolutionArray{Float64, 2, Int32}",
+        "target_value_type": "Double64",
+        "data_field_inventory": [
+            "F",
+            "qFModel",
+            "regionVolumes",
+            "boundaryType",
+            "contactVoltageFunction",
+            "bulkRecombination",
+            "generationData",
+            "laserModel",
+            "isContinuous",
+            "chargeCarrierList",
+            "electricCarrierList",
+            "ionicCarrierList",
+            "trapCarrierList",
+            "index_psi",
+            "barrierLoweringInfo",
+            "fluxApproximation",
+            "calculationType",
+            "modelType",
+            "generationModel",
+            "λ1",
+            "λ2",
+            "λ3",
+            "generationComplete",
+            "ohmicContactModel",
+            "tempBEE1",
+            "tempBEE2",
+            "tempDOS1",
+            "tempDOS2",
+            "params",
+            "paramsnodal",
+            "paramsoptical",
+            "constants"
+        ],
+        "boundary_type_inventory": [
+            "OhmicContact",
+            "OhmicContact",
+            "InterfaceNone"
+        ],
+        "target_unknown_storage_type": "VoronoiFVM.SparseSolutionArray{Double64, 2, Int32}",
+        "scaffold_active_unknown_count": 204,
+        "data_digest_before": "3f56dafb4cd678bf43c6791e34b5a46a48bde2d118869d47d429daddfd306f04",
+        "scaffold_unknown_digest": "3ed27a33259d56987c1af7bbcdaa3b628458ac797e632011b1aec5448da66955",
+        "target_equation_digest_after_unknowns": "c2709dcba03b831127195490b8b5e62b2aa74c2144eeb671376f16ec407e7cf5",
+        "equation_contract_equal": true,
+        "scaffold_value_type": "Float64",
+        "data_digest_after_construct": "3f56dafb4cd678bf43c6791e34b5a46a48bde2d118869d47d429daddfd306f04",
+        "systems_distinct": true,
+        "physics_callback_inventory": [
+            "flux",
+            "storage",
+            "reaction",
+            "edgereaction",
+            "source",
+            "bflux",
+            "breaction",
+            "bsource",
+            "bstorage",
+            "boutflow",
+            "generic_operator",
+            "generic_operator_sparsity"
+        ],
+        "scaffold_equation_digest_after_unknowns": "c2709dcba03b831127195490b8b5e62b2aa74c2144eeb671376f16ec407e7cf5",
+        "data_identity_equal": true,
+        "grid_identity_equal": true,
+        "scaffold_equation_digest_before": "c2709dcba03b831127195490b8b5e62b2aa74c2144eeb671376f16ec407e7cf5",
+        "target_unknown_digest": "3ed27a33259d56987c1af7bbcdaa3b628458ac797e632011b1aec5448da66955",
+        "data_rewrap_equal": true,
+        "data_digest_after_unknowns": "3f56dafb4cd678bf43c6791e34b5a46a48bde2d118869d47d429daddfd306f04"
+    },
+    "base_benchmark_sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d",
+    "status": "passed-complete-no-solve-preflight",
+    "pde_solve_performed": false,
+    "schema_version": "charge-transport-direct3d-double64-evidence-preflight/v1",
+    "benchmark_sha256": "2d8618d4367f8acff48a136fca8981d43acb199bf047a8ca955fab061a14fbf6"
+}

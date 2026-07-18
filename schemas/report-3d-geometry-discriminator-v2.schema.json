@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-3d-geometry-discriminator-v2.schema.json",
+  "title": "Direct-3D geometry discriminator v2 report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "benchmark",
+    "claim_level",
+    "pde_solve_performed",
+    "dependencies",
+    "retained_v1_evidence",
+    "precision_successor_policy",
+    "candidates",
+    "admitted_arrangements",
+    "status",
+    "files",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://physics-visualisations.local/schemas/report-3d-geometry-discriminator-v2.schema.json"
+    },
+    "schema_version": {"const": "direct3d-geometry-discriminator-report/v2"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "schema_version", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-3d-geometry-discriminator-v2"},
+        "schema_version": {"const": "pn-junction-3d-geometry-discriminator/v2"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "claim_level": {"const": "geometry-only-no-pde"},
+    "pde_solve_performed": {"const": false},
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gmsh_version",
+        "devsim_version",
+        "devsim_extended_precision",
+        "discriminator_source_sha256",
+        "gmsh_adapter_source_sha256",
+        "devsim_mesh_adapter_source_sha256",
+        "benchmark_schema_sha256",
+        "report_schema_sha256"
+      ],
+      "properties": {
+        "gmsh_version": {"const": "4.15.2"},
+        "devsim_version": {"const": "2.10.0"},
+        "devsim_extended_precision": {"type": "boolean"},
+        "discriminator_source_sha256": {"$ref": "#/$defs/sha256"},
+        "gmsh_adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "devsim_mesh_adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "benchmark_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "report_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "retained_v1_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hashes_verified", "decision", "levels"],
+      "properties": {
+        "hashes_verified": {"const": true},
+        "decision": {"const": "stop"},
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "object"}
+        }
+      }
+    },
+    "precision_successor_policy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["executed"],
+      "properties": {"executed": {"const": false}}
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/candidate"}
+    },
+    "admitted_arrangements": {
+      "type": "array",
+      "items": {
+        "enum": ["Left", "Right", "AlternateLeft", "AlternateRight"]
+      },
+      "uniqueItems": true
+    },
+    "status": {"enum": ["admitted", "rejected"]},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "role"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "role": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "metricGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "observed", "threshold", "operator", "unit", "passed"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "observed": {"type": ["number", "integer"]},
+        "threshold": {"type": ["number", "integer"]},
+        "operator": {"enum": ["<=", ">="]},
+        "unit": {"type": "string", "minLength": 1},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arrangement",
+        "mesh",
+        "topology",
+        "circumcentres",
+        "dual",
+        "row_invariance",
+        "quality",
+        "automorphisms",
+        "gates",
+        "status"
+      ],
+      "properties": {
+        "arrangement": {
+          "enum": ["Left", "Right", "AlternateLeft", "AlternateRight"]
+        },
+        "mesh": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "node_count",
+            "edge_count",
+            "triangle_count",
+            "tetrahedron_count",
+            "physical_volume_m3"
+          ],
+          "properties": {
+            "node_count": {"type": "integer", "minimum": 1},
+            "edge_count": {"type": "integer", "minimum": 1},
+            "triangle_count": {"type": "integer", "minimum": 1},
+            "tetrahedron_count": {"type": "integer", "minimum": 1},
+            "physical_volume_m3": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "topology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "positive_orientation_count",
+            "nonpositive_orientation_count",
+            "ownership_mismatch_count",
+            "coverage_mismatch_count"
+          ],
+          "properties": {
+            "positive_orientation_count": {"type": "integer", "minimum": 0},
+            "nonpositive_orientation_count": {"type": "integer", "minimum": 0},
+            "ownership_mismatch_count": {"type": "integer", "minimum": 0},
+            "coverage_mismatch_count": {"type": "integer", "minimum": 0}
+          }
+        },
+        "circumcentres": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outside_count",
+            "boundary_count",
+            "strictly_inside_count",
+            "minimum_barycentric_coordinate",
+            "interior_face_count",
+            "cospherical_face_count",
+            "strict_delaunay_face_count",
+            "delaunay_violation_count"
+          ],
+          "properties": {
+            "outside_count": {"type": "integer", "minimum": 0},
+            "boundary_count": {"type": "integer", "minimum": 0},
+            "strictly_inside_count": {"type": "integer", "minimum": 0},
+            "minimum_barycentric_coordinate": {"type": "number"},
+            "interior_face_count": {"type": "integer", "minimum": 0},
+            "cospherical_face_count": {"type": "integer", "minimum": 0},
+            "strict_delaunay_face_count": {"type": "integer", "minimum": 0},
+            "delaunay_violation_count": {"type": "integer", "minimum": 0}
+          }
+        },
+        "dual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "builtin_edge_couple_sum_m2",
+            "replay_edge_couple_sum_m2",
+            "builtin_edge_node_volume_sum_m3",
+            "replay_edge_node_volume_sum_m3",
+            "builtin_node_volume_sum_m3",
+            "replay_node_volume_sum_m3",
+            "dual_to_physical_volume_ratio",
+            "edge_couple_builtin_replay_max_scaled_error",
+            "edge_node_volume_builtin_replay_max_scaled_error",
+            "node_volume_builtin_replay_max_scaled_error",
+            "nonfinite_edge_couple_count",
+            "negative_edge_couple_count",
+            "minimum_edge_couple_m2"
+          ],
+          "properties": {
+            "builtin_edge_couple_sum_m2": {"type": "number", "minimum": 0},
+            "replay_edge_couple_sum_m2": {"type": "number", "minimum": 0},
+            "builtin_edge_node_volume_sum_m3": {
+              "type": "number",
+              "minimum": 0
+            },
+            "replay_edge_node_volume_sum_m3": {
+              "type": "number",
+              "minimum": 0
+            },
+            "builtin_node_volume_sum_m3": {"type": "number", "minimum": 0},
+            "replay_node_volume_sum_m3": {"type": "number", "minimum": 0},
+            "dual_to_physical_volume_ratio": {"type": "number", "minimum": 0},
+            "edge_couple_builtin_replay_max_scaled_error": {
+              "type": "number",
+              "minimum": 0
+            },
+            "edge_node_volume_builtin_replay_max_scaled_error": {
+              "type": "number",
+              "minimum": 0
+            },
+            "node_volume_builtin_replay_max_scaled_error": {
+              "type": "number",
+              "minimum": 0
+            },
+            "nonfinite_edge_couple_count": {"type": "integer", "minimum": 0},
+            "negative_edge_couple_count": {"type": "integer", "minimum": 0},
+            "minimum_edge_couple_m2": {"type": "number", "minimum": 0}
+          }
+        },
+        "row_invariance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maximum_x_flux_weight_imbalance",
+            "maximum_normalized_coefficient_deviation",
+            "maximum_quadratic_row_relative_spread",
+            "maximum_linear_row_abs_per_m",
+            "worst_plane_x_m",
+            "worst_node_coordinate_m"
+          ],
+          "properties": {
+            "maximum_x_flux_weight_imbalance": {"type": "number", "minimum": 0},
+            "maximum_normalized_coefficient_deviation": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maximum_quadratic_row_relative_spread": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maximum_linear_row_abs_per_m": {"type": "number", "minimum": 0},
+            "worst_plane_x_m": {"type": "number", "minimum": 0},
+            "worst_node_coordinate_m": {
+              "type": "array",
+              "prefixItems": [
+                {"type": "number"},
+                {"type": "number"},
+                {"type": "number"}
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maximum_tet_edge_to_min_altitude", "minimum_mean_ratio_quality"],
+          "properties": {
+            "maximum_tet_edge_to_min_altitude": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minimum_mean_ratio_quality": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "automorphisms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reflect_y", "reflect_z", "rotate_yz_180", "exchange_yz"],
+          "properties": {
+            "reflect_y": {"type": "number", "minimum": 0, "maximum": 1},
+            "reflect_z": {"type": "number", "minimum": 0, "maximum": 1},
+            "rotate_yz_180": {"type": "number", "minimum": 0, "maximum": 1},
+            "exchange_yz": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "gates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/metricGate"}
+        },
+        "status": {"enum": ["admitted", "rejected"]}
+      }
+    }
+  }
+}

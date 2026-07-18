@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-current-transfer-input.schema.json",
+  "title": "MFEM closed-circuit current-transfer input manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "status",
+    "claim_level",
+    "activation_allowed",
+    "contract",
+    "source",
+    "mesh",
+    "transfer",
+    "outputs",
+    "claims",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-current-transfer-input/v0"},
+    "id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["preflight-control-only", "ready-to-solve"]},
+    "claim_level": {"const": "no-physics-adapter-input"},
+    "activation_allowed": {"type": "boolean"},
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "artifact"],
+      "properties": {
+        "id": {"const": "pn-junction-closed-circuit-transfer-v0"},
+        "artifact": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "artifact",
+        "validation_report",
+        "state_analysis_chunk",
+        "state_id",
+        "terminal_current_density_a_per_m2",
+        "diagnostics",
+        "axis_current_density_a_per_m2",
+        "cycle_current_a",
+        "unit_policy"
+      ],
+      "properties": {
+        "kind": {"enum": ["synthetic-unit-current-control", "accepted-direct-3d-semiconductor"]},
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "validation_report": {"anyOf": [{"$ref": "#/$defs/artifact"}, {"type": "null"}]},
+        "state_analysis_chunk": {"anyOf": [{"$ref": "#/$defs/artifact"}, {"type": "null"}]},
+        "state_id": {"type": "string", "minLength": 1},
+        "terminal_current_density_a_per_m2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode", "unit"],
+          "properties": {
+            "anode": {"type": "number"},
+            "cathode": {"type": "number"},
+            "unit": {"const": "A/m^2"}
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["terminal_balance_relative", "current_uniformity_relative", "transverse_component_relative"],
+          "properties": {
+            "terminal_balance_relative": {"type": "number", "minimum": 0.0},
+            "current_uniformity_relative": {"type": "number", "minimum": 0.0},
+            "transverse_component_relative": {"type": "number", "minimum": 0.0}
+          }
+        },
+        "axis_current_density_a_per_m2": {"type": "number"},
+        "cycle_current_a": {"type": "number"},
+        "unit_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coordinate", "current_density", "integrated_current", "project_to_mfem_factor"],
+          "properties": {
+            "coordinate": {"const": "m"},
+            "current_density": {"const": "A/m^2"},
+            "integrated_current": {"const": "A"},
+            "project_to_mfem_factor": {"const": 1.0}
+          }
+        }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest",
+        "artifact",
+        "topology_sha256",
+        "domain_id",
+        "format",
+        "coordinate_unit",
+        "conformal",
+        "region_physical_tags",
+        "interface_physical_tags",
+        "conductor_exterior_physical_tag",
+        "air_volume_physical_tag",
+        "air_outer_physical_tag"
+      ],
+      "properties": {
+        "manifest": {"$ref": "#/$defs/artifact"},
+        "artifact": {"$ref": "#/$defs/artifact"},
+        "topology_sha256": {"$ref": "#/$defs/sha256"},
+        "domain_id": {"enum": ["nominal", "large"]},
+        "format": {"const": "MSH-2.2-ascii"},
+        "coordinate_unit": {"const": "m"},
+        "conformal": {"const": true},
+        "region_physical_tags": {"$ref": "#/$defs/tag_map"},
+        "interface_physical_tags": {"$ref": "#/$defs/tag_map"},
+        "conductor_exterior_physical_tag": {"type": "integer", "minimum": 1},
+        "air_volume_physical_tag": {"type": "integer", "minimum": 1},
+        "air_outer_physical_tag": {"type": "integer", "minimum": 1}
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "version",
+        "commit",
+        "algebra_owner",
+        "mpi_ranks",
+        "threads",
+        "current_space",
+        "multiplier_space",
+        "formulation",
+        "semiconductor_region_id",
+        "metal_region_ids",
+        "terminal_interface_ids",
+        "current_axis",
+        "boundary_conditions",
+        "linear_solver",
+        "maximum_iterations",
+        "relative_tolerance",
+        "pressure_gauge",
+        "weak_divergence_definition",
+        "rescaling_policy",
+        "project_owned_numerical_core",
+        "adapter_source"
+      ],
+      "properties": {
+        "owner": {"const": "MFEM"},
+        "version": {"const": "4.9"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "algebra_owner": {"const": "MFEM/Hypre"},
+        "mpi_ranks": {"const": 1},
+        "threads": {"const": 1},
+        "current_space": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["family", "conformity", "order"],
+          "properties": {
+            "family": {"const": "Raviart-Thomas"},
+            "conformity": {"const": "H(div)"},
+            "order": {"type": "integer", "minimum": 1}
+          }
+        },
+        "multiplier_space": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["family", "conformity", "order"],
+          "properties": {
+            "family": {"const": "discontinuous-L2"},
+            "conformity": {"const": "L2"},
+            "order": {"type": "integer", "minimum": 1}
+          }
+        },
+        "formulation": {"const": "minimum-L2 mixed Darcy extension on the MFEM metal ParSubMesh; prescribed terminal normal trace; zero conductor-air normal trace; weak zero divergence; admitted uniform semiconductor field; ParSubMesh transfer into one parent Raviart-Thomas GridFunction"},
+        "semiconductor_region_id": {"const": "semiconductor"},
+        "metal_region_ids": {"type": "array", "minItems": 11, "maxItems": 11, "uniqueItems": true, "items": {"type": "string"}},
+        "terminal_interface_ids": {"const": ["semiconductor-to-cathode-contact", "anode-contact-to-semiconductor"]},
+        "current_axis": {"const": [1.0, 0.0, 0.0]},
+        "boundary_conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["terminal_normal_trace", "conductor_air_normal_trace"],
+          "properties": {
+            "terminal_normal_trace": {"const": "normal component of (J_axis,0,0) A/m^2 projected by MFEM on both metal/semiconductor faces"},
+            "conductor_air_normal_trace": {"const": "0 A/m^2"}
+          }
+        },
+        "linear_solver": {"const": "MFEM MINRES with MFEM/Hypre block-diagonal Darcy preconditioner"},
+        "maximum_iterations": {"type": "integer", "minimum": 1},
+        "relative_tolerance": {"const": 1e-12},
+        "pressure_gauge": {"const": "MFEM OrthoSolver zero-sum projection on the pressure-Schur preconditioner; compatible singular mixed system starts from zero"},
+        "weak_divergence_definition": {"const": "Euclidean norm of the assembled parent L2 weak-divergence vector divided by max(abs(I_cycle),1e-30 A)"},
+        "rescaling_policy": {"const": "forbidden-before-and-after-solve"},
+        "project_owned_numerical_core": {"const": false},
+        "adapter_source": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reader_preflight", "solver_observables", "solver_metrics", "current_grid_function", "parent_mesh", "field_contract"],
+      "properties": {
+        "reader_preflight": {"const": "reader-preflight.json"},
+        "solver_observables": {"const": "solver-observables.json"},
+        "solver_metrics": {"const": "solver-metrics.json"},
+        "current_grid_function": {"const": "closed-circuit-current.gf"},
+        "parent_mesh": {"const": "closed-circuit-parent.mesh"},
+        "field_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "unit", "association", "basis_family", "basis_order", "value_type", "component_names", "topology_reference", "post_solve_rescaled"],
+          "properties": {
+            "name": {"const": "closed_circuit_total_conventional_current_density"},
+            "unit": {"const": "A/m^2"},
+            "association": {"const": "Raviart-Thomas-Hdiv-grid-function"},
+            "basis_family": {"const": "Raviart-Thomas"},
+            "basis_order": {"type": "integer", "minimum": 1},
+            "value_type": {"const": "float64"},
+            "component_names": {"const": ["x", "y", "z"]},
+            "topology_reference": {"const": "mesh.artifact"},
+            "post_solve_rescaled": {"const": false}
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hdiv_field_generated", "current_transfer_accepted", "diode_magnetic_field", "accepted_physics"],
+      "properties": {
+        "hdiv_field_generated": {"const": false},
+        "current_transfer_accepted": {"const": false},
+        "diode_magnetic_field": {"const": false},
+        "accepted_physics": {"const": false}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"source": {"properties": {"kind": {"const": "synthetic-unit-current-control"}}}}},
+      "then": {
+        "properties": {
+          "status": {"const": "preflight-control-only"},
+          "activation_allowed": {"const": false},
+          "source": {"properties": {"validation_report": {"type": "null"}, "state_analysis_chunk": {"type": "null"}}}
+        }
+      },
+      "else": {
+        "properties": {
+          "status": {"const": "ready-to-solve"},
+          "activation_allowed": {"const": true},
+          "source": {"properties": {"validation_report": {"$ref": "#/$defs/artifact"}, "state_analysis_chunk": {"$ref": "#/$defs/artifact"}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "tag_map": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    }
+  }
+}

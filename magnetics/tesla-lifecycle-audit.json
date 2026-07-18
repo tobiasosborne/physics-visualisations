@@ -1,0 +1,22 @@
+{
+  "schema_version": "mfem-tesla-lifecycle-audit/v0",
+  "mfem": {
+    "version": "4.9",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause"
+  },
+  "primary_sources": {
+    "miniapp": "https://github.com/mfem/mfem/blob/d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec/miniapps/electromagnetics/tesla.cpp",
+    "solver": "https://github.com/mfem/mfem/blob/d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec/miniapps/electromagnetics/tesla_solver.cpp"
+  },
+  "observations": [
+    "TeslaSolver constructor sizes ess_bdr_ and marks every boundary attribute, but does not call HCurlFESpace_->GetEssentialTrueDofs.",
+    "TeslaSolver::Update calls HCurlFESpace_->GetEssentialTrueDofs(ess_bdr_, ess_bdr_tdofs_) before updating grid functions, forms, and discrete operators.",
+    "TeslaSolver::Solve passes ess_bdr_tdofs_ to curlMuInvCurl_->FormLinearSystem.",
+    "The upstream Tesla AMR loop calls PrintSizes, Assemble, and Solve on iteration one; Update is called only after refinement and optionally after rebalance."
+  ],
+  "consequence": "On the first iteration, the declared tangential vector-potential boundary values are projected into the grid function but no essential H(curl) true DOFs are supplied to FormLinearSystem.",
+  "v0_disposition": "retained-rejected-without-relabeling",
+  "successor_test": "Call the supported public Update method once on the unchanged mesh before PrintSizes and Assemble, while restoring pristine upstream HyprePCG and HypreAMS so lifecycle and Krylov effects are not confounded.",
+  "private_numerics_modified": false
+}

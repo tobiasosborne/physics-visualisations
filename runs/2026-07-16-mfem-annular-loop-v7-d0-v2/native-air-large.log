@@ -1,0 +1,5 @@
+command: ["docker", "run", "--rm", "--network", "none", "--read-only", "--user", "1000:1000", "--env", "OMP_NUM_THREADS=1", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations,dst=/repo,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v7-d0-v2,dst=/output", "--workdir", "/repo", "--entrypoint", "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2", "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d", "--mode", "d0-exact", "--artifact-id", "air-large", "--mesh", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/mesh.mesh", "--h-grid-function", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/H.gf", "--b-grid-function", "/repo/runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/B.gf", "--output", "/output/native-air-large.json"]
+returncode: 0
+stdout:
+
+stderr:

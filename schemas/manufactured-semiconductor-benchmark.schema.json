@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/manufactured-semiconductor-benchmark.schema.json",
+  "title": "Manufactured semiconductor operator benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "title",
+    "purpose",
+    "evidence_status",
+    "dependencies",
+    "bernoulli",
+    "domain",
+    "material",
+    "manufactured_solution",
+    "boundary_conditions",
+    "mesh_refinement",
+    "field_contracts",
+    "acceptance",
+    "execution"
+  ],
+  "properties": {
+    "$schema": {"type": "string", "const": "../schemas/manufactured-semiconductor-benchmark.schema.json"},
+    "schema_version": {"type": "string", "enum": ["manufactured-semiconductor-benchmark/v0", "manufactured-semiconductor-benchmark/v1"]},
+    "id": {"type": "string", "enum": ["semiconductor-manufactured-operators-v0", "semiconductor-manufactured-operators-v1", "semiconductor-manufactured-operators-v2"]},
+    "title": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "evidence_status": {"type": "string", "const": "adapter-ready-no-production-solve"},
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["devsim", "mesh_generator"],
+      "properties": {
+        "devsim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required_version", "bernoulli_expression", "license", "native_unit_boundary"],
+          "properties": {
+            "required_version": {"type": "string", "const": "2.10.0"},
+            "bernoulli_expression": {"type": "string", "const": "B(argument)"},
+            "license": {"type": "string", "const": "Apache-2.0"},
+            "native_unit_boundary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "coordinate_cm_per_m",
+                "density_per_cm3_per_per_m3",
+                "mobility_cm2_per_v_s_per_m2_per_v_s",
+                "permittivity_f_per_cm_per_f_per_m",
+                "electric_field_v_per_cm_per_v_per_m",
+                "current_density_a_per_cm2_per_a_per_m2",
+                "charge_density_c_per_cm3_per_c_per_m3",
+                "charge_source_a_per_cm3_per_a_per_m3"
+              ],
+              "properties": {
+                "coordinate_cm_per_m": {"type": "number", "const": 100.0},
+                "density_per_cm3_per_per_m3": {"type": "number", "const": 1e-6},
+                "mobility_cm2_per_v_s_per_m2_per_v_s": {"type": "number", "const": 1e4},
+                "permittivity_f_per_cm_per_f_per_m": {"type": "number", "const": 0.01},
+                "electric_field_v_per_cm_per_v_per_m": {"type": "number", "const": 0.01},
+                "current_density_a_per_cm2_per_a_per_m2": {"type": "number", "const": 0.0001},
+                "charge_density_c_per_cm3_per_c_per_m3": {"type": "number", "const": 1e-6},
+                "charge_source_a_per_cm3_per_a_per_m3": {"type": "number", "const": 1e-6}
+              }
+            }
+          }
+        },
+        "mesh_generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "reason"],
+          "properties": {
+            "name": {"type": "string", "const": "DEVSIM native 1D mesh"},
+            "reason": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "bernoulli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "reference_precision_decimal_digits", "cases"],
+      "properties": {
+        "definition": {"type": "string", "const": "B(x)=x/expm1(x), B(0)=1"},
+        "reference_precision_decimal_digits": {"type": "integer", "minimum": 50},
+        "cases": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "argument", "comparison", "tolerance"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "argument": {"type": "number"},
+              "comparison": {"type": "string", "enum": ["absolute", "relative"]},
+              "tolerance": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "axis", "x_min_m", "x_max_m", "cross_section_area_m2"],
+      "properties": {
+        "dimension": {"type": "integer", "const": 1},
+        "axis": {"type": "string", "const": "x"},
+        "x_min_m": {"type": "number", "const": 0.0},
+        "x_max_m": {"type": "number", "exclusiveMinimum": 0},
+        "cross_section_area_m2": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relative_permittivity",
+        "vacuum_permittivity_f_per_m",
+        "elementary_charge_c",
+        "boltzmann_constant_j_per_k",
+        "temperature_k",
+        "electron_mobility_m2_per_v_s",
+        "hole_mobility_m2_per_v_s",
+        "statistics"
+      ],
+      "properties": {
+        "relative_permittivity": {"type": "number", "exclusiveMinimum": 0},
+        "vacuum_permittivity_f_per_m": {"type": "number", "exclusiveMinimum": 0},
+        "elementary_charge_c": {"type": "number", "exclusiveMinimum": 0},
+        "boltzmann_constant_j_per_k": {"type": "number", "exclusiveMinimum": 0},
+        "temperature_k": {"type": "number", "exclusiveMinimum": 0},
+        "electron_mobility_m2_per_v_s": {"type": "number", "exclusiveMinimum": 0},
+        "hole_mobility_m2_per_v_s": {"type": "number", "exclusiveMinimum": 0},
+        "statistics": {"type": "string", "const": "maxwell-boltzmann-einstein"}
+      }
+    },
+    "manufactured_solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wave_cycles", "potential", "electron_density", "hole_density", "operator_signs"],
+      "properties": {
+        "wave_cycles": {"type": "integer", "minimum": 1},
+        "potential": {"$ref": "#/$defs/offsetAmplitude"},
+        "electron_density": {"$ref": "#/$defs/densityWave", "properties": {"shape": {"const": "sin(k*x)"}}},
+        "hole_density": {"$ref": "#/$defs/densityWave", "properties": {"shape": {"const": "cos(k*x)"}}},
+        "operator_signs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["poisson", "electron_continuity", "hole_continuity"],
+          "properties": {
+            "poisson": {"type": "string", "const": "-div(epsilon*grad(psi))=rho"},
+            "electron_continuity": {"type": "string", "const": "div(Jn)+Gn_charge=0"},
+            "hole_continuity": {"type": "string", "const": "div(Jp)+Gp_charge=0"}
+          }
+        }
+      }
+    },
+    "boundary_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_min", "x_max", "source_semantics"],
+      "properties": {
+        "x_min": {"$ref": "#/$defs/boundary"},
+        "x_max": {"$ref": "#/$defs/boundary"},
+        "source_semantics": {"type": "string", "const": "independent-manufactured-charge-sources-not-a-physical-shared-recombination-law"}
+      }
+    },
+    "mesh_refinement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levels", "junction_or_material_interface"],
+      "properties": {
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "maximum_spacing_m"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "maximum_spacing_m": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        },
+        "junction_or_material_interface": {"type": "boolean", "const": false},
+        "successor_basis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["parent_benchmark_id", "parent_benchmark_sha256", "parent_run_path", "parent_validation_report_sha256", "parent_solver_evidence_sha256", "parent_outcome", "observed_adjacent_pair_orders", "selection_rule"],
+          "properties": {
+            "parent_benchmark_id": {"const": "semiconductor-manufactured-operators-v1"},
+            "parent_benchmark_sha256": {"const": "7b6046905eec5e90a9b3e2def9354c29d323eb98a4e61b5fd70f082547af7901"},
+            "parent_run_path": {"const": "runs/2026-07-16-semiconductor-manufactured-operators-v1"},
+            "parent_validation_report_sha256": {"const": "5100eda452d1f2bdb3d6d5f2a19bf6cb6c156e0ce1ccaafdb3f43e45aa167e14"},
+            "parent_solver_evidence_sha256": {"const": "b9e503d29c390bb400abd2358cb61513171e6c3b17f30439c82036bce0363661"},
+            "parent_outcome": {"const": "rejected"},
+            "observed_adjacent_pair_orders": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["potential", "electron_density", "hole_density", "electron_current_density", "hole_current_density"],
+              "properties": {
+                "potential": {"const": [2.01285054248645, 2.0032226191221683]},
+                "electron_density": {"const": [2.0237353532768108, 2.005893946769352]},
+                "hole_density": {"const": [1.999655710237848, 1.9999701775069574]},
+                "electron_current_density": {"const": [1.003162200241874, 1.0007880474885702]},
+                "hole_current_density": {"const": [1.0028498676422115, 1.000710982167678]}
+              }
+            },
+            "selection_rule": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "contact_current_convention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["analytic_current_orientation", "edge_model_orientation", "devsim_api_orientation", "x_min_api_relation", "x_max_api_relation", "region_outward_relation", "upstream_orientation_evidence"],
+      "properties": {
+        "analytic_current_orientation": {"const": "positive-conventional-current-density-is-plus-x"},
+        "edge_model_orientation": {"const": "edge-node-0-at-x-min-to-node-1-at-x-max"},
+        "devsim_api_orientation": {"const": "positive-from-contact-into-region"},
+        "x_min_api_relation": {"const": "I_contact_native=+J_edge_native[0]*EdgeCouple[0]"},
+        "x_max_api_relation": {"const": "I_contact_native=-J_edge_native[-1]*EdgeCouple[-1]"},
+        "region_outward_relation": {"const": "I_region_outward=-I_contact"},
+        "upstream_orientation_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository", "revision", "release_context", "current_assembly_path", "orientation_path", "current_assembly_call", "orientation_rule"],
+          "properties": {
+            "repository": {"const": "https://github.com/devsim/devsim"},
+            "revision": {"const": "9babeb345111560498594b83350bdd4a87c5bf52"},
+            "release_context": {"const": "v2.10.0try1-source-audited-and-replayed-against-installed-2.10.0"},
+            "current_assembly_path": {"const": "src/AutoEquation/ExprContactEquation.cc"},
+            "orientation_path": {"const": "src/Equation/ContactEquation.cc"},
+            "current_assembly_call": {"const": "integrateEdgeModelOverNodes(edgemodel_current,EdgeCouple,1.0,-1.0)"},
+            "orientation_rule": {"const": "GetHeadOrTail returns n0_sign for edge head/node0 and n1_sign for edge tail/node1"}
+          }
+        }
+      }
+    },
+    "field_contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "potential",
+        "electron_density",
+        "hole_density",
+        "electron_current_density",
+        "hole_current_density",
+        "electron_continuity_residual_density",
+        "hole_continuity_residual_density"
+      ],
+      "properties": {
+        "potential": {"$ref": "#/$defs/nodeFieldV"},
+        "electron_density": {"$ref": "#/$defs/nodeFieldDensity"},
+        "hole_density": {"$ref": "#/$defs/nodeFieldDensity"},
+        "electron_current_density": {"$ref": "#/$defs/edgeCurrent"},
+        "hole_current_density": {"$ref": "#/$defs/edgeCurrent"},
+        "electron_continuity_residual_density": {"$ref": "#/$defs/residualField"},
+        "hole_continuity_residual_density": {"$ref": "#/$defs/residualField"}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver_final_relative_error", "adapter_contract", "relative_l2_definition", "pairwise_order_definition", "finest_relative_l2", "minimum_pairwise_order", "continuity_residual"],
+      "properties": {
+        "solver_final_relative_error": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10},
+        "adapter_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assembly_rhs_maximum_relative", "contact_potential_maximum_abs_v", "contact_carrier_maximum_relative", "terminal_current_mapping_maximum_relative"],
+          "properties": {
+            "assembly_rhs_maximum_relative": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10},
+            "contact_potential_maximum_abs_v": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10},
+            "contact_carrier_maximum_relative": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10},
+            "terminal_current_mapping_maximum_relative": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10}
+          }
+        },
+        "relative_l2_definition": {"type": "string", "const": "sqrt(integral((numeric-exact)^2)/integral(exact^2)) using the solver field basis and physical SI measure"},
+        "pairwise_order_definition": {"type": "string", "const": "log(error_coarse/error_fine)/log(maximum_spacing_coarse/maximum_spacing_fine) for every adjacent pair"},
+        "finest_relative_l2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["potential", "electron_density", "hole_density", "electron_current_density", "hole_current_density"],
+          "properties": {
+            "potential": {"type": "number", "exclusiveMinimum": 0},
+            "electron_density": {"type": "number", "exclusiveMinimum": 0},
+            "hole_density": {"type": "number", "exclusiveMinimum": 0},
+            "electron_current_density": {"type": "number", "exclusiveMinimum": 0},
+            "hole_current_density": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "minimum_pairwise_order": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["potential", "electron_density", "hole_density", "electron_current_density", "hole_current_density"],
+          "properties": {
+            "potential": {"type": "number", "minimum": 0},
+            "electron_density": {"type": "number", "minimum": 0},
+            "hole_density": {"type": "number", "minimum": 0},
+            "electron_current_density": {"type": "number", "minimum": 0},
+            "hole_current_density": {"type": "number", "minimum": 0}
+          }
+        },
+        "continuity_residual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maximum_local_relative", "global_relative", "normalisation_floor_a", "local_definition", "global_definition"],
+          "properties": {
+            "maximum_local_relative": {"type": "number", "exclusiveMinimum": 0},
+            "global_relative": {"type": "number", "exclusiveMinimum": 0},
+            "normalisation_floor_a": {"type": "number", "exclusiveMinimum": 0},
+            "local_definition": {"type": "string", "const": "max_bulk_pde_row(abs(integrated_residual_a)/max(sum_abs_incident_flux_source_boundary_a,normalisation_floor_a)); Dirichlet contact rows are separate constraint rows"},
+            "global_definition": {"type": "string", "const": "abs(sum_node(integrated_residual_a))/max(sum_abs_boundary_current_a,sum_abs_integrated_source_on_bulk_pde_rows_a,normalisation_floor_a); contact-node source is omitted because contact rows replace bulk rows"}
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preflight_command", "bernoulli_probe_command", "assembly_probe_command", "production_solver_command", "production_solver_status", "solver_options", "assembly_rhs_relative_tolerance", "level_timeout_s", "timeout_s"],
+      "properties": {
+        "preflight_command": {"type": "string", "minLength": 1},
+        "bernoulli_probe_command": {"type": "string", "minLength": 1},
+        "assembly_probe_command": {"type": "string", "minLength": 1},
+        "production_solver_command": {"type": "string", "minLength": 1},
+        "production_solver_status": {"type": "string", "const": "adapter-ready-not-run"},
+        "solver_options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "solver_type", "absolute_error", "relative_error", "maximum_iterations", "info"],
+          "properties": {
+            "type": {"type": "string", "const": "dc"},
+            "solver_type": {"type": "string", "const": "direct"},
+            "absolute_error": {"type": "number", "exclusiveMinimum": 0},
+            "relative_error": {"type": "number", "exclusiveMinimum": 0},
+            "maximum_iterations": {"type": "integer", "minimum": 1, "maximum": 100},
+            "info": {"type": "boolean", "const": true}
+          }
+        },
+        "assembly_rhs_relative_tolerance": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-10},
+        "level_timeout_s": {"type": "integer", "minimum": 1, "maximum": 300},
+        "timeout_s": {"type": "integer", "minimum": 1, "maximum": 600}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "schema_version": {"const": "manufactured-semiconductor-benchmark/v0"},
+            "id": {"const": "semiconductor-manufactured-operators-v0"},
+            "execution": {
+              "properties": {
+                "preflight_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification preflight --spec benchmarks/semiconductor-manufactured-operators-v0.json"},
+                "bernoulli_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification bernoulli-probe --spec benchmarks/semiconductor-manufactured-operators-v0.json"},
+                "assembly_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter assembly-probe --spec benchmarks/semiconductor-manufactured-operators-v0.json --level-id coarse"},
+                "production_solver_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter run --spec benchmarks/semiconductor-manufactured-operators-v0.json --output-dir runs/<dated-manufactured-run> --admit-benchmark-sha256 <exact-spec-sha256>"},
+                "solver_options": {
+                  "properties": {
+                    "absolute_error": {"const": 1e-20}
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "schema_version": {"const": "manufactured-semiconductor-benchmark/v0"},
+            "id": {"const": "semiconductor-manufactured-operators-v1"},
+            "execution": {
+              "properties": {
+                "preflight_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification preflight --spec benchmarks/semiconductor-manufactured-operators-v1.json"},
+                "bernoulli_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification bernoulli-probe --spec benchmarks/semiconductor-manufactured-operators-v1.json"},
+                "assembly_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter assembly-probe --spec benchmarks/semiconductor-manufactured-operators-v1.json --level-id coarse"},
+                "production_solver_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter run --spec benchmarks/semiconductor-manufactured-operators-v1.json --output-dir runs/<dated-manufactured-run> --admit-benchmark-sha256 <exact-spec-sha256>"},
+                "solver_options": {
+                  "properties": {
+                    "absolute_error": {"const": 1e-18}
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "required": ["contact_current_convention"],
+          "properties": {
+            "schema_version": {"const": "manufactured-semiconductor-benchmark/v1"},
+            "id": {"const": "semiconductor-manufactured-operators-v2"},
+            "mesh_refinement": {
+              "required": ["successor_basis"],
+              "properties": {
+                "levels": {"const": [
+                  {"id": "coarse", "maximum_spacing_m": 1.25e-8},
+                  {"id": "medium", "maximum_spacing_m": 6.25e-9},
+                  {"id": "fine", "maximum_spacing_m": 3.12501e-9}
+                ]}
+              }
+            },
+            "execution": {
+              "properties": {
+                "preflight_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification preflight --spec benchmarks/semiconductor-manufactured-operators-v2.json"},
+                "bernoulli_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_verification bernoulli-probe --spec benchmarks/semiconductor-manufactured-operators-v2.json"},
+                "assembly_probe_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter assembly-probe --spec benchmarks/semiconductor-manufactured-operators-v2.json --level-id coarse"},
+                "production_solver_command": {"const": "uv run --frozen python -m physics_visualisations.manufactured_devsim_adapter run --spec benchmarks/semiconductor-manufactured-operators-v2.json --output-dir runs/<dated-manufactured-run> --admit-benchmark-sha256 <exact-spec-sha256>"},
+                "solver_options": {"properties": {"absolute_error": {"const": 1e-18}}}
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "offsetAmplitude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offset_v", "amplitude_v", "shape"],
+      "properties": {
+        "offset_v": {"type": "number"},
+        "amplitude_v": {"type": "number"},
+        "shape": {"type": "string", "const": "sin(k*x)"}
+      }
+    },
+    "densityWave": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline_per_m3", "amplitude_fraction", "shape"],
+      "properties": {
+        "baseline_per_m3": {"type": "number", "exclusiveMinimum": 0},
+        "amplitude_fraction": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "shape": {"type": "string", "enum": ["sin(k*x)", "cos(k*x)"]}
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "potential_v", "electron_density_per_m3", "hole_density_per_m3"],
+      "properties": {
+        "type": {"type": "string", "const": "manufactured-dirichlet"},
+        "potential_v": {"type": "number"},
+        "electron_density_per_m3": {"type": "number", "exclusiveMinimum": 0},
+        "hole_density_per_m3": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "nodeFieldV": {"$ref": "#/$defs/nodeFieldBase", "properties": {"unit": {"const": "V"}}},
+    "nodeFieldDensity": {"$ref": "#/$defs/nodeFieldBase", "properties": {"unit": {"const": "m^-3"}}},
+    "nodeFieldBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["association", "basis_order", "unit", "value_type"],
+      "properties": {
+        "association": {"type": "string", "const": "node"},
+        "basis_order": {"type": "integer", "const": 1},
+        "unit": {"type": "string"},
+        "value_type": {"type": "string", "const": "float64"}
+      }
+    },
+    "edgeCurrent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["association", "basis_order", "unit", "value_type", "orientation"],
+      "properties": {
+        "association": {"type": "string", "const": "edge"},
+        "basis_order": {"type": "integer", "const": 0},
+        "unit": {"type": "string", "const": "A/m^2"},
+        "value_type": {"type": "string", "const": "float64"},
+        "orientation": {"type": "string", "const": "edge-node-0-to-node-1-conventional-current"}
+      }
+    },
+    "residualField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["association", "basis_order", "unit", "value_type", "definition"],
+      "properties": {
+        "association": {"type": "string", "const": "node-dual-cell"},
+        "basis_order": {"type": "integer", "const": 0},
+        "unit": {"type": "string", "const": "A/m^3"},
+        "value_type": {"type": "string", "const": "float64"},
+        "definition": {"type": "string", "const": "(oriented-edge-flux+boundary-outward-flux+integrated-node-source)/dual-cell-volume"}
+      }
+    }
+  }
+}

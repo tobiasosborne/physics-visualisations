@@ -1,0 +1,25 @@
+{
+  "adapter_binary": {
+    "path": "bin/mfem-current-transfer",
+    "sha256": "520de7c95d6f0086b18e908342ffbf37109461735f5bad77a100b7f28becceca"
+  },
+  "adapter_source": {
+    "path": "../../magnetics/closed_circuit_transfer_adapter.cpp",
+    "sha256": "570fe35d2746cc7f95379517709f00be5dbfd0315ccbf2fcaf234a7ac062d20b"
+  },
+  "compile": {
+    "compiler": "mpicxx",
+    "flags": ["-O3", "-DNDEBUG", "-std=c++17"],
+    "mpi_ranks": 1
+  },
+  "control_input": {
+    "path": "../../tests/fixtures/closed-circuit-mfem-transfer-preflight-control.json",
+    "sha256": "548e49fe77fda5f5bd52a657b2408633d0624e8475553da46ffe98e38ee131fe"
+  },
+  "mfem_image": {
+    "id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "tag": "physics-visualisations-mfem:4.9"
+  },
+  "reader_preflight_sha256": "0842341c5f71f34449fa5a2940271e34f6e3a8d8274616de02518eb082f52227",
+  "schema_version": "mfem-current-transfer-api-preflight-environment/v0"
+}

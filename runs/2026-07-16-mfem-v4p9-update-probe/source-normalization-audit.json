@@ -1,0 +1,17 @@
+{
+  "cross_section_integral": 0.30000000000000004,
+  "finding": "upstream ju has magnitude radius, so |J| is proportional to radius and the advertised current parameter is not the SI cross-section integral of J_phi",
+  "magnitude_at_inner_radius": 2.4999999999999996,
+  "magnitude_at_outer_radius": 4.999999999999999,
+  "project_disposition": "not-used-as-physical-source",
+  "requested_current": 1.0,
+  "schema_version": "mfem-upstream-source-audit/v0",
+  "source_file": "miniapps/electromagnetics/tesla.cpp",
+  "source_lines": "430-481 at the pinned commit",
+  "upstream_parameters": {
+    "current_parameter": 1.0,
+    "height": 0.4,
+    "inner_radius": 0.2,
+    "outer_radius": 0.4
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mfem-annular-v8-d1-api-native.schema.json",
+  "title": "MFEM annular v8 D1 compile-only API probe output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["adapter_contract", "mfem_version", "mpi_ranks", "compiled_apis", "operations"],
+  "properties": {
+    "adapter_contract": {"const": "mfem-annular-v8-d1-api/v0"},
+    "mfem_version": {"const": "4.9.0"},
+    "mpi_ranks": {"const": 1},
+    "compiled_apis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parallel_discrete_curl_operator", "parallel_linear_form", "vector_fe_boundary_flux_integrator", "explicit_integration_rule", "exact_boundary_attribute_marker", "outer_only_essential_marker"],
+      "properties": {
+        "parallel_discrete_curl_operator": {"const": true},
+        "parallel_linear_form": {"const": true},
+        "vector_fe_boundary_flux_integrator": {"const": true},
+        "explicit_integration_rule": {"const": true},
+        "exact_boundary_attribute_marker": {"const": true},
+        "outer_only_essential_marker": {"const": true}
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production_mesh_loaded", "field_created", "form_created", "operator_created", "assembly_performed", "solve_performed"],
+      "properties": {
+        "production_mesh_loaded": {"const": false},
+        "field_created": {"const": false},
+        "form_created": {"const": false},
+        "operator_created": {"const": false},
+        "assembly_performed": {"const": false},
+        "solve_performed": {"const": false}
+      }
+    }
+  }
+}

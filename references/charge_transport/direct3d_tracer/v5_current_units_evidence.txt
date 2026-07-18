@@ -1,0 +1,67 @@
+ChargeTransport direct-3D v5 current-unit evidence
+==================================================
+
+Pinned environment
+------------------
+
+Julia: 1.12.5
+ChargeTransport.jl: 1.8.0
+VoronoiFVM.jl: 3.5.0
+
+VoronoiFVM source
+-----------------
+
+Installed source path: src/vfvm_testfunctions.jl
+SHA-256: 7b8c43b6dc6c4cfeb9ca3b6aded611f5fcd149caa4cea6e2fe078f4a049c4704
+Function: integrate_∇TxFlux
+
+The pinned docstring defines the returned quantity as the domain integral
+integral_Omega grad(T) dot flux(U) d omega.  The implementation accumulates
+the library edge factor times the carrier flux and the test-function jump.
+For this three-dimensional SI model, the edge callback has A/m units and the
+sigma_kl/h_kl geometric factor has m units, so each carrier entry is an
+integrated current in A.  A current density in A/m^2 therefore requires exactly
+one division by the physical cross-section area.
+
+Installed source path: src/vfvm_assembly.jl
+SHA-256: 387a69503608d59f460651e108eeebd570e4323976371faa8cf3aed1e4e5a1ae
+
+The pinned assembly accumulates the same edge factor times carrier flux into
+each nodal residual row.  A three-dimensional carrier residual row is thus a
+dual-control-volume net carrier-current imbalance in A, not a residual density.
+
+Installed documentation path: docs/src/post.md
+SHA-256: 75f572430386f50b3f04f73e3d6f4dbc0f58da9fce6b17a0fd6059565331721c
+
+The pinned finite-volume integration formula identifies the edge factor as
+sigma_kl/h_kl.  Its dimension is m in three dimensions.
+
+ChargeTransport source
+----------------------
+
+Installed source path: src/ct_physics.jl
+SHA-256: 67d9ed96507ca53c7b3b2875d16a12143f1699376da74cc112f315454b1db2df
+Function: flux_scharfettergummel!
+
+The pinned callback constructs carrier edge flux from charge, thermal voltage,
+mobility, density, and the Bernoulli factors.  With the declared SI inputs its
+three-dimensional edge-flux unit is A/m before multiplication by the
+VoronoiFVM geometric integration factor.
+
+Installed source path: src/ct_system.jl
+SHA-256: bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333
+Function: get_current_val(ctsys, U)
+
+The stationary helper constructs the left-to-right test function, calls
+VoronoiFVM.integrate_∇TxFlux, and sums all carrier entries while excluding
+the electrostatic-potential entry.  Its result is therefore also integrated
+current in A for the three-dimensional SI system.
+
+V5 evidence policy
+------------------
+
+The raw result retains both quantities.  Raw section and terminal currents are
+stored in A.  Derived current densities are stored in A/m^2 after one explicit
+division by width_m*depth_m.  The assembled total-carrier residual is a nodal
+integrated imbalance in A and is divided by an integrated-current scale in A;
+it is not labelled or interpreted as a residual density.

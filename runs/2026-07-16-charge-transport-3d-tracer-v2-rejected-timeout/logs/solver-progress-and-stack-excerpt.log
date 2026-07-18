@@ -1,0 +1,7 @@
+ExtendableGrids allocation diagnostics emitted during grid volume calculation.
+dimension=1 state=equilibrium start
+signal 15: Terminated
+active stage: VoronoiFVM.assemble_nodes / eval_and_assemble / solve_step!
+caller: ChargeTransport._equilibrium_solve! / equilibrium_solve!
+source: references/charge_transport/direct3d_tracer/run_tracer_v1.jl
+allocations at termination: 102286746; GC cycles: 19

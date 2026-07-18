@@ -1,0 +1,65 @@
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+ARG MFEM_BASE_IMAGE=physics-visualisations-mfem:4.9
+FROM ${MFEM_BASE_IMAGE}
+USER root
+ARG MFEM_BASE_IMAGE_ID=sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5
+ARG MFEM_COMMIT=d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec
+ARG FROZEN_ADAPTER_SHA256
+ARG PRODUCER_SOURCE_SHA256
+ARG PREFLIGHT_SOURCE_SHA256
+ARG ACCESSORS_PATCH_SHA256
+ARG SOURCE_PATCH_SHA256
+ARG PRODUCER_ACCESSORS_PATCH_SHA256
+ARG ESSENTIAL_PATCH_SHA256
+ARG ELECTROMAGNETICS_HEADER_SHA256
+COPY magnetics/annular_loop_adapter.cpp /tmp/annular_loop_adapter.cpp
+COPY magnetics/annular_loop_v8_d1_producer.cpp /tmp/producer.cpp
+COPY magnetics/annular_loop_v8_d1_mesh_preflight.cpp /tmp/preflight.cpp
+COPY magnetics/tesla-accessors.patch /tmp/tesla-accessors.patch
+COPY magnetics/tesla-direct-source-rhs.patch /tmp/tesla-direct-source-rhs.patch
+COPY magnetics/tesla-producer-audit-accessors.patch /tmp/producer-accessors.patch
+COPY magnetics/tesla-outer-only-essential.patch /tmp/essential.patch
+COPY magnetics/upstream/mfem-4.9/electromagnetics.hpp /tmp/electromagnetics.hpp
+RUN test -n "${FROZEN_ADAPTER_SHA256}" \
+    && test -n "${PRODUCER_SOURCE_SHA256}" \
+    && test -n "${PREFLIGHT_SOURCE_SHA256}" \
+    && test -n "${ACCESSORS_PATCH_SHA256}" \
+    && test -n "${SOURCE_PATCH_SHA256}" \
+    && test -n "${PRODUCER_ACCESSORS_PATCH_SHA256}" \
+    && test -n "${ESSENTIAL_PATCH_SHA256}" \
+    && test -n "${ELECTROMAGNETICS_HEADER_SHA256}" \
+    && echo "${FROZEN_ADAPTER_SHA256}  /tmp/annular_loop_adapter.cpp" | sha256sum --check --strict \
+    && echo "${PRODUCER_SOURCE_SHA256}  /tmp/producer.cpp" | sha256sum --check --strict \
+    && echo "${PREFLIGHT_SOURCE_SHA256}  /tmp/preflight.cpp" | sha256sum --check --strict \
+    && echo "${ACCESSORS_PATCH_SHA256}  /tmp/tesla-accessors.patch" | sha256sum --check --strict \
+    && echo "${SOURCE_PATCH_SHA256}  /tmp/tesla-direct-source-rhs.patch" | sha256sum --check --strict \
+    && echo "${PRODUCER_ACCESSORS_PATCH_SHA256}  /tmp/producer-accessors.patch" | sha256sum --check --strict \
+    && echo "${ESSENTIAL_PATCH_SHA256}  /tmp/essential.patch" | sha256sum --check --strict \
+    && echo "${ELECTROMAGNETICS_HEADER_SHA256}  /tmp/electromagnetics.hpp" | sha256sum --check --strict \
+    && install -m 0444 /tmp/electromagnetics.hpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/electromagnetics.hpp \
+    && cd /opt/mfem-v4.9/share/mfem \
+    && patch --strip=2 < /tmp/tesla-accessors.patch \
+    && patch --strip=2 < /tmp/tesla-direct-source-rhs.patch \
+    && patch --strip=2 < /tmp/producer-accessors.patch \
+    && patch --strip=2 < /tmp/essential.patch \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      -I/opt/mfem-v4.9/share/mfem/electromagnetics \
+      -I/opt/mfem-v4.9/share/mfem/common \
+      /tmp/producer.cpp \
+      /opt/mfem-v4.9/share/mfem/electromagnetics/tesla_solver.cpp \
+      -L/opt/mfem-v4.9/lib -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common -lmfem -L/usr/local/lib -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-annular-v8-d1 \
+    && mpicxx -O3 -DNDEBUG -std=c++17 \
+      -I/opt/mfem-v4.9/include \
+      -I/opt/mfem-v4.9/share/mfem/common /tmp/preflight.cpp \
+      -L/opt/mfem-v4.9/lib -Wl,-rpath,/opt/mfem-v4.9/lib \
+      -lmfem-common -lmfem -L/usr/local/lib -lHYPRE \
+      -o /opt/mfem-v4.9/bin/mfem-annular-v8-d1-preflight
+LABEL org.physics-visualisations.mfem.commit="${MFEM_COMMIT}" \
+      org.physics-visualisations.mfem.base-image-id="${MFEM_BASE_IMAGE_ID}" \
+      org.physics-visualisations.mfem-annular-v8-d1.producer-source-sha256="${PRODUCER_SOURCE_SHA256}" \
+      org.physics-visualisations.mfem-annular-v8-d1.preflight-source-sha256="${PREFLIGHT_SOURCE_SHA256}" \
+      org.physics-visualisations.mfem-annular-v8-d1.capability="one-rank-bounded-D1-discriminator"

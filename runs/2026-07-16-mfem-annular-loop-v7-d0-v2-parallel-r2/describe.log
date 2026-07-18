@@ -1,0 +1,6 @@
+command: ["docker", "run", "--rm", "--network", "none", "--read-only", "--user", "1000:1000", "--env", "OMP_NUM_THREADS=1", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations,dst=/repo,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2,dst=/output", "--workdir", "/repo", "--entrypoint", "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2", "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600", "--mode", "describe"]
+returncode: 0
+stdout:
+{"adapter_contract":"mfem-annular-v7-d0-v2-parallel/r2","mfem_version":"4.9.0","scalar":"float64","solve_capability":false,"mesh_generation_capability":false,"projection_capability":false,"rescaling_capability":false}
+
+stderr:

@@ -1,0 +1,160 @@
+{
+  "common_grid": {
+    "association": "node",
+    "carrier_floor_per_m3": 1000000.0,
+    "count": 201,
+    "definition": "uniform physical-x samples including contacts and junction"
+  },
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "fine:potential:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:electron_density:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:hole_density:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:potential:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:electron_density:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:hole_density:no-floor-exclusions",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "sample-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:potential:cross-solver-screen",
+      "observed": 0.0002138552491185719,
+      "passed": true,
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:electron_density:cross-solver-screen",
+      "observed": 0.012350202763576235,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<",
+      "id": "electron_density:strict-downward-mesh-trend",
+      "observed": 0.012350202763576235,
+      "passed": true,
+      "threshold": 0.026725432280017003,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:hole_density:cross-solver-screen",
+      "observed": 0.006254679222362114,
+      "passed": true,
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<",
+      "id": "hole_density:strict-downward-mesh-trend",
+      "observed": 0.006254679222362114,
+      "passed": true,
+      "threshold": 0.02174023525561708,
+      "unit": "decades"
+    }
+  ],
+  "metrics": {
+    "fine": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.026725432280017003,
+        "unit": "decades",
+        "x_at_max_error_m": 2.08e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.02174023525561708,
+        "unit": "decades",
+        "x_at_max_error_m": 1.9200000000000003e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00021593177557355236,
+        "unit": "V",
+        "x_at_max_error_m": 1.9200000000000003e-06
+      }
+    },
+    "ultrafine": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.012350202763576235,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.006254679222362114,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0002138552491185719,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      }
+    }
+  },
+  "purpose": "authorize the expensive full 11-state ultrafine sweep only after the worst v1 reverse-bias state trends down and passes unchanged gates",
+  "schema_version": "charge-transport-v2-reverse-screen/0",
+  "sources": {
+    "production": {
+      "path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+      "sha256": "28e62588afee964b11f0d0a53ed01c1855ab8280905fb11c9ad60d24c2acca15"
+    },
+    "study": {
+      "path": "references/charge_transport/v2/output/mesh-study.json",
+      "sha256": "fb05eed09e1f6974ad029fbfcb0057c176f6e6f4f7e2bafa680ffb22f386d228"
+    }
+  },
+  "state_id": "reverse-0p5V",
+  "status": "accepted"
+}

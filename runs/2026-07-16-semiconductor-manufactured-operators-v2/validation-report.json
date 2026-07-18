@@ -1,0 +1,443 @@
+{
+  "$schema": "../../schemas/manufactured-verification-report.schema.json",
+  "benchmark_id": "semiconductor-manufactured-operators-v2",
+  "benchmark_sha256": "1b16b8a9086880098f9c11ed7cc07850beee2b793a9f7ad04f703e9d2b725066",
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "benchmark-identity",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-version",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-converged",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "all-levels-fresh",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "field-unit-sign-association-contract",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "mesh-level-identity",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-relative-l2:potential",
+      "observed": 6.252942173590836e-07,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:coarse:medium:potential",
+      "observed": 2.0002016108669047,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:medium:fine:potential",
+      "observed": 2.000050390687675,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-relative-l2:electron_density",
+      "observed": 1.9031053062237402e-06,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:coarse:medium:electron_density",
+      "observed": 2.0003675800194443,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:medium:fine:electron_density",
+      "observed": 2.0001167594593303,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-relative-l2:hole_density",
+      "observed": 1.8522089111944314e-06,
+      "passed": true,
+      "threshold": 0.0001,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:coarse:medium:hole_density",
+      "observed": 1.99999920803112,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:medium:fine:hole_density",
+      "observed": 2.000142574249841,
+      "passed": true,
+      "threshold": 1.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-relative-l2:electron_current_density",
+      "observed": 0.002899873234289302,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:coarse:medium:electron_current_density",
+      "observed": 1.0000492045313634,
+      "passed": true,
+      "threshold": 0.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:medium:fine:electron_current_density",
+      "observed": 1.0000128729478068,
+      "passed": true,
+      "threshold": 0.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-relative-l2:hole_current_density",
+      "observed": 0.0028417240527707998,
+      "passed": true,
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:coarse:medium:hole_current_density",
+      "observed": 1.0000444075831336,
+      "passed": true,
+      "threshold": 0.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": ">=",
+      "id": "pairwise-order:medium:fine:hole_current_density",
+      "observed": 1.0000112970991668,
+      "passed": true,
+      "threshold": 0.8,
+      "unit": "observed-order"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative:coarse",
+      "observed": 1.0701992302906787e-33,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "contact-row-semantics:coarse",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:coarse:assembly_rhs_maximum_relative",
+      "observed": 1.0883062038168988e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:coarse:contact_potential_maximum_abs_v",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:coarse:contact_electron_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:coarse:contact_hole_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:coarse:terminal_current_mapping_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:coarse:electron",
+      "observed": 1.6214672893751342e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:coarse:electron",
+      "observed": 1.065840507847315e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:coarse:hole",
+      "observed": 1.6833263107303997e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:coarse:hole",
+      "observed": 1.555691786483998e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative:medium",
+      "observed": 9.826576768031439e-34,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "contact-row-semantics:medium",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:medium:assembly_rhs_maximum_relative",
+      "observed": 1.1062880682579341e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:medium:contact_potential_maximum_abs_v",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:medium:contact_electron_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:medium:contact_hole_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:medium:terminal_current_mapping_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:medium:electron",
+      "observed": 2.1053810468431062e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:medium:electron",
+      "observed": 2.5225730089685714e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:medium:hole",
+      "observed": 1.7806675435467637e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:medium:hole",
+      "observed": 1.2700077080901027e-17,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "solver-final-relative:fine",
+      "observed": 9.095375812006371e-34,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "contact-row-semantics:fine",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 0.0,
+      "unit": "failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:fine:assembly_rhs_maximum_relative",
+      "observed": 1.1035794368136682e-16,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:fine:contact_potential_maximum_abs_v",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:fine:contact_electron_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:fine:contact_hole_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "adapter-contract:fine:terminal_current_mapping_maximum_relative",
+      "observed": 0.0,
+      "passed": true,
+      "threshold": 1e-12,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:fine:electron",
+      "observed": 1.924959807708037e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:fine:electron",
+      "observed": 1.1206234109207723e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "local-continuity:fine:hole",
+      "observed": 1.9334382305979705e-16,
+      "passed": true,
+      "threshold": 1e-08,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "global-continuity:fine:hole",
+      "observed": 2.255273984566659e-16,
+      "passed": true,
+      "threshold": 1e-10,
+      "unit": "relative"
+    }
+  ],
+  "input_evidence_sha256": "abcc0994c061090ef9c1fbc6f096412c651c04dce6408612e2123a51a24a097b",
+  "schema_version": "manufactured-verification-report/v0",
+  "status": "accepted",
+  "warnings": []
+}

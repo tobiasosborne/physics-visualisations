@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/partial-contact-3d-run-config.schema.json",
+  "title": "Exact finite-contact DEVSIM process configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study", "source_admission", "id", "phase", "boundary_mode", "mesh_level", "state_ids", "precision", "solver_tolerance", "mesh", "execution"],
+  "properties": {
+    "$schema": {"const": "../../../schemas/partial-contact-3d-run-config.schema.json"},
+    "schema_version": {"const": "partial-contact-3d-run-config/v0"},
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "pn-junction-3d-partial-contact-study-v0"},
+        "sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "source_admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study_sha256", "validation_report_sha256", "field_bundle_index_sha256", "fine_raw_result_sha256", "run_inventory_sha256"],
+      "properties": {
+        "study_sha256": {"$ref": "#/$defs/hash"},
+        "validation_report_sha256": {"$ref": "#/$defs/nonzeroHash"},
+        "field_bundle_index_sha256": {"$ref": "#/$defs/nonzeroHash"},
+        "fine_raw_result_sha256": {"$ref": "#/$defs/nonzeroHash"},
+        "run_inventory_sha256": {"$ref": "#/$defs/nonzeroHash"}
+      }
+    },
+    "id": {"enum": ["partial-coarse-screen", "control-coarse-screen", "partial-medium-screen", "control-medium-screen", "partial-fine-screen", "control-fine-screen", "partial-fine-tight", "control-fine-tight", "partial-fine-full", "control-fine-full"]},
+    "phase": {"enum": ["screen", "full"]},
+    "boundary_mode": {"enum": ["partial-contact", "full-face-control"]},
+    "mesh_level": {"enum": ["coarse", "medium", "fine"]},
+    "state_ids": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 11,
+      "uniqueItems": true,
+      "items": {"enum": ["reverse-0p5V", "reverse-0p4V", "reverse-0p3V", "reverse-0p2V", "reverse-0p1V", "equilibrium", "forward-0p1V", "forward-0p2V", "forward-0p3V", "forward-0p4V", "forward-0p5V"]}
+    },
+    "precision": {"const": "extended"},
+    "solver_tolerance": {"enum": ["baseline", "tight"]},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["si_path", "si_sha256", "native_path", "native_sha256", "audit_path", "audit_sha256", "volume_topology_sha256"],
+      "properties": {
+        "si_path": {"$ref": "#/$defs/safePath"},
+        "si_sha256": {"$ref": "#/$defs/hash"},
+        "native_path": {"$ref": "#/$defs/safePath"},
+        "native_sha256": {"$ref": "#/$defs/hash"},
+        "audit_path": {"$ref": "#/$defs/safePath"},
+        "audit_sha256": {"$ref": "#/$defs/hash"},
+        "volume_topology_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeout_class", "timeout_s", "maximum_resident_memory_bytes", "thread_count"],
+      "properties": {
+        "timeout_class": {"enum": ["coarse-screen", "medium-screen", "fine-screen", "fine-tight", "fine-full"]},
+        "timeout_s": {"type": "integer", "minimum": 1},
+        "maximum_resident_memory_bytes": {"type": "integer", "minimum": 1},
+        "thread_count": {"const": 1}
+      }
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonzeroHash": {"type": "string", "pattern": "^(?!0{64}$)[0-9a-f]{64}$"},
+    "safePath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"}
+  }
+}

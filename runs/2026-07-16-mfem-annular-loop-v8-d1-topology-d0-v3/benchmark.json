@@ -1,0 +1,110 @@
+{
+  "$schema": "../schemas/mfem-annular-v8-d1-topology-d0-v3.schema.json",
+  "acceptance": {
+    "memory_bytes": 12884901888,
+    "mpi_ranks": 1,
+    "tetrahedra_maximum": 600000,
+    "tetrahedron_mean_ratio_minimum": 0.1,
+    "threads": 1,
+    "wall_timeout_s": 600
+  },
+  "claim": "topology-resource-and-api-only-no-pde",
+  "execution": {
+    "bounded_d0_command": "make mfem-annular-v8-d1-d0-v3-build",
+    "contract_schema": {
+      "byte_length": 4538,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3.schema.json",
+      "sha256": "2d1ced9776f9dad89b1f9a4e7865f5e9e06f71729f4ea78f0b5bb9a5bc4c0ae6"
+    },
+    "independent_validation_command": "make mfem-annular-v8-d1-d0-v3-validate",
+    "preflight_command": "make mfem-annular-v8-d1-d0-v3-preflight",
+    "production_d1_command": "intentionally absent and unauthorized",
+    "read_only_reopen_command": "make mfem-annular-v8-d1-d0-v3-reopen",
+    "report_schema": {
+      "byte_length": 4413,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3-report.schema.json",
+      "sha256": "279fc908490668de08eef1717a6dab9e1c4554c17bdb9bbabaf497b30ca5ef17"
+    },
+    "runner": {
+      "byte_length": 24748,
+      "path": "src/physics_visualisations/mfem_annular_v8_d1_topology_d0_v3.py",
+      "sha256": "35d7f1e64c16fa62485833b2da0cf5e69b5fd210228edd8c1b3b7a4b8e60449d"
+    },
+    "validation_schema": {
+      "byte_length": 2859,
+      "path": "schemas/mfem-annular-v8-d1-topology-d0-v3-validation.schema.json",
+      "sha256": "29e86ee24236bd403490ce024507c28a0373667207a53960195060ca25dd0a40"
+    }
+  },
+  "id": "mfem-annular-loop-v8-d1-topology-d0-v3",
+  "mesh_correction": {
+    "acceptance_gate_changed": false,
+    "background_min": "Min(v2-background, observer-threshold)",
+    "distance_field": {
+      "physical_surface_attributes": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "sampling": 100,
+      "type": "Distance"
+    },
+    "owner": "Gmsh-4.15.2-native-background-fields",
+    "physics_changed": false,
+    "post_generation_optimizer": "none",
+    "threshold_field": {
+      "distance_max_m": 0.1,
+      "distance_min_m": 0.0,
+      "sigmoid": false,
+      "size_max_m": 0.1,
+      "size_min_m": 0.0025,
+      "stop_at_distance_max": false,
+      "type": "Threshold"
+    }
+  },
+  "operations": {
+    "assembly_performed": false,
+    "field_created": false,
+    "form_created": false,
+    "operator_created": false,
+    "production_mesh_loaded_in_mfem": false,
+    "solve_performed": false
+  },
+  "predecessor_v2": {
+    "benchmark": {
+      "byte_length": 19652,
+      "path": "benchmarks/mfem-annular-loop-v8-d1-topology-d0-v2.json",
+      "sha256": "a74c4a479d60d7268ec74469ddd2ad2e6b146facc846b9631048866ece2d3674"
+    },
+    "mesh": {
+      "byte_length": 9826025,
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/annular-v8-d1-topology.msh",
+      "sha256": "6f847d2b629ec559ad4c001bba08699c2c3f55694e402485fcb38ee1a640aaee"
+    },
+    "only_failed_gate": "tetrahedron_quality_within_gate",
+    "producer_seal": {
+      "byte_length": 414,
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/SHA256SUMS",
+      "sha256": "72cbc3e28824b18e16f6f20faa1cfd05ce2de65a7ad488f08a2f19c8e652ac7a"
+    },
+    "report": {
+      "byte_length": 14818,
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/topology-report.json",
+      "sha256": "d295ef63aa0860732ac8c34893a597bb952c9e2dc092777289df7d6ef9ed762d"
+    },
+    "required_status": "rejected-no-solve-evidence",
+    "validation": {
+      "byte_length": 2056,
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/validation-report.json",
+      "sha256": "06900ad1ed50caa11d53226edfbc3518f48026c7b7897358d48746786693d829"
+    },
+    "validation_seal": {
+      "byte_length": 166,
+      "path": "runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2/VALIDATION_SHA256SUMS",
+      "sha256": "305d05f79ce428b874d2ace704704a8c184b6000c1f3a079c9a303183f943b3a"
+    }
+  },
+  "purpose": "Hash-distinct quality-only successor to the independently retained v2 rejection. It inherits the complete v2 physical, geometry, observer, API, oracle, resource, and acceptance policy and adds one supported Gmsh Distance/Threshold background field around exact physical observer attributes 101-104. It does not change the 0.1 tetrahedron mean-ratio gate and cannot authorize or perform a magnetic PDE run.",
+  "schema_version": "mfem-annular-v8-d1-topology-d0/v3"
+}

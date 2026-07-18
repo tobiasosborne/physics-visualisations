@@ -1,0 +1,8 @@
+Preflight (completed, no solve):
+JULIA_NUM_THREADS=1 timeout --signal=TERM --kill-after=5s 180s julia --startup-file=no --compile=min --optimize=0 --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/preflight_v2.jl benchmarks/pn-junction-charge-transport-3d-tracer-v2.json runs/2026-07-16-charge-transport-3d-tracer-v2-rejected-timeout/preflight.json
+
+Tracer (terminated by frozen cap):
+JULIA_NUM_THREADS=1 timeout --signal=TERM --kill-after=5s 180s julia --startup-file=no --compile=min --optimize=0 --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/run_tracer_v1.jl benchmarks/pn-junction-charge-transport-3d-tracer-v2.json benchmarks/pn-junction-1d-v0.json /tmp/ct3d-v2-raw.RCQZ1K.json
+
+Validation:
+uv run --frozen python -m physics_visualisations.charge_transport_3d_tracer_evidence

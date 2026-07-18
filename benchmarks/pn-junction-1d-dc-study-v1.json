@@ -1,0 +1,147 @@
+{
+  "$schema": "../schemas/dc-study.schema.json",
+  "schema_version": "dc-study/v0",
+  "id": "pn-junction-1d-dc-study-v1",
+  "title": "DEVSIM 1D p-n junction DC and association-corrected refinement study",
+  "purpose": "Successor to the rejected v0 candidate: bounded DC evidence with exact overlap integration of DEVSIM edge fields and two additional 2x mesh refinements.",
+  "base_benchmark": {
+    "id": "pn-junction-1d-v0",
+    "path": "benchmarks/pn-junction-1d-v0.json",
+    "sha256": "9f59fffe3b3731882cbd7ba1e67360bf41810db543af908ad232c0911b52587e"
+  },
+  "bias_sweep": {
+    "cathode_bias_v": 0.0,
+    "accepted_biases_v": [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "accepted_solve_order_v": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "maximum_continuation_step_v": 0.1,
+    "diagnostic_paths": [
+      {
+        "id": "reverse-proposal-edge",
+        "solve_order_v": [0.0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7, -0.8, -0.9, -1.0],
+        "report_biases_v": [-1.0],
+        "disposition": "excluded",
+        "reason": "Outside the accepted reverse-bias evidence envelope; the baseline has no breakdown model."
+      },
+      {
+        "id": "forward-proposal-edges",
+        "solve_order_v": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+        "report_biases_v": [0.6, 0.7],
+        "disposition": "excluded",
+        "reason": "Outside the accepted moderate-injection evidence envelope; convergence cannot promote these states."
+      }
+    ]
+  },
+  "mesh_refinement": {
+    "refinement_ratio": 2.0,
+    "levels": [
+      {
+        "id": "coarse",
+        "contact_spacing_m": 2.5e-8,
+        "junction_spacing_m": 1e-9
+      },
+      {
+        "id": "medium",
+        "contact_spacing_m": 1.25e-8,
+        "junction_spacing_m": 5e-10
+      },
+      {
+        "id": "fine",
+        "contact_spacing_m": 6.25e-9,
+        "junction_spacing_m": 2.5e-10
+      }
+    ],
+    "comparison_pairs": [
+      ["coarse", "medium"],
+      ["medium", "fine"]
+    ],
+    "accepted_reference_level": "fine"
+  },
+  "nonlinear_tolerance_refinement": {
+    "mesh_level": "medium",
+    "comparison_biases_v": [-0.5, 0.1, 0.5],
+    "levels": [
+      {
+        "id": "baseline",
+        "absolute_error": 1e-6,
+        "relative_error": 1e-20,
+        "maximum_iterations": 100
+      },
+      {
+        "id": "tight",
+        "absolute_error": 1e-8,
+        "relative_error": 1e-24,
+        "maximum_iterations": 100
+      }
+    ],
+    "linear_solver_policy": "DEVSIM direct solver; no project-configurable linear tolerance is exposed by the pinned API."
+  },
+  "observable_definitions": {
+    "comparison_probe_positions_m": [2.5e-7, 1e-6, 1.75e-6, 2.25e-6, 3e-6, 3.75e-6],
+    "low_injection_bulk_probes_m": {
+      "p_region_electron_density": 2.5e-7,
+      "n_region_hole_density": 3.75e-6
+    },
+    "node_interpolation": "piecewise-linear-in-physical-x",
+    "edge_interpolation": "raw-piecewise-constant-DEVSIM-edge-association",
+    "current_relative_difference": {
+      "formula": "abs(a-b)/max(abs(a),abs(b),floor)",
+      "floor_a_per_m2": 1e-30
+    },
+    "terminal_balance": {
+      "formula": "abs(J_anode_outward+J_cathode_outward)/max(abs(J_anode_outward),abs(J_cathode_outward),floor)",
+      "floor_a_per_m2": 1e-30
+    },
+    "carrier_log_difference": {
+      "formula": "max(abs(log10(a)-log10(b)))",
+      "positive_floor_per_m3": 1.0
+    },
+    "electric_field_overlap_relative_l2": {
+      "formula": "sqrt(integral((E_a-E_b)^2 dx))/max(sqrt(integral(E_a^2 dx)),sqrt(integral(E_b^2 dx)),floor)",
+      "integration": "exact-over-union-of-the-two-edge-partitions",
+      "floor_v_per_sqrt_m": 1e-30
+    },
+    "electric_field_voltage_drop": {
+      "formula": "abs(drop_a-drop_b)/max(abs(drop_a),abs(drop_b),floor)",
+      "drop_definition": "integral(E_x dx) evaluated exactly for the piecewise-constant edge field",
+      "floor_v": 1e-12,
+      "intervals": [
+        {"id": "off-contact-device", "x_min_m": 2.5e-7, "x_max_m": 3.75e-6},
+        {"id": "junction-window", "x_min_m": 1.5e-6, "x_max_m": 2.5e-6}
+      ]
+    },
+    "low_injection_ratio": {
+      "formula": "max(max(n_bias_p_probe-n_eq_p_probe,0)/N_A,max(p_bias_n_probe-p_eq_n_probe,0)/N_D)",
+      "interpretation": "Injected minority carrier concentration relative to the local ionised dopant bulk scale at declared off-contact probes."
+    },
+    "three_level_asymptotic_indicator": {
+      "formula": "p=log(abs(O_coarse-O_medium)/abs(O_medium-O_fine))/log(refinement_ratio)",
+      "demonstrated_when": "both differences are finite and positive, fine difference is smaller, and p is positive",
+      "acceptance_role": "reported evidence; no expected order is claimed or used as a passing threshold"
+    }
+  },
+  "acceptance": {
+    "solver_final_relative_error": 1e-12,
+    "positive_carrier_minimum_per_m3": 0.0,
+    "equilibrium_current_density_abs_a_per_m2": 1e-10,
+    "terminal_balance_relative_error": 1e-6,
+    "current_uniformity_relative_error": 1e-6,
+    "low_injection_ratio": 0.01,
+    "mesh_terminal_current_relative_change": 0.005,
+    "mesh_potential_probe_max_abs_v": 0.001,
+    "mesh_carrier_probe_max_abs_decades": 0.02,
+    "mesh_electric_field_overlap_relative_l2": 0.01,
+    "mesh_electric_field_voltage_drop_relative_change": 0.01,
+    "tolerance_terminal_current_relative_change": 0.0005,
+    "tolerance_potential_probe_max_abs_v": 0.0001,
+    "tolerance_carrier_probe_max_abs_decades": 0.002,
+    "tolerance_electric_field_overlap_relative_l2": 0.001,
+    "tolerance_electric_field_voltage_drop_relative_change": 0.001
+  },
+  "execution": {
+    "solver_process_timeout_s": 60,
+    "serial": true,
+    "thread_count": 1,
+    "canonical_command": "uv run python -m physics_visualisations.dc_study generate --study benchmarks/pn-junction-1d-dc-study-v1.json --output-dir runs/2026-07-16-pn-junction-dc-study-v1"
+  },
+  "validity_claim": "Acceptance applies only to this numerical benchmark model on -0.5 V through +0.5 V. It is not independent-solver agreement or fabrication-specific validation."
+}

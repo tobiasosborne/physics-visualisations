@@ -1,0 +1,29 @@
+stage=complete-double64-evidence-preflight start
+stage=grid-construction-3d complete
+stage=boundary-audit-3d complete
+stage=parameter-construction-3d complete
+stage=system-construction-3d complete
+stage=complete-double64-evidence-preflight complete
+	Command being timed: "prlimit --as=12884901888 -- timeout --signal=TERM --kill-after=5s 180s env JULIA_NUM_THREADS=1 julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/preflight_v6_evidence_v1.jl benchmarks/pn-junction-charge-transport-3d-tracer-v6.json benchmarks/pn-junction-1d-v0.json runs/2026-07-18-charge-transport-3d-tracer-v6-evidence-v1-preflight/preflight.json"
+	User time (seconds): 64.98
+	System time (seconds): 1.56
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1272624
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 272218
+	Voluntary context switches: 53
+	Involuntary context switches: 1501
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

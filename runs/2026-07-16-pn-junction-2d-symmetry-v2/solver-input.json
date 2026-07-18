@@ -1,0 +1,41 @@
+{
+  "benchmark_id": "pn-junction-2d-symmetry-v2",
+  "benchmark_sha256": "b1338579582528bd800cbc03b99db05de463025b033324b2bfd9b116447caa14",
+  "fresh_solve": {
+    "mesh_level": "fine",
+    "precision": "extended",
+    "required": true,
+    "reuse_refinement_solution_forbidden": true,
+    "solver_tolerance": "v1-baseline-unchanged",
+    "state_count": 11,
+    "state_ids": [
+      "reverse-0p5V",
+      "reverse-0p4V",
+      "reverse-0p3V",
+      "reverse-0p2V",
+      "reverse-0p1V",
+      "equilibrium",
+      "forward-0p1V",
+      "forward-0p2V",
+      "forward-0p3V",
+      "forward-0p4V",
+      "forward-0p5V"
+    ]
+  },
+  "refinement_evidence": {
+    "raw_result_file_sha256": "a2962825869e954074522a9d05fe12a97cf5896d89a14460dece2dd7746f9b28",
+    "raw_result_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/raw-study-result.json",
+    "report_file_sha256": "cbc36eb34eec724c24ac51498382be2fe86269102080a019be9d13b30d99b2e1",
+    "report_path": "runs/2026-07-16-pn-junction-2d-refinement-study-v0/validation-report.json",
+    "report_sha256": "bbcdb4f06c46f7926244108decf7d7e988bebe176b0efe743611d1fa013ef2d0",
+    "required_claim_level": "refinement-evidence-only",
+    "required_gate_count": 132,
+    "required_passed_gate_count": 132,
+    "required_status": "characterized",
+    "study_id": "pn-junction-2d-refinement-study-v0",
+    "study_path": "benchmarks/pn-junction-2d-refinement-study-v0.json",
+    "study_sha256": "caa97c2061ba61e1f11c57e5946f9b0b3f8f0e918644b541605684facf28f279"
+  },
+  "solver_mesh_native_sha256": "9c793fcda682e991622dd32520d96e3264da0eb4a0d49e50f1e27f82daee7875",
+  "source_mesh_si_sha256": "c8cef0310d6417de8cb69845e2f30ec49ea18c61f21afe9ace8f8bfd8e7e00ea"
+}

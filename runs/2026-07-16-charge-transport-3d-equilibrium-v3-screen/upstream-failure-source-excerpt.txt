@@ -1,0 +1,21 @@
+Pinned ChargeTransport 1.8.0 source:
+src/ct_system.jl SHA-256 bf4f28279c6c1e3b75863ef44410b7bc181062e384b118ec305b2fc2dda72333
+
+equilibrium_solve! base implementation, lines 1827-1829:
+for ibreg in grid[BFaceRegions]
+    set_contact!(ctsys, ibreg, Δu = 0.0)
+end
+
+set_contact! dispatch, line 1698:
+set_contact!(ctsys, ibreg, ; Δu) = __set_contact!(ctsys, ibreg, Δu, ctsys.data.boundaryType[ibreg])
+
+Observed adapter fact:
+BFaceRegions contains project-assigned region 0 on 128 no-flux sidewall
+triangles. boundaryType has two entries for contact regions 1 and 2.
+set_contact!(..., 0) therefore attempts one-based Julia vector index 0 and
+raises BoundsError before equilibrium is returned.
+
+Classification:
+This localizes the retained result to an invalid project adapter boundary-region
+mapping. It is not a ChargeTransport/VoronoiFVM backend no-go and is not a
+physics result.

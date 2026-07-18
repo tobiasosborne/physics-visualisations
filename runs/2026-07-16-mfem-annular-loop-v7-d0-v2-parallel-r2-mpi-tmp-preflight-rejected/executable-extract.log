@@ -1,0 +1,6 @@
+command: ["docker", "run", "--rm", "--network", "none", "--read-only", "--user", "1000:1000", "--env", "OMP_NUM_THREADS=1", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations,dst=/repo,readonly", "--mount", "type=bind,src=/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2,dst=/output", "--workdir", "/repo", "--entrypoint", "/bin/cat", "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600", "--", "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2"]
+returncode: 0
+stdout:
+binary bytes omitted; byte_length=90624; sha256=01deb5da5aae9f3e024910d632d287946b6e064f099fa1f4f7ada002c8c54f83
+
+stderr:

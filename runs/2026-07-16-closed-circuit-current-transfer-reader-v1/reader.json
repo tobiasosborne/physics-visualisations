@@ -1,0 +1,231 @@
+{
+  "finite_element_api": {
+    "current_family": "Raviart-Thomas",
+    "current_order": 1,
+    "current_true_dofs": 227958,
+    "multiplier_family": "discontinuous-L2",
+    "multiplier_order": 1,
+    "multiplier_true_dofs": 100344
+  },
+  "mesh": {
+    "boundary_attribute_counts": {
+      "201": 14,
+      "202": 14,
+      "203": 14,
+      "204": 14,
+      "205": 14,
+      "206": 14,
+      "207": 14,
+      "208": 14,
+      "209": 14,
+      "210": 14,
+      "211": 14,
+      "212": 14,
+      "301": 1520,
+      "302": 1456
+    },
+    "boundary_elements": 3144,
+    "dimension": 3,
+    "elements": 25086,
+    "faces": 50900,
+    "space_dimension": 3,
+    "vertices": 4462,
+    "volume_attribute_counts": {
+      "1": 218,
+      "10": 100,
+      "100": 22882,
+      "11": 200,
+      "12": 65,
+      "2": 70,
+      "3": 200,
+      "4": 100,
+      "5": 272,
+      "6": 101,
+      "7": 505,
+      "8": 101,
+      "9": 272
+    }
+  },
+  "mfem_version": "4.9.0",
+  "mode": "reader-api-preflight-only",
+  "mpi_ranks": 1,
+  "named_faces": [
+    {
+      "attribute": 201,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        1,
+        2
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 202,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        2,
+        3
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 203,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        3,
+        4
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 204,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        4,
+        5
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 205,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        5,
+        6
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 206,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        6,
+        7
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 207,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        7,
+        8
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 208,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        8,
+        9
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 209,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        9,
+        10
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 210,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        10,
+        11
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 211,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        11,
+        12
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 212,
+      "element_count": 14,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        1,
+        12
+      ],
+      "two_owner_count": 14,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 301,
+      "element_count": 1520,
+      "one_owner_count": 0,
+      "owner_attributes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        100
+      ],
+      "two_owner_count": 1520,
+      "unexpected_owner_count": 0
+    },
+    {
+      "attribute": 302,
+      "element_count": 1456,
+      "one_owner_count": 1456,
+      "owner_attributes": [
+        100
+      ],
+      "two_owner_count": 0,
+      "unexpected_owner_count": 0
+    }
+  ],
+  "operations": {
+    "assembly": false,
+    "finite_element_spaces": true,
+    "form": false,
+    "grid_function": false,
+    "matrix": false,
+    "mesh_load": true,
+    "operator": false,
+    "parallel_mesh_wrap": true,
+    "solve": false,
+    "submesh": false
+  },
+  "schema_version": "mfem-current-transfer-reader-api/v1"
+}

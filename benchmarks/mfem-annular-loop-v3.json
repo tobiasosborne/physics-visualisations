@@ -1,0 +1,127 @@
+{
+  "$schema": "../schemas/magnetics-benchmark-v1.schema.json",
+  "schema_version": "magnetics-benchmark/v1",
+  "id": "mfem-annular-loop-v3",
+  "purpose": "Separately frozen smooth compact successor to rejected v2, evaluating whether an interface-zero exactly normalized source is represented and solved within every unchanged v2 acceptance threshold.",
+  "dependency": {
+    "solver": {
+      "name": "MFEM TeslaSolver",
+      "version": "4.9",
+      "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "license": "BSD-3-Clause",
+      "installation": "magnetics/Dockerfile.mfem from the pinned official CPU image",
+      "container_digest": "sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f",
+      "archive_sha256": "5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539"
+    },
+    "mesh_generator": {
+      "name": "Gmsh",
+      "version": "4.15.2",
+      "commit": null,
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "installation": "uv.lock geometry dependency"
+    },
+    "oracle": {
+      "name": "mpmath",
+      "version": "1.4.0",
+      "commit": null,
+      "license": "BSD-3-Clause",
+      "installation": "uv.lock direct project dependency",
+      "archive_sha256": "d272b40c031ba0ee385e7e5fc735b48560d9838a0d7fbca109919efd23580a22"
+    }
+  },
+  "geometry": {
+    "coordinate_system": "right-handed Cartesian SI",
+    "axis": "+z",
+    "origin_m": [0.0, 0.0, 0.0],
+    "air_shape": "sphere",
+    "mesh_source": "generated-per-configuration",
+    "interface_contract": "Gmsh OCC fragments a spherical air volume with an annular cylinder; tetrahedra share the four source-interface surfaces, while only the spherical surface is an MFEM boundary."
+  },
+  "source": {
+    "type": "closed-azimuthal-volume-current",
+    "profile": "smooth-compact-polynomial-cross-section",
+    "inner_radius_m": 0.2,
+    "outer_radius_m": 0.3,
+    "axial_min_m": -0.05,
+    "axial_max_m": 0.05,
+    "current_a": 1.0,
+    "normalization_coefficient": 36.0,
+    "direction": "+phi",
+    "current_density_definition": "J_phi=C*(r-r_in)*(r_out-r)*(z-z_min)*(z_max-z), C=36*I/((r_out-r_in)^3*(z_max-z_min)^3), inside the annular rectangular cross-section and zero outside",
+    "normalization_definition": "independent 80-decimal-digit two-dimensional quadrature must recover integral(J_phi dr dz)=I; the factor 36 follows from the product of the two quadratic-profile integrals"
+  },
+  "physics": {
+    "coordinate_unit": "m",
+    "current_density_unit": "A/m^2",
+    "vector_potential_unit": "T*m",
+    "magnetic_flux_density_unit": "T",
+    "permeability_h_per_m": 1.2566370614359173e-6,
+    "boundary_condition": "zero tangential vector potential on the spherical outer boundary",
+    "gauge_handling": "MFEM TeslaSolver singular curl-curl problem with Hypre AMS SetSingularProblem; A is a solver-selected gauge representative and is not an acceptance oracle",
+    "analytic_oracle": "independent mpmath 1.4.0 80-decimal-digit two-dimensional Gauss-Legendre evaluation of the free-space on-axis Biot-Savart integral over the smooth compact source cross-section",
+    "ampere_contour_xz_m": [0.15, 0.35, -0.1, 0.1]
+  },
+  "discretization": {
+    "fe_order": 1,
+    "a_space": "Nedelec H(curl)",
+    "b_space": "Raviart-Thomas H(div), discrete curl of A",
+    "j_space": "Nedelec H(curl)",
+    "source_cleaning": "MFEM common::DivergenceFreeProjector",
+    "solver_lifecycle": "MFEM ParMesh Finalize(true), TeslaSolver constructor, public Update on unchanged mesh, PrintSizes, Assemble, Solve; Update populates essential H(curl) boundary true DOFs before FormLinearSystem",
+    "primary_linear_solver": "MFEM HyprePCG",
+    "preconditioner": "MFEM HypreAMS SetSingularProblem",
+    "linear_relative_tolerance": 1e-12,
+    "linear_max_iterations": 50,
+    "linear_krylov_dimension": 0,
+    "mass_pcg_relative_tolerance": 1e-12,
+    "mass_pcg_max_iterations": 500,
+    "projector_pcg_relative_tolerance": 1e-14,
+    "projector_pcg_max_iterations": 200,
+    "cross_section_quadrature_points_per_axis": 96,
+    "ampere_points_per_side": 128,
+    "oracle_decimal_digits": 80
+  },
+  "studies": {
+    "mesh": [
+      {"id": "coarse", "air_radius_m": 1.6, "source_mesh_size_m": 0.04, "air_mesh_size_m": 0.18},
+      {"id": "medium", "air_radius_m": 1.6, "source_mesh_size_m": 0.022, "air_mesh_size_m": 0.14},
+      {"id": "fine", "air_radius_m": 1.6, "source_mesh_size_m": 0.0125, "air_mesh_size_m": 0.10}
+    ],
+    "air_domain": [
+      {"id": "air-short", "air_radius_m": 0.8, "source_mesh_size_m": 0.0125, "air_mesh_size_m": 0.10},
+      {"id": "air-nominal", "air_radius_m": 1.2, "source_mesh_size_m": 0.0125, "air_mesh_size_m": 0.10},
+      {"id": "air-large", "air_radius_m": 1.6, "source_mesh_size_m": 0.0125, "air_mesh_size_m": 0.10}
+    ]
+  },
+  "probes": [
+    {"id": "axis-center", "position_m": [0.0, 0.0, 0.0], "analytic_bz_oracle": true},
+    {"id": "axis-z-0p1", "position_m": [0.0, 0.0, 0.1], "analytic_bz_oracle": true},
+    {"id": "axis-z-0p2", "position_m": [0.0, 0.0, 0.2], "analytic_bz_oracle": true},
+    {"id": "source-midplane", "position_m": [0.25, 0.0, 0.0], "analytic_bz_oracle": false}
+  ],
+  "acceptance": {
+    "source_integral_relative_error": 1e-14,
+    "source_callback_relative_error": 1e-14,
+    "mesh_source_volume_relative_error": 1e-12,
+    "mesh_interface_surface_count": 4,
+    "mesh_outer_boundary_surface_count": 1,
+    "clean_current_relative_error": 0.02,
+    "ampere_current_relative_error": 0.02,
+    "clean_weak_divergence_relative_residual": 1e-10,
+    "div_b_relative_l2": 1e-10,
+    "linear_relative_residual": 1e-10,
+    "analytic_bz_relative_error": 0.01,
+    "mesh_bz_relative_change": 0.01,
+    "air_domain_bz_relative_change": 0.01,
+    "require_decreasing_mesh_change": true,
+    "require_decreasing_air_domain_change": true
+  },
+  "execution": {
+    "mpi_ranks": 1,
+    "threads": 1,
+    "run_timeout_s": 180,
+    "image_tag": "physics-visualisations-mfem:4.9",
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.magnetics generate --benchmark benchmarks/mfem-annular-loop-v3.json --output-dir runs/2026-07-16-mfem-annular-loop-v3"
+  },
+  "validity_claim": "Analytic MFEM integration benchmark only; no semiconductor-current transfer and no diode self-field claim."
+}

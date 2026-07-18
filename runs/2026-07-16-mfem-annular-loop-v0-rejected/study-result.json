@@ -1,0 +1,1949 @@
+{
+  "$schema": "../../schemas/magnetics-study-result.schema.json",
+  "air_domain_comparisons": [
+    {
+      "coarser_id": "air-short",
+      "finer_id": "air-nominal",
+      "max_bz_relative_change": 1.1672134585861071,
+      "probe_relative_changes": {
+        "axis-center": 0.7128228528155461,
+        "axis-z-0p1": 0.6514572126166394,
+        "axis-z-0p2": 1.1672134585861071
+      }
+    },
+    {
+      "coarser_id": "air-nominal",
+      "finer_id": "air-large",
+      "max_bz_relative_change": 1.2451285318665841,
+      "probe_relative_changes": {
+        "axis-center": 1.093705243352906,
+        "axis-z-0p1": 1.2451285318665841,
+        "axis-z-0p2": 1.2090213556602711
+      }
+    }
+  ],
+  "benchmark": {
+    "id": "mfem-annular-loop-v0",
+    "sha256": "f00b06c4662d9629adaaea4d02c960ca7bfe14d2375f10dad7d89b5965f2686a"
+  },
+  "hashes": {
+    "comparison_data_sha256": "edfb01396c6d4211c4e3c6c5fd750938500f48ca4d4262de99559b938229c510",
+    "scientific_data_sha256": "cda4bc65237569322cc74ce2f0b8ce6dcb657296d8b7a916e2d7850aff30c965"
+  },
+  "mesh_comparisons": [
+    {
+      "coarser_id": "coarse",
+      "finer_id": "medium",
+      "max_bz_relative_change": 1.0,
+      "probe_relative_changes": {
+        "axis-center": 1.0,
+        "axis-z-0p1": 1.0,
+        "axis-z-0p2": 1.0
+      }
+    },
+    {
+      "coarser_id": "medium",
+      "finer_id": "fine",
+      "max_bz_relative_change": 1.0000000000000058,
+      "probe_relative_changes": {
+        "axis-center": 1.0000000000000033,
+        "axis-z-0p1": 1.0000000000000027,
+        "axis-z-0p2": 1.0000000000000058
+      }
+    }
+  ],
+  "provenance": {
+    "accessor_patch_sha256": "e07f327da3cc73ed04f4c89e5ab841977dceccf8fe363e1fc6671d4b3fbe9afc",
+    "adapter_source_sha256": "05f04a6ff32d585b6b73304cf027461c519dfd038216d32ec981bf93c5f1a408",
+    "canonical_command": "uv run python -m physics_visualisations.magnetics generate --benchmark benchmarks/mfem-annular-loop-v0.json --output-dir runs/2026-07-16-mfem-annular-loop-v0",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "dockerfile_sha256": "786904a62aa0857c4ae8b50926b0fb93a0046062952414854f48fb7fc09502a9",
+    "image_id": "sha256:a3920a7fa3d94d43b67fdd3f826b4f357d10302ac460bb9aca4829054f665016",
+    "image_repo_digests": [
+      "physics-visualisations-mfem@sha256:a3920a7fa3d94d43b67fdd3f826b4f357d10302ac460bb9aca4829054f665016"
+    ],
+    "image_tag": "physics-visualisations-mfem:4.9",
+    "license": "BSD-3-Clause",
+    "solver": "MFEM TeslaSolver",
+    "version": "4.9"
+  },
+  "runs": [
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-coarse:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "0",
+        "--air-radius-m",
+        "1.2",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "fcc71cbb406837e2a2b9203521a7a65a389763b073a15291a6d61e98a12a9de1",
+        "B.gf": "045cf171921efea168f1cb7395ea9ab917e6fec4737a1e1df5e5a153b0b7c221",
+        "J-raw.gf": "b8923d0d194334ce70d59cf333da686c3269d971ba453f60d73c4738cd25e9ba",
+        "J.gf": "e095164095692c78e6f7464cd5c367187fa2236443925566ab8d363b00cca273",
+        "mesh.mesh": "6a8199057cd5152eb061808d3d667beedb5edd1eadf6ba7282c1bfad21521807",
+        "metrics.json": "59f61cfadd28d743a47b423695dcce286c7d11729c0d2071c21ea5dee6d83eec",
+        "solver.log": "f0cf7203089b874e637945b4d00bd41d13478c25fed028819d7fcd5405b43092"
+      },
+      "id": "coarse",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 1.2,
+          "elements": 56,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 0,
+          "vertices": 79
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 0,
+          "B_l2_t_sqrt_m3": 0,
+          "J_clean_weak_divergence_relative_algebraic": 0,
+          "J_l2_a_per_m2_sqrt_m3": 0,
+          "J_raw_l2_a_per_m2_sqrt_m3": 0,
+          "J_raw_weak_divergence_relative_algebraic": 0,
+          "div_B_l2_t_per_m_sqrt_m3": 0,
+          "div_B_relative_l2": 0
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              0,
+              0,
+              0
+            ],
+            "B_t": [
+              0,
+              0,
+              0
+            ],
+            "J_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 1.0,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              0,
+              0,
+              0
+            ],
+            "B_t": [
+              0,
+              0,
+              0
+            ],
+            "J_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 1.0,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              0,
+              0,
+              0
+            ],
+            "B_t": [
+              0,
+              0,
+              0
+            ],
+            "J_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 1.0,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              0,
+              0,
+              0
+            ],
+            "B_t": [
+              0,
+              0,
+              0
+            ],
+            "J_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 0,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": 0
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 202,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 180,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 202,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-coarse",
+      "solver": {
+        "final_relative_residual": 0.0,
+        "iterations": 0,
+        "reported_converged": true
+      },
+      "studies": [
+        "mesh"
+      ]
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-medium:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "1",
+        "--air-radius-m",
+        "1.2",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "0a98f3a9a35216cf27e3427d16f3d45de6e2a6303e491f4e099976d6273073e2",
+        "B.gf": "b51541489b2ef43159d11cb9331beab9599279e90091c19020210b031cbff81c",
+        "J-raw.gf": "932bb736046b1d526cf010cae8a93539e3582f754799e3f04dde06c33642574a",
+        "J.gf": "4d9342e0a8c2c20890b7f8d83e2a94dd5f1ad3ddd90c49d78fce69d02971b162",
+        "mesh.mesh": "a0177623c5af77d7a2686561410521df88de38d8be353aa86445763de3e399fd",
+        "metrics.json": "bca3dc0ac41cee26e42e0bee4c314d5c041c8c1c79fd87d2d6d5b19a52f5041b",
+        "solver.log": "3caa4770f3e9cebf275d2b167890008c747d9918d6dd1599cb4bb236dd298698"
+      },
+      "id": "medium",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 1.2,
+          "elements": 448,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 1,
+          "vertices": 517
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 1.6371158660516467e-08,
+          "B_l2_t_sqrt_m3": 4.15449930188125e-17,
+          "J_clean_weak_divergence_relative_algebraic": 1.023868123343624e-16,
+          "J_l2_a_per_m2_sqrt_m3": 8.396186048189604e-17,
+          "J_raw_l2_a_per_m2_sqrt_m3": 1.135958696120132e-16,
+          "J_raw_weak_divergence_relative_algebraic": 0.1243045849260265,
+          "div_B_l2_t_per_m_sqrt_m3": 2.9297151742485316e-23,
+          "div_B_relative_l2": 2.115572752356866e-07
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              -5.853425168948104e-10,
+              -5.236432044165454e-09,
+              4.403827395893508e-11
+            ],
+            "B_t": [
+              -3.831207637545623e-17,
+              2.008732163448719e-17,
+              3.049049130181773e-17
+            ],
+            "J_a_per_m2": [
+              -2.310968775963853e-16,
+              -1.171878285325511e-16,
+              -1.2868319439056243e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 0.9999999999877786,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              -5.881478295767538e-10,
+              -5.229506982630547e-09,
+              -6.037460756697456e-11
+            ],
+            "B_t": [
+              -5.3697428973789744e-18,
+              -2.712018353170743e-17,
+              3.647515244130404e-17
+            ],
+            "J_a_per_m2": [
+              -9.772029833700722e-17,
+              -4.359353086054048e-17,
+              1.2868319439056147e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 0.9999999999818019,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              -5.820447449430685e-10,
+              -5.2314842711640326e-09,
+              -1.5592455430921425e-10
+            ],
+            "B_t": [
+              5.565226355640457e-18,
+              -1.1514835356292956e-17,
+              3.6699478754272106e-17
+            ],
+            "J_a_per_m2": [
+              2.2278061253292517e-18,
+              1.0260372897687168e-17,
+              -5.517519325235787e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 0.9999999999693757,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              -2.3734418360552725e-10,
+              -5.3106857221489614e-09,
+              1.375726383647978e-11
+            ],
+            "B_t": [
+              -5.427275469838293e-19,
+              -5.82195902705222e-17,
+              5.273032063627587e-17
+            ],
+            "J_a_per_m2": [
+              1.0163838382786501e-15,
+              2.3584245878623563e-17,
+              3.015321535655552e-17
+            ],
+            "J_raw_a_per_m2": [
+              1.552391752028397e-15,
+              1.102779758970582e-30,
+              2.0078961335547077e-30
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 2.234635426720482e-19,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": -4.549685500131447e-33
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 1460,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 1392,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 1460,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-medium",
+      "solver": {
+        "final_relative_residual": 4748550.0,
+        "iterations": 14,
+        "reported_converged": false
+      },
+      "studies": [
+        "mesh"
+      ]
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-fine:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "2",
+        "--air-radius-m",
+        "1.2",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "d12f5067094ecf8a406f6c22b8e1ce609a95badae3209df1e1dcdaa3c58ad82f",
+        "B.gf": "4ab9445cb59de967d0cb477393695f368d4efa01cb0e35fc00c2d63fc1d59f4d",
+        "J-raw.gf": "28a336b0259af8ca189cac5ac1c6755bad3e267fc83345a1567d069e059cc8bf",
+        "J.gf": "15823aa0b2c9e22f77ca62f932b664ee159e351ce318e75792541ab8b40d2541",
+        "mesh.mesh": "50c3c74a45d65c2dfcfc9db91c24b3d226086950ef16a4d6fd787af64bc0509a",
+        "metrics.json": "14819800b88873dca3a071d684b5922d7cb15162f048d2f255a805ddbab83f7d",
+        "solver.log": "18a062dbe87ab24d8369fd63f5e6c9e35b6817e02f7af191efdc4af471aac928"
+      },
+      "id": "fine",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 1.2,
+          "elements": 3584,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 2,
+          "vertices": 3817
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 4718650.98535948,
+          "B_l2_t_sqrt_m3": 0.02360015285017262,
+          "J_clean_weak_divergence_relative_algebraic": 1.176684838677924e-16,
+          "J_l2_a_per_m2_sqrt_m3": 8.7142272158249,
+          "J_raw_l2_a_per_m2_sqrt_m3": 8.880554010635338,
+          "J_raw_weak_divergence_relative_algebraic": 0.019990797688386804,
+          "div_B_l2_t_per_m_sqrt_m3": 2.4327636617304858e-08,
+          "div_B_relative_l2": 3.092476151118689e-07
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              -2549.7521332165206,
+              -36033.34944654479,
+              -6747.233379427399
+            ],
+            "B_t": [
+              -0.02150960020420383,
+              -0.011052566984897197,
+              -0.00967819216081577
+            ],
+            "J_a_per_m2": [
+              2.7477317562344875e-15,
+              6.162566515240065e-15,
+              8.06087071876303e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 3880.2721075288637,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              3232.0314209037874,
+              -33523.049675007875,
+              -5629.024772449407
+            ],
+            "B_t": [
+              -0.023132117591256395,
+              0.0001844475946200098,
+              -0.013692182536563563
+            ],
+            "J_a_per_m2": [
+              2.16590844523295e-15,
+              4.5482221008864146e-15,
+              4.23416874062924e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 6832.256530025077,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              26358.09328576007,
+              -36906.66850958444,
+              -9740.172816528942
+            ],
+            "B_t": [
+              -0.02216136278245147,
+              -0.0035999239723121953,
+              -0.006333959473085494
+            ],
+            "J_a_per_m2": [
+              4.542892468756193e-15,
+              5.7897049752102615e-15,
+              4.31721169135755e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 5286.45388440579,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              -7778.927986009092,
+              27446.613609032604,
+              21918.882145190608
+            ],
+            "B_t": [
+              -0.011132530861751026,
+              0.008149481800501518,
+              0.004193125763170859
+            ],
+            "J_a_per_m2": [
+              -4.9615946685066265e-14,
+              97.72838241844318,
+              -7.370563917011132e-16
+            ],
+            "J_raw_a_per_m2": [
+              -5.729178995413715e-14,
+              87.46861395932655,
+              3.0948035079237803e-16
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 0.5616314030986644,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": 0.4913354857906368
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 11176,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 10944,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 11176,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/mesh-fine",
+      "solver": {
+        "final_relative_residual": 30346.5,
+        "iterations": 43,
+        "reported_converged": false
+      },
+      "studies": [
+        "mesh"
+      ]
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-short:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "1",
+        "--air-radius-m",
+        "0.59999999999999998",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "de74882ab9cd06233f759ad591473edec658d75eab3c4e6940dcfed4135abb23",
+        "B.gf": "8f1e79d9eeca1c148c2943f603dd281991d8dae840affcd5c81c18abb4e8dab6",
+        "J-raw.gf": "c89216c1b6eac6b3fe7258b0bf376ef7046f27e1ad0c79279731b0a4e6cddb32",
+        "J.gf": "9b5aa4be219fb1c584e7853d7ee25ae6dbe70a22755f38245db44bd69af4960d",
+        "mesh.mesh": "7205e487f356326da2eff548761adf24381bf62e8e1775314dbb305331b9310d",
+        "metrics.json": "71576968de1e9c4bb39f088c887639635cbff6df1f9b57080dccc6de5f988b82",
+        "solver.log": "9ba321f432acaf1fc67fae6d025b43465ba0645023f1d6e7492b5aaf035d0ab6"
+      },
+      "id": "air-short",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 0.6,
+          "elements": 448,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 1,
+          "vertices": 517
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 25616.095605147224,
+          "B_l2_t_sqrt_m3": 0.04833882053941902,
+          "J_clean_weak_divergence_relative_algebraic": 1.7465425174953678e-17,
+          "J_l2_a_per_m2_sqrt_m3": 10.41263447544568,
+          "J_raw_l2_a_per_m2_sqrt_m3": 10.509129455920535,
+          "J_raw_weak_divergence_relative_algebraic": 0.014525444417979805,
+          "div_B_l2_t_per_m_sqrt_m3": 1.5384139847720926e-10,
+          "div_B_relative_l2": 9.547692522933344e-10
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              -316.2060203750157,
+              70.63127500684982,
+              128.89925489173828
+            ],
+            "B_t": [
+              -0.03427286544988277,
+              -0.008678034735018198,
+              -0.033701122306224005
+            ],
+            "J_a_per_m2": [
+              -6.268877750589834e-16,
+              1.0321177209833012e-15,
+              9.20184297053301e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 13509.289728350872,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              -610.8367255132431,
+              159.9754681435278,
+              320.24616512532737
+            ],
+            "B_t": [
+              -0.03002479946919453,
+              -0.05571759644264518,
+              -0.03928407940774167
+            ],
+            "J_a_per_m2": [
+              -1.2728348183457912e-15,
+              -9.3483362121519e-16,
+              -2.304662952710357e-16
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 19600.477531323602,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              -317.09336650993833,
+              336.06360252686824,
+              461.8717201323068
+            ],
+            "B_t": [
+              -0.020751731074385896,
+              -0.06822119512681211,
+              0.037879483665029266
+            ],
+            "J_a_per_m2": [
+              -1.6089817724700448e-15,
+              9.716996992207774e-16,
+              -1.6865949568523615e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 31608.02195970085,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              504.76981973190254,
+              -792.6558644214331,
+              -352.5673646710852
+            ],
+            "B_t": [
+              -0.02836774338063559,
+              -0.05297028727867825,
+              0.04601495711519304
+            ],
+            "J_a_per_m2": [
+              -6.666146656274741e-15,
+              94.59845423249334,
+              -3.806377348630055e-15
+            ],
+            "J_raw_a_per_m2": [
+              1.765782344814761e-16,
+              89.12028858280026,
+              -3.324335243688007e-16
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 0.6001394041384438,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": 0.5563270060560285
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 1460,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 1392,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 1460,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-short",
+      "solver": {
+        "final_relative_residual": 46245.1,
+        "iterations": 6,
+        "reported_converged": false
+      },
+      "studies": [
+        "air_domain"
+      ]
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-nominal:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "2",
+        "--air-radius-m",
+        "1.2",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "d12f5067094ecf8a406f6c22b8e1ce609a95badae3209df1e1dcdaa3c58ad82f",
+        "B.gf": "4ab9445cb59de967d0cb477393695f368d4efa01cb0e35fc00c2d63fc1d59f4d",
+        "J-raw.gf": "28a336b0259af8ca189cac5ac1c6755bad3e267fc83345a1567d069e059cc8bf",
+        "J.gf": "15823aa0b2c9e22f77ca62f932b664ee159e351ce318e75792541ab8b40d2541",
+        "mesh.mesh": "50c3c74a45d65c2dfcfc9db91c24b3d226086950ef16a4d6fd787af64bc0509a",
+        "metrics.json": "14819800b88873dca3a071d684b5922d7cb15162f048d2f255a805ddbab83f7d",
+        "solver.log": "78a3f02ae0fd27a2cc7228777b3a1e4b3aedad354eaf2778da527f8c55755b60"
+      },
+      "id": "air-nominal",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 1.2,
+          "elements": 3584,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 2,
+          "vertices": 3817
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 4718650.98535948,
+          "B_l2_t_sqrt_m3": 0.02360015285017262,
+          "J_clean_weak_divergence_relative_algebraic": 1.176684838677924e-16,
+          "J_l2_a_per_m2_sqrt_m3": 8.7142272158249,
+          "J_raw_l2_a_per_m2_sqrt_m3": 8.880554010635338,
+          "J_raw_weak_divergence_relative_algebraic": 0.019990797688386804,
+          "div_B_l2_t_per_m_sqrt_m3": 2.4327636617304858e-08,
+          "div_B_relative_l2": 3.092476151118689e-07
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              -2549.7521332165206,
+              -36033.34944654479,
+              -6747.233379427399
+            ],
+            "B_t": [
+              -0.02150960020420383,
+              -0.011052566984897197,
+              -0.00967819216081577
+            ],
+            "J_a_per_m2": [
+              2.7477317562344875e-15,
+              6.162566515240065e-15,
+              8.06087071876303e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 3880.2721075288637,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              3232.0314209037874,
+              -33523.049675007875,
+              -5629.024772449407
+            ],
+            "B_t": [
+              -0.023132117591256395,
+              0.0001844475946200098,
+              -0.013692182536563563
+            ],
+            "J_a_per_m2": [
+              2.16590844523295e-15,
+              4.5482221008864146e-15,
+              4.23416874062924e-17
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 6832.256530025077,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              26358.09328576007,
+              -36906.66850958444,
+              -9740.172816528942
+            ],
+            "B_t": [
+              -0.02216136278245147,
+              -0.0035999239723121953,
+              -0.006333959473085494
+            ],
+            "J_a_per_m2": [
+              4.542892468756193e-15,
+              5.7897049752102615e-15,
+              4.31721169135755e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 5286.45388440579,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              -7778.927986009092,
+              27446.613609032604,
+              21918.882145190608
+            ],
+            "B_t": [
+              -0.011132530861751026,
+              0.008149481800501518,
+              0.004193125763170859
+            ],
+            "J_a_per_m2": [
+              -4.9615946685066265e-14,
+              97.72838241844318,
+              -7.370563917011132e-16
+            ],
+            "J_raw_a_per_m2": [
+              -5.729178995413715e-14,
+              87.46861395932655,
+              3.0948035079237803e-16
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 0.5616314030986644,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": 0.4913354857906368
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 11176,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 10944,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 11176,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-nominal",
+      "solver": {
+        "final_relative_residual": 30346.5,
+        "iterations": 43,
+        "reported_converged": false
+      },
+      "studies": [
+        "air_domain"
+      ]
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--volume",
+        "/home/tobias/Projects/physics-visualisations/runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-large:/work/output",
+        "physics-visualisations-mfem:4.9",
+        "mpirun",
+        "--allow-run-as-root",
+        "-np",
+        "1",
+        "mfem-annular-loop",
+        "--mesh",
+        "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+        "--output-directory",
+        "/work/output",
+        "--order",
+        "1",
+        "--uniform-refinements",
+        "3",
+        "--air-radius-m",
+        "2.3999999999999999",
+        "--inner-radius-m",
+        "0.20000000000000001",
+        "--outer-radius-m",
+        "0.29999999999999999",
+        "--axial-min-m",
+        "-0.050000000000000003",
+        "--axial-max-m",
+        "0.050000000000000003",
+        "--current-a",
+        "1",
+        "--cross-section-points",
+        "48",
+        "--probe-points",
+        "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+      ],
+      "hashes": {
+        "A.gf": "f4a91604dd71cc3fb3f1476b194bb9b4c6ddf6daad5ac00fee144e8590885e25",
+        "B.gf": "7fd5d2d0626f9e6520dc90642886eb5c11c50a141eb722b28dfa2da2c4ad4c2e",
+        "J-raw.gf": "ec810beb8b262a450c06f782d6f9973f4776ab1af838abdda737da12ed8e01fa",
+        "J.gf": "cdbd21d36d2369d901f7da64d8bd93c28758166e74fcfe307b46ecd97382c851",
+        "mesh.mesh": "ea0b9e9feef03d1cf224f59d87ac5e53f19f7ba92e24fbba58872240926b42e7",
+        "metrics.json": "e84766ae6b1f466d87ccc49ab0434a01b76a89481ca60280e06d0b036c5a2851",
+        "solver.log": "fffc95916a7aa3741a023a7190180ce5c2843b2c5d04645b7615c1edeb40f81a"
+      },
+      "id": "air-large",
+      "metrics": {
+        "mesh": {
+          "air_radius_m": 2.4,
+          "elements": 28672,
+          "nurbs_conversion_refinements": 1,
+          "uniform_refinements": 3,
+          "vertices": 29521
+        },
+        "norms": {
+          "A_l2_t_m_sqrt_m3": 1253234.7711217876,
+          "B_l2_t_sqrt_m3": 0.007114555716339437,
+          "J_clean_weak_divergence_relative_algebraic": 6.423361341895296e-17,
+          "J_l2_a_per_m2_sqrt_m3": 8.714196828313955,
+          "J_raw_l2_a_per_m2_sqrt_m3": 8.880554010635212,
+          "J_raw_weak_divergence_relative_algebraic": 0.019990797688386647,
+          "div_B_l2_t_per_m_sqrt_m3": 6.086581622414362e-09,
+          "div_B_relative_l2": 2.566533399310849e-07
+        },
+        "probes": [
+          {
+            "A_t_m": [
+              -4857.367193258039,
+              659.3914406586634,
+              -2.7312993006262984
+            ],
+            "B_t": [
+              -0.0033658079606390078,
+              -0.002684890993502351,
+              0.0009068973516454277
+            ],
+            "J_a_per_m2": [
+              -1.2654489058857838e-15,
+              1.1303519521385612e-15,
+              -3.1547184433048432e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.494847459148948e-06,
+            "bz_relative_error": 362.5081368681322,
+            "id": "axis-center",
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "A_t_m": [
+              -4467.088385445696,
+              74.51420329435304,
+              48.58655511703223
+            ],
+            "B_t": [
+              -0.004284149806821634,
+              -0.0008088830706280755,
+              0.0033563446032371085
+            ],
+            "J_a_per_m2": [
+              -9.151851929960999e-16,
+              1.6364941799178647e-15,
+              -5.4473956478318e-16
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 2.004343194606e-06,
+            "bz_relative_error": 1673.5358840090635,
+            "id": "axis-z-0p1",
+            "position_m": [
+              0,
+              0,
+              0.1
+            ]
+          },
+          {
+            "A_t_m": [
+              -4298.859922911181,
+              410.15664386654987,
+              -118.26953551307257
+            ],
+            "B_t": [
+              -0.0032148714552706252,
+              3.538868137790618e-05,
+              0.001323932795761547
+            ],
+            "J_a_per_m2": [
+              1.4790105342678942e-16,
+              1.1745082948150338e-15,
+              -2.3813329279951907e-15
+            ],
+            "J_raw_a_per_m2": [
+              0,
+              0,
+              0
+            ],
+            "analytic_bz_t": 1.198375695183571e-06,
+            "bz_relative_error": 1103.7727361983445,
+            "id": "axis-z-0p2",
+            "position_m": [
+              0,
+              0,
+              0.2
+            ]
+          },
+          {
+            "A_t_m": [
+              -5493.41768958497,
+              357.4600476835951,
+              163.18779261657434
+            ],
+            "B_t": [
+              -0.007443498766911134,
+              -0.001322725506725042,
+              0.00020663942450484065
+            ],
+            "J_a_per_m2": [
+              -2.4491033452314938e-14,
+              97.72599210876001,
+              -8.091503794453602e-15
+            ],
+            "J_raw_a_per_m2": [
+              -3.414811519172071e-14,
+              87.46861395932913,
+              -8.565950572286508e-17
+            ],
+            "id": "source-midplane",
+            "position_m": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ],
+        "schema_version": "mfem-annular-loop-raw/v0",
+        "source": {
+          "callback_midpoint_a_per_m2": [
+            0,
+            100.00000000000001,
+            0
+          ],
+          "callback_midpoint_position_m": [
+            0.25,
+            0,
+            0
+          ],
+          "clean_cross_section_current_a": 0.5616171762459939,
+          "expected_current_a": 1,
+          "expected_current_density_a_per_m2": 100.00000000000001,
+          "raw_cross_section_current_a": 0.49133548579063513
+        },
+        "spaces": {
+          "A": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 87632,
+            "order": 1
+          },
+          "B": {
+            "family": "Raviart-Thomas H(div)",
+            "global_true_dofs": 86784,
+            "order": 1
+          },
+          "J": {
+            "family": "Nedelec H(curl)",
+            "global_true_dofs": 87632,
+            "order": 1
+          }
+        }
+      },
+      "raw_output_path": "runs/2026-07-16-mfem-annular-loop-v0-rejected/raw/air_domain-air-large",
+      "solver": {
+        "final_relative_residual": 8929.95,
+        "iterations": 13,
+        "reported_converged": false
+      },
+      "studies": [
+        "air_domain"
+      ]
+    }
+  ],
+  "schema_version": "magnetics-study-result/v0",
+  "source_audit": {
+    "analytic_integrated_current_a": 1.0,
+    "current_density_a_per_m2": 100.00000000000001,
+    "divergence": "zero analytically and distributionally for constant axisymmetric J_phi",
+    "upstream_current_ring_used": false
+  },
+  "validation": {
+    "gates": [
+      {
+        "comparison": "<=",
+        "id": "source-analytic-integral",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "coarse:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "coarse:linear-residual",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "coarse:weak-divergence-J",
+        "observed": 0,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "coarse:div-B",
+        "observed": 0,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "coarse:clean-current",
+        "observed": 1.0,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "coarse:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "coarse:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "coarse:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "medium:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "medium:linear-residual",
+        "observed": 4748550.0,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "medium:weak-divergence-J",
+        "observed": 1.023868123343624e-16,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "medium:div-B",
+        "observed": 2.115572752356866e-07,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "medium:clean-current",
+        "observed": 1.0,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "medium:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "medium:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "medium:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:linear-residual",
+        "observed": 30346.5,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:weak-divergence-J",
+        "observed": 1.176684838677924e-16,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:div-B",
+        "observed": 3.092476151118689e-07,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:clean-current",
+        "observed": 0.43836859690133556,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "fine:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "fine:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "fine:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-short:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-short:linear-residual",
+        "observed": 46245.1,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-short:weak-divergence-J",
+        "observed": 1.7465425174953678e-17,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-short:div-B",
+        "observed": 9.547692522933344e-10,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-short:clean-current",
+        "observed": 0.3998605958615562,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-short:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-short:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-short:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-nominal:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-nominal:linear-residual",
+        "observed": 30346.5,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-nominal:weak-divergence-J",
+        "observed": 1.176684838677924e-16,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-nominal:div-B",
+        "observed": 3.092476151118689e-07,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-nominal:clean-current",
+        "observed": 0.43836859690133556,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-nominal:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-nominal:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-nominal:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:source-callback",
+        "observed": 0.0,
+        "passed": true,
+        "threshold": 1e-14,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:linear-residual",
+        "observed": 8929.95,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:weak-divergence-J",
+        "observed": 6.423361341895296e-17,
+        "passed": true,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:div-B",
+        "observed": 2.566533399310849e-07,
+        "passed": false,
+        "threshold": 1e-10,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:clean-current",
+        "observed": 0.43838282375400606,
+        "passed": false,
+        "threshold": 0.02,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-large:A-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-large:B-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "==",
+        "id": "air-large:J-space",
+        "observed": 1.0,
+        "passed": true,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:axis-center:analytic-Bz",
+        "observed": 3880.2721075288637,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:axis-z-0p1:analytic-Bz",
+        "observed": 6832.256530025077,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "fine:axis-z-0p2:analytic-Bz",
+        "observed": 5286.45388440579,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:axis-center:analytic-Bz",
+        "observed": 362.5081368681322,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:axis-z-0p1:analytic-Bz",
+        "observed": 1673.5358840090635,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-large:axis-z-0p2:analytic-Bz",
+        "observed": 1103.7727361983445,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "mesh:medium-to-fine-Bz",
+        "observed": 1.0000000000000058,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "mesh:decreasing-change",
+        "observed": 1.0000000000000058,
+        "passed": false,
+        "threshold": 1.0,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-domain:nominal-to-large-Bz",
+        "observed": 1.2451285318665841,
+        "passed": false,
+        "threshold": 0.01,
+        "unit": "1"
+      },
+      {
+        "comparison": "<=",
+        "id": "air-domain:decreasing-change",
+        "observed": 1.2451285318665841,
+        "passed": false,
+        "threshold": 1.1672134585861071,
+        "unit": "1"
+      }
+    ],
+    "report_sha256": "63db7fa1ce8cd3a04a38c981d076ef6abf13879efa245e36cabc753f6c9314e1",
+    "status": "rejected",
+    "warnings": [
+      "A uses TeslaSolver's AMS-selected gauge representative; only B is gauge invariant.",
+      "The annular source is analytic and is not transferred from the semiconductor.",
+      "The current discontinuity is embedded by coefficient projection, not a conformal material interface.",
+      "Cross-section current is a declared midpoint sampling diagnostic of solver-owned J."
+    ]
+  }
+}

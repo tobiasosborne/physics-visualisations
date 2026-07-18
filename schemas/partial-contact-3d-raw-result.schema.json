@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/partial-contact-3d-raw-result.schema.json",
+  "title": "Finite-contact DEVSIM raw process result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study_id", "study_sha256", "config_id", "config_sha256", "boundary_mode", "mesh_level", "precision", "solver_tolerance", "solver", "mesh", "potential_solve", "states"],
+  "properties": {
+    "$schema": {"const": "../../../schemas/partial-contact-3d-raw-result.schema.json"},
+    "schema_version": {"const": "partial-contact-3d-raw-result/v0"},
+    "study_id": {"const": "pn-junction-3d-partial-contact-study-v0"},
+    "study_sha256": {"$ref": "#/$defs/hash"},
+    "config_id": {"type": "string", "minLength": 1},
+    "config_sha256": {"$ref": "#/$defs/hash"},
+    "boundary_mode": {"enum": ["partial-contact", "full-face-control"]},
+    "mesh_level": {"enum": ["coarse", "medium", "fine"]},
+    "precision": {"const": "extended"},
+    "solver_tolerance": {"enum": ["baseline", "tight"]},
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "extended_precision_capability"],
+      "properties": {
+        "name": {"const": "DEVSIM"},
+        "version": {"const": "2.10.0"},
+        "extended_precision_capability": {"const": true}
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_count", "tetrahedron_count", "si_sha256", "native_sha256", "volume_topology_sha256"],
+      "properties": {
+        "node_count": {"type": "integer", "minimum": 1},
+        "tetrahedron_count": {"type": "integer", "minimum": 1},
+        "si_sha256": {"$ref": "#/$defs/hash"},
+        "native_sha256": {"$ref": "#/$defs/hash"},
+        "volume_topology_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "potential_solve": {"$ref": "#/$defs/solve"},
+    "states": {"type": "array", "minItems": 2, "maxItems": 11, "items": {"$ref": "#/$defs/state"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "finite": {"type": "number"},
+    "solve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["converged", "iteration_count", "final_absolute_error", "final_relative_error", "number_of_equations"],
+      "properties": {
+        "converged": {"const": true},
+        "iteration_count": {"type": "integer", "minimum": 1},
+        "final_absolute_error": {"type": "number", "minimum": 0.0},
+        "final_relative_error": {"type": "number", "minimum": 0.0},
+        "number_of_equations": {"type": "integer", "minimum": 1}
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outward_normal", "electron_current_a", "hole_current_a", "total_current_a", "contact_area_m2", "mean_total_current_density_a_per_m2", "owner"],
+      "properties": {
+        "outward_normal": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "electron_current_a": {"type": "number"},
+        "hole_current_a": {"type": "number"},
+        "total_current_a": {"type": "number"},
+        "contact_area_m2": {"type": "number", "exclusiveMinimum": 0.0},
+        "mean_total_current_density_a_per_m2": {"type": "number"},
+        "owner": {"const": "DEVSIM get_contact_current electron plus hole continuity equations"}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_m", "containing_tetrahedron_index", "barycentric_weights", "potential_v", "electron_density_per_m3", "hole_density_per_m3", "electric_field_element_edge_v_per_m", "electron_current_density_element_edge_a_per_m2", "hole_current_density_element_edge_a_per_m2", "total_current_density_element_edge_a_per_m2"],
+      "properties": {
+        "coordinate_m": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "containing_tetrahedron_index": {"type": "integer", "minimum": 0},
+        "barycentric_weights": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "potential_v": {"type": "number"},
+        "electron_density_per_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "hole_density_per_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "electric_field_element_edge_v_per_m": {"$ref": "#/$defs/sixVectors"},
+        "electron_current_density_element_edge_a_per_m2": {"$ref": "#/$defs/sixVectors"},
+        "hole_current_density_element_edge_a_per_m2": {"$ref": "#/$defs/sixVectors"},
+        "total_current_density_element_edge_a_per_m2": {"$ref": "#/$defs/sixVectors"}
+      }
+    },
+    "sixVectors": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}},
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "axis", "association_contract", "samples"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "axis": {"enum": ["y", "z"]},
+        "association_contract": {"const": "node-linear scalars; containing-tetrahedron DEVSIM element-edge vectors retained as six local-edge samples"},
+        "samples": {"type": "array", "minItems": 257, "maxItems": 257, "items": {"$ref": "#/$defs/sample"}}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bias_v", "solver", "minimum_carrier_density_per_m3", "terminals", "terminal_balance_relative", "profiles"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "bias_v": {"type": "number"},
+        "solver": {"$ref": "#/$defs/solve"},
+        "minimum_carrier_density_per_m3": {"type": "number", "exclusiveMinimum": 0.0},
+        "terminals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anode", "cathode"],
+          "properties": {"anode": {"$ref": "#/$defs/terminal"}, "cathode": {"$ref": "#/$defs/terminal"}}
+        },
+        "terminal_balance_relative": {"type": "number", "minimum": 0.0},
+        "profiles": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/profile"}}
+      }
+    }
+  }
+}

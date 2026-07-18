@@ -1,0 +1,482 @@
+{
+  "api_compile_probe": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--memory",
+      "12g",
+      "--memory-swap",
+      "12g",
+      "--cpus",
+      "1",
+      "--pids-limit",
+      "64",
+      "--network",
+      "none",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=16m",
+      "sha256:78e0e4cf1eaed4094b04e130103803a35ad97e5cf2a4a43db954d3f4746024c7",
+      "/opt/mfem-v4.9/bin/mfem-annular-v8-d1-api-probe"
+    ],
+    "executable_sha256": "70895d400ac311ec16a537d43f717a93a531574601154ee6619b20be68d5ec9b",
+    "image_id": "sha256:78e0e4cf1eaed4094b04e130103803a35ad97e5cf2a4a43db954d3f4746024c7",
+    "native": {
+      "adapter_contract": "mfem-annular-v8-d1-api/v0",
+      "compiled_apis": {
+        "exact_boundary_attribute_marker": true,
+        "explicit_integration_rule": true,
+        "outer_only_essential_marker": true,
+        "parallel_discrete_curl_operator": true,
+        "parallel_linear_form": true,
+        "vector_fe_boundary_flux_integrator": true
+      },
+      "mfem_version": "4.9.0",
+      "mpi_ranks": 1,
+      "operations": {
+        "assembly_performed": false,
+        "field_created": false,
+        "form_created": false,
+        "operator_created": false,
+        "production_mesh_loaded": false,
+        "solve_performed": false
+      }
+    }
+  },
+  "benchmark": {
+    "id": "mfem-annular-loop-v8-d1-topology-d0-v2",
+    "semantic_sha256": "bec77df35d08e0174cfa580c1e68d205eed7363ed865d0e773b714c222ec4627"
+  },
+  "claim": "topology-resource-and-api-only-no-pde",
+  "fixed_order_oracle": {
+    "direct_azimuth_orders": [
+      48,
+      64
+    ],
+    "method": "fixed-order tensor Gauss-Legendre; no adaptive stopping",
+    "mpmath_version": "1.4.0",
+    "points": [
+      {
+        "high_order_route_absolute_difference_t": 8.046812998915853e-21,
+        "high_order_route_tolerance_t": 2.504259460604147e-18,
+        "high_order_routes_agree": true,
+        "pre_registration_reference_t": 2.5042594606041494e-06,
+        "reference_absolute_difference_t": 2.541098841762901e-21,
+        "reference_agrees": true,
+        "reference_tolerance_t": 2.5042594606041492e-18,
+        "routes": {
+          "complete_elliptic_integrals": {
+            "high_t": 2.504259460604147e-06,
+            "ordinary_high_absolute_change_t": 2.541098841762901e-21,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 1.01471068862404e-15,
+            "ordinary_high_tolerance_t": 2.504259460604147e-18,
+            "ordinary_t": 2.5042594606041494e-06
+          },
+          "direct_azimuth_biot_savart": {
+            "high_t": 2.504259460604139e-06,
+            "ordinary_high_absolute_change_t": 2.117582368135751e-21,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 8.455922405200361e-16,
+            "ordinary_high_tolerance_t": 2.504259460604139e-18,
+            "ordinary_t": 2.504259460604141e-06
+          }
+        },
+        "z_m": 0.0
+      },
+      {
+        "high_order_route_absolute_difference_t": 1.0587911840678754e-20,
+        "high_order_route_tolerance_t": 2.0074008843117176e-18,
+        "high_order_routes_agree": true,
+        "pre_registration_reference_t": 2.0074008843117203e-06,
+        "reference_absolute_difference_t": 2.541098841762901e-21,
+        "reference_agrees": true,
+        "reference_tolerance_t": 2.0074008843117202e-18,
+        "routes": {
+          "complete_elliptic_integrals": {
+            "high_t": 2.0074008843117177e-06,
+            "ordinary_high_absolute_change_t": 2.117582368135751e-21,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 1.0548876333995496e-15,
+            "ordinary_high_tolerance_t": 2.0074008843117176e-18,
+            "ordinary_t": 2.00740088431172e-06
+          },
+          "direct_azimuth_biot_savart": {
+            "high_t": 2.007400884311707e-06,
+            "ordinary_high_absolute_change_t": 1.3129010682441655e-20,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 6.5403033270772415e-15,
+            "ordinary_high_tolerance_t": 2.007400884311707e-18,
+            "ordinary_t": 2.0074008843117203e-06
+          }
+        },
+        "z_m": 0.1
+      },
+      {
+        "high_order_route_absolute_difference_t": 2.117582368135751e-22,
+        "high_order_route_tolerance_t": 1.1971688250805913e-18,
+        "high_order_routes_agree": true,
+        "pre_registration_reference_t": 1.1971688250805927e-06,
+        "reference_absolute_difference_t": 1.2705494208814505e-21,
+        "reference_agrees": true,
+        "reference_tolerance_t": 1.1971688250805927e-18,
+        "routes": {
+          "complete_elliptic_integrals": {
+            "high_t": 1.1971688250805914e-06,
+            "ordinary_high_absolute_change_t": 1.0587911840678754e-21,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 8.844125923481171e-16,
+            "ordinary_high_tolerance_t": 1.1971688250805913e-18,
+            "ordinary_t": 1.1971688250805925e-06
+          },
+          "direct_azimuth_biot_savart": {
+            "high_t": 1.1971688250805912e-06,
+            "ordinary_high_absolute_change_t": 1.2705494208814505e-21,
+            "ordinary_high_agree": true,
+            "ordinary_high_relative_change": 1.0612951108177407e-15,
+            "ordinary_high_tolerance_t": 1.1971688250805912e-18,
+            "ordinary_t": 1.19716882508059e-06
+          }
+        },
+        "z_m": 0.2
+      }
+    ],
+    "tensor_orders": [
+      24,
+      32
+    ]
+  },
+  "gates": {
+    "address_space_cap_enforced": true,
+    "api_signatures_compile_and_describe_without_runtime_assembly": true,
+    "conforming_face_owner_count_valid": true,
+    "disk_areas_within_polygon_tolerance": true,
+    "disk_attributes_match_declared_geometry": true,
+    "disk_surfaces_have_exactly_two_air_owners": true,
+    "embedded_surface_normals_are_positive": true,
+    "fixed_oracle_matches_pre_registration": true,
+    "fixed_order_dual_route_oracle_agrees": true,
+    "fixed_order_ordinary_high_repeats_agree": true,
+    "hcurl_true_dofs_within_cap": true,
+    "hdiv_true_dofs_within_cap": true,
+    "no_pde_or_production_mesh_mfem_operation": true,
+    "outer_only_tesla_essential_marker": true,
+    "outer_surface_has_one_air_owner": true,
+    "outer_surface_is_all_and_only_exterior_faces": true,
+    "outer_surface_matches_declared_sphere": true,
+    "outer_surface_normals_are_outward": true,
+    "peak_rss_within_cap": true,
+    "source_area_within_tolerance": true,
+    "source_surface_has_exactly_two_source_owners": true,
+    "source_surface_matches_declared_rectangle": true,
+    "tetrahedra_within_cap": true,
+    "tetrahedron_quality_within_gate": false,
+    "wall_time_within_cap": true
+  },
+  "mesh": {
+    "audit": {
+      "all_embedded_normals_positive": true,
+      "coordinate_absolute_tolerance_m": 1e-12,
+      "disk_area_expected_m2": 0.0003141592653589793,
+      "disk_area_relative_errors": [
+        0.0007137941770916072,
+        0.0007137941770916072,
+        0.0007137941770916072
+      ],
+      "disk_attributes_match_declared_geometry": true,
+      "disk_geometry_audits": [
+        {
+          "attribute": 102,
+          "expected_z_m": 0.0,
+          "matches_declared_disk": true,
+          "maximum_plane_error_m": 0.0,
+          "maximum_radial_excess_m": 1.734723475976807e-18
+        },
+        {
+          "attribute": 103,
+          "expected_z_m": 0.1,
+          "matches_declared_disk": true,
+          "maximum_plane_error_m": 0.0,
+          "maximum_radial_excess_m": 1.734723475976807e-18
+        },
+        {
+          "attribute": 104,
+          "expected_z_m": 0.2,
+          "matches_declared_disk": true,
+          "maximum_plane_error_m": 0.0,
+          "maximum_radial_excess_m": 1.734723475976807e-18
+        }
+      ],
+      "disk_surfaces_two_air_owners": true,
+      "maximum_face_owner_count": 2,
+      "minimum_tetrahedron_mean_ratio": 0.007352749934904722,
+      "minimum_tetrahedron_volume_m3": 1.1331985752918077e-09,
+      "node_count": 34399,
+      "outer_maximum_radius_error_m": 8.881784197001252e-16,
+      "outer_minimum_outward_dot_m3": 0.0068049719967735595,
+      "outer_only_essential_attribute_indices": [
+        1
+      ],
+      "outer_only_essential_marker": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outer_surface_is_all_and_only_exterior_faces": true,
+      "outer_surface_matches_declared_sphere": true,
+      "outer_surface_normals_outward": true,
+      "outer_surface_one_air_owner": true,
+      "physical_triangle_count": 12196,
+      "predicted_serial_true_dofs": {
+        "ND_P1_Hcurl": 231969,
+        "RT_P0_Hdiv": 391265,
+        "basis": "exact conforming first-order tetrahedron topology count; no MFEM production-mesh load"
+      },
+      "source_area_expected_m2": 0.009999999999999998,
+      "source_area_relative_error": 3.6776137690708317e-14,
+      "source_coordinate_maximum_error_m": 7.347880794884119e-17,
+      "source_surface_matches_declared_rectangle": true,
+      "source_surface_two_source_owners": true,
+      "surface_audits": {
+        "ObservationDiskZ0": {
+          "area_m2": 0.0003139350203046867,
+          "attribute": 102,
+          "minimum_declared_normal_dot_m2": 3.7084537336436865e-07,
+          "owner_count_histogram": {
+            "2": 244
+          },
+          "owner_region_histogram": {
+            "1,1": 244
+          },
+          "signed_area_m2": 0.0003139350203046867,
+          "triangle_count": 244
+        },
+        "ObservationDiskZ0p1": {
+          "area_m2": 0.0003139350203046867,
+          "attribute": 103,
+          "minimum_declared_normal_dot_m2": 3.7084537336436865e-07,
+          "owner_count_histogram": {
+            "2": 244
+          },
+          "owner_region_histogram": {
+            "1,1": 244
+          },
+          "signed_area_m2": 0.0003139350203046867,
+          "triangle_count": 244
+        },
+        "ObservationDiskZ0p2": {
+          "area_m2": 0.0003139350203046867,
+          "attribute": 104,
+          "minimum_declared_normal_dot_m2": 3.7084537336436865e-07,
+          "owner_count_histogram": {
+            "2": 244
+          },
+          "owner_region_histogram": {
+            "1,1": 244
+          },
+          "signed_area_m2": 0.0003139350203046867,
+          "triangle_count": 244
+        },
+        "Outer": {
+          "area_m2": 32.14444388638826,
+          "attribute": 1,
+          "minimum_declared_normal_dot_m2": null,
+          "owner_count_histogram": {
+            "1": 7754
+          },
+          "owner_region_histogram": {
+            "1": 7754
+          },
+          "signed_area_m2": null,
+          "triangle_count": 7754
+        },
+        "SourceCrossSection": {
+          "area_m2": 0.010000000000000366,
+          "attribute": 101,
+          "minimum_declared_normal_dot_m2": 3.2483853868016246e-06,
+          "owner_count_histogram": {
+            "2": 3710
+          },
+          "owner_region_histogram": {
+            "2,2": 3710
+          },
+          "signed_area_m2": 0.010000000000000366,
+          "triangle_count": 3710
+        }
+      },
+      "tetrahedron_count": 193694,
+      "tetrahedron_mean_ratio_definition": "12*(3*V)^(2/3)/sum_of_six_squared_edge_lengths; one for an equilateral tetrahedron",
+      "tetrahedron_volume_attribute_counts": {
+        "1": 104701,
+        "2": 88993
+      },
+      "unique_edge_count": 231969,
+      "unique_face_count": 391265
+    },
+    "byte_length": 9826025,
+    "generation": {
+      "elapsed_s": 28.68408523700782,
+      "gmsh_version": "4.15.2",
+      "occ_air_entities": [
+        3
+      ],
+      "occ_source_entities": [
+        2
+      ],
+      "occ_surface_entities": {
+        "ObservationDiskZ0": [
+          10
+        ],
+        "ObservationDiskZ0p1": [
+          11
+        ],
+        "ObservationDiskZ0p2": [
+          12
+        ],
+        "Outer": [
+          13
+        ],
+        "SourceCrossSection": [
+          9
+        ]
+      },
+      "occ_volume_entity_count": 2,
+      "orientation_reversed_entity_groups": []
+    },
+    "path": "annular-v8-d1-topology.msh",
+    "sha256": "6f847d2b629ec559ad4c001bba08699c2c3f55694e402485fcb38ee1a640aaee"
+  },
+  "next_step": "root-user approval is required before any Tesla D1 PDE run; this D0 has no magnetic-field acceptance semantics",
+  "operations": {
+    "assembly_performed": false,
+    "field_created": false,
+    "form_created": false,
+    "operator_created": false,
+    "production_mesh_loaded_in_mfem": false,
+    "solve_performed": false
+  },
+  "producing_command": "uv run --group geometry --frozen python -m physics_visualisations.mfem_annular_v8_d1_topology_d0_v2 build --output-dir runs/2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2",
+  "resources": {
+    "address_space_limit_bytes": 12884901888,
+    "measurement": "parent monotonic wall clock and Linux RUSAGE_CHILDREN ru_maxrss; worker RLIMIT_AS hard and soft limits",
+    "memory_cap_bytes": 12884901888,
+    "peak_rss_bytes": 335249408,
+    "wall_elapsed_s": 70.6475769719982,
+    "wall_timeout_s": 600,
+    "worker_command": [
+      "/home/tobias/Projects/physics-visualisations/.venv/bin/python3",
+      "-m",
+      "physics_visualisations.mfem_annular_v8_d1_topology_d0_v2",
+      "_worker",
+      "--benchmark",
+      "/home/tobias/Projects/physics-visualisations/benchmarks/mfem-annular-loop-v8-d1-topology-d0-v2.json",
+      "--staging-dir",
+      "/home/tobias/Projects/physics-visualisations/runs/.2026-07-16-mfem-annular-loop-v8-d1-topology-d0-v2.in-progress"
+    ],
+    "worker_exit_code": 0
+  },
+  "schema_version": "mfem-annular-v8-d1-topology-d0-report/v2",
+  "status": "rejected-no-solve-evidence"
+}

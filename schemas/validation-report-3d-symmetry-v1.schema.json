@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/validation-report-3d-symmetry-v1.schema.json",
+  "title": "Direct mesh-refined DEVSIM 3D symmetry validation report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "study_id", "study_sha256", "execution_policy", "execution_policy_sha256", "status", "claim_level", "phase", "input_hashes", "gates", "summaries", "warnings", "limitations"],
+  "properties": {
+    "$schema": {"const": "../../schemas/validation-report-3d-symmetry-v1.schema.json"},
+    "schema_version": {"const": "validation-report-3d-symmetry/v1"},
+    "study_id": {"const": "pn-junction-3d-symmetry-study-v1"},
+    "study_sha256": {"$ref": "#/$defs/hash"},
+    "execution_policy": {"$ref": "#/$defs/execution_policy"},
+    "execution_policy_sha256": {"$ref": "#/$defs/hash"},
+    "status": {"enum": ["accepted", "rejected"]},
+    "claim_level": {"enum": ["mesh-refined-3d-symmetry", "characterization-only"]},
+    "phase": {"enum": ["screen", "full"]},
+    "input_hashes": {"type": "object"},
+    "gates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gate"}},
+    "summaries": {"type": "object"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serial", "thread_count", "process_timeouts_s"],
+      "properties": {
+        "serial": {"const": true},
+        "thread_count": {"const": 1},
+        "process_timeouts_s": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["screen", "full"],
+          "properties": {"screen": {"const": 3600}, "full": {"const": 28800}}
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "observed", "threshold", "comparison", "unit"],
+      "properties": {
+        "id": {"type": "string"},
+        "passed": {"type": "boolean"},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "comparison": {"enum": ["<=", ">=", "=="]},
+        "unit": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d0-v2.schema.json",
+  "title": "MFEM annular-loop v7 D0 v2 exact algebra replay contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "id", "purpose", "immutable_v1_evidence", "immutable_v2_r0_evidence", "immutable_v2_r1_evidence", "dependency", "artifacts", "exact_replay", "acceptance", "execution", "validity_claim"],
+  "properties": {
+    "$schema": {"const": "../schemas/mfem-annular-v7-d0-v2.schema.json"},
+    "schema_version": {"const": "mfem-annular-v7-d0-v2/v2"},
+    "id": {"const": "mfem-annular-loop-v7-d0-v2"},
+    "purpose": {"type": "string", "minLength": 1},
+    "immutable_v1_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "adapter_source", "run_report"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/semanticReference"},
+        "adapter_source": {"$ref": "#/$defs/reference"},
+        "run_report": {"$ref": "#/$defs/runReference"}
+      }
+    },
+    "immutable_v2_r0_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark_snapshot", "adapter_source", "run_report", "validation_report", "image_id", "observed_relative_residual", "interpretation"],
+      "properties": {
+        "benchmark_snapshot": {"$ref": "#/$defs/reference"},
+        "adapter_source": {"$ref": "#/$defs/reference"},
+        "run_report": {"$ref": "#/$defs/reference"},
+        "validation_report": {"$ref": "#/$defs/reference"},
+        "image_id": {"const": "sha256:2ccce416f8f41be453a6ec1015a07811ab043c295755adf515cee6d68b7dac4d"},
+        "observed_relative_residual": {"const": 1.0},
+        "interpretation": {"type": "string", "minLength": 1}
+      }
+    },
+    "immutable_v2_r1_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark_snapshot", "adapter_source", "run_report", "validation_report", "image_id", "observed_relative_residual", "interpretation"],
+      "properties": {
+        "benchmark_snapshot": {"$ref": "#/$defs/reference"},
+        "adapter_source": {"$ref": "#/$defs/reference"},
+        "run_report": {"$ref": "#/$defs/reference"},
+        "validation_report": {"$ref": "#/$defs/reference"},
+        "image_id": {"const": "sha256:52700b6d8ea16abbe06bfae25a020f62e02ccbf2d52a33ee4835dfafb270b699"},
+        "observed_relative_residual": {"const": 0.0038759278586632476},
+        "interpretation": {"type": "string", "minLength": 1}
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "commit", "license", "base_image_tag", "base_image_id"],
+      "properties": {
+        "name": {"const": "MFEM TeslaSolver"},
+        "version": {"const": "4.9"},
+        "commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"},
+        "license": {"const": "BSD-3-Clause"},
+        "base_image_tag": {"const": "physics-visualisations-mfem:4.9"},
+        "base_image_id": {"const": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"}
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "mesh", "h_grid_function", "b_grid_function"],
+        "properties": {
+          "id": {"enum": ["fine", "air-large"]},
+          "mesh": {"$ref": "#/$defs/reference"},
+          "h_grid_function": {"$ref": "#/$defs/reference"},
+          "b_grid_function": {"$ref": "#/$defs/reference"}
+        }
+      }
+    },
+    "exact_replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "h_space", "b_space", "mass_integrator", "mixed_integrator", "quadrature_order", "stored_vector_evaluation", "parallel_reopen", "essential_true_dofs", "permeability_h_per_m", "denominator", "operations"],
+      "properties": {
+        "system": {"const": "M_H H = M_HDiv_to_HCurl(mu^-1) B"},
+        "h_space": {"const": "Nedelec H(curl)"},
+        "b_space": {"const": "Raviart-Thomas H(div)"},
+        "mass_integrator": {"const": "VectorFEMassIntegrator"},
+        "mixed_integrator": {"const": "VectorFEMassIntegrator(mu^-1)"},
+        "quadrature_order": {"const": "OrderW + 2*order"},
+        "stored_vector_evaluation": {"const": "direct BilinearForm::Mult on stored H; no FormLinearSystem initial-guess transformation"},
+        "parallel_reopen": {"const": "one MPI rank; ParGridFunction(ParMesh*,const GridFunction*,nullptr); true-DOF FormLinearSystem with copy_interior=1; MFEM GetSerialGridFunction round-trip audit"},
+        "essential_true_dofs": {"const": []},
+        "permeability_h_per_m": {"const": 1.2566370614359173e-6},
+        "denominator": {"const": "max(rhs_l2,min_positive_float64)"},
+        "operations": {"const": {"solve": false, "mesh_generation": false, "projection": false, "rescaling": false}}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stored_h_relative_residual", "serialization_roundtrip_relative_delta", "failure_semantics"],
+      "properties": {
+        "stored_h_relative_residual": {"const": 1e-10},
+        "serialization_roundtrip_relative_delta": {"const": 0.0},
+        "failure_semantics": {"type": "string", "minLength": 1}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threads", "run_timeout_s", "image_tag", "image_id", "container_executable", "adapter_source", "adapter_dockerfile", "run_command", "validate_command"],
+      "properties": {
+        "threads": {"const": 1},
+        "run_timeout_s": {"const": 600},
+        "image_tag": {"const": "physics-visualisations-mfem-annular-v7-d0-v2:parallel-r2"},
+        "image_id": {"const": "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600"},
+        "container_executable": {"const": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v2-parallel-r2"},
+        "adapter_source": {"$ref": "#/$defs/reference"},
+        "adapter_dockerfile": {"$ref": "#/$defs/reference"},
+        "run_command": {"type": "string", "minLength": 1},
+        "validate_command": {"type": "string", "minLength": 1}
+      }
+    },
+    "validity_claim": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "semanticReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "semantic_sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "semantic_sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "runReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "semantic_sha256", "byte_length", "observed_relative_residual", "interpretation"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "semantic_sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1},
+        "observed_relative_residual": {"const": 0.003875927858663248},
+        "interpretation": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

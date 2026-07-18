@@ -1,0 +1,10 @@
+{
+  "schema_version": "direct-3d-preparation-failure/v0",
+  "status": "failed",
+  "phase": "mesh-audit-serialization",
+  "semiconductor_solve_started": false,
+  "exception_type": "TypeError",
+  "exception_message": "Object of type ParsedMsh22 is not JSON serializable",
+  "canonical_output_reusable": false,
+  "disposition": "retained-rejected-evidence"
+}

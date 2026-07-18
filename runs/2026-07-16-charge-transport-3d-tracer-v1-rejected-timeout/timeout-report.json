@@ -1,0 +1,28 @@
+{
+  "schema_version": "charge-transport-direct3d-timeout-evidence/v1",
+  "status": "rejected-timeout",
+  "benchmark": {
+    "path": "benchmarks/pn-junction-charge-transport-3d-tracer-v1.json",
+    "sha256": "c0773587e4b4791f2d001b0b29de2c8c05ff3c06b7f9586a0b0c978a7228bf17"
+  },
+  "source": {
+    "path": "source/run_tracer_v1.jl",
+    "sha256": "571f798422b5f8ed9f90fb567bfbe9743650929397b06df490d9ff5fa3332d70"
+  },
+  "command": "JULIA_NUM_THREADS=1 timeout --signal=TERM --kill-after=5s 180s julia --startup-file=no --project=references/charge_transport/v2 references/charge_transport/direct3d_tracer/run_tracer_v1.jl benchmarks/pn-junction-charge-transport-3d-tracer-v1.json benchmarks/pn-junction-1d-v0.json /tmp/ct3d-v1-raw.dUMC4b.json",
+  "process_cap_s": 180,
+  "termination": {
+    "wrapper": "GNU timeout",
+    "exit_code": 124,
+    "signal": "SIGTERM",
+    "completed_stage": "dimension-1 equilibrium",
+    "active_stage": "Julia type inference for carrier_density during equilibrium extraction",
+    "stack_excerpt_path": "stack-excerpt.txt"
+  },
+  "partial_output": {
+    "byte_count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "completed_state_count": 0,
+  "decision": "reject-v1-and-require-hash-distinct-successor"
+}

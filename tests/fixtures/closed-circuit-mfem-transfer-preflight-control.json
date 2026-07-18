@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schemas/mfem-current-transfer-input.schema.json",
+  "schema_version": "mfem-current-transfer-input/v0",
+  "id": "closed-circuit-mfem-transfer-synthetic-1a-preflight",
+  "status": "preflight-control-only",
+  "claim_level": "no-physics-adapter-input",
+  "activation_allowed": false,
+  "contract": {
+    "id": "pn-junction-closed-circuit-transfer-v0",
+    "artifact": {
+      "path": "benchmarks/pn-junction-closed-circuit-transfer-v0.json",
+      "sha256": "bfe1e6f072e31174edfba6161aea8923a31f3e470aaf92767bc38a66c1272c3e"
+    }
+  },
+  "source": {
+    "kind": "synthetic-unit-current-control",
+    "artifact": {
+      "path": "tests/fixtures/closed-circuit-synthetic-1a.json",
+      "sha256": "167c7182636189b52bf07561589c052bcded26cb98643b5ad956b9b525bf21a8"
+    },
+    "validation_report": null,
+    "state_analysis_chunk": null,
+    "state_id": "synthetic-control-no-semiconductor-state",
+    "terminal_current_density_a_per_m2": {
+      "anode": 1000000000000.0,
+      "cathode": -1000000000000.0,
+      "unit": "A/m^2"
+    },
+    "diagnostics": {
+      "terminal_balance_relative": 0.0,
+      "current_uniformity_relative": 0.0,
+      "transverse_component_relative": 0.0
+    },
+    "axis_current_density_a_per_m2": 1000000000000.0,
+    "cycle_current_a": 1.0,
+    "unit_policy": {
+      "coordinate": "m",
+      "current_density": "A/m^2",
+      "integrated_current": "A",
+      "project_to_mfem_factor": 1.0
+    }
+  },
+  "mesh": {
+    "manifest": {
+      "path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/mesh-manifest.json",
+      "sha256": "45bf8d65fbc1735cb6c6f04d8c1d52e0a5dae159f9072227c4b09c06f62ca1d8"
+    },
+    "artifact": {
+      "path": "runs/2026-07-16-closed-circuit-mesh-seam-v1/closed-circuit-nominal.msh",
+      "sha256": "a555aedb58c45e71d3b9b5b991ddf86eebd601c68fc51fbe6ac4dc65bcde17d2"
+    },
+    "topology_sha256": "1aeed7f1b1591818a0cd395b7b21131a30d00f58364717e107c66de35d029a82",
+    "domain_id": "nominal",
+    "format": "MSH-2.2-ascii",
+    "coordinate_unit": "m",
+    "conformal": true,
+    "region_physical_tags": {
+      "semiconductor": 1,
+      "cathode-contact": 2,
+      "right-lead": 3,
+      "right-top-elbow": 4,
+      "right-riser": 5,
+      "right-bottom-elbow": 6,
+      "return": 7,
+      "left-bottom-elbow": 8,
+      "left-riser": 9,
+      "left-top-elbow": 10,
+      "left-lead": 11,
+      "anode-contact": 12
+    },
+    "interface_physical_tags": {
+      "semiconductor-to-cathode-contact": 201,
+      "cathode-contact-to-right-lead": 202,
+      "right-lead-to-right-top-elbow": 203,
+      "right-top-elbow-to-right-riser": 204,
+      "right-riser-to-right-bottom-elbow": 205,
+      "right-bottom-elbow-to-return": 206,
+      "return-to-left-bottom-elbow": 207,
+      "left-bottom-elbow-to-left-riser": 208,
+      "left-riser-to-left-top-elbow": 209,
+      "left-top-elbow-to-left-lead": 210,
+      "left-lead-to-anode-contact": 211,
+      "anode-contact-to-semiconductor": 212
+    },
+    "conductor_exterior_physical_tag": 301,
+    "air_volume_physical_tag": 100,
+    "air_outer_physical_tag": 302
+  },
+  "transfer": {
+    "owner": "MFEM",
+    "version": "4.9",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "algebra_owner": "MFEM/Hypre",
+    "mpi_ranks": 1,
+    "threads": 1,
+    "current_space": {
+      "family": "Raviart-Thomas",
+      "conformity": "H(div)",
+      "order": 1
+    },
+    "multiplier_space": {
+      "family": "discontinuous-L2",
+      "conformity": "L2",
+      "order": 1
+    },
+    "formulation": "minimum-L2 mixed Darcy extension on the MFEM metal ParSubMesh; prescribed terminal normal trace; zero conductor-air normal trace; weak zero divergence; admitted uniform semiconductor field; ParSubMesh transfer into one parent Raviart-Thomas GridFunction",
+    "semiconductor_region_id": "semiconductor",
+    "metal_region_ids": [
+      "cathode-contact",
+      "right-lead",
+      "right-top-elbow",
+      "right-riser",
+      "right-bottom-elbow",
+      "return",
+      "left-bottom-elbow",
+      "left-riser",
+      "left-top-elbow",
+      "left-lead",
+      "anode-contact"
+    ],
+    "terminal_interface_ids": [
+      "semiconductor-to-cathode-contact",
+      "anode-contact-to-semiconductor"
+    ],
+    "current_axis": [1.0, 0.0, 0.0],
+    "boundary_conditions": {
+      "terminal_normal_trace": "normal component of (J_axis,0,0) A/m^2 projected by MFEM on both metal/semiconductor faces",
+      "conductor_air_normal_trace": "0 A/m^2"
+    },
+    "linear_solver": "MFEM MINRES with MFEM/Hypre block-diagonal Darcy preconditioner",
+    "maximum_iterations": 2000,
+    "relative_tolerance": 1e-12,
+    "pressure_gauge": "MFEM OrthoSolver zero-sum projection on the pressure-Schur preconditioner; compatible singular mixed system starts from zero",
+    "weak_divergence_definition": "Euclidean norm of the assembled parent L2 weak-divergence vector divided by max(abs(I_cycle),1e-30 A)",
+    "rescaling_policy": "forbidden-before-and-after-solve",
+    "project_owned_numerical_core": false,
+    "adapter_source": {
+      "path": "magnetics/closed_circuit_transfer_adapter.cpp",
+      "sha256": "570fe35d2746cc7f95379517709f00be5dbfd0315ccbf2fcaf234a7ac062d20b"
+    }
+  },
+  "outputs": {
+    "reader_preflight": "reader-preflight.json",
+    "solver_observables": "solver-observables.json",
+    "solver_metrics": "solver-metrics.json",
+    "current_grid_function": "closed-circuit-current.gf",
+    "parent_mesh": "closed-circuit-parent.mesh",
+    "field_contract": {
+      "name": "closed_circuit_total_conventional_current_density",
+      "unit": "A/m^2",
+      "association": "Raviart-Thomas-Hdiv-grid-function",
+      "basis_family": "Raviart-Thomas",
+      "basis_order": 1,
+      "value_type": "float64",
+      "component_names": ["x", "y", "z"],
+      "topology_reference": "mesh.artifact",
+      "post_solve_rescaled": false
+    }
+  },
+  "claims": {
+    "hdiv_field_generated": false,
+    "current_transfer_accepted": false,
+    "diode_magnetic_field": false,
+    "accepted_physics": false
+  },
+  "limitations": [
+    "This synthetic 1 A document can exercise only the manifest reader and MFEM API preflight.",
+    "It is not an admitted direct-3D semiconductor state and cannot activate the mixed solve.",
+    "No Raviart-Thomas field, transfer report, magnetic field, or accepted physics is produced by this input.",
+    "The adapter source has not been compiled or executed by this preflight-control increment."
+  ]
+}

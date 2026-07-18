@@ -1,0 +1,73 @@
+{
+  "$schema": "../schemas/mfem-annular-v7-d0-v3-producer-audit.schema.json",
+  "schema_version": "mfem-annular-v7-d0-v3-producer-audit/v0",
+  "id": "mfem-annular-loop-v7-d0-v3-producer-audit",
+  "purpose": "Hash-distinct same-process discriminator that reruns only the byte-identical fine and air-large v6 D0 inputs and measures TeslaSolver's exact parallel true-DOF H-recovery residual immediately after Solve(), before any SaveAsOne serialization.",
+  "prior_evidence": {
+    "v6_benchmark": {"path": "benchmarks/mfem-annular-loop-v6.json", "sha256": "736b505f29410655ba6d69b4e9f70209e86a17afac6e1044d32b4b8d08f98ce2", "byte_length": 7329},
+    "serial_r1_report": {"path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-r1/d0-v2-report.json", "sha256": "181c96c4a2f5d62fc49dc26b1a3367e138d6f00576c9a12f555fa3c5251e47d7", "byte_length": 4504},
+    "parallel_r2_manifest": {"path": "runs/2026-07-16-mfem-annular-loop-v7-d0-v2-parallel-r2/SHA256SUMS", "sha256": "efded9fdc2115ea2b81ec0f31d6c4049a0ca45c0dbd3a65bf82bcc4e3eba665f", "byte_length": 752}
+  },
+  "dependency": {
+    "name": "MFEM TeslaSolver",
+    "version": "4.9.0",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "base_image_tag": "physics-visualisations-mfem:4.9",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5"
+  },
+  "artifacts": [
+    {"id": "fine", "input_msh": {"path": "runs/2026-07-16-mfem-annular-loop-v6/raw/mesh-fine/input.msh", "sha256": "e86de5a8dd4413ff0ed2c0a24cc12217e6a20ba50c7f82b16b6f3d238ae63117", "byte_length": 8712306}},
+    {"id": "air-large", "input_msh": {"path": "runs/2026-07-16-mfem-annular-loop-v6/raw/air_domain-air-large/input.msh", "sha256": "e86de5a8dd4413ff0ed2c0a24cc12217e6a20ba50c7f82b16b6f3d238ae63117", "byte_length": 8712306}}
+  ],
+  "model": {
+    "benchmark": "mfem-annular-loop-v6",
+    "coordinate_unit": "m",
+    "fe_order": 1,
+    "mpi_ranks": 1,
+    "threads": 1,
+    "common_arguments": [
+      "--mesh-is-si", "--order", "1", "--uniform-refinements", "0",
+      "--air-radius-m", "1.6000000000000001", "--inner-radius-m", "0.20000000000000001",
+      "--outer-radius-m", "0.29999999999999999", "--axial-min-m", "-0.050000000000000003",
+      "--axial-max-m", "0.050000000000000003", "--current-a", "1",
+      "--smooth-compact-source", "--compact-normalization-coefficient", "36",
+      "--projected-source-rhs", "--riesz-projected-source-rhs",
+      "--axial-segment-length-m", "0.01", "--axial-segment-points", "128",
+      "--cross-section-points", "96", "--ampere-contour-xz",
+      "0.14999999999999999 0.34999999999999998 -0.10000000000000001 0.10000000000000001",
+      "--ampere-points-per-side", "128", "--probe-points",
+      "0 0 0 0 0 0.10000000000000001 0 0 0.20000000000000001 0.25 0 0"
+    ]
+  },
+  "audit": {
+    "measurement_boundary": "immediately-after-TeslaSolver-Solve-before-serialization",
+    "system": "M_H H = M_HDiv_to_HCurl(mu^-1) B",
+    "mass_form": "TeslaSolver::hCurlMass_",
+    "mixed_form": "TeslaSolver::hDivHCurlMuInv_",
+    "stored_rhs": "TeslaSolver::bd_",
+    "true_dof_transform": "ParBilinearForm::FormLinearSystem(copy_interior=1)",
+    "additional_h_recovery_solve": false
+  },
+  "acceptance": {
+    "stored_h_relative_residual": 1e-10,
+    "byte_identical_repeat_relative_delta": 0.0,
+    "failure_semantics": "Both pre-registered producer-side runs must satisfy the unchanged residual threshold and repeat exactly before D1 can be permitted; this D0 command never runs D1."
+  },
+  "execution": {
+    "run_timeout_s": 600,
+    "image_tag": "physics-visualisations-mfem-annular-v7-d0-v3:producer-audit",
+    "image_id": "sha256:b4e230d9695c246e3e3ebfe00600da78466f9be2b43dbec0c79edb7bacba3418",
+    "container_executable": "/opt/mfem-v4.9/bin/mfem-annular-v7-d0-v3-producer-audit",
+    "executable_sha256": "c0e9965713aba82e2b9673e213f7e5939d7ed3cad4849f9c999366460e7d7b49",
+    "frozen_adapter": {"path": "magnetics/annular_loop_adapter.cpp", "sha256": "eb80b5ca9b9831a1f96a921b6251ccabc0d556ebad879e577fa566d522d85dd3", "byte_length": 27115},
+    "audit_source": {"path": "magnetics/annular_loop_v7_d0_v3_producer_audit.cpp", "sha256": "b9ffa4430866f9b4f252e378864649c835424ab60cc709093d1fcf9497d4534e", "byte_length": 6809},
+    "audit_accessors_patch": {"path": "magnetics/tesla-producer-audit-accessors.patch", "sha256": "2d7532a6b31b41cb93380599196ed0b7fec32ab1685bb94704284d8d5c026028", "byte_length": 1004},
+    "dockerfile": {"path": "magnetics/Dockerfile.mfem-v7-d0-v3-producer-audit", "sha256": "cd5c906f76fbee10048f098d72818de3c444a8b770e8dab2e029de2a97c91eb0", "byte_length": 2782},
+    "electromagnetics_header": {"path": "magnetics/upstream/mfem-4.9/electromagnetics.hpp", "sha256": "9dac71fa9558837498cac8692f469b0e5c98c032a7374d5bb885e40cd00eefdf", "byte_length": 934},
+    "runner": {"path": "src/physics_visualisations/mfem_annular_v7_d0_v3.py", "sha256": "4317d212b17b722fbfabcb34192c2c79aedfccd7b937d15cf80d8d891f0b54ff", "byte_length": 23213},
+    "run_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_d0_v3 run --benchmark benchmarks/mfem-annular-loop-v7-d0-v3-producer-audit.json --output-dir runs/2026-07-16-mfem-annular-loop-v7-d0-v3-producer-audit",
+    "validate_command": "uv run --frozen python -m physics_visualisations.mfem_annular_v7_d0_v3 validate-bundle --bundle runs/2026-07-16-mfem-annular-loop-v7-d0-v3-producer-audit"
+  },
+  "validity_claim": "Producer-side D0 H-recovery discriminator only. It reruns two byte-identical existing inputs, performs no additional H solve, never runs D1 or refinement, and does not validate the magnetic field or release bundle."
+}

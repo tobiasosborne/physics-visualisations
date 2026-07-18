@@ -1,0 +1,94 @@
+{
+  "$schema": "../schemas/mfem-viewer-sampling-contract.schema.json",
+  "schema_version": "mfem-viewer-sampling-contract/v0",
+  "id": "mfem-viewer-sampling-v0",
+  "status": "contract-only-no-producer-output",
+  "source_admission": {
+    "combined_schema": "combined-field-bundle-index/v0",
+    "combined_status": "accepted",
+    "magnetics_schema": "magnetics-field-bundle-index/v0",
+    "magnetics_status": "accepted",
+    "magnetics_claim": "closed-circuit-diode-self-field"
+  },
+  "runtime": {
+    "owner": "MFEM",
+    "version": "4.9",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+    "adapter_source": {
+      "path": "magnetics/viewer_sampling_adapter.cpp",
+      "sha256": "61ffeae0a469d0602bb883e62ed6e341575a8db3f82e32cfb2a6612f44253e67"
+    },
+    "runner_source": {
+      "path": "src/physics_visualisations/mfem_viewer_sampling.py",
+      "sha256": "ac76524b561cad8c033ebe83dc3b978006b07a0130eb722775219182d077d5cc"
+    },
+    "mpi_ranks": 1,
+    "threads": 1,
+    "timeout_s": 600,
+    "network": "forbidden-after-bootstrap"
+  },
+  "coordinate_frame": {
+    "id": "closed-circuit-cartesian",
+    "handedness": "right-handed",
+    "axes": ["x", "y", "z"],
+    "origin_m": [0.0, 0.0, 0.0],
+    "coordinate_unit": "m"
+  },
+  "mesh_sampling": {
+    "dimension": 3,
+    "element": "tetrahedron",
+    "geometry_order": 1,
+    "positions_association": "node",
+    "cells_association": "cell",
+    "cell_sample": "reference-tetrahedron-barycentre-evaluated-by-MFEM-GridFunction-GetVectorValue",
+    "topology_policy": "preserve-MFEM-serial-mesh-node-and-element-order-without-refinement-resampling-or-smoothing",
+    "center_reconstruction_abs_m": 1e-15
+  },
+  "field_sampling": {
+    "magnetic_vector_potential": {
+      "source_association": "Nedelec-Hcurl-grid-function",
+      "source_basis_family": "Nedelec",
+      "unit": "T*m",
+      "browser_association": "cell",
+      "analysis_probe_dtype": "float64",
+      "render_dtype": "float32",
+      "averaging": "none"
+    },
+    "magnetic_flux_density": {
+      "source_association": "Raviart-Thomas-Hdiv-grid-function",
+      "source_basis_family": "Raviart-Thomas",
+      "unit": "T",
+      "browser_association": "cell",
+      "analysis_probe_dtype": "float64",
+      "render_dtype": "float32",
+      "averaging": "none"
+    }
+  },
+  "binary_formats": {
+    "analysis_scalar": "float64",
+    "render_scalar": "float32",
+    "index_scalar": "uint32",
+    "byte_order": "little-endian",
+    "layout": "row-major-tightly-packed",
+    "component_order": ["x", "y", "z"]
+  },
+  "render_error_budgets": {
+    "positions_max_abs_m": 1e-7,
+    "field_max_abs_over_global_abs_max": 1e-6,
+    "zero_denominator_floor": 1e-300
+  },
+  "rendering_policy": {
+    "mesh_faithful": true,
+    "analysis_values_authoritative": true,
+    "renderer_may_repair": false,
+    "field_lines_available": false,
+    "streamline_generation": "forbidden-no-validated-integrator"
+  },
+  "limitations": [
+    "This file freezes a derivation contract and contains no magnetic or browser field output.",
+    "Only accepted closed-circuit diode self-field artifacts may activate production sampling.",
+    "Cell-barycentre samples are presentation/probe derivatives and do not replace the native H(curl)/H(div) GridFunctions.",
+    "No field-line or streamline layer is produced because no validated compatible integrator exists."
+  ]
+}

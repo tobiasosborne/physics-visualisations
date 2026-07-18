@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/mfem-annular-v7-d1-report.schema.json",
+  "title": "MFEM annular-loop v7 D1 conformal flux discriminator report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "producer", "status", "mesh", "solver", "h_recovery", "source_section", "observation_disks", "gates", "operations"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "mfem-annular-v7-d1-report/v0"},
+    "benchmark": {"$ref": "#/$defs/identity"},
+    "producer": {"$ref": "#/$defs/producer"},
+    "status": {"enum": ["d1-pass-proceed-to-convergence", "d1-rejected"]},
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh_sha256", "tetrahedra", "source_interface_surface_count", "outer_boundary_surface_count", "conformal_surfaces"],
+      "properties": {
+        "mesh_sha256": {"$ref": "#/$defs/sha256"},
+        "tetrahedra": {"type": "integer", "minimum": 1},
+        "source_interface_surface_count": {"const": 4},
+        "outer_boundary_surface_count": {"const": 1},
+        "conformal_surfaces": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "face_count", "unique_face_count", "all_faces_have_two_owners", "internal_faces_in_boundary", "adjacent_region", "orientation_dot_min"],
+            "properties": {
+              "id": {"enum": ["source-cross-section", "disk-axis-z-0", "disk-axis-z-0p1", "disk-axis-z-0p2"]},
+              "face_count": {"type": "integer", "minimum": 1},
+              "unique_face_count": {"type": "integer", "minimum": 1},
+              "all_faces_have_two_owners": {"const": true},
+              "internal_faces_in_boundary": {"const": false},
+              "adjacent_region": {"enum": ["source-on-both-sides", "air-on-both-sides"]},
+              "orientation_dot_min": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reported_converged", "iterations", "iteration_limit", "final_relative_residual", "source_integral_relative_error", "source_callback_relative_error", "mesh_source_volume_relative_error", "source_rhs_gradient_compatibility", "mass_riesz_relative_residual", "clean_weak_divergence_relative_residual", "div_b_relative_l2"],
+      "properties": {
+        "reported_converged": {"type": "boolean"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "iteration_limit": {"const": 50},
+        "final_relative_residual": {"type": "number", "minimum": 0},
+        "source_integral_relative_error": {"type": "number", "minimum": 0},
+        "source_callback_relative_error": {"type": "number", "minimum": 0},
+        "mesh_source_volume_relative_error": {"type": "number", "minimum": 0},
+        "source_rhs_gradient_compatibility": {"type": "number", "minimum": 0},
+        "mass_riesz_relative_residual": {"type": "number", "minimum": 0},
+        "clean_weak_divergence_relative_residual": {"type": "number", "minimum": 0},
+        "div_b_relative_l2": {"type": "number", "minimum": 0}
+      }
+    },
+    "h_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "iterations", "iteration_limit", "exhausted", "reported_converged", "relative_residual"],
+      "properties": {
+        "system": {"const": "M_H H = F_H(mu^-1 B)"},
+        "iterations": {"type": "integer", "minimum": 0},
+        "iteration_limit": {"type": "integer", "minimum": 1},
+        "exhausted": {"type": "boolean"},
+        "reported_converged": {"type": "boolean"},
+        "relative_residual": {"type": "number", "minimum": 0}
+      }
+    },
+    "source_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "association", "basis", "unit", "area_unit", "positive_normal", "area_m2", "cad_area_m2", "area_relative_error", "flux_a", "quadrature_repeat_flux_a", "quadrature_repeat_relative_change", "expected_a", "relative_error", "rescaled"],
+      "properties": {
+        "field": {"const": "discrete-curl-H"},
+        "association": {"const": "internal-face-flux"},
+        "basis": {"const": "Raviart-Thomas H(div)"},
+        "unit": {"const": "A"},
+        "area_unit": {"const": "m^2"},
+        "positive_normal": {"const": [0.0, 1.0, 0.0]},
+        "area_m2": {"type": "number", "exclusiveMinimum": 0},
+        "cad_area_m2": {"const": 0.01},
+        "area_relative_error": {"type": "number", "minimum": 0},
+        "flux_a": {"type": "number"},
+        "quadrature_repeat_flux_a": {"type": "number"},
+        "quadrature_repeat_relative_change": {"type": "number", "minimum": 0},
+        "expected_a": {"const": 1.0},
+        "relative_error": {"type": "number", "minimum": 0},
+        "rescaled": {"const": false}
+      }
+    },
+    "observation_disks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "field", "association", "basis", "unit", "flux_unit", "area_unit", "center_m", "radius_m", "positive_normal", "flux_wb", "area_m2", "area_relative_error", "average_bz_t", "oracle_average_bz_t", "relative_error", "rescaled"],
+        "properties": {
+          "id": {"enum": ["disk-axis-z-0", "disk-axis-z-0p1", "disk-axis-z-0p2"]},
+          "field": {"const": "magnetic-flux-density"},
+          "association": {"const": "internal-face-flux"},
+          "basis": {"const": "Raviart-Thomas H(div)"},
+          "unit": {"const": "T"},
+          "flux_unit": {"const": "Wb"},
+          "area_unit": {"const": "m^2"},
+          "center_m": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {"type": "number"}
+          },
+          "radius_m": {"const": 0.01},
+          "positive_normal": {"const": [0.0, 0.0, 1.0]},
+          "flux_wb": {"type": "number"},
+          "area_m2": {"type": "number", "exclusiveMinimum": 0},
+          "area_relative_error": {"type": "number", "minimum": 0},
+          "average_bz_t": {"type": "number"},
+          "oracle_average_bz_t": {"type": "number"},
+          "relative_error": {"type": "number", "minimum": 0},
+          "rescaled": {"const": false}
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "observed", "comparison", "threshold", "unit", "passed"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "observed": {"type": "number"},
+          "comparison": {"enum": ["<=", "=="]},
+          "threshold": {"type": "number"},
+          "unit": {"type": "string", "minLength": 1},
+          "passed": {"type": "boolean"}
+        }
+      }
+    },
+    "operations": {
+      "const": {"point_sampling": false, "line_sampling": false, "rescaling": false, "release_acceptance": false}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {"const": "mfem-annular-loop-v7-discriminator"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver_image_id", "adapter_source_sha256", "adapter_executable_sha256", "mfem_version", "mfem_commit"],
+      "properties": {
+        "solver_image_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_executable_sha256": {"$ref": "#/$defs/sha256"},
+        "mfem_version": {"const": "4.9.0"},
+        "mfem_commit": {"const": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec"}
+      }
+    }
+  }
+}

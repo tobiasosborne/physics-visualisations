@@ -1,0 +1,12 @@
+{
+  "schema_version": "mfem-annular-v7-d0-v3-runner-preflight-validation/v0",
+  "status": "independent-reopen-rejected",
+  "checks": [
+    {"id": "benchmark-snapshot-retained", "passed": true, "sha256": "358657550537d011654ab0165bf5226505c39b75ef5332073c4da00af400ebd3"},
+    {"id": "image-inspection-retained", "passed": true, "sha256": "96f61404cc65b94662e8d6ecf5ceb0b3071a719c7cf1b2bad71c032f89379126"},
+    {"id": "docker-failure-log-retained", "passed": true, "sha256": "e70d46bc5e314598853ae6eb6ee11021931a55dfaefed4fab0df7b9556b22751"},
+    {"id": "container-never-created", "passed": true},
+    {"id": "no-MFEM-or-physics-claim", "passed": true},
+    {"id": "d1-not-permitted-or-run", "passed": true}
+  ]
+}

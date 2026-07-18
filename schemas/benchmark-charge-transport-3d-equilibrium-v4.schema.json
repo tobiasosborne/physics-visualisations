@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/benchmark-charge-transport-3d-equilibrium-v4.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "id", "purpose", "claim_level",
+    "base_benchmark", "predecessor_v3", "environment", "source_evidence", "schemas",
+    "integration_mechanics", "adapter_correction", "geometry", "mesh", "state",
+    "solver_control", "preflight_gates", "screen_gates", "execution", "limitations"
+  ],
+  "properties": {
+    "$schema": {"const": "../schemas/benchmark-charge-transport-3d-equilibrium-v4.schema.json"},
+    "schema_version": {"const": "charge-transport-direct3d-equilibrium/v4"},
+    "id": {"const": "pn-junction-charge-transport-3d-equilibrium-v4"},
+    "purpose": {"type": "string", "minLength": 1},
+    "claim_level": {"const": "backend-finite-equilibrium-only-not-physics-acceptance"},
+    "base_benchmark": {"$ref": "#/$defs/pathHash"},
+    "predecessor_v3": {"type": "object"},
+    "environment": {"type": "object"},
+    "source_evidence": {
+      "type": "object",
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"const": "references/charge_transport/direct3d_tracer/v4_pinned_source_evidence.txt"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benchmark", "preflight", "result", "report"],
+      "properties": {
+        "benchmark": {"$ref": "#/$defs/pathHashLength"},
+        "preflight": {"$ref": "#/$defs/pathHashLength"},
+        "result": {"$ref": "#/$defs/pathHashLength"},
+        "report": {"$ref": "#/$defs/pathHashLength"}
+      }
+    },
+    "integration_mechanics": {
+      "type": "object",
+      "required": ["support", "preflight", "runner", "stage_order", "typed_config", "function_barrier", "compilation_policy", "mesh_owner", "custom_connectivity", "vacancy_energy_calculation", "atomic_checkpoints", "output_policy"],
+      "properties": {
+        "support": {"$ref": "#/$defs/pathHashLength"},
+        "preflight": {"$ref": "#/$defs/pathHashLength"},
+        "runner": {"$ref": "#/$defs/pathHashLength"},
+        "stage_order": {"const": ["build-system-3d", "equilibrium-3d"]},
+        "typed_config": {"const": "TracerConfig"},
+        "function_barrier": {"const": "build_system_3d(::TracerConfig)"},
+        "compilation_policy": {"const": "normal"},
+        "mesh_owner": {"const": "ExtendableGrids.simplexgrid"},
+        "custom_connectivity": {"const": false},
+        "vacancy_energy_calculation": {"const": false},
+        "atomic_checkpoints": {"const": ["checkpoint-system-built.json", "checkpoint-equilibrium.json", "result.json"]},
+        "output_policy": {"const": "fresh-directory-no-overwrite"}
+      }
+    },
+    "adapter_correction": {
+      "const": {
+        "contact_regions": [1, 2],
+        "predecessor_sidewall_region": 0,
+        "sidewall_region": 3,
+        "sidewall_boundary_type": "InterfaceNone",
+        "tensor_bregions": [3, 2, 3, 1, 3, 3],
+        "no_zero_boundary_regions": true,
+        "set_contact_interface_none_noop_required": true,
+        "upstream_patch": false
+      }
+    },
+    "geometry": {"type": "object"},
+    "mesh": {
+      "type": "object",
+      "required": ["dimension", "owner", "x_node_count", "transverse_node_count", "expected_node_count", "expected_cell_count", "sidewall_region", "expected_boundary_region_inventory", "custom_connectivity"],
+      "properties": {
+        "dimension": {"const": 3},
+        "owner": {"const": "ExtendableGrids.simplexgrid"},
+        "x_node_count": {"const": 17},
+        "transverse_node_count": {"const": 2},
+        "expected_node_count": {"const": 68},
+        "expected_cell_count": {"const": 96},
+        "sidewall_region": {"const": 3},
+        "expected_boundary_region_inventory": {"const": [1, 2, 3]},
+        "custom_connectivity": {"const": false}
+      }
+    },
+    "state": {"const": {"id": "equilibrium", "anode_v": 0.0, "cathode_v": 0.0}},
+    "solver_control": {
+      "type": "object",
+      "required": ["value_type", "absolute_tolerance", "relative_tolerance", "maximum_iterations", "roundoff_tolerance", "maximum_roundoff_steps", "initial_damping", "equilibrium_homotopy_steps"],
+      "properties": {
+        "value_type": {"const": "Float64"},
+        "absolute_tolerance": {"const": 1e-12},
+        "relative_tolerance": {"const": 1e-12},
+        "maximum_iterations": {"const": 100},
+        "roundoff_tolerance": {"const": 1e-8},
+        "maximum_roundoff_steps": {"const": 5},
+        "initial_damping": {"const": 0.5},
+        "equilibrium_homotopy_steps": {"const": 20}
+      }
+    },
+    "preflight_gates": {
+      "const": {
+        "system_constructed": true,
+        "pde_solve_performed": false,
+        "boundary_region_inventory": [1, 2, 3],
+        "zero_boundary_face_count": 0,
+        "boundary_type_inventory": ["OhmicContact", "OhmicContact", "InterfaceNone"],
+        "interface_none_set_contact_noop": true
+      }
+    },
+    "screen_gates": {
+      "const": {
+        "system_checkpoint_written": true,
+        "boundary_audit_passed": true,
+        "finite_active_unknown_count": 204,
+        "total_active_unknown_count": 204,
+        "finite_potential_extrema": true,
+        "vacancy_energy_calculation": false,
+        "biased_state_solved": false,
+        "current_evaluated": false,
+        "residual_recomputed": false,
+        "process_elapsed_s_max": 180
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["julia_threads", "preflight_timeout_s", "process_timeout_s", "julia_compile_policy", "network_permitted", "preflight_command", "screen_command", "validation_command", "run_once_no_retry"],
+      "properties": {
+        "julia_threads": {"const": 1},
+        "preflight_timeout_s": {"const": 180},
+        "process_timeout_s": {"const": 180},
+        "julia_compile_policy": {"const": "normal"},
+        "network_permitted": {"const": false},
+        "preflight_command": {"const": "make charge-transport-3d-v4-preflight"},
+        "screen_command": {"const": "make charge-transport-3d-v4-screen"},
+        "validation_command": {"const": "make charge-transport-3d-v4-validate"},
+        "run_once_no_retry": {"const": true}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pathHash": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "pathHashLength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "byte_length"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "byte_length": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

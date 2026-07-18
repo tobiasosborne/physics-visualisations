@@ -1,0 +1,487 @@
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments - Post treatment of result shape
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments  
+Progress: Fragments - Adding holes
+Progress: Fragments  
+Info: Setting mesh master using transformation
+Info: Setting curve master 68 - 77
+Info: Setting mesh master using transformation
+Info: Setting curve master 68 - 77
+Info: Setting curve master 55 - 62
+Info: Setting mesh master using transformation
+Info: Setting curve master 54 - 61
+Info: Setting curve master 55 - 62
+Info: Setting mesh master using transformation
+Info: Setting curve master 54 - 61
+Info: Setting curve master 104 - 102
+Info: Setting curve master 99 - 101
+Info: Setting curve master 106 - 109
+Info: Setting curve master 105 - 107
+Info: Reconstructing periodicity for curve connection 54 - 61
+Info: Reconstructing periodicity for curve connection 55 - 62
+Info: Reconstructing periodicity for curve connection 68 - 77
+Info: Reconstructing periodicity for curve connection 99 - 101
+Info: Reconstructing periodicity for curve connection 104 - 102
+Info: Reconstructing periodicity for curve connection 105 - 107
+Info: Reconstructing periodicity for curve connection 106 - 109
+Info: Reconstructing periodicity for surface connection 30 - 35
+Info: Reconstructing periodicity for surface connection 39 - 45
+Info: Reconstructing periodicity for surface connection 51 - 56
+Info: Reconstructing periodicity for surface connection 61 - 63
+Info: Meshing 1D...
+Info: Meshing curve 34 (Ellipse)
+Progress: Meshing 1D...
+Info: Meshing curve 50 (Line)
+Info: Meshing curve 51 (Line)
+Info: Meshing curve 52 (Line)
+Info: Meshing curve 53 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 56 (Line)
+Info: Meshing curve 57 (Circle)
+Info: Meshing curve 58 (Line)
+Info: Meshing curve 59 (Circle)
+Info: Meshing curve 60 (Line)
+Info: Meshing curve 61 (Circle)
+Info: Meshing curve 62 (Circle)
+Progress: Meshing 1D...
+Info: Meshing curve 63 (Line)
+Info: Meshing curve 64 (Circle)
+Info: Meshing curve 65 (Line)
+Info: Meshing curve 66 (Ellipse)
+Info: Meshing curve 67 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 69 (Line)
+Info: Meshing curve 70 (Circle)
+Info: Meshing curve 71 (Circle)
+Info: Meshing curve 72 (Line)
+Info: Meshing curve 73 (Line)
+Info: Meshing curve 74 (Line)
+Info: Meshing curve 75 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 76 (Line)
+Info: Meshing curve 77 (Circle)
+Info: Meshing curve 78 (Line)
+Info: Meshing curve 79 (Circle)
+Info: Meshing curve 80 (Line)
+Info: Meshing curve 81 (Ellipse)
+Progress: Meshing 1D...
+Info: Meshing curve 82 (Line)
+Info: Meshing curve 83 (Line)
+Info: Meshing curve 84 (Line)
+Info: Meshing curve 85 (Line)
+Info: Meshing curve 86 (Line)
+Info: Meshing curve 87 (Line)
+Info: Meshing curve 88 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 89 (Line)
+Info: Meshing curve 90 (Line)
+Info: Meshing curve 91 (Line)
+Info: Meshing curve 92 (Line)
+Info: Meshing curve 93 (Line)
+Info: Meshing curve 94 (Line)
+Info: Meshing curve 95 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 96 (Line)
+Info: Meshing curve 97 (Ellipse)
+Info: Meshing curve 98 (Line)
+Info: Meshing curve 100 (Line)
+Info: Meshing curve 101 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 102 (Line)
+Info: Meshing curve 103 (Line)
+Info: Meshing curve 104 (Line) as a copy of curve 102
+Info: Meshing curve 107 (Line)
+Info: Meshing curve 108 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 109 (Line)
+Info: Meshing curve 110 (Line)
+Info: Meshing curve 111 (Line)
+Info: Meshing curve 112 (Line)
+Info: Meshing curve 113 (Line)
+Info: Meshing curve 114 (Line)
+Progress: Meshing 1D...
+Info: Meshing curve 54 (Circle) as a copy of curve 61
+Info: Meshing curve 55 (Circle) as a copy of curve 62
+Info: Meshing curve 68 (Circle) as a copy of curve 77
+Info: Meshing curve 99 (Line) as a copy of curve 101
+Info: Meshing curve 105 (Line) as a copy of curve 107
+Info: Meshing curve 106 (Line) as a copy of curve 109
+Info: Done meshing 1D (Wall 0.0112658s, CPU 0.011172s)
+Info: Meshing 2D...
+Info: Meshing surface 22 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 28 (Plane, Frontal-Delaunay)
+Info: Meshing surface 29 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 31 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 32 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 33 (Plane, Frontal-Delaunay)
+Info: Meshing surface 34 (Cylinder, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 35 (Plane, Frontal-Delaunay)
+Info: Meshing surface 36 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 37 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 38 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 40 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 41 (Plane, Frontal-Delaunay)
+Info: Meshing surface 42 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 43 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 44 (Plane, Frontal-Delaunay)
+Info: Meshing surface 45 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 46 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 47 (Cylinder, Frontal-Delaunay)
+Info: Meshing surface 48 (Plane, Frontal-Delaunay)
+Info: Meshing surface 49 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 50 (Plane, Frontal-Delaunay)
+Info: Meshing surface 52 (Plane, Frontal-Delaunay)
+Info: Meshing surface 53 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 54 (Plane, Frontal-Delaunay)
+Info: Meshing surface 55 (Plane, Frontal-Delaunay)
+Info: Meshing surface 56 (Plane, Frontal-Delaunay)
+Info: Meshing surface 57 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 58 (Plane, Frontal-Delaunay)
+Info: Meshing surface 59 (Plane, Frontal-Delaunay)
+Info: Meshing surface 60 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 62 (Plane, Frontal-Delaunay)
+Info: Meshing surface 63 (Plane, Frontal-Delaunay)
+Info: Meshing surface 64 (Plane, Frontal-Delaunay)
+Progress: Meshing 2D...
+Info: Meshing surface 30 (Plane) as a copy of surface 35
+Info: Meshing surface 39 (Plane) as a copy of surface 45
+Info: Meshing surface 51 (Plane) as a copy of surface 56
+Info: Meshing surface 61 (Plane) as a copy of surface 63
+Info: Done meshing 2D (Wall 0.697995s, CPU 0.694573s)
+Info: Meshing 3D...
+Progress: Meshing 3D...
+Info: 3D Meshing 10 volumes with 1 connected component
+Info: Tetrahedrizing 9307 nodes...
+Info: Done tetrahedrizing 9315 nodes (Wall 0.288372s, CPU 0.272033s)
+Info: Reconstructing mesh...
+Info:  - Creating surface mesh
+Info:  - Identifying boundary edges
+Info:  - Recovering boundary
+Info: Done reconstructing mesh (Wall 0.68651s, CPU 0.627526s)
+Info: Found volume 3
+Info: Found volume 12
+Info: Found volume 8
+Info: Found volume 9
+Info: Found volume 10
+Info: Found volume 11
+Info: Found volume 7
+Info: Found volume 6
+Info: Found volume 4
+Info: Found volume 5
+Info: It. 0 - 0 nodes created - worst tet radius 8.05149 (nodes removed 0 0)
+Info: It. 500 - 494 nodes created - worst tet radius 2.07978 (nodes removed 0 6)
+Info: It. 1000 - 994 nodes created - worst tet radius 1.77398 (nodes removed 0 6)
+Info: It. 1500 - 1494 nodes created - worst tet radius 1.60565 (nodes removed 0 6)
+Info: It. 2000 - 1994 nodes created - worst tet radius 1.47219 (nodes removed 0 6)
+Info: It. 2500 - 2494 nodes created - worst tet radius 1.37632 (nodes removed 0 6)
+Info: It. 3000 - 2994 nodes created - worst tet radius 1.31675 (nodes removed 0 6)
+Info: It. 3500 - 3494 nodes created - worst tet radius 1.2637 (nodes removed 0 6)
+Info: It. 4000 - 3994 nodes created - worst tet radius 1.22273 (nodes removed 0 6)
+Info: It. 4500 - 4494 nodes created - worst tet radius 1.18177 (nodes removed 0 6)
+Info: It. 5000 - 4993 nodes created - worst tet radius 1.14782 (nodes removed 0 7)
+Info: It. 5500 - 5493 nodes created - worst tet radius 1.1175 (nodes removed 0 7)
+Info: It. 6000 - 5993 nodes created - worst tet radius 1.09068 (nodes removed 0 7)
+Info: It. 6500 - 6493 nodes created - worst tet radius 1.06588 (nodes removed 0 7)
+Info: It. 7000 - 6993 nodes created - worst tet radius 1.0457 (nodes removed 0 7)
+Info: It. 7500 - 7493 nodes created - worst tet radius 1.02575 (nodes removed 0 7)
+Info: It. 8000 - 7992 nodes created - worst tet radius 1.00735 (nodes removed 1 7)
+Info: 3D refinement terminated (17506 nodes total):
+Info:  - 2 Delaunay cavities modified for star shapeness
+Info:  - 8 nodes could not be inserted
+Info:  - 101765 tetrahedra created in 4.38073 sec. (23230 tets/s)
+Info: 0 node relocations
+Progress: Meshing 3D...
+Info: Done meshing 3D (Wall 6.39652s, CPU 6.32998s)
+Info: Optimizing mesh...
+Info: Optimizing volume 3
+Info: Optimization starts (volume = 0.463041) with worst = 0.00151236 / average = 0.746205:
+Info: 0.00 < quality < 0.10 :        77 elements
+Info: 0.10 < quality < 0.20 :       198 elements
+Info: 0.20 < quality < 0.30 :       254 elements
+Info: 0.30 < quality < 0.40 :       442 elements
+Info: 0.40 < quality < 0.50 :       749 elements
+Info: 0.50 < quality < 0.60 :      1573 elements
+Info: 0.60 < quality < 0.70 :      3440 elements
+Info: 0.70 < quality < 0.80 :      5826 elements
+Info: 0.80 < quality < 0.90 :      6182 elements
+Info: 0.90 < quality < 1.00 :      3224 elements
+Info: 521 edge swaps, 9 node relocations (volume = 0.463041): worst = 0.182339 / average = 0.760448 (Wall 0.0516551s, CPU 0.051587s)
+Info: 525 edge swaps, 9 node relocations (volume = 0.463041): worst = 0.182339 / average = 0.760575 (Wall 0.0661772s, CPU 0.066075s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         1 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :       443 elements
+Info: 0.40 < quality < 0.50 :       745 elements
+Info: 0.50 < quality < 0.60 :      1592 elements
+Info: 0.60 < quality < 0.70 :      3392 elements
+Info: 0.70 < quality < 0.80 :      5841 elements
+Info: 0.80 < quality < 0.90 :      6255 elements
+Info: 0.90 < quality < 1.00 :      3228 elements
+Info: Optimizing volume 4
+Info: Optimization starts (volume = 0.0125591) with worst = 0.00523658 / average = 0.729336:
+Info: 0.00 < quality < 0.10 :        35 elements
+Info: 0.10 < quality < 0.20 :        32 elements
+Info: 0.20 < quality < 0.30 :        57 elements
+Info: 0.30 < quality < 0.40 :        77 elements
+Info: 0.40 < quality < 0.50 :       140 elements
+Info: 0.50 < quality < 0.60 :       360 elements
+Info: 0.60 < quality < 0.70 :       950 elements
+Info: 0.70 < quality < 0.80 :      1336 elements
+Info: 0.80 < quality < 0.90 :      1065 elements
+Info: 0.90 < quality < 1.00 :       535 elements
+Info: 122 edge swaps, 4 node relocations (volume = 0.0125591): worst = 0.207026 / average = 0.744856 (Wall 0.00425029s, CPU 0.004254s)
+Info: 124 edge swaps, 4 node relocations (volume = 0.0125591): worst = 0.301274 / average = 0.745147 (Wall 0.00498949s, CPU 0.004995s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :        75 elements
+Info: 0.40 < quality < 0.50 :       143 elements
+Info: 0.50 < quality < 0.60 :       369 elements
+Info: 0.60 < quality < 0.70 :       933 elements
+Info: 0.70 < quality < 0.80 :      1348 elements
+Info: 0.80 < quality < 0.90 :      1074 elements
+Info: 0.90 < quality < 1.00 :       535 elements
+Info: Optimizing volume 5
+Info: Optimization starts (volume = 0.0502176) with worst = 0.00541803 / average = 0.758334:
+Info: 0.00 < quality < 0.10 :        55 elements
+Info: 0.10 < quality < 0.20 :       138 elements
+Info: 0.20 < quality < 0.30 :       217 elements
+Info: 0.30 < quality < 0.40 :       310 elements
+Info: 0.40 < quality < 0.50 :       471 elements
+Info: 0.50 < quality < 0.60 :       896 elements
+Info: 0.60 < quality < 0.70 :      2593 elements
+Info: 0.70 < quality < 0.80 :      4705 elements
+Info: 0.80 < quality < 0.90 :      5469 elements
+Info: 0.90 < quality < 1.00 :      2666 elements
+Info: 405 edge swaps, 3 node relocations (volume = 0.0502176): worst = 0.238038 / average = 0.772917 (Wall 0.0379669s, CPU 0.03797s)
+Info: 408 edge swaps, 3 node relocations (volume = 0.0502176): worst = 0.300012 / average = 0.772993 (Wall 0.0446992s, CPU 0.0447s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :       303 elements
+Info: 0.40 < quality < 0.50 :       436 elements
+Info: 0.50 < quality < 0.60 :       883 elements
+Info: 0.60 < quality < 0.70 :      2600 elements
+Info: 0.70 < quality < 0.80 :      4733 elements
+Info: 0.80 < quality < 0.90 :      5539 elements
+Info: 0.90 < quality < 1.00 :      2654 elements
+Info: Optimizing volume 6
+Info: Optimization starts (volume = 0.00752724) with worst = 0.0139556 / average = 0.7456:
+Info: 0.00 < quality < 0.10 :        32 elements
+Info: 0.10 < quality < 0.20 :        55 elements
+Info: 0.20 < quality < 0.30 :        65 elements
+Info: 0.30 < quality < 0.40 :       121 elements
+Info: 0.40 < quality < 0.50 :       190 elements
+Info: 0.50 < quality < 0.60 :       411 elements
+Info: 0.60 < quality < 0.70 :      1053 elements
+Info: 0.70 < quality < 0.80 :      1728 elements
+Info: 0.80 < quality < 0.90 :      1772 elements
+Info: 0.90 < quality < 1.00 :       869 elements
+Info: 150 edge swaps, 1 node relocations (volume = 0.00752724): worst = 0.300101 / average = 0.760623 (Wall 0.0063333s, CPU 0.006333s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :       116 elements
+Info: 0.40 < quality < 0.50 :       184 elements
+Info: 0.50 < quality < 0.60 :       422 elements
+Info: 0.60 < quality < 0.70 :      1038 elements
+Info: 0.70 < quality < 0.80 :      1735 elements
+Info: 0.80 < quality < 0.90 :      1793 elements
+Info: 0.90 < quality < 1.00 :       869 elements
+Info: Optimizing volume 7
+Info: Optimization starts (volume = 0.00753289) with worst = 0.0307275 / average = 0.747721:
+Info: 0.00 < quality < 0.10 :        22 elements
+Info: 0.10 < quality < 0.20 :        52 elements
+Info: 0.20 < quality < 0.30 :       104 elements
+Info: 0.30 < quality < 0.40 :       161 elements
+Info: 0.40 < quality < 0.50 :       218 elements
+Info: 0.50 < quality < 0.60 :       520 elements
+Info: 0.60 < quality < 0.70 :      1319 elements
+Info: 0.70 < quality < 0.80 :      2284 elements
+Info: 0.80 < quality < 0.90 :      2355 elements
+Info: 0.90 < quality < 1.00 :      1067 elements
+Info: 173 edge swaps, 7 node relocations (volume = 0.00753289): worst = 0.131589 / average = 0.760015 (Wall 0.0172835s, CPU 0.017287s)
+Info: 181 edge swaps, 9 node relocations (volume = 0.00753289): worst = 0.287786 / average = 0.760517 (Wall 0.0190078s, CPU 0.019012s)
+Info: 183 edge swaps, 9 node relocations (volume = 0.00753289): worst = 0.30028 / average = 0.76062 (Wall 0.0207446s, CPU 0.020748s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :       156 elements
+Info: 0.40 < quality < 0.50 :       222 elements
+Info: 0.50 < quality < 0.60 :       519 elements
+Info: 0.60 < quality < 0.70 :      1306 elements
+Info: 0.70 < quality < 0.80 :      2299 elements
+Info: 0.80 < quality < 0.90 :      2375 elements
+Info: 0.90 < quality < 1.00 :      1070 elements
+Info: Optimizing volume 8
+Info: Optimization starts (volume = 0.0225872) with worst = 0.0147621 / average = 0.754162:
+Info: 0.00 < quality < 0.10 :        57 elements
+Info: 0.10 < quality < 0.20 :       136 elements
+Info: 0.20 < quality < 0.30 :       219 elements
+Info: 0.30 < quality < 0.40 :       271 elements
+Info: 0.40 < quality < 0.50 :       469 elements
+Info: 0.50 < quality < 0.60 :      1064 elements
+Info: 0.60 < quality < 0.70 :      2588 elements
+Info: 0.70 < quality < 0.80 :      4854 elements
+Info: 0.80 < quality < 0.90 :      5312 elements
+Info: 0.90 < quality < 1.00 :      2449 elements
+Info: 404 edge swaps, 11 node relocations (volume = 0.0225872): worst = 0.184584 / average = 0.768295 (Wall 0.0367158s, CPU 0.036717s)
+Info: 408 edge swaps, 11 node relocations (volume = 0.0225872): worst = 0.300303 / average = 0.768502 (Wall 0.0405164s, CPU 0.040518s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :       265 elements
+Info: 0.40 < quality < 0.50 :       460 elements
+Info: 0.50 < quality < 0.60 :      1078 elements
+Info: 0.60 < quality < 0.70 :      2551 elements
+Info: 0.70 < quality < 0.80 :      4851 elements
+Info: 0.80 < quality < 0.90 :      5398 elements
+Info: 0.90 < quality < 1.00 :      2450 elements
+Info: Optimizing volume 9
+Info: Optimization starts (volume = 0.00250753) with worst = 0.0100765 / average = 0.768025:
+Info: 0.00 < quality < 0.10 :        13 elements
+Info: 0.10 < quality < 0.20 :        44 elements
+Info: 0.20 < quality < 0.30 :        55 elements
+Info: 0.30 < quality < 0.40 :        85 elements
+Info: 0.40 < quality < 0.50 :       122 elements
+Info: 0.50 < quality < 0.60 :       271 elements
+Info: 0.60 < quality < 0.70 :       662 elements
+Info: 0.70 < quality < 0.80 :      1348 elements
+Info: 0.80 < quality < 0.90 :      1726 elements
+Info: 0.90 < quality < 1.00 :       878 elements
+Info: 108 edge swaps, 9 node relocations (volume = 0.00250753): worst = 0.242226 / average = 0.780346 (Wall 0.00444012s, CPU 0.004441s)
+Info: 111 edge swaps, 9 node relocations (volume = 0.00250753): worst = 0.300228 / average = 0.780681 (Wall 0.00552823s, CPU 0.00553s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :        86 elements
+Info: 0.40 < quality < 0.50 :       118 elements
+Info: 0.50 < quality < 0.60 :       270 elements
+Info: 0.60 < quality < 0.70 :       656 elements
+Info: 0.70 < quality < 0.80 :      1366 elements
+Info: 0.80 < quality < 0.90 :      1733 elements
+Info: 0.90 < quality < 1.00 :       881 elements
+Info: Optimizing volume 10
+Info: Optimization starts (volume = 0.00250758) with worst = 0.0264517 / average = 0.757384:
+Info: 0.00 < quality < 0.10 :        13 elements
+Info: 0.10 < quality < 0.20 :        28 elements
+Info: 0.20 < quality < 0.30 :        69 elements
+Info: 0.30 < quality < 0.40 :        72 elements
+Info: 0.40 < quality < 0.50 :       125 elements
+Info: 0.50 < quality < 0.60 :       220 elements
+Info: 0.60 < quality < 0.70 :       667 elements
+Info: 0.70 < quality < 0.80 :      1219 elements
+Info: 0.80 < quality < 0.90 :      1429 elements
+Info: 0.90 < quality < 1.00 :       649 elements
+Info: 109 edge swaps, 0 node relocations (volume = 0.00250758): worst = 0.183911 / average = 0.771982 (Wall 0.00795746s, CPU 0.00796s)
+Info: 110 edge swaps, 0 node relocations (volume = 0.00250758): worst = 0.1889 / average = 0.771955 (Wall 0.00872875s, CPU 0.008733s)
+Info: 111 edge swaps, 0 node relocations (volume = 0.00250758): worst = 0.302867 / average = 0.772081 (Wall 0.00939601s, CPU 0.009401s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :        72 elements
+Info: 0.40 < quality < 0.50 :       116 elements
+Info: 0.50 < quality < 0.60 :       232 elements
+Info: 0.60 < quality < 0.70 :       655 elements
+Info: 0.70 < quality < 0.80 :      1206 elements
+Info: 0.80 < quality < 0.90 :      1462 elements
+Info: 0.90 < quality < 1.00 :       650 elements
+Info: Optimizing volume 11
+Info: Optimization starts (volume = 0.0025076) with worst = 0.0130862 / average = 0.74328:
+Info: 0.00 < quality < 0.10 :        14 elements
+Info: 0.10 < quality < 0.20 :        41 elements
+Info: 0.20 < quality < 0.30 :        48 elements
+Info: 0.30 < quality < 0.40 :        68 elements
+Info: 0.40 < quality < 0.50 :        95 elements
+Info: 0.50 < quality < 0.60 :       237 elements
+Info: 0.60 < quality < 0.70 :       672 elements
+Info: 0.70 < quality < 0.80 :      1033 elements
+Info: 0.80 < quality < 0.90 :      1037 elements
+Info: 0.90 < quality < 1.00 :       508 elements
+Info: 100 edge swaps, 1 node relocations (volume = 0.0025076): worst = 0.234456 / average = 0.759898 (Wall 0.00439242s, CPU 0.004368s)
+Info: 102 edge swaps, 1 node relocations (volume = 0.0025076): worst = 0.302573 / average = 0.760258 (Wall 0.00498038s, CPU 0.004957s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         0 elements
+Info: 0.30 < quality < 0.40 :        66 elements
+Info: 0.40 < quality < 0.50 :        96 elements
+Info: 0.50 < quality < 0.60 :       231 elements
+Info: 0.60 < quality < 0.70 :       647 elements
+Info: 0.70 < quality < 0.80 :      1056 elements
+Info: 0.80 < quality < 0.90 :      1056 elements
+Info: 0.90 < quality < 1.00 :       506 elements
+Info: Optimizing volume 12
+Info: Optimization starts (volume = 0.00501252) with worst = 0.0137004 / average = 0.767669:
+Info: 0.00 < quality < 0.10 :        34 elements
+Info: 0.10 < quality < 0.20 :        89 elements
+Info: 0.20 < quality < 0.30 :       134 elements
+Info: 0.30 < quality < 0.40 :       230 elements
+Info: 0.40 < quality < 0.50 :       352 elements
+Info: 0.50 < quality < 0.60 :       678 elements
+Info: 0.60 < quality < 0.70 :      1474 elements
+Info: 0.70 < quality < 0.80 :      3044 elements
+Info: 0.80 < quality < 0.90 :      4311 elements
+Info: 0.90 < quality < 1.00 :      2078 elements
+Info: 253 edge swaps, 2 node relocations (volume = 0.00501252): worst = 0.288526 / average = 0.780519 (Wall 0.0271139s, CPU 0.027115s)
+Info: 254 edge swaps, 2 node relocations (volume = 0.00501252): worst = 0.288526 / average = 0.780573 (Wall 0.0304142s, CPU 0.030416s)
+Info: No ill-shaped tets in the mesh :-)
+Info: 0.00 < quality < 0.10 :         0 elements
+Info: 0.10 < quality < 0.20 :         0 elements
+Info: 0.20 < quality < 0.30 :         1 elements
+Info: 0.30 < quality < 0.40 :       227 elements
+Info: 0.40 < quality < 0.50 :       347 elements
+Info: 0.50 < quality < 0.60 :       663 elements
+Info: 0.60 < quality < 0.70 :      1458 elements
+Info: 0.70 < quality < 0.80 :      3063 elements
+Info: 0.80 < quality < 0.90 :      4368 elements
+Info: 0.90 < quality < 1.00 :      2066 elements
+Info: Done optimizing mesh (Wall 0.981787s, CPU 0.980616s)
+Info: Reconstructing periodicity for curve connection 54 - 61
+Info: Reconstructing periodicity for curve connection 55 - 62
+Info: Reconstructing periodicity for curve connection 68 - 77
+Info: Reconstructing periodicity for curve connection 99 - 101
+Info: Reconstructing periodicity for curve connection 104 - 102
+Info: Reconstructing periodicity for curve connection 105 - 107
+Info: Reconstructing periodicity for curve connection 106 - 109
+Info: Reconstructing periodicity for surface connection 30 - 35
+Info: Reconstructing periodicity for surface connection 39 - 45
+Info: Reconstructing periodicity for surface connection 51 - 56
+Info: Reconstructing periodicity for surface connection 61 - 63
+Info: 17506 nodes 120181 elements
+Info: Writing 'runs/2026-07-16-mfem-straight-conductor-v1-mesh-d0/mesh.gmsh-periodic.msh'...
+Info: Done writing 'runs/2026-07-16-mfem-straight-conductor-v1-mesh-d0/mesh.gmsh-periodic.msh'

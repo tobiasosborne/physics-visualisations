@@ -1,0 +1,160 @@
+{
+  "mfem_version": "4.9.0",
+  "mode": "read-only-mesh-api",
+  "observation_surfaces": [
+    {
+      "boundary_element_count": 0,
+      "face_count": 454,
+      "id": "current-inner-profile",
+      "owner_attributes": [
+        2
+      ],
+      "same_attribute_owner_count": 454,
+      "two_owner_count": 454
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 746,
+      "id": "current-source-free-gap",
+      "owner_attributes": [
+        1,
+        2
+      ],
+      "same_attribute_owner_count": 746,
+      "two_owner_count": 746
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 1623,
+      "id": "current-return-profile",
+      "owner_attributes": [
+        1,
+        2,
+        3
+      ],
+      "same_attribute_owner_count": 1623,
+      "two_owner_count": 1623
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 2892,
+      "id": "current-outside-return",
+      "owner_attributes": [
+        1,
+        2,
+        3
+      ],
+      "same_attribute_owner_count": 2892,
+      "two_owner_count": 2892
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 38,
+      "id": "b-flux-inner-profile",
+      "owner_attributes": [
+        2
+      ],
+      "same_attribute_owner_count": 38,
+      "two_owner_count": 38
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 60,
+      "id": "b-flux-source-free-gap",
+      "owner_attributes": [
+        1
+      ],
+      "same_attribute_owner_count": 60,
+      "two_owner_count": 60
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 53,
+      "id": "b-flux-return-profile",
+      "owner_attributes": [
+        3
+      ],
+      "same_attribute_owner_count": 53,
+      "two_owner_count": 53
+    },
+    {
+      "boundary_element_count": 0,
+      "face_count": 42,
+      "id": "b-flux-outside-return",
+      "owner_attributes": [
+        1
+      ],
+      "same_attribute_owner_count": 42,
+      "two_owner_count": 42
+    }
+  ],
+  "operations": {
+    "create_periodic_vertex_mapping": true,
+    "field": false,
+    "finite_element_form": false,
+    "make_periodic": true,
+    "mesh_load": true,
+    "remove_internal_boundaries": true,
+    "solve": false
+  },
+  "periodic_after_internal_removal": {
+    "boundary_attribute_counts": {
+      "1": 748
+    },
+    "boundary_elements": 748,
+    "dimension": 3,
+    "element_attribute_counts": {
+      "1": 52658,
+      "2": 25354,
+      "3": 21625
+    },
+    "elements": 99637,
+    "faces": 199648,
+    "space_dimension": 3,
+    "vertices": 16361
+  },
+  "periodic_before_internal_removal": {
+    "boundary_attribute_counts": {
+      "1": 748,
+      "2": 4456
+    },
+    "boundary_elements": 5204,
+    "dimension": 3,
+    "element_attribute_counts": {
+      "1": 52658,
+      "2": 25354,
+      "3": 21625
+    },
+    "elements": 99637,
+    "faces": 199648,
+    "space_dimension": 3,
+    "vertices": 16361
+  },
+  "periodic_mapping": {
+    "identified_vertex_count": 1145,
+    "input_vertex_count": 17506,
+    "translation_m": [
+      0,
+      0,
+      0.4
+    ]
+  },
+  "raw_mesh": {
+    "boundary_attribute_counts": {
+      "1": 748,
+      "2": 4456
+    },
+    "boundary_elements": 5204,
+    "dimension": 3,
+    "element_attribute_counts": {
+      "1": 52658,
+      "2": 25354,
+      "3": 21625
+    },
+    "elements": 99637,
+    "faces": 201876,
+    "space_dimension": 3,
+    "vertices": 17506
+  },
+  "schema_version": "mfem-straight-conductor-mesh-api-probe/v0"
+}

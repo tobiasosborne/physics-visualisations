@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/report-charge-transport-3d-preflight-v4.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "claim_level", "benchmark_sha256",
+    "base_benchmark_sha256", "mesh_owner", "custom_connectivity",
+    "equation_system_created", "pde_solve_performed", "boundary_audit",
+    "boundary_type_inventory", "interface_none_set_contact_noop",
+    "vacancy_energy_calculation", "biased_state_solved", "current_evaluated",
+    "residual_recomputed"
+  ],
+  "properties": {
+    "schema_version": {"const": "charge-transport-direct3d-preflight/v4"},
+    "status": {"const": "passed-no-solve-api-preflight"},
+    "claim_level": {"const": "system-and-boundary-api-only-no-pde-solve"},
+    "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "base_benchmark_sha256": {"$ref": "#/$defs/sha256"},
+    "mesh_owner": {"const": "ExtendableGrids.simplexgrid"},
+    "custom_connectivity": {"const": false},
+    "equation_system_created": {"const": true},
+    "pde_solve_performed": {"const": false},
+    "boundary_audit": {
+      "type": "object",
+      "required": ["passed", "node_count", "cell_count", "boundary_region_inventory", "zero_region_face_count", "contacts", "sidewall_region", "sidewall_face_count"],
+      "properties": {
+        "passed": {"const": true},
+        "node_count": {"const": 68},
+        "cell_count": {"const": 96},
+        "boundary_region_inventory": {"const": [1, 2, 3]},
+        "zero_region_face_count": {"const": 0},
+        "contacts": {"type": "object"},
+        "sidewall_region": {"const": 3},
+        "sidewall_face_count": {"const": 128}
+      }
+    },
+    "boundary_type_inventory": {"const": ["OhmicContact", "OhmicContact", "InterfaceNone"]},
+    "interface_none_set_contact_noop": {"const": true},
+    "vacancy_energy_calculation": {"const": false},
+    "biased_state_solved": {"const": false},
+    "current_evaluated": {"const": false},
+    "residual_recomputed": {"const": false}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "emit_bundle": false,
+  "id": "fine-double-control",
+  "mesh_level": "fine",
+  "precision": "double",
+  "solver_tolerance": "baseline",
+  "state_ids": [
+    "equilibrium",
+    "forward-0p1V"
+  ]
+}

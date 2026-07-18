@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/manufactured-execution-failure.schema.json",
+  "artifacts": {
+    "coarse.log": "bd645097b3d2c2366a5bd6d69577ad8288e2e2d1aca97ae2ff9d1fb3d65b4bee"
+  },
+  "benchmark": {
+    "id": "semiconductor-manufactured-operators-v0",
+    "sha256": "53361508258886423bccc754c76cda1127135b61e817c3befabc74269faa778c"
+  },
+  "command": [
+    "/home/tobias/Projects/physics-visualisations/.venv/bin/python3",
+    "-m",
+    "physics_visualisations.manufactured_devsim_adapter",
+    "run-level",
+    "--spec",
+    "benchmarks/semiconductor-manufactured-operators-v0.json",
+    "--level-id",
+    "coarse",
+    "--benchmark-sha256",
+    "53361508258886423bccc754c76cda1127135b61e817c3befabc74269faa778c",
+    "--output-dir",
+    "runs/2026-07-16-semiconductor-manufactured-operators-v0/levels/coarse"
+  ],
+  "completed_level_ids": [],
+  "level_id": "coarse",
+  "reason": "nonzero-exit",
+  "returncode": 1,
+  "schema_version": "manufactured-execution-failure/v0",
+  "stage": "solve",
+  "status": "rejected",
+  "timeout_s": 90
+}

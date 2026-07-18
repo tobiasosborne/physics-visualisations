@@ -1,0 +1,19 @@
+{
+  "id": "primary-fine",
+  "mesh_level": "fine",
+  "precision": "extended",
+  "solver_tolerance": "baseline",
+  "state_ids": [
+    "reverse-0p5V",
+    "reverse-0p4V",
+    "reverse-0p3V",
+    "reverse-0p2V",
+    "reverse-0p1V",
+    "equilibrium",
+    "forward-0p1V",
+    "forward-0p2V",
+    "forward-0p3V",
+    "forward-0p4V",
+    "forward-0p5V"
+  ]
+}

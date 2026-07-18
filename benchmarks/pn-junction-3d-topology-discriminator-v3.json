@@ -1,0 +1,129 @@
+{
+  "$schema": "../schemas/benchmark-3d-topology-discriminator-v3.schema.json",
+  "schema_version": "pn-junction-3d-topology-discriminator/v3",
+  "id": "pn-junction-3d-topology-discriminator-v3",
+  "purpose": "Test genuinely different Gmsh-owned tetrahedral topology families against the DEVSIM geometry and x-only symmetry contract, rejecting non-deterministic, degenerate, asymmetric, or incorrect duals before any equation or PDE solve.",
+  "dependencies": {
+    "gmsh": {
+      "name": "Gmsh",
+      "required_version": "4.15.2",
+      "license": "GPL-2.0-or-later with Gmsh linking exception",
+      "role": "reflection-symmetric cross-section extrusion and native Delaunay/HXT tetrahedral topology generation"
+    },
+    "devsim": {
+      "name": "DEVSIM",
+      "required_version": "2.10.0",
+      "license": "Apache-2.0",
+      "role": "solver-owned EdgeCouple, EdgeNodeVolume, and NodeVolume import only; no equation or solve"
+    }
+  },
+  "upstream_source_evidence": {
+    "repository": "https://github.com/devsim/devsim.git",
+    "tag": "v2.10.0rc1",
+    "commit": "58a9a87083db00c6cadc0b4011c801db2cec5844",
+    "files": [
+      {
+        "path": "src/GeomModels/TetrahedronEdgeCouple.cc",
+        "sha256": "36cdaec6f8de5ff99a7b9ba1186ebc22b547bad9106f54d5fecc0ecd8fd4e4f0"
+      },
+      {
+        "path": "src/GeomModels/TetrahedronNodeVolume.cc",
+        "sha256": "c7981105a7fa2b24fa2a3062a5289b81c8eea464f1f8a3f9dc37a5a76d2f4ae6"
+      }
+    ],
+    "diagnosis": "DEVSIM forms each tetrahedral ElementEdgeCouple from the sum of magnitudes of two circumcentric cross products and then forms TetrahedronNodeVolume as EdgeLength times ElementEdgeCouple divided by six. Signed-Delaunay cancellation therefore cannot repair a locally folded dual; candidate geometry must make the unsigned local construction dual-exact."
+  },
+  "predecessor_v2": {
+    "benchmark_path": "benchmarks/pn-junction-3d-geometry-discriminator-v2.json",
+    "benchmark_sha256": "d9a76d25d3bff11dcaf3c31158b16bf9de85f7beed8215d82b3252fbd4e5fc58",
+    "report_path": "runs/2026-07-16-pn-junction-3d-geometry-discriminator-v2/report.json",
+    "report_sha256": "bd5c0727a45664bb1f35d47ab17286a73537b3d5870ed4c08dde951e991d6ab8",
+    "checksums_path": "runs/2026-07-16-pn-junction-3d-geometry-discriminator-v2/SHA256SUMS",
+    "checksums_sha256": "66b2f916ed4d69569816c2dfa471324aa1d7dddfe7038aae2fb7ce8aa6eabe84",
+    "required_status": "rejected"
+  },
+  "geometry": {
+    "length_m": 0.000004,
+    "junction_x_m": 0.000002,
+    "width_m": 0.000001,
+    "depth_m": 0.000001
+  },
+  "physical_groups": {
+    "Bulk": {"dimension": 3, "tag": 1},
+    "Anode": {"dimension": 2, "tag": 2},
+    "Cathode": {"dimension": 2, "tag": 3},
+    "Junction": {"dimension": 2, "tag": 4},
+    "Sidewalls": {"dimension": 2, "tag": 5}
+  },
+  "unit_boundary": {
+    "coordinate_m_to_cm_factor": 100.0,
+    "coordinate_cm_to_m_factor": 0.01,
+    "edge_couple_cm2_to_m2_factor": 0.0001,
+    "node_volume_cm3_to_m3_factor": 0.000001
+  },
+  "candidates": [
+    {
+      "id": "symmetric-yz-extrusion",
+      "family": "reflection-symmetric-yz-extrusion",
+      "algorithm_3d": 1,
+      "mesh_size_m": 0.000001,
+      "x_layers_per_half": 2,
+      "generation_coordinates": "si-m"
+    },
+    {
+      "id": "native-delaunay-coarse",
+      "family": "native-3d-delaunay",
+      "algorithm_3d": 1,
+      "mesh_size_m": 0.000001,
+      "x_layers_per_half": 0,
+      "generation_coordinates": "devsim-native-cm"
+    },
+    {
+      "id": "native-hxt-coarse",
+      "family": "native-3d-hxt",
+      "algorithm_3d": 10,
+      "mesh_size_m": 0.000001,
+      "x_layers_per_half": 0,
+      "generation_coordinates": "devsim-native-cm"
+    }
+  ],
+  "admission": {
+    "deterministic_topology": true,
+    "physical_volume_relative_error": 1e-12,
+    "minimum_normalized_six_volume": 1e-12,
+    "builtin_replay_max_global_scaled_error": 1e-10,
+    "edge_couple_comparison_floor_m2": 1e-30,
+    "node_volume_comparison_floor_m3": 1e-36,
+    "dual_to_physical_volume_relative_error": 1e-12,
+    "minimum_edge_couple_m2": 0.0,
+    "ownership_mismatch_count": 0,
+    "coverage_mismatch_count": 0,
+    "maximum_x_flux_weight_imbalance": 1e-12,
+    "maximum_normalized_coefficient_deviation": 1e-12,
+    "maximum_quadratic_row_relative_spread": 1e-12,
+    "minimum_automorphism_preserved_fraction": 0.999999999999,
+    "delaunay_violation_count": 0,
+    "maximum_tet_edge_to_min_altitude": 5.0,
+    "minimum_mean_ratio_quality": 0.5
+  },
+  "diagnostics": {
+    "coordinate_identity_tolerance_m": 1e-15,
+    "barycentric_tolerance": 1e-8,
+    "delaunay_clearance_tolerance": 1e-8
+  },
+  "execution": {
+    "serial": true,
+    "thread_count": 1,
+    "random_seed": 1,
+    "repeat_count": 2,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_topology_discriminator_v3 generate --benchmark benchmarks/pn-junction-3d-topology-discriminator-v3.json --output-dir runs/2026-07-16-pn-junction-3d-topology-discriminator-v3",
+    "validation_command": "uv run --group geometry --frozen python -m physics_visualisations.direct3d_topology_discriminator_v3 validate --benchmark benchmarks/pn-junction-3d-topology-discriminator-v3.json --report runs/2026-07-16-pn-junction-3d-topology-discriminator-v3/report.json",
+    "pde_solve": false
+  },
+  "limitations": [
+    "This discriminator proves only geometry, topology, dual-measure, and x-only coefficient eligibility; it does not validate semiconductor physics.",
+    "The HXT branch is rejected before DEVSIM import when its tetrahedra violate the frozen normalized-volume floor; downstream dual gates are then explicitly not evaluated.",
+    "A locally Delaunay or visually symmetric surface mesh is not sufficient: exact three-dimensional automorphisms, dual volume, and coefficient rows are separate gates.",
+    "No candidate may be refined, scaled up, or passed to an equilibrium screen unless every no-solve admission gate passes."
+  ]
+}

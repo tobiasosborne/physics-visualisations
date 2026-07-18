@@ -1,0 +1,132 @@
+Searching DEVSIM_MATH_LIBS="libopenblas.so:liblapack.so:libblas.so"
+Loading "libopenblas.so": MISSING DLL
+Loading "liblapack.so": ALL BLAS/LAPACK LOADED
+Skipping libblas.so
+loading UMFPACK 5.1 as direct solver
+Physical group name Anode has 0 Tetrahedra.
+Physical group name Anode has 72 Triangles.
+Physical group name Anode has 120 Lines.
+Physical group name Anode has 49 Points.
+Physical group name Bulk has 115776 Tetrahedra.
+Physical group name Bulk has 244488 Triangles.
+Physical group name Bulk has 155024 Lines.
+Physical group name Bulk has 26313 Points.
+Physical group name Cathode has 0 Tetrahedra.
+Physical group name Cathode has 72 Triangles.
+Physical group name Cathode has 120 Lines.
+Physical group name Cathode has 49 Points.
+Physical group name Junction has 0 Tetrahedra.
+Physical group name Junction has 72 Triangles.
+Physical group name Junction has 120 Lines.
+Physical group name Junction has 49 Points.
+Physical group name Sidewalls has 0 Tetrahedra.
+Physical group name Sidewalls has 25728 Triangles.
+Physical group name Sidewalls has 38616 Lines.
+Physical group name Sidewalls has 12888 Points.
+Device pn_junction_3d_symmetry_study has 26313 coordinates with max index 26313
+Region silicon has 26313 nodes.
+Contact anode in region silicon with 49 nodes
+Contact cathode in region silicon with 49 nodes
+number of equations 26313
+Iteration: 0
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.00000e+00	AbsError: 1.56793e-01
+    Region: "silicon"	RelError: 1.00000e+00	AbsError: 1.56793e-01
+      Equation: "PotentialEquation"	RelError: 1.00000e+00	AbsError: 1.56793e-01
+Iteration: 1
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.32128e+01	AbsError: 1.53235e-01
+    Region: "silicon"	RelError: 1.32128e+01	AbsError: 1.53235e-01
+      Equation: "PotentialEquation"	RelError: 1.32128e+01	AbsError: 1.53235e-01
+Iteration: 2
+  Device: "pn_junction_3d_symmetry_study"	RelError: 2.77187e+01	AbsError: 7.76053e-02
+    Region: "silicon"	RelError: 2.77187e+01	AbsError: 7.76053e-02
+      Equation: "PotentialEquation"	RelError: 2.77187e+01	AbsError: 7.76053e-02
+Iteration: 3
+  Device: "pn_junction_3d_symmetry_study"	RelError: 4.46393e+01	AbsError: 5.16817e-02
+    Region: "silicon"	RelError: 4.46393e+01	AbsError: 5.16817e-02
+      Equation: "PotentialEquation"	RelError: 4.46393e+01	AbsError: 5.16817e-02
+Iteration: 4
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.66605e+01	AbsError: 4.34850e-02
+    Region: "silicon"	RelError: 1.66605e+01	AbsError: 4.34850e-02
+      Equation: "PotentialEquation"	RelError: 1.66605e+01	AbsError: 4.34850e-02
+Iteration: 5
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+    Region: "silicon"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+      Equation: "PotentialEquation"	RelError: 1.04835e-01	AbsError: 3.37525e-02
+Iteration: 6
+  Device: "pn_junction_3d_symmetry_study"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+    Region: "silicon"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+      Equation: "PotentialEquation"	RelError: 6.51410e-02	AbsError: 2.24341e-02
+Iteration: 7
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+    Region: "silicon"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+      Equation: "PotentialEquation"	RelError: 3.70516e-02	AbsError: 1.32513e-02
+Iteration: 8
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.45139e-06	AbsError: 1.23437e-06
+    Region: "silicon"	RelError: 3.45139e-06	AbsError: 1.23437e-06
+      Equation: "PotentialEquation"	RelError: 3.45139e-06	AbsError: 1.23437e-06
+Iteration: 9
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.17466e-11	AbsError: 1.13540e-11
+    Region: "silicon"	RelError: 3.17466e-11	AbsError: 1.13540e-11
+      Equation: "PotentialEquation"	RelError: 3.17466e-11	AbsError: 1.13540e-11
+Iteration: 10
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.33536e-21	AbsError: 1.19287e-21
+    Region: "silicon"	RelError: 3.33536e-21	AbsError: 1.19287e-21
+      Equation: "PotentialEquation"	RelError: 3.33536e-21	AbsError: 1.19287e-21
+Warning: Replacing equation with equation of the same name.
+Region: silicon, Equation: PotentialEquation, Variable: Potential
+number of equations 78939
+Iteration: 0
+  Device: "pn_junction_3d_symmetry_study"	RelError: 8.61484e-32	AbsError: 3.92505e-17
+    Region: "silicon"	RelError: 8.61484e-32	AbsError: 3.92505e-17
+      Equation: "ElectronContinuityEquation"	RelError: 3.68401e-33	AbsError: 1.98567e-17
+      Equation: "HoleContinuityEquation"	RelError: 4.15899e-33	AbsError: 1.93938e-17
+      Equation: "PotentialEquation"	RelError: 7.83054e-32	AbsError: 6.75553e-35
+number of equations 78939
+Iteration: 0
+  Device: "pn_junction_3d_symmetry_study"	RelError: 5.00232e+03	AbsError: 2.44686e+15
+    Region: "silicon"	RelError: 5.00232e+03	AbsError: 2.44686e+15
+      Equation: "ElectronContinuityEquation"	RelError: 7.86941e-01	AbsError: 1.22317e+15
+      Equation: "HoleContinuityEquation"	RelError: 7.86946e-01	AbsError: 1.22369e+15
+      Equation: "PotentialEquation"	RelError: 5.00074e+03	AbsError: 4.09542e-02
+Iteration: 1
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.84329e+02	AbsError: 3.45879e+14
+    Region: "silicon"	RelError: 1.84329e+02	AbsError: 3.45879e+14
+      Equation: "ElectronContinuityEquation"	RelError: 6.86992e-01	AbsError: 1.78970e+14
+      Equation: "HoleContinuityEquation"	RelError: 7.81710e-01	AbsError: 1.66909e+14
+      Equation: "PotentialEquation"	RelError: 1.82860e+02	AbsError: 3.07632e-02
+Iteration: 2
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.77500e+00	AbsError: 3.82995e+13
+    Region: "silicon"	RelError: 1.77500e+00	AbsError: 3.82995e+13
+      Equation: "ElectronContinuityEquation"	RelError: 5.11223e-01	AbsError: 1.98386e+13
+      Equation: "HoleContinuityEquation"	RelError: 4.98076e-01	AbsError: 1.84609e+13
+      Equation: "PotentialEquation"	RelError: 7.65697e-01	AbsError: 2.58993e-02
+Iteration: 3
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.98806e-01	AbsError: 1.54385e+12
+    Region: "silicon"	RelError: 3.98806e-01	AbsError: 1.54385e+12
+      Equation: "ElectronContinuityEquation"	RelError: 2.87093e-01	AbsError: 6.54087e+10
+      Equation: "HoleContinuityEquation"	RelError: 7.61393e-02	AbsError: 1.47844e+12
+      Equation: "PotentialEquation"	RelError: 3.55735e-02	AbsError: 9.16533e-03
+Iteration: 4
+  Device: "pn_junction_3d_symmetry_study"	RelError: 1.15292e-01	AbsError: 1.02098e+12
+    Region: "silicon"	RelError: 1.15292e-01	AbsError: 1.02098e+12
+      Equation: "ElectronContinuityEquation"	RelError: 8.49404e-02	AbsError: 5.54016e+10
+      Equation: "HoleContinuityEquation"	RelError: 2.48575e-04	AbsError: 9.65574e+11
+      Equation: "PotentialEquation"	RelError: 3.01030e-02	AbsError: 3.49999e-06
+Iteration: 5
+  Device: "pn_junction_3d_symmetry_study"	RelError: 6.96926e-06	AbsError: 1.99432e+07
+    Region: "silicon"	RelError: 6.96926e-06	AbsError: 1.99432e+07
+      Equation: "ElectronContinuityEquation"	RelError: 6.94552e-06	AbsError: 3.49989e+05
+      Equation: "HoleContinuityEquation"	RelError: 2.21397e-08	AbsError: 1.95932e+07
+      Equation: "PotentialEquation"	RelError: 1.59042e-09	AbsError: 2.40133e-11
+Iteration: 6
+  Device: "pn_junction_3d_symmetry_study"	RelError: 4.33715e-15	AbsError: 1.55653e-03
+    Region: "silicon"	RelError: 4.33715e-15	AbsError: 1.55653e-03
+      Equation: "ElectronContinuityEquation"	RelError: 4.33565e-15	AbsError: 2.42006e-06
+      Equation: "HoleContinuityEquation"	RelError: 1.01396e-18	AbsError: 1.55411e-03
+      Equation: "PotentialEquation"	RelError: 4.81561e-19	AbsError: 2.02934e-21
+Iteration: 7
+  Device: "pn_junction_3d_symmetry_study"	RelError: 3.93618e-27	AbsError: 2.36965e-16
+    Region: "silicon"	RelError: 3.93618e-27	AbsError: 2.36965e-16
+      Equation: "ElectronContinuityEquation"	RelError: 3.90381e-27	AbsError: 6.56816e-17
+      Equation: "HoleContinuityEquation"	RelError: 8.19993e-31	AbsError: 1.71284e-16
+      Equation: "PotentialEquation"	RelError: 3.15544e-29	AbsError: 4.96751e-33

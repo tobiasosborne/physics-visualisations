@@ -1,0 +1,1773 @@
+{
+  "comparison_grids": {
+    "carrier_mask": {
+      "definition": "include only samples where both native-mesh interpolants are at least the declared floor",
+      "floor_per_m3": 1000000.0
+    },
+    "current_cuts": {
+      "count": 189,
+      "definition": {
+        "count": 189,
+        "current_source": "VoronoiFVM.integrate_\u2207TxFlux",
+        "global": "80 uniform cell-centre cuts",
+        "junction": "10 nm spacing from junction +/-0.5 um plus sub-5 nm offsets"
+      },
+      "production_association": "edge",
+      "production_sampling": "containing native edge, piecewise constant",
+      "reference_association": "physical cut integral",
+      "reference_sampling": "VoronoiFVM.integrate_\u2207TxFlux evaluated at each cut",
+      "sha256_float_hex_lines": "5026675b3a34995561a0d7b245ff0f7a1821677fc5e1c6ec1bf29f69049f64f7"
+    },
+    "nodal": {
+      "association": "node",
+      "count": 201,
+      "definition": "201 uniform physical-x samples including contacts and junction",
+      "interpolation": "piecewise linear independently on each native nodal mesh",
+      "sha256_float_hex_lines": "c47b8e40bd035c572516f03b9dfcecbd1c6403f5f4922e1c8acb99b8f2f38cdc"
+    }
+  },
+  "gates": [
+    {
+      "comparison": "<=",
+      "id": "mesh-node-count-strictly-increasing",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "all",
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": ">",
+      "id": "fine:reverse-0p5V:positive-carriers",
+      "observed": 57881466.93388553,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:reverse-0p5V:cut-current-uniformity",
+      "observed": 2.6288421477930115e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:reverse-0p5V:terminal-balance",
+      "observed": 6.572105369482528e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:reverse-0p5V:assembled-total-residual",
+      "observed": 1.9787392732672778e-17,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "fine:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:equilibrium:terminal-current-floor",
+      "observed": 5.114560091837185e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:equilibrium:cut-current-floor",
+      "observed": 1.8651649554715988e-11,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:equilibrium:assembled-total-residual-floor",
+      "observed": 1.3684529156476262e-11,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">",
+      "id": "fine:forward-0p1V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p1V:cut-current-uniformity",
+      "observed": 1.7359760573529112e-16,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p1V:terminal-balance",
+      "observed": 3.4719521147058225e-16,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p1V:assembled-total-residual",
+      "observed": 2.8341052539741733e-18,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "fine:forward-0p5V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p5V:cut-current-uniformity",
+      "observed": 1.7777597741267848e-16,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p5V:terminal-balance",
+      "observed": 3.5555195482535697e-16,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine:forward-0p5V:assembled-total-residual",
+      "observed": 8.238377272425195e-25,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "ultrafine:reverse-0p5V:positive-carriers",
+      "observed": 57943351.77058027,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:reverse-0p5V:cut-current-uniformity",
+      "observed": 2.6303104201590724e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:reverse-0p5V:terminal-balance",
+      "observed": 6.575776050397681e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:reverse-0p5V:assembled-total-residual",
+      "observed": 5.561892854323615e-17,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "ultrafine:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:equilibrium:terminal-current-floor",
+      "observed": 4.696085306936251e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:equilibrium:cut-current-floor",
+      "observed": 9.86867177324839e-12,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:equilibrium:assembled-total-residual-floor",
+      "observed": 6.09895275110568e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">",
+      "id": "ultrafine:forward-0p1V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p1V:cut-current-uniformity",
+      "observed": 1.7360750840009552e-16,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p1V:assembled-total-residual",
+      "observed": 6.846323438690092e-18,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "ultrafine:forward-0p5V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p5V:cut-current-uniformity",
+      "observed": 1.7777947159847307e-16,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "ultrafine:forward-0p5V:assembled-total-residual",
+      "observed": 1.889635948624082e-24,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:equilibrium:potential-stability",
+      "observed": 5.085281460170954e-05,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:equilibrium:electron-stability",
+      "observed": 0.009948665508202836,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:equilibrium:hole-stability",
+      "observed": 0.009948665508202836,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p1V:potential-stability",
+      "observed": 4.548394253489629e-05,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p1V:electron-stability",
+      "observed": 0.007702530819383213,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p1V:hole-stability",
+      "observed": 0.007702531141116964,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p1V:terminal-current-stability",
+      "observed": 5.704053295663966e-05,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p5V:potential-stability",
+      "observed": 2.400408519487307e-05,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p5V:electron-stability",
+      "observed": 0.0010519236709498614,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p5V:hole-stability",
+      "observed": 0.0010519246293405615,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:forward-0p5V:terminal-current-stability",
+      "observed": 1.9654607830448966e-05,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:reverse-0p5V:potential-stability",
+      "observed": 6.337147642287988e-05,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:reverse-0p5V:electron-stability",
+      "observed": 0.017397618258620184,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:reverse-0p5V:hole-stability",
+      "observed": 0.017397618096584466,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "fine-to-ultrafine:reverse-0p5V:terminal-current-stability",
+      "observed": 0.0005582125800848883,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.005,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:reverse-0p5V:positive-carriers",
+      "observed": 57943351.77058027,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p5V:cut-current-uniformity",
+      "observed": 2.6303104201590724e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p5V:terminal-balance",
+      "observed": 6.575776050397681e-16,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p5V:assembled-total-residual",
+      "observed": 3.6413104113365133e-17,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:reverse-0p4V:positive-carriers",
+      "observed": 63867033.28800898,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p4V:cut-current-uniformity",
+      "observed": 1.5410760194074709e-16,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p4V:terminal-balance",
+      "observed": 6.164304077629883e-16,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p4V:assembled-total-residual",
+      "observed": 4.743629241157843e-17,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:reverse-0p3V:positive-carriers",
+      "observed": 85138941.00901145,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p3V:cut-current-uniformity",
+      "observed": 1.879362004850232e-16,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p3V:assembled-total-residual",
+      "observed": 6.263514258708952e-17,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:reverse-0p2V:positive-carriers",
+      "observed": 150084261.28826872,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p2V:cut-current-uniformity",
+      "observed": 1.2226430759462382e-16,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p2V:terminal-balance",
+      "observed": 7.335858455677429e-16,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p2V:assembled-total-residual",
+      "observed": 8.239751787155782e-17,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:reverse-0p1V:positive-carriers",
+      "observed": 578789642.5176286,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p1V:cut-current-uniformity",
+      "observed": 3.648001856121718e-16,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p1V:terminal-balance",
+      "observed": 5.472002784182577e-16,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:reverse-0p1V:assembled-total-residual",
+      "observed": 1.3583182855172762e-16,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:equilibrium:positive-carriers",
+      "observed": 9999999999.99,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:equilibrium:terminal-current-floor",
+      "observed": 4.696085306936251e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:equilibrium:cut-current-floor",
+      "observed": 9.86867177324839e-12,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:equilibrium:assembled-total-residual-floor",
+      "observed": 6.09895275110568e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:forward-0p1V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p1V:cut-current-uniformity",
+      "observed": 1.7360750840009552e-16,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p1V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p1V:assembled-total-residual",
+      "observed": 6.846323438690092e-18,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:forward-0p2V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p2V:cut-current-uniformity",
+      "observed": 1.357405727562092e-16,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p2V:terminal-balance",
+      "observed": 4.0722171826862763e-16,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p2V:assembled-total-residual",
+      "observed": 2.183288060546258e-19,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:forward-0p3V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p3V:cut-current-uniformity",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p3V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p3V:assembled-total-residual",
+      "observed": 3.1588374973430606e-21,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:forward-0p4V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p4V:cut-current-uniformity",
+      "observed": 1.3015740280028286e-16,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p4V:terminal-balance",
+      "observed": 6.507870140014143e-16,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p4V:assembled-total-residual",
+      "observed": 7.397331581102859e-23,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": ">",
+      "id": "full-sweep-ultrafine:forward-0p5V:positive-carriers",
+      "observed": 9999999999.990007,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.0,
+      "unit": "m^-3"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p5V:cut-current-uniformity",
+      "observed": 1.7777947159847307e-16,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p5V:terminal-balance",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "full-sweep-ultrafine:forward-0p5V:assembled-total-residual",
+      "observed": 1.7977360411310316e-24,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "precision-control:Double64-conserves",
+      "observed": 3.2152572055765855e-16,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 1e-06,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "precision-mutation:Float64-is-rejected",
+      "observed": 0.0,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.0,
+      "unit": "boolean-failure-count"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p5V:potential",
+      "observed": 0.0002138552491185719,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p5V:electron_density",
+      "observed": 0.012350202763576235,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p5V:hole_density",
+      "observed": 0.006254679222362114,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p5V:terminal-current",
+      "observed": 1.1878871412512259e-06,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p5V:total-current-profile",
+      "observed": 1.1878871413827413e-06,
+      "passed": true,
+      "state_id": "reverse-0p5V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p4V:potential",
+      "observed": 0.00020445876626515314,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p4V:electron_density",
+      "observed": 0.012323332669101461,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p4V:hole_density",
+      "observed": 0.006591795545075385,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p4V:terminal-current",
+      "observed": 2.525297616993339e-05,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p4V:total-current-profile",
+      "observed": 2.525297616993339e-05,
+      "passed": true,
+      "state_id": "reverse-0p4V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p3V:potential",
+      "observed": 0.00019460911242497048,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p3V:electron_density",
+      "observed": 0.011238041238568641,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p3V:hole_density",
+      "observed": 0.005826057559048081,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p3V:terminal-current",
+      "observed": 0.0001437590070679718,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p3V:total-current-profile",
+      "observed": 0.00014375900706834765,
+      "passed": true,
+      "state_id": "reverse-0p3V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p2V:potential",
+      "observed": 0.00018423361864067234,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p2V:electron_density",
+      "observed": 0.010046183136450892,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p2V:hole_density",
+      "observed": 0.004976184349704482,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p2V:terminal-current",
+      "observed": 0.0004050960103644335,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p2V:total-current-profile",
+      "observed": 0.000405096010364678,
+      "passed": true,
+      "state_id": "reverse-0p2V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p1V:potential",
+      "observed": 0.00017323783151213662,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p1V:electron_density",
+      "observed": 0.008850067747669499,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p1V:hole_density",
+      "observed": 0.00414384949655755,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p1V:terminal-current",
+      "observed": 0.0005704743553627021,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:reverse-0p1V:total-current-profile",
+      "observed": 0.0005704743553630668,
+      "passed": true,
+      "state_id": "reverse-0p1V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:equilibrium:potential",
+      "observed": 0.00016149510602668347,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:equilibrium:electron_density",
+      "observed": 0.007657562985372124,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:equilibrium:hole_density",
+      "observed": 0.003340386917400906,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:equilibrium:production-current-floor",
+      "observed": 3.6531027817592553e-26,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:equilibrium:reference-current-floor",
+      "observed": 4.696085306936251e-13,
+      "passed": true,
+      "state_id": "equilibrium",
+      "threshold": 1e-10,
+      "unit": "A/m^2"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p1V:potential",
+      "observed": 0.0001488288036494423,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p1V:electron_density",
+      "observed": 0.006469869379614579,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p1V:hole_density",
+      "observed": 0.0025727457882300797,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p1V:terminal-current",
+      "observed": 0.00018532365272289943,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p1V:total-current-profile",
+      "observed": 0.00018532365272324661,
+      "passed": true,
+      "state_id": "forward-0p1V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p2V:potential",
+      "observed": 0.00013497962041851552,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p2V:electron_density",
+      "observed": 0.00528824785119042,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p2V:hole_density",
+      "observed": 0.002264475702965285,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p2V:terminal-current",
+      "observed": 5.105348398176112e-05,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p2V:total-current-profile",
+      "observed": 5.105348398189686e-05,
+      "passed": true,
+      "state_id": "forward-0p2V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p3V:potential",
+      "observed": 0.00011954062165364654,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p3V:electron_density",
+      "observed": 0.004115546175931684,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p3V:hole_density",
+      "observed": 0.002005467817543405,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p3V:terminal-current",
+      "observed": 2.3594761276380952e-05,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p3V:total-current-profile",
+      "observed": 2.3594761276380952e-05,
+      "passed": true,
+      "state_id": "forward-0p3V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p4V:potential",
+      "observed": 0.00010181928214558766,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p4V:electron_density",
+      "observed": 0.002960235367787334,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p4V:hole_density",
+      "observed": 0.0017081895671999803,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p4V:terminal-current",
+      "observed": 1.9121069385339747e-05,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p4V:total-current-profile",
+      "observed": 1.9121069385339747e-05,
+      "passed": true,
+      "state_id": "forward-0p4V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p5V:potential",
+      "observed": 8.0566267476323e-05,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.001,
+      "unit": "V"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p5V:electron_density",
+      "observed": 0.0018492712906876818,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p5V:hole_density",
+      "observed": 0.0013517915074281461,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.02,
+      "unit": "decades"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p5V:terminal-current",
+      "observed": 1.79421195165575e-05,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.01,
+      "unit": "relative"
+    },
+    {
+      "comparison": "<=",
+      "id": "cross:forward-0p5V:total-current-profile",
+      "observed": 1.7942119516735276e-05,
+      "passed": true,
+      "state_id": "forward-0p5V",
+      "threshold": 0.01,
+      "unit": "relative"
+    }
+  ],
+  "generated_at_utc": "2026-07-16T08:49:06.354704Z",
+  "limitations": [
+    "The independent 1,341-node mesh is not topologically matched to the accepted 2,147-node DEVSIM mesh.",
+    "Equilibrium current and residual gates use an absolute floor because relative error at zero current is undefined.",
+    "The Float64 precision case is a deliberate same-mesh rejected control, not an accuracy reference."
+  ],
+  "metrics": {
+    "equilibrium": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.007657562985372124,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.003340386917400906,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00016149510602668347,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      }
+    },
+    "forward-0p1V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.006469869379614579,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0025727457882300797,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0001488288036494423,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 7.804970923841193e-05,
+        "reference_a_per_m2": 7.806417637672487e-05,
+        "relative_error": 0.00018532365272289943
+      },
+      "total_current_profile": {
+        "max_relative_error": 0.00018532365272324661,
+        "x_at_max_error_m": 3.575e-06
+      }
+    },
+    "forward-0p2V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00528824785119042,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.002264475702965285,
+        "unit": "decades",
+        "x_at_max_error_m": 2e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00013497962041851552,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 0.003194761295532153,
+        "reference_a_per_m2": 0.003194924407554217,
+        "relative_error": 5.105348398176112e-05
+      },
+      "total_current_profile": {
+        "max_relative_error": 5.105348398189686e-05,
+        "x_at_max_error_m": 3.825e-06
+      }
+    },
+    "forward-0p3V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.004115546175931684,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.002005467817543405,
+        "unit": "decades",
+        "x_at_max_error_m": 2e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00011954062165364654,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 0.14586354348408437,
+        "reference_a_per_m2": 0.14586698518077781,
+        "relative_error": 2.3594761276380952e-05
+      },
+      "total_current_profile": {
+        "max_relative_error": 2.3594761276380952e-05,
+        "x_at_max_error_m": 3.975e-06
+      }
+    },
+    "forward-0p4V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.002960235367787334,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0017081895671999803,
+        "unit": "decades",
+        "x_at_max_error_m": 2e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00010181928214558766,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 6.823748919927015,
+        "reference_a_per_m2": 6.8238793997984954,
+        "relative_error": 1.9121069385339747e-05
+      },
+      "total_current_profile": {
+        "max_relative_error": 1.9121069385339747e-05,
+        "x_at_max_error_m": 3.975e-06
+      }
+    },
+    "forward-0p5V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0018492712906876818,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0013517915074281461,
+        "unit": "decades",
+        "x_at_max_error_m": 2e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 8.0566267476323e-05,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 319.73544784616905,
+        "reference_a_per_m2": 319.74118468071896,
+        "relative_error": 1.79421195165575e-05
+      },
+      "total_current_profile": {
+        "max_relative_error": 1.7942119516735276e-05,
+        "x_at_max_error_m": 3.975e-06
+      }
+    },
+    "reverse-0p1V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.008850067747669499,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00414384949655755,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00017323783151213662,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 4.641169440520694e-06,
+        "reference_a_per_m2": 4.643818619954334e-06,
+        "relative_error": 0.0005704743553627021
+      },
+      "total_current_profile": {
+        "max_relative_error": 0.0005704743553630668,
+        "x_at_max_error_m": 2.4999999999999998e-06
+      }
+    },
+    "reverse-0p2V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.010046183136450892,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.004976184349704482,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00018423361864067234,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 6.925077598230727e-06,
+        "reference_a_per_m2": 6.927884056422251e-06,
+        "relative_error": 0.0004050960103644335
+      },
+      "total_current_profile": {
+        "max_relative_error": 0.000405096010364678,
+        "x_at_max_error_m": 2.575e-06
+      }
+    },
+    "reverse-0p3V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.011238041238568641,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.005826057559048081,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00019460911242497048,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 9.012751949365285e-06,
+        "reference_a_per_m2": 9.014047799926666e-06,
+        "relative_error": 0.0001437590070679718
+      },
+      "total_current_profile": {
+        "max_relative_error": 0.00014375900706834765,
+        "x_at_max_error_m": 2.39e-06
+      }
+    },
+    "reverse-0p4V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.012323332669101461,
+        "unit": "decades",
+        "x_at_max_error_m": 1.96e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.006591795545075385,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.00020445876626515314,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 1.0992469501629595e-05,
+        "reference_a_per_m2": 1.0992747101210184e-05,
+        "relative_error": 2.525297616993339e-05
+      },
+      "total_current_profile": {
+        "max_relative_error": 2.525297616993339e-05,
+        "x_at_max_error_m": 2.625e-06
+      }
+    },
+    "reverse-0p5V": {
+      "electron_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.012350202763576235,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "hole_density": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.006254679222362114,
+        "unit": "decades",
+        "x_at_max_error_m": 2.04e-06
+      },
+      "potential": {
+        "floor_excluded_samples": 0,
+        "included_samples": 201,
+        "max_abs_error": 0.0002138552491185719,
+        "unit": "V",
+        "x_at_max_error_m": 2e-06
+      },
+      "terminal_current": {
+        "production_a_per_m2": 1.2881125314232924e-05,
+        "reference_a_per_m2": 1.2881110012909799e-05,
+        "relative_error": 1.1878871412512259e-06
+      },
+      "total_current_profile": {
+        "max_relative_error": 1.1878871413827413e-06,
+        "x_at_max_error_m": 3.875e-06
+      }
+    }
+  },
+  "schema_version": "charge-transport-cross-solver-comparison-v2/0",
+  "sources": {
+    "benchmark": {
+      "path": "benchmarks/pn-junction-1d-v0.json",
+      "sha256": "5e0c6d84188f151d7a43418a3167eb1c9d63d55fb4ae42109cc79a87ecb82e1d"
+    },
+    "mesh_study": {
+      "path": "references/charge_transport/v2/output/mesh-study.json",
+      "sha256": "fb05eed09e1f6974ad029fbfcb0057c176f6e6f4f7e2bafa680ffb22f386d228"
+    },
+    "precision_probe": {
+      "path": "runs/2026-07-16-charge-transport-v1-rejected/artifacts/precision-probe.json",
+      "sha256": "a354689d230150d114dfb99ee2ed97ee79e19e82cb4c9b062ac0662068904cd4"
+    },
+    "production": {
+      "path": "runs/2026-07-16-pn-junction-dc-sweep-v0/field-bundle.json",
+      "sha256": "28e62588afee964b11f0d0a53ed01c1855ab8280905fb11c9ad60d24c2acca15"
+    },
+    "reference": {
+      "path": "references/charge_transport/v2/output/reference-sweep.json",
+      "sha256": "37f8624a1164f1ec7878458d47846d17601bbfb13b22ac5beefa4e4b8b6aa7b9"
+    },
+    "sweep_spec": {
+      "path": "benchmarks/pn-junction-1d-dc-sweep-v0.json",
+      "sha256": "37af4064ceebb0e12bc8cd8651602b61f022df0a696ac0253320e158705f3817"
+    }
+  },
+  "state_order": [
+    "reverse-0p5V",
+    "reverse-0p4V",
+    "reverse-0p3V",
+    "reverse-0p2V",
+    "reverse-0p1V",
+    "equilibrium",
+    "forward-0p1V",
+    "forward-0p2V",
+    "forward-0p3V",
+    "forward-0p4V",
+    "forward-0p5V"
+  ],
+  "status": "accepted",
+  "thresholds": {
+    "carrier_max_abs_decades": 0.02,
+    "current_profile_max_relative": 0.01,
+    "equilibrium_current_max_abs_a_per_m2": 1e-10,
+    "local_conservation_max_relative": 1e-06,
+    "mesh_terminal_change_max_relative": 0.005,
+    "potential_max_abs_v": 0.001,
+    "terminal_current_max_relative": 0.01
+  }
+}

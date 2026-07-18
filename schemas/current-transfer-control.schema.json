@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-visualisations.local/schemas/current-transfer-control.schema.json",
+  "title": "Closed-circuit current-transfer control evidence v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "source_kind",
+    "status",
+    "nominal_current_a",
+    "interface_fluxes",
+    "compatibility",
+    "field_generation",
+    "claims"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "current-transfer-control/v0"},
+    "id": {"type": "string", "minLength": 1},
+    "source_kind": {"const": "synthetic-unit-current-control"},
+    "status": {"const": "contract-control-only"},
+    "nominal_current_a": {"const": 1.0},
+    "interface_fluxes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interface_id", "forward_integrated_current_a"],
+        "properties": {
+          "interface_id": {"type": "string", "minLength": 1},
+          "forward_integrated_current_a": {"type": "number"}
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exterior_normal_flux_a",
+        "integrated_volume_divergence_a",
+        "net_compatibility_residual_a",
+        "units"
+      ],
+      "properties": {
+        "exterior_normal_flux_a": {"type": "number"},
+        "integrated_volume_divergence_a": {"type": "number"},
+        "net_compatibility_residual_a": {"type": "number"},
+        "units": {"const": "A"}
+      }
+    },
+    "field_generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discrete_hdiv_field_generated", "magnetic_solve_performed"],
+      "properties": {
+        "discrete_hdiv_field_generated": {"const": false},
+        "magnetic_solve_performed": {"const": false}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diode_current", "diode_magnetic_field", "accepted_physics"],
+      "properties": {
+        "diode_current": {"const": false},
+        "diode_magnetic_field": {"const": false},
+        "accepted_physics": {"const": false}
+      }
+    }
+  }
+}

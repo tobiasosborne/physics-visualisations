@@ -1,0 +1,69 @@
+{
+  "claim": "The exact pinned CPU/MPI/Hypre/MFEM stack builds and executes the upstream Tesla ring example; this is not magnetic physics acceptance and is not a semiconductor-current transfer.",
+  "host": {
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "image": {
+    "base_image_digest": "sha256:eccc2ccc8b6d6cf14fec979b1eb1fe994c89c23f2f86180c95ef7e527808ab7f",
+    "id": "sha256:a3920a7fa3d94d43b67fdd3f826b4f357d10302ac460bb9aca4829054f665016",
+    "labels": {
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.source": "https://github.com/mfem/mfem",
+      "org.opencontainers.image.version": "4.9",
+      "org.physics-visualisations.hypre.version": "2.27.0",
+      "org.physics-visualisations.mfem.commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+      "org.physics-visualisations.openmpi.version": "4.1.2"
+    },
+    "repo_digests": [
+      "physics-visualisations-mfem@sha256:a3920a7fa3d94d43b67fdd3f826b4f357d10302ac460bb9aca4829054f665016"
+    ],
+    "tag": "physics-visualisations-mfem:4.9"
+  },
+  "limitations": [
+    "The upstream current_ring callback is not used as a physical oracle.",
+    "No analytic B-field, mesh refinement, or air-domain gate is proved here.",
+    "No cropped diode current is admitted as a magnetostatic source."
+  ],
+  "mfem": {
+    "archive_sha256": "5088f518d830086b5d8a809258cac031e87e71b8b243a2c1f5e985e4cc3b5539",
+    "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+    "license": "BSD-3-Clause",
+    "version": "4.9"
+  },
+  "runtime_versions": "runtime-versions.log",
+  "schema_version": "mfem-feasibility/v0",
+  "source_normalization_audit": "source-normalization-audit.json",
+  "status": "feasibility-only",
+  "upstream_probe": {
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "physics-visualisations-mfem:4.9",
+      "mpirun",
+      "--allow-run-as-root",
+      "-np",
+      "2",
+      "tesla",
+      "--mesh",
+      "/opt/mfem-v4.9/share/mfem/data/ball-nurbs.mesh",
+      "--current-ring-params",
+      "0 0 -0.2 0 0 0.2 0.2 0.4 1",
+      "--max-amr-iterations",
+      "1",
+      "--no-visualization",
+      "--no-visit"
+    ],
+    "h1_dofs": 79,
+    "hcurl_dofs": 202,
+    "hdiv_dofs": 180,
+    "log": "upstream-probe.log",
+    "mpi_ranks": 2,
+    "solver": {
+      "final_relative_residual": 4.4867e-15,
+      "iterations": 6,
+      "reported_converged": true
+    }
+  }
+}

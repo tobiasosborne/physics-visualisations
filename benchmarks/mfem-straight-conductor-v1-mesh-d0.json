@@ -1,0 +1,94 @@
+{
+  "$schema": "../schemas/mfem-straight-conductor-v1-mesh-d0.schema.json",
+  "schema_version": "mfem-straight-conductor-mesh-d0/v0",
+  "id": "mfem-straight-conductor-v1-mesh-d0",
+  "purpose": "One deliberately coarse, mesh-only discriminator for the conformal internal observation faces and periodic MFEM topology required by the straight-conductor v1 exact-observer successor. It creates no field, finite-element form, or solve.",
+  "claim_level": "conformal-mesh-api-only-no-field-no-solve",
+  "immutable_v1": {
+    "benchmark": {"path": "benchmarks/mfem-straight-conductor-v1.json", "sha256": "53dfb3516df3b1e750b764dc523438adc90da4eb720733a761145b1c920f5b2b", "byte_length": 11333, "semantic_sha256": "5b956209e7215c1227a23fdae1210cd2d18ab48004774c3a2847eb84cb4b699a"},
+    "observer_source": {"path": "magnetics/straight_conductor_v1_observer.cpp", "sha256": "b34cf115f5e7fef896c8c4ecd62b3b608f4c3fc0352c7bf76087b53f10162df8", "byte_length": 18703},
+    "observer_dockerfile": {"path": "magnetics/Dockerfile.mfem-straight-v1-observer", "sha256": "4417086eda0dd7bbcda5f159c5cdad0a737cc3532b740f86a9590dec2a8f7cab", "byte_length": 1678},
+    "observer_run_readme": {"path": "runs/2026-07-16-mfem-straight-conductor-v1-observer/README.md", "sha256": "9436421e9bd81c9a55d4268f65fb386b48de57405c9bd830c91783b3cc509f1d", "byte_length": 710},
+    "observer_run_checksums": {"path": "runs/2026-07-16-mfem-straight-conductor-v1-observer/SHA256SUMS", "sha256": "69cfd75f83e42d06d1bab85e56758103937610cd6c6f069faadee50ca52e20f6", "byte_length": 162},
+    "observer_build_report": {"path": "runs/2026-07-16-mfem-straight-conductor-v1-observer/observer-build.json", "sha256": "03b35971db0e942d0d9d1d6d9e15cdb209f00adb83b65fbe5d5ba992760f0a86", "byte_length": 2035},
+    "interpretation": "frozen inexact observer/build evidence; reopened by hash only and not executed"
+  },
+  "dependencies": {
+    "gmsh": {"name": "Gmsh", "version": "4.15.2", "license": "GPL-2.0-or-later with Gmsh linking exception", "format": "MSH-2.2 ASCII", "linux_x86_64_wheel_sha256": "4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c", "upstream": "https://gmsh.info/doc/texinfo/gmsh.html"},
+    "mfem": {"name": "MFEM", "version": "4.9.0", "commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec", "license": "BSD-3-Clause", "base_image_id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5", "upstream_periodic_api": "https://mfem.org/howto/periodic-boundaries/"}
+  },
+  "geometry": {
+    "coordinate_system": "right-handed Cartesian",
+    "coordinate_unit": "m",
+    "axis": "+z",
+    "periodic_length_m": 0.4,
+    "radial_interfaces_m": [0.1, 0.2, 0.3],
+    "construction": "Gmsh OpenCASCADE nested-volume and observation-surface Boolean fragments",
+    "observation_imprint": "four z-normal disks and four y=0 rectangles are conformal interior faces and are not physical boundary groups"
+  },
+  "physical_groups": {
+    "volumes": {
+      "Air": {"dimension": 3, "tag": 1, "meaning": "source-free air including radial gap and exterior"},
+      "InnerConductor": {"dimension": 3, "tag": 2, "meaning": "inner current-source volume"},
+      "ReturnConductor": {"dimension": 3, "tag": 3, "meaning": "coaxial return-current volume"}
+    },
+    "boundaries": {
+      "OuterBoundary": {"dimension": 2, "tag": 1, "meaning": "four transverse square-cell faces retained after periodic identification"},
+      "AxialPeriodic": {"dimension": 2, "tag": 2, "meaning": "z-min/z-max faces removed as internal after MFEM periodic identification"}
+    }
+  },
+  "configurations": [
+    {"id": "coarse-d0", "classification": "deliberately-coarse-single-discriminator", "outer_half_width_m": 0.6, "source_mesh_size_m": 0.04, "air_mesh_size_m": 0.08, "observation_mesh_size_m": 0.02}
+  ],
+  "observations": {
+    "current_disks": [
+      {"id": "current-inner-profile", "radius_m": 0.075, "z_m": -0.12, "positive_normal": [0.0, 0.0, 1.0], "expected_owner_attributes": [2]},
+      {"id": "current-source-free-gap", "radius_m": 0.15, "z_m": -0.04, "positive_normal": [0.0, 0.0, 1.0], "expected_owner_attributes": [1, 2]},
+      {"id": "current-return-profile", "radius_m": 0.25, "z_m": 0.04, "positive_normal": [0.0, 0.0, 1.0], "expected_owner_attributes": [1, 2, 3]},
+      {"id": "current-outside-return", "radius_m": 0.35, "z_m": 0.12, "positive_normal": [0.0, 0.0, 1.0], "expected_owner_attributes": [1, 2, 3]}
+    ],
+    "b_flux_patches": [
+      {"id": "b-flux-inner-profile", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.04, 0.08], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0], "expected_owner_attributes": [2]},
+      {"id": "b-flux-source-free-gap", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.12, 0.18], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0], "expected_owner_attributes": [1]},
+      {"id": "b-flux-return-profile", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.22, 0.28], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0], "expected_owner_attributes": [3]},
+      {"id": "b-flux-outside-return", "plane": {"axis": "y", "value_m": 0.0}, "x_interval_m": [0.32, 0.38], "z_interval_m": [-0.05, 0.05], "positive_normal": [0.0, 1.0, 0.0], "expected_owner_attributes": [1]}
+    ]
+  },
+  "gmsh_options": {
+    "General.NumThreads": 1,
+    "Mesh.Algorithm3D": 1,
+    "Mesh.Binary": 0,
+    "Mesh.ElementOrder": 1,
+    "Mesh.MaxNumThreads1D": 1,
+    "Mesh.MaxNumThreads2D": 1,
+    "Mesh.MaxNumThreads3D": 1,
+    "Mesh.MinimumCirclePoints": 48,
+    "Mesh.MshFileVersion": 2.2,
+    "Mesh.RandomFactor": 1e-9,
+    "Mesh.RandomSeed": 1,
+    "Mesh.SaveAll": 0
+  },
+  "acceptance": {"minimum_signed_six_volume_m3": 1e-18, "minimum_tetrahedron_quality": 0.1, "material_volume_relative_error": 0.01, "periodic_translation_tolerance_m": 1e-12, "current_disk_area_relative_error": 0.005, "b_patch_area_relative_error": 1e-12, "surface_orientation_defect": 1e-12},
+  "execution": {
+    "generator_source": {"path": "src/physics_visualisations/mfem_straight_conductor_mesh_d0.py", "sha256": "edba422ecab5a046aab7af2f5d1e6006ed80692af4b9d8bc26d88f2dc703088b", "byte_length": 51567},
+    "timeout_s": 120,
+    "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.mfem_straight_conductor_mesh_d0 generate --benchmark benchmarks/mfem-straight-conductor-v1-mesh-d0.json --output-dir runs/2026-07-16-mfem-straight-conductor-v1-mesh-d0",
+    "mfem_probe": {
+      "source": {"path": "magnetics/straight_conductor_v1_mesh_api_probe.cpp", "sha256": "f469af943d8269d1d64a60a67a40501d5ba644879f465f189caf9d9c22ea68fc", "byte_length": 9302},
+      "dockerfile": {"path": "magnetics/Dockerfile.mfem-straight-v1-mesh-api-probe", "sha256": "a279cd98cc1f03ba378493988ef731d1041a184275cd6f3fc1115188da28141c", "byte_length": 1410},
+      "image_tag": "physics-visualisations-mfem-straight-v1-mesh-api-probe:d0",
+      "image_id": "sha256:3e2f6fb27d3fbfa38d0650dab6df26464b142e7d42a04405dc333c3b094f294f",
+      "executable": "/opt/mfem-v4.9/bin/mfem-straight-v1-mesh-api-probe",
+      "executable_sha256": "51fd382949e4b708f4f78219e5f5d558f439c225f88974321489471225969ea6",
+      "labels": {
+        "org.physics-visualisations.mfem.commit": "d9d6526cc1749980a2ba1da16e2c1ca1e07d82ec",
+        "org.physics-visualisations.mfem.base-image-id": "sha256:2255cb24d160aa61ade1e305a3ba1cba965a86c3ae044169e154c09d4130c5f5",
+        "org.physics-visualisations.straight-v1-mesh-api-probe.source-sha256": "f469af943d8269d1d64a60a67a40501d5ba644879f465f189caf9d9c22ea68fc",
+        "org.physics-visualisations.straight-v1-mesh-api-probe.capability": "read-only-mesh-topology-no-form-no-field-no-solve"
+      },
+      "capability": "read-only-mesh-topology-no-form-no-field-no-solve"
+    }
+  },
+  "successor_policy": {"eligible_only_if_all_gates_pass": true, "eligible_successor": "separately reviewed exact-observer successor", "tesla_execution_permitted": false, "inexact_v1_observer_execution_permitted": false},
+  "limitations": ["one deliberately coarse mesh configuration only", "no electromagnetic field or finite-element form", "no Tesla or other solver execution", "not a diode self-field artifact", "does not validate or execute the frozen inexact v1 observer"]
+}

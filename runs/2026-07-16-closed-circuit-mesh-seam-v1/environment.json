@@ -1,0 +1,19 @@
+{
+  "adapter_sha256": "a1c155bafaa762bcaeae9586c2b27389150f579e39da64e8c2b34492e46d69d2",
+  "canonical_command": "uv run --group geometry --frozen python -m physics_visualisations.current_transfer_mesh build --spec benchmarks/pn-junction-closed-circuit-mesh-v0.json --output-dir runs/2026-07-16-closed-circuit-mesh-seam-v1 --domain nominal",
+  "geometry_dependency_group": "geometry",
+  "gmsh_version": "4.15.2",
+  "physics_solve_performed": false,
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "project_source_sha256": {
+    "current_transfer.py": "1a7e8fee566129db19832f62ac2ab02f2e97d9307e11d6d2a7ed17f97a70bbe1",
+    "current_transfer_mesh.py": "a1c155bafaa762bcaeae9586c2b27389150f579e39da64e8c2b34492e46d69d2",
+    "gmsh_mesh_3d.py": "678c83a7aeec7ceedf913214b204b6b0cde98c1a065e4b3edb8c644999343ba0",
+    "io.py": "8ab3a639688c678e3994d6de24cb2633e04e8cd5678338d9aea4d581ee695391"
+  },
+  "python_implementation": "CPython",
+  "python_version": "3.12.3",
+  "schema_version": "closed-circuit-mesh-environment/v0",
+  "thread_count": 1,
+  "uv_lock_sha256": "2f800ff0d9ddc2211eda491fdaeba179790e2262bbb0bd8d557716ed0cd685dc"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "primary-medium",
+  "mesh_level": "medium",
+  "precision": "extended",
+  "solver_tolerance": "baseline",
+  "state_ids": [
+    "equilibrium",
+    "forward-0p1V"
+  ]
+}

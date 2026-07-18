@@ -1,0 +1,3 @@
+Julia 1.12.5
+JULIA_NUM_THREADS=1
+report_reference=references/charge_transport/v1/output/reference-sweep.json

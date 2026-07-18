@@ -1,0 +1,14 @@
+{
+  "schema_version": "mfem-annular-v7-d0-v2-r2-validation/v0",
+  "status": "independent-reopen-rejected",
+  "checks": [
+    {"id": "benchmark-snapshot", "passed": true, "observed_sha256": "8b57fed8cbd69be732fc324b19e40b232a73f7b335574b25c33715fa3d6f9f5a"},
+    {"id": "image-identity", "passed": true, "observed": "sha256:4a36b9d24d95b836d5c2480bd3a7b48e5fa743d00eec1487ae9d245cf0a95600"},
+    {"id": "adapter-contract-described", "passed": true, "observed": "mfem-annular-v7-d0-v2-parallel/r2"},
+    {"id": "native-command-failed-closed", "passed": true, "observed_returncode": 1},
+    {"id": "native-output-absent", "passed": true},
+    {"id": "parallel-residual-not-claimed", "passed": true},
+    {"id": "d1-not-permitted-or-run", "passed": true}
+  ],
+  "conclusion": "The evidence supports only a rejected transfer preflight. It cannot support a claim about the stored-H residual or the physical field."
+}
